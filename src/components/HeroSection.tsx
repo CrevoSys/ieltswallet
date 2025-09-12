@@ -4,7 +4,7 @@ import { Play, Star, Users, Award } from "lucide-react";
 
 const HeroSection = () => {
   return (
-    <div className="bg-[#f0f4ff]">
+    <div>
       <section className="relative min-h-screen flex items-center justify-center px-4">
         <div className="max-w-6xl mx-auto text-center">
           {/* Hero Badge */}
@@ -15,7 +15,7 @@ const HeroSection = () => {
           </div>
 
           {/* Main Heading */}
-          <h1 className="text-5xl md:text-7xl font-bold mb-8 text-[#4361EE] leading-tight">
+          <h1 className="text-5xl md:text-7xl font-bold mb-8 gradient-blue-purple text-transparent bg-clip-text leading-tight">
             Master IELTS with
             <span className="block">AI-Powered Learning</span>
           </h1>
