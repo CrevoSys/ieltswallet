@@ -38,13 +38,13 @@ export default function FeatureCard() {
   ];
 
   return (
-    <section className="py-16 px-4">
+    <section className="md:py-16 px-4">
       <div>
         <div className="text-center mb-16 animate-fade-in">
-          <h2 className="text-4xl font-bold mb-6 bg-gradient-primary bg-clip-text text-transparent">
+          <h2 className="md:text-4xl text-3xl font-bold mb-6 bg-gradient-primary bg-clip-text text-transparent">
             Comprehensive IELTS Preparation
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+          <p className="md:text-xl text-md text-muted-foreground max-w-3xl mx-auto">
             Master all four IELTS skills with our AI-powered platform. Get
             personalized feedback, practice with real test conditions, and track
             your progress to achieve your target band score.
@@ -52,7 +52,7 @@ export default function FeatureCard() {
         </div>
 
         {/* Feature Cards */}
-        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="container mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {features.map((feature, index) => (
             <Card
               key={index}

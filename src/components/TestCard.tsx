@@ -41,7 +41,7 @@ export default function TestCard() {
   ];
 
   return (
-    <div className="py-16 container mx-auto">
+    <div className="md:py-16 py-10 px-4 container mx-auto">
       <h2 className="text-4xl font-bold text-center mb-4">Practice Tests</h2>
       <p className="text-center text-gray-600 mb-12">
         Take full-length practice tests that simulate real IELTS exam conditions

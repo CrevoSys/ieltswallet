@@ -21,7 +21,8 @@ export default function Home() {
     <div className=" min-h-screen relative">
       <Navbar />
 
-      <div className=" bg-gradient-primary w-40 h-40 fixed -right-14 -bottom-14 z-40 rounded-full">
+      {/* Chatbot */}
+      <div className=" cursor-pointer bg-gradient-primary w-40 h-40 fixed -right-14 -bottom-14 z-40 rounded-full">
         <div className="flex flex-col items-center  animate-collapsible-down p-2 rounded-2xl bottom-0 fixed right-0 z-50">
           <Lottie animationData={chatBotLottie} loop={true} className="h-16" />
           <Badge className=" text-xs bg-blue-100 text-blue-700">
@@ -33,7 +34,7 @@ export default function Home() {
       <HeroSection />
       {/* Stats Section */}
       <section className="py-16 px-4">
-        <div className="max-w-7xl mx-auto">
+        <div className="container mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {stats.map((stat, index) => (
               <StatsCard key={index} {...stat} delay={index * 0.1} />
