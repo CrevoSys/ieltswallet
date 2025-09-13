@@ -48,7 +48,7 @@ const HeroSection = () => {
           <div className="flex flex-col sm:flex-row gap-6 justify-left items-center">
             <Button
               size="lg"
-              className="bg-gradient-primary hover:bg-[#3651d4] text-white text-lg px-5 py-4 h-auto rounded-xl shadow-lg">
+              className="bg-gradient-primary cursor-pointer hover:bg-gradient-primary-hover hover:scale-105 text-white text-lg px-5 py-4 h-auto rounded-xl shadow-lg transition-all">
               Start Free Practice
               <ArrowDownToDotIcon className="ml-2 h-8 w-8 -rotate-90" />
             </Button>

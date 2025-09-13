@@ -90,7 +90,7 @@ const Navbar = () => {
               </Badge>
               <Button
                 variant="outline"
-                className="bg-gradient-primary text-white cursor-pointer transition-all duration-300 ease-in-out">
+                className="bg-gradient-primary hover:bg-gradient-primary-hover hover:text-white text-white cursor-pointer transition-all duration-300 ease-in-out">
                 <User className="h-4 w-4" />
                 Sign In
               </Button>

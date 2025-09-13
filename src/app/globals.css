@@ -122,9 +122,28 @@
 }
 
 @layer utilities {
+  /* Primary gradient variants */
   .bg-gradient-primary {
     @apply bg-gradient-to-r from-[#1759F1] to-[#8964CF];
   }
+
+  .bg-gradient-primary-hover {
+    @apply bg-gradient-to-r from-[#0f46c8] to-[#6d41bf];
+  }
+
+  .bg-gradient-success {
+    @apply bg-gradient-to-r from-[#00bf63] to-[#8964CF];
+  }
+
+  /* Hover utilities for gradients */
+  .hover\:bg-gradient-primary-hover:hover {
+    @apply bg-gradient-to-r from-[#0f46c8] to-[#6d41bf];
+  }
+
+  .hover\:bg-gradient-success:hover {
+    @apply bg-gradient-to-r from-[#00bf63] to-[#8964CF];
+  }
+
   .text-gradient-primary {
     @apply bg-gradient-to-r from-[#1759F1] to-[#8964CF] bg-clip-text text-transparent;
   }
