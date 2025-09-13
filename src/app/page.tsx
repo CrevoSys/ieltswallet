@@ -4,7 +4,10 @@ import HeroSection from "@/components/HeroSection";
 import Navbar from "@/components/Navbar";
 import StatsCard from "@/components/StatsCard";
 import TestCard from "@/components/TestCard";
+import { Badge } from "@/components/ui/badge";
 import { Award, BookOpen, Target, Users } from "lucide-react";
+import chatBotLottie from "../../public/chatbot.json";
+import Lottie from "lottie-react";
 
 export default function Home() {
   const stats = [
@@ -15,8 +18,18 @@ export default function Home() {
   ];
 
   return (
-    <div className=" min-h-screen ">
+    <div className=" min-h-screen relative">
       <Navbar />
+
+      <div className=" bg-gradient-primary w-40 h-40 fixed -right-14 -bottom-14 z-40 rounded-full">
+        <div className="flex flex-col items-center  animate-collapsible-down p-2 rounded-2xl bottom-0 fixed right-0 z-50">
+          <Lottie animationData={chatBotLottie} loop={true} className="h-16" />
+          <Badge className=" text-xs bg-blue-100 text-blue-700">
+            Monica Ai
+          </Badge>
+        </div>
+      </div>
+
       <HeroSection />
       {/* Stats Section */}
       <section className="py-16 px-4">

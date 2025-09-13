@@ -161,7 +161,7 @@ const Navbar = () => {
           {/* Logo */}
           <div className="flex items-center gap-2">
             <Image src="/assets/logo.png" alt="Logo" width={32} height={32} />
-            <div className="font-bold text-sm">IELTS Master</div>
+            <div className="font-bold text-sm">IELTS Wallet</div>
           </div>
 
           {/* Mobile Menu Button */}
