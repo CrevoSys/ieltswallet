@@ -129,32 +129,3 @@
     @apply bg-gradient-to-r from-[#1759F1] to-[#8964CF] bg-clip-text text-transparent;
   }
 }
-
-/* Grid Background  */
-
-.grid-background {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-      to right,
-      rgba(0, 0, 0, 0.106) 1px,
-      transparent 1px
-    ),
-    linear-gradient(to bottom, rgba(52, 52, 52, 0.113) 1px, transparent 1px);
-  background-size: 50px 50px;
-  pointer-events: none;
-  z-index: -1;
-}
-
-.grid-background::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle at center, #ffffff7d, #fff7f6aa);
-}

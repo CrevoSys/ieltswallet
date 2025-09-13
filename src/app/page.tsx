@@ -14,8 +14,7 @@ export default function Home() {
   ];
 
   return (
-    <div className=" min-h-screen">
-      <div className="grid-background"></div>
+    <div className=" min-h-screen ">
       <HeroSection />
       {/* Stats Section */}
       <section className="py-16 px-4">
