@@ -99,15 +99,69 @@ const Navbar = () => {
         </div>
       </nav>
 
+      {/* Tablet Navigation */}
+      <nav className="hidden md:block lg:hidden fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b">
+        <div className="container mx-auto px-4">
+          <div className="flex justify-between py-3 items-center">
+            {/* Logo */}
+            <div className="flex items-center">
+              <Image src="/assets/logo.png" alt="Logo" width={36} height={36} />
+            </div>
+
+            {/* Compact Navigation Links */}
+            <div className="flex items-center gap-1">
+              {navItems.slice(0, 4).map((item) => {
+                const isExact = pathname === item.href;
+                const isNested =
+                  item.href !== "/" && pathname.startsWith(item.href + "/");
+                const isActive = isExact || isNested;
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    aria-current={isActive ? "page" : undefined}>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className={cn(
+                        "gap-1 transition relative px-2",
+                        isActive
+                          ? "text-foreground font-semibold after:absolute after:-bottom-2 after:left-2 after:right-2 after:h-0.5 after:rounded-full after:bg-gradient-to-r after:from-blue-500 after:to-purple-500"
+                          : "text-muted-foreground hover:text-foreground hover:bg-accent/40"
+                      )}>
+                      <item.icon className="h-4 w-4" />
+                      <span className="hidden sm:inline">{item.label}</span>
+                    </Button>
+                  </Link>
+                );
+              })}
+            </div>
+
+            {/* User Actions */}
+            <div className="flex items-center gap-2">
+              <Badge className="bg-blue-100 text-blue-700 text-xs">
+                <Package className="h-3 w-3" />
+                Free
+              </Badge>
+              <Button
+                variant="outline"
+                size="sm"
+                className="bg-gradient-primary hover:bg-gradient-primary-hover text-white cursor-pointer transition-all duration-300 ease-in-out">
+                <User className="h-3 w-3" />
+                <span className="hidden sm:inline ml-1">Sign In</span>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
       {/* Mobile Navigation */}
-      <nav className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-lg border-b border-border">
+      <nav className="md:hidden fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-lg border-b border-border">
         <div className="flex items-center justify-between h-16 px-4">
           {/* Logo */}
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-primary flex items-center justify-center">
-              <BookOpen className="h-5 w-5 text-white" />
-            </div>
-            <div className="font-bold">IELTS Master</div>
+            <Image src="/assets/logo.png" alt="Logo" width={32} height={32} />
+            <div className="font-bold text-sm">IELTS Master</div>
           </div>
 
           {/* Mobile Menu Button */}
@@ -119,7 +173,7 @@ const Navbar = () => {
         {/* Mobile Menu */}
         {isOpen && (
           <div className="absolute top-16 left-0 right-0 bg-background/95 backdrop-blur-lg border-b border-border shadow-lg">
-            <div className="p-4 space-y-3">
+            <div className="p-4 space-y-2 max-h-[calc(100vh-4rem)] overflow-y-auto">
               {navItems.map((item) => {
                 const isExact = pathname === item.href;
                 const isNested =
@@ -133,26 +187,28 @@ const Navbar = () => {
                     <Button
                       variant="ghost"
                       className={cn(
-                        "w-full justify-start gap-3 transition",
+                        "w-full justify-start gap-3 transition py-3 h-auto",
                         isActive
                           ? "text-foreground font-semibold bg-accent/40"
                           : "text-muted-foreground hover:text-foreground hover:bg-accent/40"
                       )}
                       onClick={() => setIsOpen(false)}>
-                      <item.icon className="h-4 w-4" />
-                      {item.label}
+                      <item.icon className="h-5 w-5" />
+                      <span className="text-base">{item.label}</span>
                     </Button>
                   </Link>
                 );
               })}
 
-              <div className="pt-4 border-t border-border space-y-2">
-                <Button variant="outline" className="w-full">
+              <div className="pt-4 border-t border-border space-y-3">
+                <Button
+                  variant="outline"
+                  className="w-full bg-gradient-primary hover:bg-gradient-primary-hover text-white border-0 py-3 h-auto">
                   <User className="h-4 w-4 mr-2" />
-                  Sign In
+                  <span className="text-base">Sign In</span>
                 </Button>
-                <Button className="w-full bg-gradient-primary hover:opacity-90">
-                  Upgrade to Premium
+                <Button className="w-full bg-gradient-success hover:bg-gradient-primary-hover text-white py-3 h-auto">
+                  <span className="text-base">Upgrade to Premium</span>
                 </Button>
               </div>
             </div>
