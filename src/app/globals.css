@@ -122,10 +122,10 @@
 }
 
 @layer utilities {
-  .gradient-blue-purple {
+  .bg-gradient-primary {
     @apply bg-gradient-to-r from-[#1759F1] to-[#8964CF];
   }
-  .text-gradient-blue-purple {
+  .text-gradient-primary {
     @apply bg-gradient-to-r from-[#1759F1] to-[#8964CF] bg-clip-text text-transparent;
   }
 }

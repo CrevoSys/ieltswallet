@@ -9,7 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       backgroundImage: {
-        "gradient-blue-purple": "linear-gradient(to right, #1759F1, #8964CF)",
+        "gradient-primary": "linear-gradient(to right, #1759F1, #8964CF)",
       },
     },
   },

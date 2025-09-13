@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Play, Star, Users, Award, ArrowDownToDotIcon } from "lucide-react";
+import { Star, Users, Award, ArrowDownToDotIcon } from "lucide-react";
 import Image from "next/image";
 
 const HeroSection = () => {
@@ -10,13 +10,13 @@ const HeroSection = () => {
         <div className="text-left">
           {/* Hero Badge */}
           <div>
-            <Badge className="mb-4 gradient-blue-purple text-white border-0 px-6 py-2 text-sm font-medium rounded-full shadow-md">
+            <Badge className="mb-4 bg-gradient-primary text-white border-0 px-6 py-2 text-sm font-medium rounded-full shadow-md">
               🚀 Ultimate IELTS Preparation Platform
             </Badge>
           </div>
 
           {/* Main Heading */}
-          <h1 className="text-5xl md:text-6xl font-bold mb-4 gradient-blue-purple text-transparent bg-clip-text leading-tight">
+          <h1 className="text-5xl md:text-6xl font-bold mb-4 text-gradient-primary text-transparent bg-clip-text leading-tight">
             Master IELTS with
             <span className="block">AI-Powered Learning</span>
           </h1>
@@ -48,7 +48,7 @@ const HeroSection = () => {
           <div className="flex flex-col sm:flex-row gap-6 justify-left items-center">
             <Button
               size="lg"
-              className="gradient-blue-purple hover:bg-[#3651d4] text-white text-lg px-5 py-4 h-auto rounded-xl shadow-lg">
+              className="bg-gradient-primary hover:bg-[#3651d4] text-white text-lg px-5 py-4 h-auto rounded-xl shadow-lg">
               Start Free Practice
               <ArrowDownToDotIcon className="ml-2 h-8 w-8 -rotate-90" />
             </Button>

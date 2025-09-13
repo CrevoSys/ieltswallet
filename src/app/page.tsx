@@ -1,6 +1,7 @@
 "use client";
 import FeatureCard from "@/components/FeatureCard";
 import HeroSection from "@/components/HeroSection";
+import Navbar from "@/components/Navbar";
 import StatsCard from "@/components/StatsCard";
 import TestCard from "@/components/TestCard";
 import { Award, BookOpen, Target, Users } from "lucide-react";
@@ -15,6 +16,7 @@ export default function Home() {
 
   return (
     <div className=" min-h-screen ">
+      <Navbar />
       <HeroSection />
       {/* Stats Section */}
       <section className="py-16 px-4">

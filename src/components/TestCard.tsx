@@ -139,7 +139,7 @@ export default function TestCard() {
 
             <div className="mt-auto">
               {test.available ? (
-                <Button className="w-full gradient-blue-purple">
+                <Button className="w-full bg-gradient-primary">
                   Start Practice Test
                 </Button>
               ) : (

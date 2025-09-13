@@ -15,11 +15,11 @@ const StatsCard = ({ label, value, icon: Icon, delay = 0 }: StatsCardProps) => {
       style={{ animationDelay: `${delay}s` }}>
       <CardContent className="pt-6">
         <div className="flex flex-col items-center space-y-3">
-          <div className="w-12 h-12 rounded-full gradient-blue-purple flex items-center justify-center">
+          <div className="w-12 h-12 rounded-full bg-gradient-primary flex items-center justify-center">
             <Icon className="h-6 w-6 text-white" />
           </div>
           <div className="space-y-1">
-            <div className="text-2xl font-bold gradient-blue-purple bg-clip-text text-transparent">
+            <div className="text-2xl font-bold bg-gradient-primary bg-clip-text text-transparent">
               {value}
             </div>
             <div className="text-sm text-muted-foreground font-medium">
