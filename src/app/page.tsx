@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Award, BookOpen, Target, Users } from "lucide-react";
 import chatBotLottie from "../../public/chatbot.json";
 import Lottie from "lottie-react";
+import Pricing from "@/components/Pricing";
 
 export default function Home() {
   const stats = [
@@ -16,7 +17,6 @@ export default function Home() {
     { label: "Band Improvement", value: "1.5", icon: Award },
     { label: "Active Students", value: "25k+", icon: Users },
   ];
-  
 
   return (
     <div className=" min-h-screen relative">
@@ -46,6 +46,7 @@ export default function Home() {
 
       <FeatureCard />
       <TestCard />
+      <Pricing />
     </div>
   );
 }
