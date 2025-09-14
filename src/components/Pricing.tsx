@@ -13,7 +13,7 @@ const Pricing = () => {
   return (
     <div>
       {/* Cambridge Materials Section */}
-      <section className="py-16 px-4 bg-gradient-card">
+      <section className="py-16 bg-blue-50 px-4 bg-gradient-card">
         <div className="container mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold mb-6">
@@ -26,23 +26,23 @@ const Pricing = () => {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <Card className="card-academic hover-lift">
+            <Card className="card-academic hover-lift bg-gradient-primary text-white">
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle>Free Access</CardTitle>
                   <Badge>Books 1-5</Badge>
                 </div>
-                <CardDescription className=" pt-4">
+                <CardDescription className=" pt-4 text-gray-200">
                   Start your preparation with the first 5 Cambridge books
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <ul className="space-y-2 text-sm text-muted-foreground">
+                <ul className="space-y-2 text-sm text-gray-300">
                   <li>• 20 complete practice tests</li>
                   <li>• Basic highlighting features</li>
                   <li>• Standard timer functionality</li>
                 </ul>
-                <Button className="w-full mt-6" variant="outline">
+                <Button className="w-full mt-6 text-black" variant="outline">
                   Current Package
                 </Button>
               </CardContent>
