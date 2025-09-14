@@ -16,6 +16,7 @@ export default function Home() {
     { label: "Band Improvement", value: "1.5", icon: Award },
     { label: "Active Students", value: "25k+", icon: Users },
   ];
+  
 
   return (
     <div className=" min-h-screen relative">
