@@ -79,7 +79,7 @@ export default function Home() {
 
       <HeroSection />
       {/* Stats Section */}
-      <section className="py-16 px-4">
+      <section className="py-16 px-4 bg-blue-50">
         <div className="container mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {stats.map((stat, index) => (
