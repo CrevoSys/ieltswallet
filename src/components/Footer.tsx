@@ -4,7 +4,7 @@ import React from "react";
 const Footer = () => {
   return (
     <footer className="bg-blue-100 dark:bg-gray-900">
-      <div className="container px-6 py-12 mx-auto">
+      <div className="container px-6 pt-16 pb-8 mx-auto">
         {/* Newsletter Section */}
         <div className="md:flex md:-mx-3 md:items-center md:justify-between">
           <h1 className="text-xl font-semibold tracking-tight text-gray-800 md:mx-3 xl:text-2xl dark:text-white">
@@ -15,7 +15,7 @@ const Footer = () => {
             <a
               href="#"
               className="inline-flex items-center justify-center w-full px-4 py-2 text-sm text-white duration-300 bg-gradient-primary rounded-lg gap-x-3 hover:bg-gray-700 focus:ring focus:ring-gray-300 focus:ring-opacity-80">
-              <span>Sign Up Now</span>
+              <span>Subscribe Now</span>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
@@ -50,35 +50,50 @@ const Footer = () => {
               <a
                 href="#"
                 className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                Who We Are
+                Practice Tests
               </a>
               <a
                 href="#"
                 className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                Our Philosophy
+                Study Materials
+              </a>
+              <a
+                href="#"
+                className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
+                Progress Tracker
+              </a>
+              <a
+                href="#"
+                className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
+                Pricing
               </a>
             </div>
           </div>
 
           <div>
             <p className="font-semibold text-gray-800 dark:text-white">
-              Industries
+              Test Types
             </p>
             <div className="flex flex-col items-start mt-5 space-y-2">
               <a
                 href="#"
                 className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                Retail & E-Commerce
+                IELTS Academic
               </a>
               <a
                 href="#"
                 className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                Information Technology
+                IELTS General Training
               </a>
               <a
                 href="#"
                 className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                Finance & Insurance
+                IELTS Speaking
+              </a>
+              <a
+                href="#"
+                className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
+                IELTS Writing
               </a>
             </div>
           </div>
@@ -91,17 +106,27 @@ const Footer = () => {
               <a
                 href="#"
                 className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                Translation
+                AI-Powered Assessment
               </a>
               <a
                 href="#"
                 className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                Proofreading & Editing
+                Speaking Practice
               </a>
               <a
                 href="#"
                 className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                Content Creation
+                Writing Evaluation
+              </a>
+              <a
+                href="#"
+                className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
+                Personalized Study Plans
+              </a>
+              <a
+                href="#"
+                className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
+                Mock Tests
               </a>
             </div>
           </div>
@@ -117,15 +142,25 @@ const Footer = () => {
                 +880 768 473 4978
               </a>
               <a
-                href="mailto:info@merakiui.com"
+                href="mailto:support@ielts-wallet.com"
                 className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                info@merakiui.com
+                support@ielts-wallet.com
+              </a>
+              <a
+                href="#"
+                className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
+                Help Center
+              </a>
+              <a
+                href="#"
+                className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
+                Live Chat Support
               </a>
             </div>
           </div>
         </div>
 
-        <hr className="my-6 border-gray-300 md:my-10 dark:border-gray-700" />
+        <hr className="my-6 border-gray-300 md:my-6 dark:border-gray-700" />
 
         {/* Bottom Section */}
         <div className="flex flex-col items-center justify-between sm:flex-row">
