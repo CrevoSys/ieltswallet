@@ -21,6 +21,7 @@ import chatBotLottie from "../../public/chatbot.json";
 import { Badge } from "@/components/ui/badge";
 import AI_Prompt from "@/components/kokonutui/ai-prompt";
 import Image from "next/image";
+import FAQSection from "@/components/FAQSection";
 
 export default function Home() {
   const stats = [
@@ -90,6 +91,7 @@ export default function Home() {
       <FeatureCard />
       <TestCard />
       <Pricing />
+      <FAQSection />
     </div>
   );
 }
