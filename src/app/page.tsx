@@ -22,6 +22,7 @@ import { Badge } from "@/components/ui/badge";
 import AI_Prompt from "@/components/kokonutui/ai-prompt";
 import Image from "next/image";
 import FAQSection from "@/components/FAQSection";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   const stats = [
@@ -92,6 +93,7 @@ export default function Home() {
       <TestCard />
       <Pricing />
       <FAQSection />
+      <Footer />
     </div>
   );
 }

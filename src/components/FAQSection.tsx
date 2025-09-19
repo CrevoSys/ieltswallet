@@ -11,39 +11,39 @@ interface FAQItem {
 const faqData: FAQItem[] = [
   {
     id: 1,
-    question: "How does your service work?",
+    question: "Is IELTS Wallet provide certificates?",
     answer:
-      "Our service is designed to be intuitive and user-friendly. Simply sign up, choose your plan, and start using our powerful features immediately. We provide comprehensive onboarding and 24/7 support to ensure you get the most out of our platform.",
+      "No, IELTS Wallet does not provide official certificates. We are an online-based IELTS practice platform, so certification facilities are not included. However, we do provide detailed feedback and personalized learning summaries to help you track your progress and improve effectively.",
   },
   {
     id: 2,
-    question: "What makes you different from competitors?",
+    question: "Is IELTS Wallet available offline?",
     answer:
-      "We focus on three key differentiators: unmatched performance with 99.9% uptime, industry-leading security with end-to-end encryption, and personalized customer support with dedicated account managers for all plans.",
+      "IELTS Wallet is designed as an online-based IELTS practice supporter. Currently, we are not available offline, as our platform focuses on delivering real-time practice and updated content through online access.",
   },
   {
     id: 3,
-    question: "How secure is my data?",
+    question: "How does IELTS Wallet help improve my band score?",
     answer:
-      "Security is our top priority. We use bank-level encryption, regular security audits, compliance with SOC 2 Type II standards, and provide granular access controls. Your data is stored in secure, geographically distributed data centers with automatic backups.",
+      "IELTS Wallet uses AI-powered assessment tools to analyze your performance across all four IELTS modules (Listening, Reading, Writing, Speaking). We provide personalized feedback, identify your weak areas, and create custom study plans with targeted practice exercises to help you achieve your desired band score.",
   },
   {
     id: 4,
-    question: "Can I cancel or change my plan anytime?",
+    question: "What IELTS test formats do you support?",
     answer:
-      "Absolutely! You can upgrade, downgrade, or cancel your plan at any time with no hidden fees or long-term contracts. Changes take effect immediately, and we provide prorated billing for upgrades and credits for downgrades.",
+      "IELTS Wallet supports both IELTS Academic and IELTS General Training formats. Our platform includes comprehensive preparation materials for all test components, with specialized content tailored to each format's requirements and scoring criteria.",
   },
   {
     id: 5,
-    question: "Do you offer integrations with other tools?",
+    question: "Can I track my progress and improvement over time?",
     answer:
-      "Yes, we offer 200+ integrations with popular tools like Slack, Salesforce, Google Workspace, Microsoft 365, and many more. We also provide a robust API and webhooks for custom integrations tailored to your specific workflow needs.",
+      "Absolutely! IELTS Wallet features a comprehensive progress tracking system that monitors your performance across all modules. You can view detailed analytics, track your band score improvements, see time spent on different sections, and get insights into your learning patterns with visual charts and reports.",
   },
   {
     id: 6,
-    question: "What kind of support do you provide?",
+    question: "Do you offer speaking practice with real examiners?",
     answer:
-      "We offer multiple support channels including live chat, email, phone support, and an extensive knowledge base. Our response times are under 2 hours for all plans, with priority support and dedicated account managers for enterprise customers.",
+      "Yes! IELTS Wallet provides both AI-powered speaking practice for unlimited sessions and scheduled sessions with certified IELTS examiners for authentic practice. You'll receive detailed feedback on pronunciation, fluency, grammar, and vocabulary to improve your speaking skills effectively.",
   },
 ];
 
