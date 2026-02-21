@@ -147,6 +147,14 @@
   .text-gradient-primary {
     @apply bg-gradient-to-r from-[#1759F1] to-[#8964CF] bg-clip-text text-transparent;
   }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
 }
 
 html.lenis,
