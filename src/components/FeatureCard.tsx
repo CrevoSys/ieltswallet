@@ -88,7 +88,12 @@ export default function FeatureCard() {
       if (scrollRef.current) {
         const width = scrollRef.current.children[0]?.clientWidth || 350;
         const gap = 24;
-        const nextIndex = (activeTab + 1) % features.length;
+        let nextIndex = activeTab + 1;
+        
+        // Loop back to start if we exceed the last index
+        if (nextIndex >= features.length) {
+          nextIndex = 0;
+        }
         
         scrollRef.current.scrollTo({
           left: nextIndex * (width + gap),
@@ -102,11 +107,21 @@ export default function FeatureCard() {
 
   const handleScroll = () => {
     if (scrollRef.current) {
-      const scrollLeft = scrollRef.current.scrollLeft;
+      const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
       const width = scrollRef.current.children[0]?.clientWidth || 350;
-      const gap = 24; // gap-6 = 24px
-      const index = Math.round(scrollLeft / (width + gap));
-      setActiveTab(index);
+      const gap = 24;
+      
+      // Calculate index based on scroll position
+      let index = Math.round(scrollLeft / (width + gap));
+      
+      // Ensure we hit the last index if we're near the end of scroll
+      if (scrollLeft + clientWidth >= scrollWidth - 10) {
+        index = features.length - 1;
+      }
+      
+      if (index !== activeTab) {
+        setActiveTab(index);
+      }
     }
   };
 
