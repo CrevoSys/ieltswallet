@@ -1,158 +1,209 @@
+"use client";
+
+import { 
+  Headphones, 
+  BookOpen, 
+  PenTool, 
+  Mic,
+} from "lucide-react";
 import React from "react";
-import { Badge } from "./ui/badge";
-import { Button } from "./ui/button";
 import { Card } from "./ui/card";
+import { Button } from "./ui/button";
+import { Badge } from "./ui/badge";
 import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
+
+const WavyArrow = () => (
+  <svg width="140" height="30" viewBox="0 0 140 30" fill="none" className="mb-8 opacity-90 mx-auto">
+    <path 
+      d="M5 25C20 25 25 5 45 5C65 5 70 25 90 25C110 25 115 5 130 5C135 5 137 10 138 15M138 15L132 12M138 15L134 22" 
+      stroke="#FF6B6B" 
+      strokeWidth="3.5" 
+      strokeLinecap="round" 
+      strokeLinejoin="round" 
+    />
+  </svg>
+);
+
+const SemiCircle = () => (
+  <svg className="absolute top-0 right-0 w-44 h-44 opacity-20 -mr-16 -mt-16 pointer-events-none" viewBox="0 0 200 200" fill="none">
+    <circle cx="200" cy="0" r="100" fill="currentColor" />
+    <circle cx="200" cy="0" r="140" stroke="currentColor" strokeWidth="2" strokeDasharray="12 12" />
+  </svg>
+);
+
+const FlowerShape = () => (
+  <svg className="absolute top-0 right-0 w-48 h-48 opacity-20 -mr-16 -mt-16 pointer-events-none" viewBox="0 0 200 200" fill="none">
+    {[0, 30, 60, 90, 120, 150].map((rotate, i) => (
+      <path 
+        key={i}
+        fill="currentColor" 
+        d="M100 0C105.523 0 110 44.7715 110 100C110 155.228 105.523 200 100 200C94.4772 200 90 155.228 90 100C90 44.7715 94.4772 0 100 0Z" 
+        transform={`rotate(${rotate} 100 100)`} 
+      />
+    ))}
+  </svg>
+);
+
+const testTypes = [
+  {
+    title: "Listening Test",
+    duration: "30-40 minutes",
+    sections: 4,
+    questions: 40,
+    difficulty: "Intermediate",
+    available: true,
+    bg: "bg-[#E0F7FF]",
+    iconBg: "bg-[#7BDDFF]",
+    icon: Headphones,
+    shape: "flower",
+    textColor: "text-[#00A3E0]"
+  },
+  {
+    title: "Reading Test",
+    duration: "60 minutes",
+    sections: 3,
+    questions: 40,
+    difficulty: "Advanced",
+    available: true,
+    bg: "bg-[#F7E0FF]",
+    iconBg: "bg-[#D8B4FE]",
+    icon: BookOpen,
+    shape: "semi-circle",
+    textColor: "text-[#9333EA]"
+  },
+  {
+    title: "Writing Test",
+    duration: "60 minutes",
+    sections: 2,
+    questions: 2,
+    difficulty: "Advanced",
+    available: true,
+    bg: "bg-[#E8F5E9]",
+    iconBg: "bg-[#81C784]",
+    icon: PenTool,
+    shape: "flower",
+    textColor: "text-[#2E7D32]"
+  },
+  {
+    title: "Speaking Test",
+    duration: "11-14 minutes",
+    sections: 3,
+    questions: "",
+    difficulty: "Upcoming",
+    available: false,
+    bg: "bg-[#FFF4D2]",
+    iconBg: "bg-[#FFCC3D]",
+    icon: Mic,
+    shape: "semi-circle",
+    textColor: "text-[#D97706]"
+  },
+];
 
 export default function TestCard() {
-  const testTypes = [
-    {
-      title: "Listening Test",
-      duration: "30-40 minutes",
-      sections: 4,
-      questions: 40,
-      difficulty: "Intermediate",
-      available: true,
-    },
-    {
-      title: "Reading Test",
-      duration: "60 minutes",
-      sections: 3,
-      questions: 40,
-      difficulty: "Advanced",
-      available: true,
-    },
-    {
-      title: "Writing Test",
-      duration: "60 minutes",
-      sections: 2,
-      questions: 2,
-      difficulty: "Advanced",
-      available: true,
-    },
-    {
-      title: "Speaking Test",
-      duration: "11-14 minutes",
-      sections: 3,
-      questions: "Variable",
-      difficulty: "Upcoming",
-      available: false,
-    },
-  ];
-
   return (
-    <div className="md:py-16 py-10 px-4 container mx-auto">
-      <h2 className="text-4xl font-bold text-center mb-4">Practice Tests</h2>
-      <p className="text-center text-gray-600 mb-12">
-        Take full-length practice tests that simulate real IELTS exam conditions
-      </p>
+    <section className="py-16 px-6 md:px-12 bg-white overflow-hidden" id="practice-tests">
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center mb-16">
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="text-4xl md:text-5xl font-black mb-4 text-gray-900 leading-tight tracking-tight"
+          >
+            Practice Tests for Success
+          </motion.h2>
+          
+          <motion.div
+            initial={{ opacity: 0, scaleX: 0 }}
+            whileInView={{ opacity: 1, scaleX: 1 }}
+            transition={{ duration: 0.8, delay: 0.3, ease: "circOut" }}
+          >
+            <WavyArrow />
+          </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {testTypes.map((test) => (
-          <Card
-            key={test.title}
-            className={cn(
-              "bg-white p-6 flex flex-col h-full",
-              !test.available && "opacity-90"
-            )}>
-            <div className="mb-4">
-              <div className="flex justify-between items-start">
-                <h3 className="text-lg font-semibold">{test.title}</h3>
-                <Badge
-                  variant={
-                    test.difficulty === "Intermediate" ? "secondary" : "default"
-                  }
-                  className={cn(
-                    test.difficulty === "Intermediate"
-                      ? "bg-amber-100 text-amber-700"
-                      : test.difficulty === "Upcoming"
-                      ? "bg-black text-white"
-                      : "bg-rose-100 text-rose-700"
+          <motion.p 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.5 }}
+            className="text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto font-medium"
+          >
+            Take full-length practice tests that simulate real IELTS exam conditions. 
+            Improve your speed, accuracy, and confidence with our realistic test environment.
+          </motion.p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {testTypes.map((test, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+            >
+              <Card className={cn(
+                "relative rounded-[48px] border-none shadow-none p-7 flex flex-col justify-between overflow-hidden transition-all duration-300 hover:scale-[1.02]",
+                test.bg,
+                !test.available && "opacity-80"
+              )}>
+                {/* Decorative Background Shape */}
+                <div className={test.textColor}>
+                  {test.shape === "semi-circle" ? <SemiCircle /> : <FlowerShape />}
+                </div>
+                
+                <div className="flex justify-between items-start relative z-10">
+                  <div className={cn(
+                    "w-16 h-16 rounded-full flex items-center justify-center border-4 border-white shadow-sm",
+                    test.iconBg
                   )}>
-                  {test.difficulty}
-                </Badge>
-              </div>
-              <p className="text-gray-600 mt-2">
-                Comprehensive practice test with realistic conditions
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center gap-2">
-                <div className="text-gray-500">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round">
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="12 6 12 12 16 14" />
-                  </svg>
+                    <test.icon className="w-8 h-8 text-white stroke-[2.5px]" />
+                  </div>
+                  <Badge
+                    variant="outline"
+                    className={cn(
+                      "font-bold px-3 py-1 rounded-full border-2",
+                      test.difficulty === "Intermediate" 
+                        ? "bg-white/50 border-amber-500 text-amber-700" 
+                        : test.difficulty === "Upcoming"
+                        ? "bg-white/50 border-gray-500 text-gray-700"
+                        : "bg-white/50 border-rose-500 text-rose-700"
+                    )}>
+                    {test.difficulty}
+                  </Badge>
                 </div>
-                <span className="text-sm">{test.duration}</span>
-              </div>
 
-              <div className="flex items-center gap-2">
-                <div className="text-gray-500">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round">
-                    <path d="M21 5H3" />
-                    <path d="M21 12H3" />
-                    <path d="M21 19H3" />
-                  </svg>
+                <div className="relative z-10 mt-3">
+                  <h3 className="text-2xl font-extrabold mb-3 text-gray-900 tracking-tight">
+                    {test.title}
+                  </h3>
+                  <div className="space-y-2">
+                     <div className="flex items-center gap-2 text-gray-700 font-semibold">
+                        <div className="w-1.5 h-1.5 rounded-full bg-current opacity-50" />
+                        <span>{test.duration}</span>
+                     </div>
+                     <div className="flex items-center gap-2 text-gray-700 font-semibold">
+                        <div className="w-1.5 h-1.5 rounded-full bg-current opacity-50" />
+                        <span>{test.sections} sections • {test.questions} questions</span>
+                     </div>
+                  </div>
                 </div>
-                <span className="text-sm">{test.sections} sections</span>
-              </div>
 
-              <div className="flex items-center gap-2">
-                <div className="text-gray-500">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round">
-                    <path d="M12 2v6.5l4 4" />
-                    <path d="M18.5 7.5c2.33 2.5 2.33 6.5 0 9s-5.77 2.5-8.1 0-.73-6.5 0-9 5.77-2.5 8.1 0" />
-                  </svg>
+                <div className="mt-6 relative z-10">
+                  {test.available ? (
+                    <Button className="w-full rounded-2xl h-14 text-lg font-bold bg-gradient-primary hover:opacity-90 text-white transition-all transform active:scale-[0.98]">
+                      Start Now
+                    </Button>
+                  ) : (
+                    <Button variant="outline" disabled className="w-full rounded-2xl h-14 text-lg font-bold border-2 bg-transparent border-gray-400 text-gray-500">
+                      Coming Soon
+                    </Button>
+                  )}
                 </div>
-                <span className="text-sm">{test.questions} questions</span>
-              </div>
-            </div>
-
-            <div className="mt-auto">
-              {test.available ? (
-                <Button className="w-full bg-gradient-primary">
-                  Start Practice Test
-                </Button>
-              ) : (
-                <div className="text-center">
-                  <Button variant="outline" className="w-full">
-                    Coming soon
-                  </Button>
-                </div>
-              )}
-            </div>
-          </Card>
-        ))}
+              </Card>
+            </motion.div>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
