@@ -155,6 +155,21 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+
+  /* Animated Gradient Background */
+  @keyframes gradient-xy {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  .animate-gradient-xy {
+    background-size: 400% 400%;
+    animation: gradient-xy 15s ease infinite;
+  }
 }
 
 html.lenis,

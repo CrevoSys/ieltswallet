@@ -7,6 +7,7 @@ import TestCard from "@/components/TestCard";
 import { Award, BookOpen, Target, Users } from "lucide-react";
 
 import Pricing from "@/components/Pricing";
+import Testimonials from "@/components/Testimonials";
 import {
   Sheet,
   SheetContent,
@@ -92,6 +93,7 @@ export default function Home() {
       <FeatureCard />
       <TestCard />
       <Pricing />
+      <Testimonials />
       <FAQSection />
       <Footer />
     </div>
