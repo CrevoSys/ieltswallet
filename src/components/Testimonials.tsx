@@ -245,7 +245,7 @@ const Testimonials = () => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.5 }}
-                    className="text-xl md:text-2xl text-[#1a1a1a] font-semibold leading-relaxed max-w-2xl"
+                    className="text-xl md:text-xl text-[#1a1a1a] leading-relaxed max-w-2xl"
                   >
                     {testimonials[activeIndex].quote}
                   </motion.p>
