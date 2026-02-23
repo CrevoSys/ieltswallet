@@ -170,6 +170,27 @@
     background-size: 400% 400%;
     animation: gradient-xy 15s ease infinite;
   }
+
+  @keyframes cell-ripple {
+    0% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .animate-cell-ripple {
+    animation: cell-ripple var(--duration) var(--delay) ease-out;
+  }
+
+  .mask-radial-at-top {
+    mask-image: radial-gradient(circle at top, white, transparent);
+  }
+
+  .mask-radial-from-20\% {
+    mask-image: radial-gradient(circle, white 20%, transparent 100%);
+  }
 }
 
 html.lenis,

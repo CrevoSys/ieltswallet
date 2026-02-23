@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
+import { BackgroundRippleEffect } from "@/components/ui/background-ripple-effect";
 
 interface Testimonial {
   id: number;
@@ -126,9 +127,14 @@ const Testimonials = () => {
   };
 
   return (
-    <section className="py-24 px-4 relative overflow-hidden bg-gradient-to-br from-white via-blue-50/50 to-purple-50/50">
+    <section className="py-24 px-4 relative overflow-hidden bg-white">
+      {/* Background Ripple Effect */}
+      <div className="absolute inset-0 z-0">
+        <BackgroundRippleEffect rows={20} cols={40} />
+      </div>
+
       {/* Animated Gradient Layer */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-40">
         <motion.div 
           animate={{
             scale: [1, 1.2, 1],
