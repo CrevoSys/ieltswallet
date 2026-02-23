@@ -37,7 +37,7 @@ const FlowerShape = () => (
 
 const HeroSection = () => {
   return (
-    <section className="relative overflow-hidden bg-gradient-card pt-20 md:pt-24 pb-12">
+    <section className="relative overflow-hidden bg-gradient-card pt-14">
       {/* Decorative Background Elements */}
       <SemiCircle />
       <FlowerShape />

@@ -84,7 +84,7 @@ export default function Home() {
         <div className="container mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {stats.map((stat, index) => (
-              <StatsCard key={index} {...stat} delay={index * 0.1} />
+              <StatsCard key={index} {...stat} delay={index * 0.1} index={index} />
             ))}
           </div>
         </div>
