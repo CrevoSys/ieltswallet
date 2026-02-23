@@ -126,7 +126,7 @@ export default function FeatureCard() {
   };
 
   return (
-    <section className="py-24 px-6 md:px-12 bg-white overflow-hidden" id="features">
+    <section className="py-16 px-6 md:px-12 bg-white overflow-hidden" id="features">
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
         {/* Left Side: Original Heading & Description */}
         <div className="lg:w-2/5 text-left">
