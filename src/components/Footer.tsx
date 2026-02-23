@@ -1,184 +1,195 @@
+"use client";
+
 import Image from "next/image";
 import React from "react";
+import { motion } from "framer-motion";
+import { 
+  Github, 
+  Twitter, 
+  Linkedin, 
+  Instagram,
+  Mail,
+  Phone,
+  ArrowRight,
+  Globe,
+  MapPin
+} from "lucide-react";
 
 const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
+  const footerLinks = [
+    {
+      title: "Product",
+      links: [
+        { name: "Practice Tests", href: "#" },
+        { name: "AI Writing Review", href: "#" },
+        { name: "Speaking Coach", href: "#" },
+        { name: "Study Materials", href: "#" },
+        { name: "Pricing", href: "#" },
+      ],
+    },
+    {
+      title: "Resources",
+      links: [
+        { name: "IELTS Guide", href: "#" },
+        { name: "Tips & Tricks", href: "#" },
+        { name: "Success Stories", href: "#" },
+        { name: "Band Score Calculator", href: "#" },
+        { name: "Blog", href: "#" },
+      ],
+    },
+    {
+      title: "Company",
+      links: [
+        { name: "About Us", href: "#" },
+        { name: "Careers", href: "#" },
+        { name: "Partner Program", href: "#" },
+        { name: "Privacy Policy", href: "#" },
+        { name: "Terms of Service", href: "#" },
+      ],
+    },
+  ];
+
+  const socialLinks = [
+    { icon: Twitter, href: "#", label: "Twitter" },
+    { icon: Github, href: "#", label: "Github" },
+    { icon: Linkedin, href: "#", label: "LinkedIn" },
+    { icon: Instagram, href: "#", label: "Instagram" },
+  ];
+
   return (
-    <footer className="bg-blue-100 dark:bg-gray-900">
-      <div className="container px-6 pt-16 pb-8 mx-auto">
+    <footer className="relative bg-neutral-950 text-neutral-400 pt-24 pb-12 overflow-hidden">
+      {/* Background Decorative Elements */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[1px] bg-gradient-to-r from-transparent via-purple-500/50 to-transparent" />
+      <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-purple-600/10 blur-[120px] rounded-full" />
+      
+      <div className="container mx-auto px-6 relative z-10">
         {/* Newsletter Section */}
-        <div className="md:flex md:-mx-3 md:items-center md:justify-between">
-          <h1 className="text-xl font-semibold tracking-tight text-gray-800 md:mx-3 xl:text-2xl dark:text-white">
-            Subscribe our newsletter to get update.
-          </h1>
-
-          <div className="mt-6 md:mx-3 shrink-0 md:mt-0 md:w-auto">
-            <a
-              href="#"
-              className="inline-flex items-center justify-center w-full px-4 py-2 text-sm text-white duration-300 bg-gradient-primary rounded-lg gap-x-3 hover:bg-gray-700 focus:ring focus:ring-gray-300 focus:ring-opacity-80">
-              <span>Subscribe Now</span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={1.5}
-                stroke="currentColor"
-                className="w-5 h-5">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"
-                />
-              </svg>
-            </a>
-          </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-24">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 tracking-tight">
+              Ready to ace your IELTS?
+            </h2>
+            <p className="text-lg text-neutral-400 max-w-md">
+              Join 50,000+ learners getting weekly tips, practice tests, and AI insights delivered to their inbox.
+            </p>
+          </motion.div>
+          
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="relative"
+          >
+            <div className="flex flex-col sm:flex-row gap-3 p-2 bg-neutral-900/50 border border-neutral-800 rounded-2xl backdrop-blur-sm">
+              <input
+                type="email"
+                placeholder="Enter your email"
+                className="flex-1 bg-transparent border-none focus:ring-0 px-4 py-3 text-white placeholder-neutral-500"
+              />
+              <button className="px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-xl transition-all duration-300 flex items-center justify-center gap-2 group">
+                Subscribe
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </button>
+            </div>
+            <p className="mt-3 text-xs text-neutral-500 ml-2">
+              No spam, ever. Unsubscribe at any time.
+            </p>
+          </motion.div>
         </div>
 
-        <hr className="my-6 border-gray-300 md:my-10 dark:border-gray-700" />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-20">
+          {/* Logo & Info Column */}
+          <div className="lg:col-span-2 space-y-8">
+            <div className="space-y-4">
+              <a href="#" className="flex items-center gap-3 transition-opacity hover:opacity-80">
+                <div className="relative w-10 h-10 rounded-xl bg-purple-600 flex items-center justify-center overflow-hidden group">
+                   <div className="absolute inset-0 bg-white/20 translate-y-10 group-hover:translate-y-0 transition-transform duration-300" />
+                   <Image
+                    src="/assets/logo.png"
+                    alt="Logo"
+                    width={32}
+                    height={32}
+                    className="relative z-10 invert brightness-0"
+                  />
+                </div>
+                <span className="font-bold text-2xl text-white tracking-tight">IELTS Wallet</span>
+              </a>
+              <p className="text-neutral-400 leading-relaxed max-w-sm">
+                The ultimate AI-powered preparation platform for IELTS aspirants. Master speaking, writing, and more with personalized feedback.
+              </p>
+            </div>
 
-        {/* Footer Links */}
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-          <div>
-            <p className="font-semibold text-gray-800 dark:text-white">
-              Quick Link
-            </p>
-            <div className="flex flex-col items-start mt-5 space-y-2">
-              <a
-                href="#"
-                className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                Home
-              </a>
-              <a
-                href="#"
-                className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                Practice Tests
-              </a>
-              <a
-                href="#"
-                className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                Study Materials
-              </a>
-              <a
-                href="#"
-                className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                Progress Tracker
-              </a>
-              <a
-                href="#"
-                className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                Pricing
-              </a>
+            <div className="space-y-3">
+              <div className="flex items-center gap-3 text-sm group cursor-pointer hover:text-purple-400 transition-colors">
+                <Mail className="w-4 h-4" />
+                <span>support@ielts-wallet.com</span>
+              </div>
+              <div className="flex items-center gap-3 text-sm group cursor-pointer hover:text-purple-400 transition-colors">
+                <Phone className="w-4 h-4" />
+                <span>+880 768 473 4978</span>
+              </div>
+            </div>
+
+            <div className="flex gap-4">
+              {socialLinks.map((social, idx) => (
+                <motion.a
+                  key={idx}
+                  href={social.href}
+                  whileHover={{ y: -3 }}
+                  className="w-10 h-10 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center hover:bg-purple-600 hover:border-purple-600 hover:text-white transition-all duration-300"
+                  aria-label={social.label}
+                >
+                  <social.icon className="w-5 h-5" />
+                </motion.a>
+              ))}
             </div>
           </div>
 
-          <div>
-            <p className="font-semibold text-gray-800 dark:text-white">
-              Test Types
-            </p>
-            <div className="flex flex-col items-start mt-5 space-y-2">
-              <a
-                href="#"
-                className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                IELTS Academic
-              </a>
-              <a
-                href="#"
-                className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                IELTS General Training
-              </a>
-              <a
-                href="#"
-                className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                IELTS Speaking
-              </a>
-              <a
-                href="#"
-                className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                IELTS Writing
-              </a>
+          {/* Links Columns */}
+          {footerLinks.map((column, idx) => (
+            <div key={idx} className="space-y-6">
+              <h3 className="text-white font-semibold uppercase tracking-wider text-sm">
+                {column.title}
+              </h3>
+              <ul className="space-y-4">
+                {column.links.map((link, linkIdx) => (
+                  <li key={linkIdx}>
+                    <a
+                      href={link.href}
+                      className="hover:text-purple-400 transition-colors duration-200 flex items-center group gap-1"
+                    >
+                      <span className="w-0 overflow-hidden group-hover:w-2 transition-all duration-300 h-[1px] bg-purple-400 block" />
+                      {link.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-
-          <div>
-            <p className="font-semibold text-gray-800 dark:text-white">
-              Services
-            </p>
-            <div className="flex flex-col items-start mt-5 space-y-2">
-              <a
-                href="#"
-                className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                AI-Powered Assessment
-              </a>
-              <a
-                href="#"
-                className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                Speaking Practice
-              </a>
-              <a
-                href="#"
-                className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                Writing Evaluation
-              </a>
-              <a
-                href="#"
-                className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                Personalized Study Plans
-              </a>
-              <a
-                href="#"
-                className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                Mock Tests
-              </a>
-            </div>
-          </div>
-
-          <div>
-            <p className="font-semibold text-gray-800 dark:text-white">
-              Contact Us
-            </p>
-            <div className="flex flex-col items-start mt-5 space-y-2">
-              <a
-                href="tel:+8807684734978"
-                className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                +880 768 473 4978
-              </a>
-              <a
-                href="mailto:support@ielts-wallet.com"
-                className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                support@ielts-wallet.com
-              </a>
-              <a
-                href="#"
-                className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                Help Center
-              </a>
-              <a
-                href="#"
-                className="text-gray-600 transition-colors duration-300 dark:text-gray-300 dark:hover:text-blue-400 hover:underline hover:text-blue-500">
-                Live Chat Support
-              </a>
-            </div>
-          </div>
+          ))}
         </div>
-
-        <hr className="my-6 border-gray-300 md:my-6 dark:border-gray-700" />
 
         {/* Bottom Section */}
-        <div className="flex flex-col items-center justify-between sm:flex-row">
-          <div>
-            <a href="#" className="flex items-center gap-2">
-              <Image
-                className="w-auto h-12"
-                src="/assets/logo.png"
-                alt="Logo"
-                width={100}
-                height={20}
-              />
-              <span className=" font-bold text-xl">IELTS Wallet</span>
-            </a>
-          </div>
-          <p className="mt-4 text-sm text-gray-500 sm:mt-0 dark:text-gray-300">
-            © Crevosys 2025. All Rights Reserved.
+        <div className="pt-8 border-t border-neutral-900 flex flex-col md:flex-row justify-between items-center gap-6">
+          <p className="text-sm">
+            © {currentYear} IELTS Wallet by <span className="text-white font-medium">Crevosys</span>. All rights reserved.
           </p>
+          
+          <div className="flex items-center gap-8">
+            <div className="flex items-center gap-2 text-xs">
+              <Globe className="w-3 h-3 text-purple-500" />
+              <span>English (US)</span>
+            </div>
+            <div className="flex items-center gap-2 text-xs">
+              <MapPin className="w-3 h-3 text-purple-500" />
+              <span>Dhaka, BD</span>
+            </div>
+          </div>
         </div>
       </div>
     </footer>
@@ -186,3 +197,4 @@ const Footer = () => {
 };
 
 export default Footer;
+

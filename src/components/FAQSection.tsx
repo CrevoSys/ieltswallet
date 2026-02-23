@@ -1,6 +1,9 @@
+"use client";
+
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Minus } from "lucide-react";
+import { Plus, Minus, HelpCircle, MessageCircle, Info, HelpCircle as QuestionIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface FAQItem {
   id: number;
@@ -47,34 +50,126 @@ const faqData: FAQItem[] = [
   },
 ];
 
-const FAQItem: React.FC<{
+const WavyArrow = () => (
+  <svg width="140" height="30" viewBox="0 0 140 30" fill="none" className="mb-8 opacity-90 mx-auto">
+    <path 
+      d="M5 25C20 25 25 5 45 5C65 5 70 25 90 25C110 25 115 5 130 5C135 5 137 10 138 15M138 15L132 12M138 15L134 22" 
+      stroke="#FF6B6B" 
+      strokeWidth="3.5" 
+      strokeLinecap="round" 
+      strokeLinejoin="round" 
+    />
+  </svg>
+);
+
+const SemiCircle = ({ color }: { color: string }) => (
+  <svg className="absolute top-0 right-0 w-32 h-32 opacity-20 -mr-8 -mt-8 pointer-events-none" viewBox="0 0 200 200" fill="none">
+    <circle cx="200" cy="0" r="100" fill={color} />
+    <circle cx="200" cy="0" r="140" stroke={color} strokeWidth="2" strokeDasharray="12 12" />
+  </svg>
+);
+
+const FlowerShape = ({ color }: { color: string }) => (
+  <svg className="absolute top-0 right-0 w-36 h-36 opacity-20 -mr-8 -mt-8 pointer-events-none" viewBox="0 0 200 200" fill="none">
+    {[0, 30, 60, 90, 120, 150].map((rotate, i) => (
+      <path 
+        key={i}
+        fill={color} 
+        d="M100 0C105.523 0 110 44.7715 110 100C110 155.228 105.523 200 100 200C94.4772 200 90 155.228 90 100C90 44.7715 94.4772 0 100 0Z" 
+        transform={`rotate(${rotate} 100 100)`} 
+      />
+    ))}
+  </svg>
+);
+
+const cardStyles = [
+  {
+    bg: "bg-[#E0F7FF]",
+    iconBg: "bg-[#7BDDFF]",
+    textColor: "text-[#00A3E0]",
+    icon: QuestionIcon,
+    shape: "flower"
+  },
+  {
+    bg: "bg-[#F7E0FF]",
+    iconBg: "bg-[#D8B4FE]",
+    textColor: "text-[#9333EA]",
+    icon: HelpCircle,
+    shape: "semi-circle"
+  },
+  {
+    bg: "bg-[#E8F5E9]",
+    iconBg: "bg-[#81C784]",
+    textColor: "text-[#2E7D32]",
+    icon: Info,
+    shape: "flower"
+  },
+  {
+    bg: "bg-[#FFF4D2]",
+    iconBg: "bg-[#FFCC3D]",
+    textColor: "text-[#D97706]",
+    icon: MessageCircle,
+    shape: "semi-circle"
+  }
+];
+
+const FAQItemComponent: React.FC<{
   item: FAQItem;
   isOpen: boolean;
   onToggle: () => void;
-}> = ({ item, isOpen, onToggle }) => {
+  index: number;
+}> = ({ item, isOpen, onToggle, index }) => {
+  const style = cardStyles[index % cardStyles.length];
+  const Icon = style.icon;
+
   return (
     <motion.div
       layout
-      className="border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-md transition-shadow duration-300"
+      className={cn(
+        "relative rounded-[32px] overflow-hidden border-none transition-all duration-300",
+        style.bg,
+        isOpen ? "shadow-lg scale-[1.01]" : "hover:scale-[1.005]"
+      )}
       initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: item.id * 0.1 }}>
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, delay: index * 0.1 }}>
+      
+      {/* Decorative Background Shape */}
+      <div className={style.textColor}>
+        {style.shape === "semi-circle" ? (
+          <SemiCircle color="currentColor" />
+        ) : (
+          <FlowerShape color="currentColor" />
+        )}
+      </div>
+
       <motion.button
-        className="w-full px-6 py-5 text-left flex items-center justify-between hover:bg-gray-50 transition-colors duration-200 group"
-        onClick={onToggle}
-        whileHover={{ scale: 1.01 }}
-        whileTap={{ scale: 0.99 }}>
-        <h3 className="text-lg font-semibold text-gray-900 pr-4 group-hover:text-blue-600 transition-colors duration-200">
-          {item.question}
-        </h3>
+        className="w-full px-8 py-6 text-left flex items-center justify-between group relative z-10"
+        onClick={onToggle}>
+        <div className="flex items-center gap-4">
+          <div className={cn(
+            "w-12 h-12 rounded-full flex items-center justify-center border-4 border-white shadow-sm flex-shrink-0 transition-transform duration-300 group-hover:scale-110",
+            style.iconBg
+          )}>
+            <Icon className="w-6 h-6 text-white stroke-[2.5px]" />
+          </div>
+          <h3 className="text-xl font-extrabold text-gray-900 tracking-tight leading-tight">
+            {item.question}
+          </h3>
+        </div>
+        
         <motion.div
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.3, ease: "easeInOut" }}
-          className="flex-shrink-0">
+          className={cn(
+            "flex-shrink-0 w-10 h-10 rounded-full bg-white/50 flex items-center justify-center border-2 border-white transition-colors duration-200",
+            isOpen ? style.textColor : "text-gray-400"
+          )}>
           {isOpen ? (
-            <Minus className="w-5 h-5 text-blue-600" />
+            <Minus className="w-5 h-5" />
           ) : (
-            <Plus className="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition-colors duration-200" />
+            <Plus className="w-5 h-5" />
           )}
         </motion.div>
       </motion.button>
@@ -91,12 +186,18 @@ const FAQItem: React.FC<{
               collapsed: { opacity: 0, height: 0 },
             }}
             transition={{ duration: 0.3, ease: "easeInOut" }}>
-            <div className="px-6 pb-5 pt-1">
+            <div className="px-8 pb-8 pt-2 relative z-10">
+              <motion.div
+                className="h-px w-full bg-black/5 mb-6"
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.3, delay: 0.1 }}
+              />
               <motion.p
-                className="text-gray-600 leading-relaxed"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
+                className="text-gray-600 font-semibold leading-relaxed text-lg"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.2, delay: 0.1 }}>
                 {item.answer}
               </motion.p>
@@ -109,7 +210,7 @@ const FAQItem: React.FC<{
 };
 
 const FAQSection: React.FC = () => {
-  const [openItems, setOpenItems] = useState<Set<number>>(new Set([1])); // First item open by default
+  const [openItems, setOpenItems] = useState<Set<number>>(new Set([1]));
 
   const toggleItem = (id: number) => {
     setOpenItems((prev) => {
@@ -124,51 +225,54 @@ const FAQSection: React.FC = () => {
   };
 
   return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-gray-50 to-white">
-      <div className="container mx-auto">
+    <section className="py-24 px-6 md:px-12 bg-white overflow-hidden" id="faq">
+      <div className="max-w-4xl mx-auto">
         {/* Header */}
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}>
-          <motion.h2
-            className="text-4xl md:text-4xl font-bold text-gray-900 mb-6"
+        <div className="text-center mb-16">
+          <motion.h2 
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}>
-            Frequently Asked
-            <span className="block bg-gradient-primary bg-clip-text text-transparent">
-              Questions
-            </span>
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="text-4xl md:text-5xl font-black mb-4 text-gray-900 leading-tight tracking-tight"
+          >
+            Frequently Asked Questions
           </motion.h2>
-          <motion.p
-            className="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}>
-            Everything you need to know about IELTS Wallet.
+
+          <motion.div
+            initial={{ opacity: 0, scaleX: 0 }}
+            whileInView={{ opacity: 1, scaleX: 1 }}
+            transition={{ duration: 0.8, delay: 0.3, ease: "circOut" }}
+          >
+            <WavyArrow />
+          </motion.div>
+
+          <motion.p 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.5 }}
+            className="text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto font-medium"
+          >
+            Everything you need to know about IELTS Wallet. 
+            Can&apos;t find the answer you&apos;re looking for? Reach out to our team.
           </motion.p>
-        </motion.div>
+        </div>
 
         {/* FAQ Items */}
-        <motion.div
-          className="space-y-4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.3 }}>
-          {faqData.map((item) => (
-            <FAQItem
+        <div className="space-y-6">
+          {faqData.map((item, index) => (
+            <FAQItemComponent
               key={item.id}
               item={item}
+              index={index}
               isOpen={openItems.has(item.id)}
               onToggle={() => toggleItem(item.id)}
             />
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
 };
 
 export default FAQSection;
+
