@@ -122,39 +122,102 @@
 }
 
 @layer utilities {
-  .gradient-blue-purple {
+  /* Primary gradient variants */
+  .bg-gradient-primary {
     @apply bg-gradient-to-r from-[#1759F1] to-[#8964CF];
   }
-  .text-gradient-blue-purple {
+
+  .bg-gradient-primary-hover {
+    @apply bg-gradient-to-r from-[#0f46c8] to-[#6d41bf];
+  }
+
+  .bg-gradient-success {
+    @apply bg-gradient-to-r from-[#00bf63] to-[#8964CF];
+  }
+
+  /* Hover utilities for gradients */
+  .hover\:bg-gradient-primary-hover:hover {
+    @apply bg-gradient-to-r from-[#0f46c8] to-[#6d41bf];
+  }
+
+  .hover\:bg-gradient-success:hover {
+    @apply bg-gradient-to-r from-[#00bf63] to-[#8964CF];
+  }
+
+  .bg-gradient-card {
+    background: radial-gradient(circle at 0% 0%, rgba(224, 247, 255, 0.8) 0%, transparent 50%),
+                radial-gradient(circle at 100% 0%, rgba(247, 224, 255, 0.8) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(232, 245, 233, 0.8) 0%, transparent 50%),
+                radial-gradient(circle at 0% 100%, rgba(255, 244, 210, 0.8) 0%, transparent 50%);
+    background-color: white;
+  }
+
+  .text-gradient-primary {
     @apply bg-gradient-to-r from-[#1759F1] to-[#8964CF] bg-clip-text text-transparent;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Animated Gradient Background */
+  @keyframes gradient-xy {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  .animate-gradient-xy {
+    background-size: 400% 400%;
+    animation: gradient-xy 15s ease infinite;
+  }
+
+  @keyframes cell-ripple {
+    0% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .animate-cell-ripple {
+    animation: cell-ripple var(--duration) var(--delay) ease-out;
+  }
+
+  .mask-radial-at-top {
+    mask-image: radial-gradient(circle at top, white, transparent);
+  }
+
+  .mask-radial-from-20\% {
+    mask-image: radial-gradient(circle, white 20%, transparent 100%);
   }
 }
 
-/* Grid Background  */
-
-.grid-background {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-      to right,
-      rgba(0, 0, 0, 0.106) 1px,
-      transparent 1px
-    ),
-    linear-gradient(to bottom, rgba(52, 52, 52, 0.113) 1px, transparent 1px);
-  background-size: 50px 50px;
-  pointer-events: none;
-  z-index: -1;
+html.lenis,
+html.lenis body {
+  height: auto;
 }
 
-.grid-background::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle at center, #ffffff7d, #fff7f6aa);
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
 }

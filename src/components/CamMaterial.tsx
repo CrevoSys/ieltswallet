@@ -1,172 +1,213 @@
+"use client";
+
 import React from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
+import { 
+  BookOpen, 
+  Library, 
+  Star,
+  CheckCircle2
+} from "lucide-react";
+import { Card } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
+import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
+
+const WavyArrow = () => (
+  <svg width="140" height="30" viewBox="0 0 140 30" fill="none" className="mb-8 opacity-90 mx-auto">
+    <path 
+      d="M5 25C20 25 25 5 45 5C65 5 70 25 90 25C110 25 115 5 130 5C135 5 137 10 138 15M138 15L132 12M138 15L134 22" 
+      stroke="#FF6B6B" 
+      strokeWidth="3.5" 
+      strokeLinecap="round" 
+      strokeLinejoin="round" 
+    />
+  </svg>
+);
+
+const SemiCircle = () => (
+  <svg className="absolute top-0 right-0 w-44 h-44 opacity-20 -mr-16 -mt-16 pointer-events-none" viewBox="0 0 200 200" fill="none">
+    <circle cx="200" cy="0" r="100" fill="currentColor" />
+    <circle cx="200" cy="0" r="140" stroke="currentColor" strokeWidth="2" strokeDasharray="12 12" />
+  </svg>
+);
+
+const FlowerShape = () => (
+  <svg className="absolute top-0 right-0 w-48 h-48 opacity-20 -mr-16 -mt-16 pointer-events-none" viewBox="0 0 200 200" fill="none">
+    {[0, 30, 60, 90, 120, 150].map((rotate, i) => (
+      <path 
+        key={i}
+        fill="currentColor" 
+        d="M100 0C105.523 0 110 44.7715 110 100C110 155.228 105.523 200 100 200C94.4772 200 90 155.228 90 100C90 44.7715 94.4772 0 100 0Z" 
+        transform={`rotate(${rotate} 100 100)`} 
+      />
+    ))}
+  </svg>
+);
+
+const materialTypes = [
+  {
+    title: "Free Access",
+    badge: "Books 1-5",
+    description: "Start your preparation with the first 5 Cambridge books",
+    features: [
+      "20 complete practice tests",
+      "Basic highlighting features",
+      "Standard timer functionality"
+    ],
+    buttonText: "Start Free Practice",
+    variant: "outline",
+    bg: "bg-[#E0F7FF]",
+    iconBg: "bg-[#7BDDFF]",
+    icon: BookOpen,
+    shape: "flower",
+    textColor: "text-[#00A3E0]"
+  },
+  {
+    title: "Premium Access",
+    badge: "Books 1-19",
+    description: "Complete access to all Cambridge materials",
+    features: [
+      "76 complete practice tests",
+      "Advanced highlighting & notes",
+      "Progress tracking",
+      "Unlimited AI feedback"
+    ],
+    buttonText: "Upgrade to Premium",
+    variant: "premium",
+    bg: "bg-[#F7E0FF]",
+    iconBg: "bg-[#D8B4FE]",
+    icon: Library,
+    shape: "semi-circle",
+    textColor: "text-[#9333EA]"
+  },
+  {
+    title: "Study Materials",
+    badge: "Resources",
+    description: "Additional resources for comprehensive preparation",
+    features: [
+      "Vocabulary builder",
+      "Grammar exercises",
+      "Speaking topics database",
+      "Band score guidelines"
+    ],
+    buttonText: "Explore Resources",
+    variant: "outline",
+    bg: "bg-[#E8F5E9]",
+    iconBg: "bg-[#81C784]",
+    icon: Star,
+    shape: "flower",
+    textColor: "text-[#2E7D32]"
+  }
+];
 
 const CamMaterial = () => {
   return (
-    <div>
-      <section className="py-20 px-4 bg-gradient-card">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-6">
-              Cambridge Practice Materials
-            </h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Access authentic Cambridge IELTS books 1-19 with interactive
-              features
-            </p>
-          </div>
+    <section className="py-24 px-6 md:px-12 bg-gradient-card overflow-hidden" id="cambridge-materials">
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center mb-16">
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="text-4xl md:text-5xl font-black mb-4 text-gray-900 leading-tight tracking-tight"
+          >
+            Cambridge Practice Materials
+          </motion.h2>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            <Card className="card-academic hover-lift">
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <CardTitle>Free Access</CardTitle>
-                  <Badge variant="secondary">Books 1-5</Badge>
+          <motion.div
+            initial={{ opacity: 0, scaleX: 0 }}
+            whileInView={{ opacity: 1, scaleX: 1 }}
+            transition={{ duration: 0.8, delay: 0.3, ease: "circOut" }}
+          >
+            <WavyArrow />
+          </motion.div>
+
+          <motion.p 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.5 }}
+            className="text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto font-medium"
+          >
+            Access authentic Cambridge IELTS books 1-19 with interactive features. 
+            Everything you need to master the IELTS exam in one place.
+          </motion.p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {materialTypes.map((material, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+            >
+              <Card className={cn(
+                "relative h-full rounded-[48px] border-none shadow-none p-8 flex flex-col justify-between overflow-hidden transition-all duration-300 hover:scale-[1.02]",
+                material.bg,
+                material.variant === "premium" && "shadow-glow ring-1 ring-primary/20"
+              )}>
+                {/* Decorative Background Shape */}
+                <div className={material.textColor}>
+                  {material.shape === "semi-circle" ? <SemiCircle /> : <FlowerShape />}
                 </div>
-                <CardDescription>
-                  Start your preparation with the first 5 Cambridge books
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li>• 20 complete practice tests</li>
-                  <li>• Basic highlighting features</li>
-                  <li>• Standard timer functionality</li>
-                </ul>
-                <Button className="w-full mt-6" variant="outline">
-                  Start Free Practice
-                </Button>
-              </CardContent>
-            </Card>
 
-            <Card className="card-academic hover-lift border-primary/20 shadow-glow">
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <CardTitle>Premium Access</CardTitle>
-                  <Badge className="bg-gradient-primary text-white">
-                    Books 1-19
+                <div className="flex justify-between items-start relative z-10 mb-6">
+                  <div className={cn(
+                    "w-16 h-16 rounded-full flex items-center justify-center border-4 border-white shadow-sm",
+                    material.iconBg
+                  )}>
+                    <material.icon className="w-8 h-8 text-white stroke-[2.5px]" />
+                  </div>
+                  <Badge
+                    variant="outline"
+                    className={cn(
+                      "font-bold px-4 py-1.5 rounded-full border-2 bg-white/50",
+                      material.variant === "premium" 
+                        ? "border-primary/50 text-primary" 
+                        : "border-gray-400 text-gray-700"
+                    )}>
+                    {material.badge}
                   </Badge>
                 </div>
-                <CardDescription>
-                  Complete access to all Cambridge materials
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li>• 76 complete practice tests</li>
-                  <li>• Advanced highlighting & notes</li>
-                  <li>• Progress tracking</li>
-                  <li>• Unlimited AI feedback</li>
-                </ul>
-                <Button className="w-full mt-6 bg-gradient-primary hover:opacity-90">
-                  Upgrade to Premium
-                </Button>
-              </CardContent>
-            </Card>
 
-            <Card className="card-academic hover-lift">
-              <CardHeader>
-                <CardTitle>Study Materials</CardTitle>
-                <CardDescription>
-                  Additional resources for comprehensive preparation
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li>• Vocabulary builder</li>
-                  <li>• Grammar exercises</li>
-                  <li>• Speaking topics database</li>
-                  <li>• Band score guidelines</li>
-                </ul>
-                <Button className="w-full mt-6" variant="outline">
-                  Explore Resources
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
+                <div className="relative z-10 flex-grow">
+                  <h3 className="text-2xl font-extrabold mb-2 text-gray-900 tracking-tight">
+                    {material.title}
+                  </h3>
+                  <p className="text-sm text-gray-600 font-semibold mb-6 leading-relaxed">
+                    {material.description}
+                  </p>
+                  
+                  <ul className="space-y-3">
+                    {material.features.map((feature, idx) => (
+                      <li key={idx} className="flex items-center gap-2 text-gray-700 font-semibold text-sm">
+                        <CheckCircle2 className={cn("w-4 h-4", material.textColor)} />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-8 relative z-10">
+                  {material.variant === "premium" ? (
+                    <Button className="w-full rounded-2xl h-14 text-lg font-bold bg-gradient-primary hover:opacity-90 text-white transition-all transform active:scale-[0.98] shadow-lg shadow-primary/20">
+                      {material.buttonText}
+                    </Button>
+                  ) : (
+                    <Button variant="outline" className="w-full rounded-2xl h-14 text-lg font-bold border-2 bg-white/20 hover:bg-white/40 border-black/5 text-gray-800 transition-all">
+                      {material.buttonText}
+                    </Button>
+                  )}
+                </div>
+              </Card>
+            </motion.div>
+          ))}
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 };
 
 export default CamMaterial;
-<section className="py-20 px-4 bg-gradient-card">
-  <div className="max-w-7xl mx-auto">
-    <div className="text-center mb-16">
-      <h2 className="text-4xl font-bold mb-6">Cambridge Practice Materials</h2>
-      <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-        Access authentic Cambridge IELTS books 1-19 with interactive features
-      </p>
-    </div>
 
-    <div className="grid md:grid-cols-3 gap-8">
-      <Card className="card-academic hover-lift">
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <CardTitle>Free Access</CardTitle>
-            <Badge variant="secondary">Books 1-5</Badge>
-          </div>
-          <CardDescription>
-            Start your preparation with the first 5 Cambridge books
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <ul className="space-y-2 text-sm text-muted-foreground">
-            <li>• 20 complete practice tests</li>
-            <li>• Basic highlighting features</li>
-            <li>• Standard timer functionality</li>
-          </ul>
-          <Button className="w-full mt-6" variant="outline">
-            Start Free Practice
-          </Button>
-        </CardContent>
-      </Card>
-
-      <Card className="card-academic hover-lift border-primary/20 shadow-glow">
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <CardTitle>Premium Access</CardTitle>
-            <Badge className="bg-gradient-primary text-white">Books 1-19</Badge>
-          </div>
-          <CardDescription>
-            Complete access to all Cambridge materials
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <ul className="space-y-2 text-sm text-muted-foreground">
-            <li>• 76 complete practice tests</li>
-            <li>• Advanced highlighting & notes</li>
-            <li>• Progress tracking</li>
-            <li>• Unlimited AI feedback</li>
-          </ul>
-          <Button className="w-full mt-6 bg-gradient-primary hover:opacity-90">
-            Upgrade to Premium
-          </Button>
-        </CardContent>
-      </Card>
-
-      <Card className="card-academic hover-lift">
-        <CardHeader>
-          <CardTitle>Study Materials</CardTitle>
-          <CardDescription>
-            Additional resources for comprehensive preparation
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <ul className="space-y-2 text-sm text-muted-foreground">
-            <li>• Vocabulary builder</li>
-            <li>• Grammar exercises</li>
-            <li>• Speaking topics database</li>
-            <li>• Band score guidelines</li>
-          </ul>
-          <Button className="w-full mt-6" variant="outline">
-            Explore Resources
-          </Button>
-        </CardContent>
-      </Card>
-    </div>
-  </div>
-</section>;
