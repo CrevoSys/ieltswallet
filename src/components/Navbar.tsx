@@ -14,6 +14,7 @@ import {
   X,
   Clock,
   Package,
+  NotebookPen,
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -25,8 +26,7 @@ const Navbar = () => {
     { icon: Home, label: "Home", href: "/" },
     { icon: Clock, label: "Mock Tests", href: "/mock-tests" },
     { icon: BookOpen, label: "Materials", href: "/materials" },
-    { icon: PenTool, label: "Writing Review", href: "/writing" },
-    { icon: Mic, label: "Speaking Practice", href: "/speaking" },
+    { icon: NotebookPen, label: "Practice", href: "/practice" },
     { icon: BookOpen, label: "Vocabulary", href: "/vocabulary" },
   ];
 
