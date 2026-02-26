@@ -7,8 +7,6 @@ import { cn } from "@/lib/utils";
 import {
   Home,
   BookOpen,
-  PenTool,
-  Mic,
   User,
   Menu,
   X,
