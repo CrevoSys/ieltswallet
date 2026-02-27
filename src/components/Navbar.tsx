@@ -32,6 +32,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 import { useSession, signOut } from "next-auth/react";
+import { ThemeToggle } from "./ThemeToggle";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -100,22 +101,22 @@ const Navbar = () => {
                 isMobile ? "w-12 h-12" : ""
               )}
             >
-              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold text-xs shadow-sm ring-2 ring-white ring-offset-2 ring-offset-gray-50">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold text-xs shadow-sm ring-2 ring-primary/20 ring-offset-2 ring-offset-background">
                 {user.email?.[0]?.toUpperCase() || "U"}
               </div>
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-56 p-2 rounded-2xl shadow-xl border-gray-100">
+          <DropdownMenuContent align="end" className="w-56 p-2 rounded-2xl shadow-xl border-border bg-card">
             <div className="px-2 py-3">
-              <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Signed in as</p>
-              <p className="text-sm font-bold text-gray-900 truncate">{user.email || "User"}</p>
+              <p className="text-xs font-bold text-muted-foreground/60 uppercase tracking-wider mb-1">Signed in as</p>
+              <p className="text-sm font-bold text-foreground truncate">{user.email || "User"}</p>
             </div>
-            <DropdownMenuSeparator className="bg-gray-50" />
-            <DropdownMenuItem className="rounded-xl py-2.5 cursor-pointer font-medium focus:bg-blue-50 focus:text-blue-700">
+            <DropdownMenuSeparator className="bg-border/50" />
+            <DropdownMenuItem className="rounded-xl py-2.5 cursor-pointer font-medium focus:bg-primary/10 focus:text-primary">
               <User className="mr-2 h-4 w-4" />
               <span>Profile</span>
             </DropdownMenuItem>
-            <DropdownMenuItem className="rounded-xl py-2.5 cursor-pointer font-medium focus:bg-blue-50 focus:text-blue-700">
+            <DropdownMenuItem className="rounded-xl py-2.5 cursor-pointer font-medium focus:bg-primary/10 focus:text-primary">
               <ShieldCheck className="mr-2 h-4 w-4" />
               <span>My Progress</span>
             </DropdownMenuItem>
@@ -123,7 +124,7 @@ const Navbar = () => {
               <Settings className="mr-2 h-4 w-4" />
               <span>Settings</span>
             </DropdownMenuItem>
-            <DropdownMenuSeparator className="bg-gray-50" />
+            <DropdownMenuSeparator className="bg-border/50" />
             <DropdownMenuItem 
               onClick={handleLogout}
               className="rounded-xl py-2.5 cursor-pointer font-medium focus:bg-red-50 focus:text-red-600 text-red-500"
@@ -165,7 +166,7 @@ const Navbar = () => {
                       className={cn(
                         "gap-2 transition relative h-10 px-4 rounded-xl",
                         isActive
-                          ? "text-blue-600 font-bold bg-blue-50/50"
+                          ? "text-primary font-bold bg-primary/10"
                           : "text-muted-foreground hover:text-foreground hover:bg-accent/40"
                       )}>
                       <item.icon className="h-4 w-4" />
@@ -180,15 +181,15 @@ const Navbar = () => {
             <div className="flex items-center gap-3">
               {user && (
                 <div className="relative group">
-                  <Badge className="bg-blue-50 text-blue-600 border border-blue-100/50 px-3 py-1.5 font-bold flex gap-1.5 items-center cursor-default hover:bg-blue-100/50 transition-colors duration-200">
+                  <Badge className="bg-primary/10 text-primary border border-primary/20 px-3 py-1.5 font-bold flex gap-1.5 items-center cursor-default hover:bg-primary/20 transition-colors duration-200 shadow-sm">
                     <Package className="h-3.5 w-3.5 stroke-[2.5px]" />
                     <span>{user.plan || "Free Plan"}</span>
-                    <span className="w-1 h-1 rounded-full bg-blue-300 mx-0.5" />
-                    <span className="text-blue-500">{user.credits || 0} Credits</span>
+                    <span className="w-1 h-1 rounded-full bg-primary/40 mx-0.5" />
+                    <span className="text-primary/80">{user.credits || 0} Credits</span>
                   </Badge>
 
                   {/* Hover Card */}
-                  <div className="absolute top-full right-0 mt-2 w-64 bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[60] translate-y-2 group-hover:translate-y-0">
+                  <div className="absolute top-full right-0 mt-2 w-64 bg-card rounded-2xl shadow-2xl border border-border p-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[60] translate-y-2 group-hover:translate-y-0">
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
@@ -196,20 +197,20 @@ const Navbar = () => {
                             <Zap className="h-4 w-4 text-blue-600" />
                           </div>
                           <div>
-                            <p className="text-xs font-medium text-gray-500">Available Credits</p>
-                            <p className="text-sm font-bold text-gray-900">{user.credits || 0} Credits</p>
+                            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-wider">Available Credits</p>
+                            <p className="text-sm font-bold text-foreground">{user.credits || 0} Credits</p>
                           </div>
                         </div>
-                        <Badge variant="outline" className="text-[10px] uppercase tracking-wider bg-gray-50 text-gray-600 border-gray-200">
+                        <Badge variant="outline" className="text-[10px] uppercase tracking-wider bg-muted text-muted-foreground border-border">
                           {user.plan || "Free"}
                         </Badge>
                       </div>
 
                       <div className="flex items-center gap-2 px-1">
-                        <Calendar className="h-4 w-4 text-gray-400" />
+                        <Calendar className="h-4 w-4 text-muted-foreground" />
                         <div>
-                          <p className="text-[11px] text-gray-400">Next Renewal</p>
-                          <p className="text-xs font-medium text-gray-700">
+                            <p className="text-[11px] text-muted-foreground font-black uppercase tracking-tight">Next Renewal</p>
+                            <p className="text-xs font-medium text-foreground">
                             {user.renewalDate
                               ? new Date(user.renewalDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
                               : "N/A"}
@@ -233,6 +234,7 @@ const Navbar = () => {
                   </div>
                 </div>
               )}
+              <ThemeToggle />
               <UserMenu />
             </div>
           </div>
@@ -256,6 +258,7 @@ const Navbar = () => {
                 Sign In
               </Button>
             )}
+            <ThemeToggle />
             <Button variant="ghost" size="sm" onClick={() => setIsOpen(!isOpen)} className="rounded-xl">
               {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>
@@ -270,14 +273,14 @@ const Navbar = () => {
                 <UserMenu isMobile />
                 {user && (
                   <div className="mt-4 px-2">
-                    <div className="flex items-center justify-between p-3 bg-blue-50/50 rounded-2xl border border-blue-100/50">
+                    <div className="flex items-center justify-between p-3 bg-primary/5 rounded-2xl border border-primary/10">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center">
-                          <Package className="h-5 w-5 text-blue-600" />
+                        <div className="w-10 h-10 rounded-xl bg-background shadow-sm flex items-center justify-center">
+                          <Package className="h-5 w-5 text-primary" />
                         </div>
                         <div>
-                          <p className="text-xs font-bold text-gray-500 uppercase tracking-tight">{user.plan || "Free Plan"}</p>
-                          <p className="text-sm font-bold text-blue-700">{user.credits || 0} Credits</p>
+                          <p className="text-xs font-bold text-muted-foreground uppercase tracking-tight">{user.plan || "Free Plan"}</p>
+                          <p className="text-sm font-bold text-primary">{user.credits || 0} Credits</p>
                         </div>
                       </div>
                       <Link 
@@ -303,7 +306,7 @@ const Navbar = () => {
                       variant="ghost"
                       className={cn(
                         "w-full justify-start gap-4 transition py-4 h-auto rounded-2xl text-base mb-1",
-                        isActive ? "text-blue-600 font-bold bg-blue-50" : "text-muted-foreground"
+                        isActive ? "text-primary font-bold bg-primary/10" : "text-muted-foreground"
                       )}
                     >
                       <item.icon className="h-5 w-5" />
