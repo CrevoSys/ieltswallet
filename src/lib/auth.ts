@@ -4,10 +4,17 @@ import GithubProvider from "next-auth/providers/github";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { MongoDBAdapter } from "@auth/mongodb-adapter";
 import clientPromise from "@/lib/mongodb-client";
-import connectDB from "@/lib/mongodb";
-import User from "@/models/User";
 import bcrypt from "bcryptjs";
 import { Adapter } from "next-auth/adapters";
+
+interface UserUpdateData {
+  credits?: number;
+  renewalDate?: Date;
+  plan?: string;
+  lastLogin?: Date;
+  name?: string;
+  image?: string;
+}
 
 export const authOptions: NextAuthOptions = {
   adapter: MongoDBAdapter(clientPromise) as Adapter,
@@ -31,8 +38,9 @@ export const authOptions: NextAuthOptions = {
           throw new Error("Please enter your email and password");
         }
 
-        await connectDB();
-        const user = await User.findOne({ email: credentials.email });
+        const client = await clientPromise;
+        const db = client.db();
+        const user = await db.collection("users").findOne({ email: credentials.email });
 
         if (!user || !user.password) {
           throw new Error("No user found with this email");
@@ -49,21 +57,26 @@ export const authOptions: NextAuthOptions = {
 
         // Initialize missing subscription fields for existing users
         let needsUpdate = false;
+        const updateData: UserUpdateData = {};
+        
         if (user.credits === undefined) {
-          user.credits = 5;
+          updateData.credits = 5;
           needsUpdate = true;
         }
         if (!user.renewalDate) {
-          user.renewalDate = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+          updateData.renewalDate = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
           needsUpdate = true;
         }
         if (!user.plan) {
-          user.plan = 'Free';
+          updateData.plan = 'Free';
           needsUpdate = true;
         }
 
         if (needsUpdate) {
-          await user.save();
+          await db.collection("users").updateOne(
+            { _id: user._id },
+            { $set: updateData }
+          );
         }
 
         return {
@@ -71,9 +84,9 @@ export const authOptions: NextAuthOptions = {
           email: user.email,
           name: user.name,
           role: user.role,
-          credits: user.credits,
-          plan: user.plan,
-          renewalDate: user.renewalDate,
+          credits: updateData.credits ?? user.credits,
+          plan: updateData.plan ?? user.plan,
+          renewalDate: updateData.renewalDate ?? user.renewalDate,
         };
       },
     }),
@@ -107,15 +120,47 @@ export const authOptions: NextAuthOptions = {
   },
   events: {
     async createUser({ user }) {
-      await connectDB();
-      // Initialize credits and renewalDate for OAuth users
-      await User.findByIdAndUpdate(user.id, {
-        $set: {
-          credits: 5,
-          plan: 'Free',
-          renewalDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
+      const client = await clientPromise;
+      const db = client.db();
+      // Initialize default fields for new OAuth users
+      await db.collection("users").updateOne(
+        { email: user.email },
+        {
+          $set: {
+            credits: 5,
+            plan: 'Free',
+            renewalDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+            lastLogin: new Date()
+          }
         }
-      });
+      );
+    },
+    async signIn({ user }) {
+      const client = await clientPromise;
+      const db = client.db();
+      
+      const existingUser = await db.collection("users").findOne({ email: user.email });
+      if (!existingUser) return;
+
+      const updateData: UserUpdateData = {
+        lastLogin: new Date(),
+      };
+
+      // Sync name and image from provider if available
+      if (user.name) updateData.name = user.name;
+      if (user.image) updateData.image = user.image;
+
+      // Ensure default fields exist
+      if (existingUser.credits === undefined) updateData.credits = 5;
+      if (!existingUser.plan) updateData.plan = 'Free';
+      if (!existingUser.renewalDate) {
+        updateData.renewalDate = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+      }
+
+      await db.collection("users").updateOne(
+        { email: user.email },
+        { $set: updateData }
+      );
     }
   },
   pages: {
@@ -126,5 +171,7 @@ export const authOptions: NextAuthOptions = {
   },
   secret: process.env.NEXTAUTH_SECRET,
 };
+
+
 
 

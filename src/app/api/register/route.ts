@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import connectDB from "@/lib/mongodb";
-import User from "@/models/User";
+import clientPromise from "@/lib/mongodb-client";
 import bcrypt from "bcryptjs";
 
 export async function POST(req: Request) {
@@ -14,9 +13,10 @@ export async function POST(req: Request) {
       );
     }
 
-    await connectDB();
+    const client = await clientPromise;
+    const db = client.db();
 
-    const existingUser = await User.findOne({ email });
+    const existingUser = await db.collection("users").findOne({ email });
 
     if (existingUser) {
       return NextResponse.json(
@@ -27,21 +27,28 @@ export async function POST(req: Request) {
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    const newUser = await User.create({
+    const newUser = {
       name,
       email,
       password: hashedPassword,
       role: role || "Individual",
-    });
+      credits: 5,
+      plan: 'Free',
+      renewalDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+      lastLogin: new Date(),
+      createdAt: new Date(),
+    };
+
+    await db.collection("users").insertOne(newUser);
 
     return NextResponse.json(
       { message: "User registered successfully", user: { email: newUser.email } },
       { status: 201 }
     );
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Registration error:", error);
     return NextResponse.json(
-      { message: "Error registering user", error: error.message },
+      { message: "Error registering user", error: error instanceof Error ? error.message : "Unknown error" },
       { status: 500 }
     );
   }
