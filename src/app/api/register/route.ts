@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
-import connectDB from "@/lib/mongodb";
-import User from "@/models/User";
 import bcrypt from "bcryptjs";
+import { createUser, getUserProfile } from "@/lib/user-service";
 
 export async function POST(req: Request) {
   try {
@@ -14,9 +13,7 @@ export async function POST(req: Request) {
       );
     }
 
-    await connectDB();
-
-    const existingUser = await User.findOne({ email });
+    const existingUser = await getUserProfile(email);
 
     if (existingUser) {
       return NextResponse.json(
@@ -27,7 +24,7 @@ export async function POST(req: Request) {
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    const newUser = await User.create({
+    await createUser({
       name,
       email,
       password: hashedPassword,
@@ -35,14 +32,15 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json(
-      { message: "User registered successfully", user: { email: newUser.email } },
+      { message: "User registered successfully", user: { email } },
       { status: 201 }
     );
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Registration error:", error);
     return NextResponse.json(
-      { message: "Error registering user", error: error.message },
+      { message: "Error registering user", error: error instanceof Error ? error.message : "Unknown error" },
       { status: 500 }
     );
   }
 }
+

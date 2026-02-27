@@ -1,14 +1,13 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
-import connectDB from "@/lib/mongodb";
-import User from "@/models/User";
+import { updateUserProfile } from "@/lib/user-service";
 
 export async function POST(req: Request) {
   try {
     const session = await getServerSession(authOptions);
 
-    if (!session || !session.user) {
+    if (!session || !session.user || !session.user.email) {
       return NextResponse.json(
         { message: "Unauthorized" },
         { status: 401 }
@@ -24,15 +23,9 @@ export async function POST(req: Request) {
       );
     }
 
-    await connectDB();
+    const result = await updateUserProfile(session.user.email, { role });
 
-    const updatedUser = await User.findOneAndUpdate(
-      { email: session.user.email },
-      { role },
-      { new: true }
-    );
-
-    if (!updatedUser) {
+    if (result.matchedCount === 0) {
       return NextResponse.json(
         { message: "User not found" },
         { status: 404 }
@@ -40,7 +33,7 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json(
-      { message: "Role updated successfully", role: updatedUser.role },
+      { message: "Role updated successfully", role },
       { status: 200 }
     );
   } catch (error: unknown) {
@@ -51,3 +44,5 @@ export async function POST(req: Request) {
     );
   }
 }
+
+
