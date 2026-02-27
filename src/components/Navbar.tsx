@@ -23,6 +23,7 @@ import {
 import Link from "next/link";
 import Image from "next/image";
 import { AuthModal } from "./AuthModal";
+import { ProfileModal } from "./ProfileModal";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -37,6 +38,7 @@ import { ThemeToggle } from "./ThemeToggle";
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "signup">("login");
   const { data: session } = useSession();
   const user = session?.user;
@@ -101,18 +103,25 @@ const Navbar = () => {
                 isMobile ? "w-12 h-12" : ""
               )}
             >
-              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold text-xs shadow-sm ring-2 ring-primary/20 ring-offset-2 ring-offset-background">
-                {user.email?.[0]?.toUpperCase() || "U"}
+              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold text-xs shadow-sm ring-2 ring-primary/20 ring-offset-2 ring-offset-background overflow-hidden">
+                {user.image ? (
+                  <Image src={user.image} alt="User" width={32} height={32} className="w-full h-full object-cover" />
+                ) : (
+                  user.email?.[0]?.toUpperCase() || "U"
+                )}
               </div>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-56 p-2 rounded-2xl shadow-xl border-border bg-card">
             <div className="px-2 py-3">
               <p className="text-xs font-bold text-muted-foreground/60 uppercase tracking-wider mb-1">Signed in as</p>
-              <p className="text-sm font-bold text-foreground truncate">{user.email || "User"}</p>
+              <p className="text-sm font-bold text-foreground truncate">{user.name || user.email || "User"}</p>
             </div>
             <DropdownMenuSeparator className="bg-border/50" />
-            <DropdownMenuItem className="rounded-xl py-2.5 cursor-pointer font-medium focus:bg-primary/10 focus:text-primary">
+            <DropdownMenuItem 
+              onClick={() => setIsProfileModalOpen(true)}
+              className="rounded-xl py-2.5 cursor-pointer font-medium focus:bg-primary/10 focus:text-primary"
+            >
               <User className="mr-2 h-4 w-4" />
               <span>Profile</span>
             </DropdownMenuItem>
@@ -324,6 +333,11 @@ const Navbar = () => {
         isOpen={isAuthModalOpen} 
         onClose={() => setIsAuthModalOpen(false)} 
         initialMode={authMode}
+      />
+
+      <ProfileModal 
+        isOpen={isProfileModalOpen}
+        onClose={() => setIsProfileModalOpen(false)}
       />
 
       <div className="h-16"></div>
