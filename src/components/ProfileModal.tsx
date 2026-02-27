@@ -23,7 +23,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import Image from "next/image";
 import { cn } from "@/lib/utils";
 import gsap from "gsap";
 
@@ -150,6 +149,7 @@ export const ProfileModal = ({ isOpen, onClose }: ProfileModalProps) => {
 
     try {
       const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || 'dzvxpz5ps'; 
+      console.log("Using Cloudinary Cloud Name:", cloudName);
       const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
         method: 'POST',
         body: formData,
@@ -157,10 +157,16 @@ export const ProfileModal = ({ isOpen, onClose }: ProfileModalProps) => {
 
       if (response.ok) {
         const data = await response.json();
-        setUserData(prev => prev ? { ...prev, image: data.secure_url } : null);
-        setStatus({ type: 'success', message: 'Image uploaded successfully' });
+        console.log("Cloudinary Upload Success:", data);
+        if (data.secure_url) {
+          setUserData(prev => prev ? { ...prev, image: data.secure_url } : null);
+          setStatus({ type: 'success', message: 'Image uploaded successfully' });
+        } else {
+          setStatus({ type: 'error', message: 'Upload succeeded but no URL returned' });
+        }
       } else {
         const error = await response.json();
+        console.error("Cloudinary Upload Failed:", error);
         setStatus({ type: 'error', message: error.message || 'Upload failed' });
       }
     } catch (error) {
@@ -256,12 +262,16 @@ export const ProfileModal = ({ isOpen, onClose }: ProfileModalProps) => {
           <div className="relative group">
             <div className="w-32 h-32 rounded-[2rem] overflow-hidden ring-4 ring-primary/20 ring-offset-4 ring-offset-background group-hover:ring-primary/40 transition-all duration-500 transform group-hover:scale-105 group-hover:rotate-3 shadow-2xl">
               {userData?.image ? (
-                <Image 
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img 
                   src={userData.image} 
                   alt="Profile" 
-                  width={128} 
-                  height={128} 
                   className="object-cover w-full h-full"
+                  style={{ width: '100%', height: '100%' }}
+                  onError={(e) => {
+                    console.error("Image failed to load:", userData.image);
+                    (e.target as HTMLImageElement).src = 'https://ui-avatars.com/api/?name=' + (userData.name || 'User');
+                  }}
                 />
               ) : (
                 <div className="w-full h-full bg-gradient-to-br from-primary/10 to-primary/5 flex items-center justify-center">

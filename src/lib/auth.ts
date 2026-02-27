@@ -116,6 +116,8 @@ export const authOptions: NextAuthOptions = {
         session.user.credits = token.credits as number;
         session.user.plan = token.plan as string;
         session.user.renewalDate = token.renewalDate as Date;
+        if (token.name) session.user.name = token.name as string;
+        if (token.picture) session.user.image = token.picture as string;
       }
       return session;
     },

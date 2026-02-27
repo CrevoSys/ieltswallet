@@ -158,6 +158,7 @@ const Footer = () => {
                     width={36}
                     height={36}
                     className="relative z-10 brightness-0 dark:brightness-200"
+                    style={{ width: 'auto', height: 'auto' }}
                   />
                 </div>
                 <span className="font-black text-3xl text-foreground tracking-tighter uppercase">IELTS Wallet</span>

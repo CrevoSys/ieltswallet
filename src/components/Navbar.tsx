@@ -105,7 +105,7 @@ const Navbar = () => {
             >
               <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold text-xs shadow-sm ring-2 ring-primary/20 ring-offset-2 ring-offset-background overflow-hidden">
                 {user.image ? (
-                  <Image src={user.image} alt="User" width={32} height={32} className="w-full h-full object-cover" />
+                  <Image src={user.image} alt="User" width={32} height={32} unoptimized className="w-full h-full object-cover" style={{ width: '100%', height: '100%' }} />
                 ) : (
                   user.email?.[0]?.toUpperCase() || "U"
                 )}
@@ -156,7 +156,14 @@ const Navbar = () => {
             {/* Logo */}
             <div className="flex items-center">
               <Link href="/" className="flex items-center gap-2">
-                <Image src="/assets/logo.png" alt="Logo" width={40} height={40} />
+                <Image 
+                  src="/assets/logo.png" 
+                  alt="Logo" 
+                  width={40} 
+                  height={40} 
+                  priority 
+                  style={{ width: 'auto', height: 'auto' }}
+                />
               </Link>
             </div>
 
@@ -254,7 +261,14 @@ const Navbar = () => {
       <nav className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-lg border-b border-border h-16">
         <div className="flex items-center justify-between h-full px-4">
           <Link href="/" className="flex items-center gap-2">
-            <Image src="/assets/logo.png" alt="Logo" width={32} height={32} />
+            <Image 
+              src="/assets/logo.png" 
+              alt="Logo" 
+              width={32} 
+              height={32} 
+              priority
+              style={{ width: 'auto', height: 'auto' }}
+            />
             <div className="font-bold text-sm tracking-tight">IELTS Wallet</div>
           </Link>
           <div className="flex items-center gap-2">
