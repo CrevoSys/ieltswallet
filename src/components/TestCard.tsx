@@ -53,11 +53,11 @@ const testTypes = [
     questions: 40,
     difficulty: "Intermediate",
     available: true,
-    bg: "bg-[#E0F7FF]",
-    iconBg: "bg-[#7BDDFF]",
+    bg: "bg-[#E0F7FF] dark:bg-blue-950/30",
+    iconBg: "bg-[#7BDDFF] dark:bg-blue-400",
     icon: Headphones,
     shape: "flower",
-    textColor: "text-[#00A3E0]"
+    textColor: "text-[#00A3E0] dark:text-blue-400"
   },
   {
     title: "Reading Test",
@@ -66,11 +66,11 @@ const testTypes = [
     questions: 40,
     difficulty: "Advanced",
     available: true,
-    bg: "bg-[#F7E0FF]",
-    iconBg: "bg-[#D8B4FE]",
+    bg: "bg-[#F7E0FF] dark:bg-purple-950/30",
+    iconBg: "bg-[#D8B4FE] dark:bg-purple-400",
     icon: BookOpen,
     shape: "semi-circle",
-    textColor: "text-[#9333EA]"
+    textColor: "text-[#9333EA] dark:text-purple-400"
   },
   {
     title: "Writing Test",
@@ -79,11 +79,11 @@ const testTypes = [
     questions: 2,
     difficulty: "Advanced",
     available: true,
-    bg: "bg-[#E8F5E9]",
-    iconBg: "bg-[#81C784]",
+    bg: "bg-[#E8F5E9] dark:bg-emerald-950/30",
+    iconBg: "bg-[#81C784] dark:bg-emerald-400",
     icon: PenTool,
     shape: "flower",
-    textColor: "text-[#2E7D32]"
+    textColor: "text-[#2E7D32] dark:text-emerald-400"
   },
   {
     title: "Speaking Test",
@@ -92,24 +92,24 @@ const testTypes = [
     questions: "",
     difficulty: "Upcoming",
     available: false,
-    bg: "bg-[#FFF4D2]",
-    iconBg: "bg-[#FFCC3D]",
+    bg: "bg-[#FFF4D2] dark:bg-amber-950/30",
+    iconBg: "bg-[#FFCC3D] dark:bg-amber-400",
     icon: Mic,
     shape: "semi-circle",
-    textColor: "text-[#D97706]"
+    textColor: "text-[#D97706] dark:text-amber-400"
   },
 ];
 
 export default function TestCard() {
   return (
-    <section className="py-16 px-6 md:px-12 bg-white overflow-hidden" id="practice-tests">
+    <section className="py-16 px-6 md:px-12 bg-background overflow-hidden" id="practice-tests">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="text-4xl md:text-5xl font-black mb-4 text-gray-900 leading-tight tracking-tight"
+            className="text-4xl md:text-5xl font-black mb-4 text-foreground leading-tight tracking-tight"
           >
             Practice Tests for Success
           </motion.h2>
@@ -126,7 +126,7 @@ export default function TestCard() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.5 }}
-            className="text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto font-medium"
+            className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto font-medium"
           >
             Take full-length practice tests that simulate real IELTS exam conditions. 
             Improve your speed, accuracy, and confidence with our realistic test environment.
@@ -153,7 +153,7 @@ export default function TestCard() {
                 
                 <div className="flex justify-between items-start relative z-10">
                   <div className={cn(
-                    "w-16 h-16 rounded-full flex items-center justify-center border-4 border-white shadow-sm",
+                    "w-16 h-16 rounded-full flex items-center justify-center border-4 border-background shadow-sm",
                     test.iconBg
                   )}>
                     <test.icon className="w-8 h-8 text-white stroke-[2.5px]" />
@@ -163,17 +163,17 @@ export default function TestCard() {
                     className={cn(
                       "font-bold px-3 py-1 rounded-full border-2",
                       test.difficulty === "Intermediate" 
-                        ? "bg-white/50 border-amber-500 text-amber-700" 
+                        ? "bg-background/50 border-amber-500 text-amber-700 dark:text-amber-500" 
                         : test.difficulty === "Upcoming"
-                        ? "bg-white/50 border-gray-500 text-gray-700"
-                        : "bg-white/50 border-rose-500 text-rose-700"
+                        ? "bg-background/50 border-muted-foreground/50 text-muted-foreground"
+                        : "bg-background/50 border-rose-500 text-rose-700 dark:text-rose-500"
                     )}>
                     {test.difficulty}
                   </Badge>
                 </div>
 
                 <div className="relative z-10 mt-3">
-                  <h3 className="text-2xl font-extrabold mb-3 text-gray-900 tracking-tight">
+                  <h3 className="text-2xl font-extrabold mb-3 text-foreground tracking-tight">
                     {test.title}
                   </h3>
                   <div className="space-y-2">

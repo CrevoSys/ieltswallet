@@ -84,30 +84,30 @@ const FlowerShape = ({ color }: { color: string }) => (
 
 const cardStyles = [
   {
-    bg: "bg-[#E0F7FF]",
-    iconBg: "bg-[#7BDDFF]",
-    textColor: "text-[#00A3E0]",
+    bg: "bg-[#E0F7FF] dark:bg-blue-950/30",
+    iconBg: "bg-[#7BDDFF] dark:bg-blue-400",
+    textColor: "text-[#00A3E0] dark:text-blue-400",
     icon: QuestionIcon,
     shape: "flower"
   },
   {
-    bg: "bg-[#F7E0FF]",
-    iconBg: "bg-[#D8B4FE]",
-    textColor: "text-[#9333EA]",
+    bg: "bg-[#F7E0FF] dark:bg-purple-950/30",
+    iconBg: "bg-[#D8B4FE] dark:bg-purple-400",
+    textColor: "text-[#9333EA] dark:text-purple-400",
     icon: HelpCircle,
     shape: "semi-circle"
   },
   {
-    bg: "bg-[#E8F5E9]",
-    iconBg: "bg-[#81C784]",
-    textColor: "text-[#2E7D32]",
+    bg: "bg-[#E8F5E9] dark:bg-emerald-950/30",
+    iconBg: "bg-[#81C784] dark:bg-emerald-400",
+    textColor: "text-[#2E7D32] dark:text-emerald-400",
     icon: Info,
     shape: "flower"
   },
   {
-    bg: "bg-[#FFF4D2]",
-    iconBg: "bg-[#FFCC3D]",
-    textColor: "text-[#D97706]",
+    bg: "bg-[#FFF4D2] dark:bg-amber-950/30",
+    iconBg: "bg-[#FFCC3D] dark:bg-amber-400",
+    textColor: "text-[#D97706] dark:text-amber-400",
     icon: MessageCircle,
     shape: "semi-circle"
   }
@@ -149,12 +149,12 @@ const FAQItemComponent: React.FC<{
         onClick={onToggle}>
         <div className="flex items-center gap-4">
           <div className={cn(
-            "w-12 h-12 rounded-full flex items-center justify-center border-4 border-white shadow-sm flex-shrink-0 transition-transform duration-300 group-hover:scale-110",
+            "w-12 h-12 rounded-full flex items-center justify-center border-4 border-background shadow-sm flex-shrink-0 transition-transform duration-300 group-hover:scale-110",
             style.iconBg
           )}>
             <Icon className="w-6 h-6 text-white stroke-[2.5px]" />
           </div>
-          <h3 className="text-xl font-extrabold text-gray-900 tracking-tight leading-tight">
+          <h3 className="text-xl font-extrabold text-foreground tracking-tight leading-tight">
             {item.question}
           </h3>
         </div>
@@ -163,8 +163,8 @@ const FAQItemComponent: React.FC<{
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.3, ease: "easeInOut" }}
           className={cn(
-            "flex-shrink-0 w-10 h-10 rounded-full bg-white/50 flex items-center justify-center border-2 border-white transition-colors duration-200",
-            isOpen ? style.textColor : "text-gray-400"
+            "flex-shrink-0 w-10 h-10 rounded-full bg-background/50 flex items-center justify-center border-2 border-background transition-colors duration-200",
+            isOpen ? style.textColor : "text-muted-foreground"
           )}>
           {isOpen ? (
             <Minus className="w-5 h-5" />
@@ -188,13 +188,13 @@ const FAQItemComponent: React.FC<{
             transition={{ duration: 0.3, ease: "easeInOut" }}>
             <div className="px-8 pb-8 pt-2 relative z-10">
               <motion.div
-                className="h-px w-full bg-black/5 mb-6"
+                className="h-px w-full bg-foreground/5 mb-6"
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 0.3, delay: 0.1 }}
               />
               <motion.p
-                className="text-gray-600 font-semibold leading-relaxed text-lg"
+                className="text-muted-foreground font-semibold leading-relaxed text-lg"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
@@ -225,7 +225,7 @@ const FAQSection: React.FC = () => {
   };
 
   return (
-    <section className="py-24 px-6 md:px-12 bg-white overflow-hidden" id="faq">
+    <section className="py-24 px-6 md:px-12 bg-background overflow-hidden" id="faq">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-16">
@@ -233,7 +233,7 @@ const FAQSection: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="text-4xl md:text-5xl font-black mb-4 text-gray-900 leading-tight tracking-tight"
+            className="text-4xl md:text-5xl font-black mb-4 text-foreground leading-tight tracking-tight"
           >
             Frequently Asked Questions
           </motion.h2>
@@ -250,7 +250,7 @@ const FAQSection: React.FC = () => {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.5 }}
-            className="text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto font-medium"
+            className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto font-medium"
           >
             Everything you need to know about IELTS Wallet. 
             Can&apos;t find the answer you&apos;re looking for? Reach out to our team.

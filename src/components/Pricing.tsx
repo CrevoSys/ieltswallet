@@ -58,11 +58,11 @@ const pricingPlans = [
     ],
     buttonText: "Current Package",
     variant: "current",
-    bg: "bg-[#E0F7FF]",
-    iconBg: "bg-[#7BDDFF]",
+    bg: "bg-[#E0F7FF] dark:bg-blue-950/30",
+    iconBg: "bg-[#7BDDFF] dark:bg-blue-400",
     icon: BookOpen,
     shape: "flower",
-    textColor: "text-[#00A3E0]"
+    textColor: "text-[#00A3E0] dark:text-blue-400"
   },
   {
     title: "Premium Access",
@@ -77,11 +77,11 @@ const pricingPlans = [
     ],
     buttonText: "Upgrade to Premium",
     variant: "premium",
-    bg: "bg-[#F7E0FF]",
-    iconBg: "bg-[#D8B4FE]",
+    bg: "bg-[#F7E0FF] dark:bg-purple-950/30",
+    iconBg: "bg-[#D8B4FE] dark:bg-purple-400",
     icon: Library,
     shape: "semi-circle",
-    textColor: "text-[#9333EA]"
+    textColor: "text-[#9333EA] dark:text-purple-400"
   },
   {
     title: "Institute Plan",
@@ -96,24 +96,24 @@ const pricingPlans = [
     ],
     buttonText: "Get Started",
     variant: "outline",
-    bg: "bg-[#E8F5E9]",
-    iconBg: "bg-[#81C784]",
+    bg: "bg-[#E8F5E9] dark:bg-emerald-950/30",
+    iconBg: "bg-[#81C784] dark:bg-emerald-400",
     icon: Star,
     shape: "flower",
-    textColor: "text-[#2E7D32]"
+    textColor: "text-[#2E7D32] dark:text-emerald-400"
   }
 ];
 
 const Pricing = () => {
   return (
-    <section className="py-16 px-6 md:px-12 bg-blue-50 bg-gradient-card overflow-hidden" id="pricing">
+    <section className="py-16 px-6 md:px-12 bg-background bg-gradient-card overflow-hidden" id="pricing">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="text-4xl md:text-5xl font-black mb-4 text-gray-900 leading-tight tracking-tight"
+            className="text-4xl md:text-5xl font-black mb-4 text-foreground leading-tight tracking-tight"
           >
             Flexible Pricing Plans
           </motion.h2>
@@ -130,7 +130,7 @@ const Pricing = () => {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.5 }}
-            className="text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto font-medium"
+            className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto font-medium"
           >
             Choose the plan that suits your IELTS preparation needs. 
             All plans include access to authentic practice materials.
@@ -158,7 +158,7 @@ const Pricing = () => {
 
                 <div className="flex justify-between items-start relative z-10 mb-6">
                   <div className={cn(
-                    "w-16 h-16 rounded-full flex items-center justify-center border-4 border-white shadow-sm",
+                    "w-16 h-16 rounded-full flex items-center justify-center border-4 border-background shadow-sm",
                     plan.iconBg
                   )}>
                     <plan.icon className="w-8 h-8 text-white stroke-[2.5px]" />
@@ -166,7 +166,7 @@ const Pricing = () => {
                   <Badge
                     variant="outline"
                     className={cn(
-                      "font-bold px-4 py-1.5 rounded-full border-2 bg-white/50",
+                      "font-bold px-4 py-1.5 rounded-full border-2 bg-background/50",
                       plan.variant === "premium" 
                         ? "border-primary/50 text-primary" 
                         : "border-gray-400 text-gray-700"
@@ -176,20 +176,20 @@ const Pricing = () => {
                 </div>
 
                 <div className="relative z-10 flex-grow">
-                  <h3 className="text-2xl font-extrabold mb-1 text-gray-900 tracking-tight">
+                  <h3 className="text-2xl font-extrabold mb-1 text-foreground tracking-tight">
                     {plan.title}
                   </h3>
                   <div className="flex items-baseline gap-1 mb-3">
-                    <span className="text-3xl font-black text-gray-900">{plan.price}</span>
-                    <span className="text-sm font-bold text-gray-500">{plan.price === "0" ? "BDT" : "Tk/Month"}</span>
+                    <span className="text-3xl font-black text-foreground">{plan.price}</span>
+                    <span className="text-sm font-bold text-muted-foreground">{plan.price === "0" ? "BDT" : "Tk/Month"}</span>
                   </div>
-                  <p className="text-sm text-gray-600 font-semibold mb-6 leading-relaxed">
+                  <p className="text-sm text-muted-foreground font-semibold mb-6 leading-relaxed">
                     {plan.description}
                   </p>
                   
                   <ul className="space-y-3">
                     {plan.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-center gap-2 text-gray-700 font-semibold text-sm">
+                      <li key={idx} className="flex items-center gap-2 text-muted-foreground font-semibold text-sm">
                         <CheckCircle2 className={cn("w-4 h-4", plan.textColor)} />
                         <span>{feature}</span>
                       </li>
@@ -203,11 +203,11 @@ const Pricing = () => {
                       {plan.buttonText}
                     </Button>
                   ) : plan.variant === "current" ? (
-                    <Button variant="outline" className="w-full rounded-2xl h-14 text-lg font-bold border-2 bg-white border-sky-400 text-sky-600 cursor-default hover:bg-white">
+                    <Button variant="outline" className="w-full rounded-2xl h-14 text-lg font-bold border-2 bg-background border-sky-400 text-sky-600 cursor-default hover:bg-background">
                       {plan.buttonText}
                     </Button>
                   ) : (
-                    <Button variant="outline" className="w-full rounded-2xl h-14 text-lg font-bold border-2 bg-white/20 hover:bg-white/40 border-black/5 text-gray-800 transition-all">
+                    <Button variant="outline" className="w-full rounded-2xl h-14 text-lg font-bold border-2 bg-background/20 hover:bg-background/40 border-foreground/5 text-foreground transition-all">
                       {plan.buttonText}
                     </Button>
                   )}

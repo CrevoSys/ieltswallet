@@ -52,8 +52,8 @@ const modules: TestModule[] = [
     questions: 40,
     status: 'available',
     accent: "#3B82F6",
-    bg: "bg-[#E0F7FF]",
-    iconBg: "bg-[#7BDDFF]"
+    bg: "bg-[#E0F7FF] dark:bg-blue-950/30",
+    iconBg: "bg-[#7BDDFF] dark:bg-blue-400"
   },
   {
     id: "reading",
@@ -63,8 +63,8 @@ const modules: TestModule[] = [
     questions: 40,
     status: 'attempted',
     accent: "#8B5CF6",
-    bg: "bg-[#F7E0FF]",
-    iconBg: "bg-[#D8B4FE]"
+    bg: "bg-[#F7E0FF] dark:bg-purple-950/30",
+    iconBg: "bg-[#D8B4FE] dark:bg-purple-400"
   },
   {
     id: "writing",
@@ -74,8 +74,8 @@ const modules: TestModule[] = [
     questions: 2,
     status: 'available',
     accent: "#10B981",
-    bg: "bg-[#E8F5E9]",
-    iconBg: "bg-[#81C784]"
+    bg: "bg-[#E8F5E9] dark:bg-emerald-950/30",
+    iconBg: "bg-[#81C784] dark:bg-emerald-400"
   },
   {
     id: "speaking",
@@ -85,8 +85,8 @@ const modules: TestModule[] = [
     questions: 3,
     status: 'upcoming',
     accent: "#F59E0B",
-    bg: "bg-[#FFF4D2]",
-    iconBg: "bg-[#FFCC3D]"
+    bg: "bg-[#FFF4D2] dark:bg-amber-950/30",
+    iconBg: "bg-[#FFCC3D] dark:bg-amber-400"
   },
 ];
 
@@ -113,8 +113,8 @@ const SmallFlowerShape = () => (
 
 const SemiCircle = () => (
   <svg className="absolute top-0 right-0 w-96 h-96 opacity-[0.05] -mr-24 -mt-24 pointer-events-none" viewBox="0 0 200 200" fill="none">
-    <circle cx="200" cy="0" r="100" fill="#4361EE" />
-    <circle cx="200" cy="0" r="140" stroke="#4361EE" strokeWidth="2" strokeDasharray="12 12" />
+    <circle cx="200" cy="0" r="100" fill="currentColor" className="text-primary" />
+    <circle cx="200" cy="0" r="140" stroke="currentColor" strokeWidth="2" strokeDasharray="12 12" className="text-primary" />
   </svg>
 );
 
@@ -123,7 +123,8 @@ const FlowerShape = () => (
     {[0, 30, 60, 90, 120, 150].map((rotate, i) => (
       <path 
         key={i}
-        fill="#4361EE" 
+        fill="currentColor" 
+        className="text-primary"
         d="M100 0C105.523 0 110 44.7715 110 100C110 155.228 105.523 200 100 200C94.4772 200 90 155.228 90 100C90 44.7715 94.4772 0 100 0Z" 
         transform={`rotate(${rotate} 100 100)`} 
       />
@@ -132,11 +133,11 @@ const FlowerShape = () => (
 );
 
 const CountdownUnit = ({ value, label }: { value: number, label: string }) => (
-  <div className="flex flex-col items-center p-4 min-w-[100px] rounded-3xl bg-white/50 backdrop-blur-md border border-white shadow-xl">
-    <span className="text-4xl md:text-5xl font-black text-gray-900 tabular-nums">
+  <div className="flex flex-col items-center p-4 min-w-[100px] rounded-3xl bg-card/50 backdrop-blur-md border border-border shadow-xl">
+    <span className="text-4xl md:text-5xl font-black text-foreground tabular-nums">
       {value.toString().padStart(2, '0')}
     </span>
-    <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest mt-1">
+    <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-1">
       {label}
     </span>
   </div>
@@ -179,7 +180,7 @@ export default function MockTestRouterPage() {
   }, [nextTestDate]);
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-gradient-card selection:bg-primary/20">
+    <div className="min-h-screen relative overflow-hidden bg-background selection:bg-primary/20">
       <Navbar />
       <SemiCircle />
       <FlowerShape />
@@ -195,18 +196,18 @@ export default function MockTestRouterPage() {
               className="space-y-6 max-w-2xl"
             >
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-white shadow-lg flex items-center justify-center border border-gray-100">
-                  <Trophy className="w-6 h-6 text-[#1759F1]" />
+                <div className="w-12 h-12 rounded-2xl bg-card shadow-lg flex items-center justify-center border border-border">
+                  <Trophy className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <span className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">Simulation Engine</span>
-                  <p className="text-sm font-black text-gray-900">Advanced IELTS Testing Environment</p>
+                  <span className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Simulation Engine</span>
+                  <p className="text-sm font-black text-foreground">Advanced IELTS Testing Environment</p>
                 </div>
               </div>
-              <h1 className="text-5xl md:text-7xl font-black text-gray-900 tracking-tighter leading-none">
+              <h1 className="text-5xl md:text-7xl font-black text-foreground tracking-tighter leading-none">
                 Mock Test <span className="text-gradient-primary">Dashboard</span>
               </h1>
-              <p className="text-gray-500 text-lg md:text-xl font-medium leading-relaxed">
+              <p className="text-muted-foreground text-lg md:text-xl font-medium leading-relaxed">
                 Complete simulation of the actual IELTS exam environment. Take full tests or focus on specific modules.
               </p>
             </motion.div>
@@ -216,20 +217,21 @@ export default function MockTestRouterPage() {
               animate={{ opacity: 1, scale: 1 }}
               className="flex flex-col items-end gap-3"
             >
-              <div className="flex items-center gap-3 px-6 py-3 bg-white/80 backdrop-blur-md rounded-2xl border border-gray-100 shadow-sm">
-                <div className="flex -space-x-3">
-                  {[1, 2, 3].map((i) => (
-                    <div key={i} className="w-8 h-8 rounded-full border-2 border-white bg-gray-100 flex items-center justify-center overflow-hidden">
-                      <Image 
-                        src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${i + 15}`} 
-                        alt="User" 
-                        width={32} 
-                        height={32}
-                      />
-                    </div>
-                  ))}
-                </div>
-                <span className="text-xs font-black text-gray-900 tabular-nums">1,284 students practicing</span>
+              <div className="flex items-center gap-3 px-6 py-3 bg-card/80 backdrop-blur-md rounded-2xl border border-border shadow-sm">
+                  {/* Students Practicing Avatars */}
+                  <div className="flex -space-x-3">
+                    {[1, 2, 3].map((i) => (
+                      <div key={i} className="w-8 h-8 rounded-full border-2 border-background bg-muted flex items-center justify-center overflow-hidden">
+                        <Image 
+                          src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${i + 15}`} 
+                          alt="User" 
+                          width={32} 
+                          height={32}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                <span className="text-xs font-black text-foreground tabular-nums">1,284 students practicing</span>
                 <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
               </div>
             </motion.div>
@@ -242,21 +244,21 @@ export default function MockTestRouterPage() {
             transition={{ delay: 0.2 }}
             className="mb-16"
           >
-            <div className="relative p-1.5 rounded-[48px] bg-white border border-gray-100 shadow-[0_32px_64px_-16px_rgba(23,89,241,0.08)] overflow-hidden">
-              <div className="relative p-8 md:p-12 rounded-[40px] bg-white flex flex-col lg:flex-row items-center justify-between gap-10">
+            <div className="relative p-1.5 rounded-[48px] bg-card border border-border shadow-[0_32px_64px_-16px_rgba(23,89,241,0.08)] overflow-hidden">
+              <div className="relative p-8 md:p-12 rounded-[40px] bg-card flex flex-col lg:flex-row items-center justify-between gap-10">
                 <div className="flex-1 space-y-4">
                   <div className="flex items-center gap-3">
                     <Badge className={cn(
                       "px-4 py-1.5 rounded-full border-2 font-black text-[10px] tracking-[0.2em] uppercase",
                       isLive 
-                        ? "bg-green-50 border-green-500/20 text-green-600" 
-                        : "bg-blue-50 border-[#1759F1]/20 text-[#1759F1]"
+                        ? "bg-green-500/10 border-green-500/20 text-green-600" 
+                        : "bg-primary/10 border-primary/20 text-primary"
                     )}>
                       {isLive ? "● Test Is Live Now" : "Upcoming Test"}
                     </Badge>
-                    <span className="text-xs font-medium text-gray-400">Next Scheduled: Today, 10:00 PM</span>
+                    <span className="text-xs font-medium text-muted-foreground">Next Scheduled: Today, 10:00 PM</span>
                   </div>
-                  <h2 className="text-4xl font-black text-gray-900 tracking-tight">
+                  <h2 className="text-4xl font-black text-foreground tracking-tight">
                     {isLive ? "Elite Grand Mock #14" : "Next Opportunity Starts In"}
                   </h2>
                 </div>
@@ -278,8 +280,8 @@ export default function MockTestRouterPage() {
                     className={cn(
                       "w-full lg:w-auto h-20 px-12 rounded-3xl text-lg font-black uppercase tracking-widest transition-all active:scale-95 group relative overflow-hidden",
                       isLive 
-                        ? "bg-gradient-primary hover:bg-gradient-primary-hover text-white shadow-xl shadow-blue-500/30 hover:shadow-blue-500/50 hover:-translate-y-1" 
-                        : "bg-gray-100 text-gray-400 border border-gray-200"
+                        ? "bg-gradient-primary hover:bg-gradient-primary-hover text-white shadow-xl shadow-primary/30 hover:shadow-primary/50 hover:-translate-y-1" 
+                        : "bg-muted text-muted-foreground border border-border"
                     )}
                     disabled={!isLive}
                   >
@@ -301,7 +303,7 @@ export default function MockTestRouterPage() {
               transition={{ delay: 0.3 }}
               className="lg:col-span-12 xl:col-span-5"
             >
-              <Card className="h-full rounded-[48px] bg-[#EEF2FF] p-10 md:p-12 border-none shadow-none relative overflow-hidden group transition-all duration-300 hover:scale-[1.02]">
+            <Card className="h-full rounded-[48px] bg-blue-50 dark:bg-blue-950/20 p-10 md:p-12 border-none shadow-none relative overflow-hidden group transition-all duration-300 hover:scale-[1.02]">
                 <div className="text-[#3B82F6]">
                   <SmallFlowerShape />
                 </div>
@@ -309,16 +311,16 @@ export default function MockTestRouterPage() {
                 <div className="relative z-10 flex flex-col h-full justify-between gap-12">
                   <div className="space-y-6">
                     <div className="flex justify-between items-start">
-                      <div className="w-16 h-16 rounded-full bg-[#7BDDFF] flex items-center justify-center border-4 border-white shadow-sm">
+                      <div className="w-16 h-16 rounded-full bg-blue-200 dark:bg-blue-400 flex items-center justify-center border-4 border-background shadow-sm">
                         <Target className="w-8 h-8 text-white stroke-[2.5px]" />
                       </div>
                       <div className="flex flex-col gap-2 items-end">
-                        <Badge className="bg-white/60 text-blue-600 border-none px-4 py-1.5 rounded-full font-black text-[10px] tracking-widest uppercase transition-colors">
+                        <Badge className="bg-background/60 text-blue-600 dark:text-blue-400 border-none px-4 py-1.5 rounded-full font-black text-[10px] tracking-widest uppercase transition-colors">
                           Full Simulation
                         </Badge>
                         <Badge className={cn(
-                          "px-3 py-1 rounded-full text-[9px] font-black tracking-widest uppercase border border-white/60 transition-all bg-white/40",
-                          testStatus === 'live' ? "text-green-600 border-green-400/30" : "text-gray-500"
+                          "px-3 py-1 rounded-full text-[9px] font-black tracking-widest uppercase border border-background/60 transition-all bg-background/40",
+                          testStatus === 'live' ? "text-green-600 border-green-400/30" : "text-muted-foreground"
                         )}>
                           {testStatus}
                         </Badge>
@@ -326,36 +328,36 @@ export default function MockTestRouterPage() {
                     </div>
                     
                     <div className="pt-4">
-                      <h3 className="text-5xl font-black tracking-tight leading-none italic text-gray-900 mb-4">
+                      <h3 className="text-5xl font-black tracking-tight leading-none italic text-foreground mb-4">
                         Full <br /> Mock Test
                       </h3>
-                      <p className="text-gray-600 text-lg font-medium leading-relaxed max-w-sm">
+                      <p className="text-muted-foreground text-lg font-medium leading-relaxed max-w-sm">
                         A complete 2 hour 45 minute exam simulation covering all four modules with real-time scoring.
                       </p>
                     </div>
                     
                     <div className="flex flex-wrap gap-8 pt-4">
                        <div className="flex flex-col">
-                          <span className="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1">Duration</span>
-                          <span className="text-xl font-black text-gray-900">165 Mins</span>
+                          <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1">Duration</span>
+                          <span className="text-xl font-black text-foreground">165 Mins</span>
                        </div>
                        <div className="flex flex-col">
-                          <span className="text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1">Total Marks</span>
-                          <span className="text-xl font-black text-gray-900">40 / Module</span>
+                          <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1">Total Marks</span>
+                          <span className="text-xl font-black text-foreground">40 / Module</span>
                        </div>
                     </div>
                   </div>
 
                   <div className="space-y-6">
-                    <div className="flex items-center gap-3 text-sm font-black text-gray-500 group/feedback pointer-events-none">
+                    <div className="flex items-center gap-3 text-sm font-black text-muted-foreground group/feedback pointer-events-none">
                       <Sparkles className="w-5 h-5 text-blue-500 animate-pulse" />
                       <span>Unlock AI Feedback & Band Score</span>
                     </div>
                     <div className="grid grid-cols-2 gap-4">
-                      <Button className="h-16 rounded-2xl bg-gradient-primary hover:bg-gradient-primary-hover text-white font-black text-xs uppercase tracking-widest transition-all active:scale-95 shadow-lg shadow-blue-500/20">
+                      <Button className="h-16 rounded-2xl bg-gradient-primary hover:bg-gradient-primary-hover text-white font-black text-xs uppercase tracking-widest transition-all active:scale-95 shadow-lg shadow-primary/20">
                         Start New
                       </Button>
-                      <Button variant="outline" className="h-16 rounded-2xl border-gray-200 bg-white/50 text-gray-900 hover:bg-white font-black text-xs uppercase tracking-widest transition-all active:scale-95">
+                      <Button variant="outline" className="h-16 rounded-2xl border-border bg-background/50 text-foreground hover:bg-background font-black text-xs uppercase tracking-widest transition-all active:scale-95">
                         Resume
                       </Button>
                     </div>
@@ -367,13 +369,13 @@ export default function MockTestRouterPage() {
             {/* Module Tests Grid - Right */}
             <div className="lg:col-span-12 xl:col-span-7 flex flex-col gap-8">
                <div className="flex items-center justify-between px-4">
-                  <h3 className="text-2xl font-black text-gray-900 tracking-tight flex items-center gap-3">
-                    <Timer className="w-6 h-6 text-[#1759F1]" />
+                  <h3 className="text-2xl font-black text-foreground tracking-tight flex items-center gap-3">
+                    <Timer className="w-6 h-6 text-primary" />
                     Module Focused Tests
                   </h3>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Progress</span>
-                    <div className="w-40 h-2 bg-gray-100 rounded-full overflow-hidden">
+                    <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Progress</span>
+                    <div className="w-40 h-2 bg-muted rounded-full overflow-hidden">
                       <motion.div 
                         initial={{ width: 0 }}
                         animate={{ width: "25%" }}
@@ -403,17 +405,17 @@ export default function MockTestRouterPage() {
 
                         <div className="flex justify-between items-start relative z-10">
                           <div className={cn(
-                            "w-16 h-16 rounded-full flex items-center justify-center border-4 border-white shadow-sm transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3",
+                            "w-16 h-16 rounded-full flex items-center justify-center border-4 border-background shadow-sm transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3",
                             module.iconBg
                           )}>
                             <module.icon className="w-8 h-8 text-white stroke-[2.5px]" />
                           </div>
                           
                           <Badge className={cn(
-                            "px-3 py-1 rounded-full text-[9px] font-black tracking-widest uppercase border-none transition-transform duration-300 bg-white/50",
+                            "px-3 py-1 rounded-full text-[9px] font-black tracking-widest uppercase border-none transition-transform duration-300 bg-background/50",
                             module.status === 'attempted' ? "text-green-600" :
-                            module.status === 'upcoming' ? "text-gray-500" :
-                            "text-[#1759F1]"
+                            module.status === 'upcoming' ? "text-muted-foreground" :
+                            "text-primary"
                           )}>
                             {module.status}
                           </Badge>
@@ -421,12 +423,12 @@ export default function MockTestRouterPage() {
 
                         <div className="space-y-6 relative z-10">
                           <div>
-                            <h4 className="text-2xl font-black text-gray-900 tracking-tight">{module.name}</h4>
+                            <h4 className="text-2xl font-black text-foreground tracking-tight">{module.name}</h4>
                             <div className="flex items-center gap-4 mt-2">
-                              <span className="text-[10px] font-black text-gray-500 flex items-center gap-1.5 uppercase tracking-widest bg-white/40 px-3 py-1 rounded-full">
+                              <span className="text-[10px] font-black text-muted-foreground flex items-center gap-1.5 uppercase tracking-widest bg-background/40 px-3 py-1 rounded-full">
                                 <Clock className="w-3.5 h-3.5" /> {module.duration}
                               </span>
-                              <span className="text-[10px] font-black text-gray-500 flex items-center gap-1.5 uppercase tracking-widest bg-white/40 px-3 py-1 rounded-full">
+                              <span className="text-[10px] font-black text-muted-foreground flex items-center gap-1.5 uppercase tracking-widest bg-background/40 px-3 py-1 rounded-full">
                                 <Target className="w-3.5 h-3.5" /> {module.questions} Qs
                               </span>
                             </div>
@@ -435,11 +437,11 @@ export default function MockTestRouterPage() {
                           <Button 
                             className={cn(
                               "w-full h-14 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 active:scale-95 shadow-sm",
-                              module.status === 'attempted' 
-                                ? "bg-white border-2 border-[#1759F1]/20 text-[#1759F1] hover:bg-blue-50" 
-                                : module.status === 'upcoming'
-                                ? "bg-white/50 text-gray-400 cursor-not-allowed border border-gray-100 shadow-none"
-                                : "bg-gradient-primary hover:bg-gradient-primary-hover text-white shadow-blue-500/20 hover:shadow-blue-500/40"
+                             module.status === 'attempted' 
+                               ? "bg-card border-2 border-primary/20 text-primary hover:bg-primary/5" 
+                               : module.status === 'upcoming'
+                               ? "bg-muted text-muted-foreground cursor-not-allowed border border-border shadow-none"
+                               : "bg-gradient-primary hover:bg-gradient-primary-hover text-white shadow-primary/20 hover:shadow-primary/40"
                             )}
                             disabled={module.status === 'upcoming'}
                           >
@@ -458,13 +460,6 @@ export default function MockTestRouterPage() {
 
       <Footer />
 
-      <style jsx global>{`
-        .text-gradient-primary {
-          background: linear-gradient(135deg, #1759F1 0%, #8964CF 100%);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-        }
-      `}</style>
     </div>
   );
 }
