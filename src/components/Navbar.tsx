@@ -22,9 +22,9 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import { AuthModal } from "./AuthModal";
-import { ProfileModal } from "./ProfileModal";
-import { SettingsModal } from "./SettingsModal";
+import { AuthModal } from "./modals/AuthModal";
+import { ProfileModal } from "./modals/ProfileModal";
+import { SettingsModal } from "./modals/SettingsModal";
 import {
   DropdownMenu,
   DropdownMenuContent,

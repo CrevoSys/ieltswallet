@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import clientPromise from "@/lib/mongodb-client";
 import bcrypt from "bcryptjs";
+import { createUser, getUserProfile } from "@/lib/user-service";
 
 export async function POST(req: Request) {
   try {
@@ -13,10 +13,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const client = await clientPromise;
-    const db = client.db();
-
-    const existingUser = await db.collection("users").findOne({ email });
+    const existingUser = await getUserProfile(email);
 
     if (existingUser) {
       return NextResponse.json(
@@ -27,22 +24,15 @@ export async function POST(req: Request) {
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    const newUser = {
+    await createUser({
       name,
       email,
       password: hashedPassword,
       role: role || "Individual",
-      credits: 5,
-      plan: 'Free',
-      renewalDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
-      lastLogin: new Date(),
-      createdAt: new Date(),
-    };
-
-    await db.collection("users").insertOne(newUser);
+    });
 
     return NextResponse.json(
-      { message: "User registered successfully", user: { email: newUser.email } },
+      { message: "User registered successfully", user: { email } },
       { status: 201 }
     );
   } catch (error: unknown) {
@@ -53,3 +43,4 @@ export async function POST(req: Request) {
     );
   }
 }
+

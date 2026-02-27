@@ -6,15 +6,7 @@ import { MongoDBAdapter } from "@auth/mongodb-adapter";
 import clientPromise from "@/lib/mongodb-client";
 import bcrypt from "bcryptjs";
 import { Adapter } from "next-auth/adapters";
-
-interface UserUpdateData {
-  credits?: number;
-  renewalDate?: Date;
-  plan?: string;
-  lastLogin?: Date;
-  name?: string;
-  image?: string;
-}
+import { syncUserData } from "@/lib/user-service";
 
 export const authOptions: NextAuthOptions = {
   adapter: MongoDBAdapter(clientPromise) as Adapter,
@@ -55,38 +47,16 @@ export const authOptions: NextAuthOptions = {
           throw new Error("Invalid password");
         }
 
-        // Initialize missing subscription fields for existing users
-        let needsUpdate = false;
-        const updateData: UserUpdateData = {};
-        
-        if (user.credits === undefined) {
-          updateData.credits = 5;
-          needsUpdate = true;
-        }
-        if (!user.renewalDate) {
-          updateData.renewalDate = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
-          needsUpdate = true;
-        }
-        if (!user.plan) {
-          updateData.plan = 'Free';
-          needsUpdate = true;
-        }
-
-        if (needsUpdate) {
-          await db.collection("users").updateOne(
-            { _id: user._id },
-            { $set: updateData }
-          );
-        }
+        const syncedUser = await syncUserData(user.email);
 
         return {
           id: user._id.toString(),
           email: user.email,
           name: user.name,
           role: user.role,
-          credits: updateData.credits ?? user.credits,
-          plan: updateData.plan ?? user.plan,
-          renewalDate: updateData.renewalDate ?? user.renewalDate,
+          credits: syncedUser?.credits ?? user.credits,
+          plan: syncedUser?.plan ?? user.plan,
+          renewalDate: syncedUser?.renewalDate ?? user.renewalDate,
         };
       },
     }),
@@ -124,47 +94,17 @@ export const authOptions: NextAuthOptions = {
   },
   events: {
     async createUser({ user }) {
-      const client = await clientPromise;
-      const db = client.db();
-      // Initialize default fields for new OAuth users
-      await db.collection("users").updateOne(
-        { email: user.email },
-        {
-          $set: {
-            credits: 5,
-            plan: 'Free',
-            renewalDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
-            lastLogin: new Date()
-          }
-        }
-      );
+      if (user.email) {
+        await syncUserData(user.email);
+      }
     },
     async signIn({ user }) {
-      const client = await clientPromise;
-      const db = client.db();
-      
-      const existingUser = await db.collection("users").findOne({ email: user.email });
-      if (!existingUser) return;
-
-      const updateData: UserUpdateData = {
-        lastLogin: new Date(),
-      };
-
-      // Sync name and image from provider if available
-      if (user.name) updateData.name = user.name;
-      if (user.image) updateData.image = user.image;
-
-      // Ensure default fields exist
-      if (existingUser.credits === undefined) updateData.credits = 5;
-      if (!existingUser.plan) updateData.plan = 'Free';
-      if (!existingUser.renewalDate) {
-        updateData.renewalDate = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+      if (user.email) {
+        await syncUserData(user.email, {
+          name: user.name ?? undefined,
+          image: user.image ?? undefined,
+        });
       }
-
-      await db.collection("users").updateOne(
-        { email: user.email },
-        { $set: updateData }
-      );
     }
   },
   pages: {
@@ -175,6 +115,7 @@ export const authOptions: NextAuthOptions = {
   },
   secret: process.env.NEXTAUTH_SECRET,
 };
+
 
 
 

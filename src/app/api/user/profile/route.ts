@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
-import clientPromise from "@/lib/mongodb-client";
+import { updateUserProfile, syncUserData, UserUpdateData } from "@/lib/user-service";
 
 export async function GET() {
   try {
@@ -11,10 +11,8 @@ export async function GET() {
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
 
-    const client = await clientPromise;
-    const db = client.db();
-
-    const user = await db.collection("users").findOne({ email: session.user.email });
+    // Sync user data on GET to ensure defaults are set
+    const user = await syncUserData(session.user.email);
 
     if (!user) {
       return NextResponse.json({ message: "User not found" }, { status: 404 });
@@ -22,7 +20,7 @@ export async function GET() {
 
     // Don't return the password
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { password: _, ...userWithoutPassword } = user;
+    const { password, ...userWithoutPassword } = user;
 
     return NextResponse.json(userWithoutPassword);
   } catch (error) {
@@ -42,10 +40,7 @@ export async function PUT(req: Request) {
     const data = await req.json();
     const { name, image, phone, bio } = data;
 
-    const client = await clientPromise;
-    const db = client.db();
-
-    const updateData: Record<string, string> = {};
+    const updateData: UserUpdateData = {};
     if (name) updateData.name = name;
     if (image) updateData.image = image;
     if (phone) updateData.phone = phone;
@@ -55,10 +50,7 @@ export async function PUT(req: Request) {
       return NextResponse.json({ message: "No data to update" }, { status: 400 });
     }
 
-    const result = await db.collection("users").updateOne(
-      { email: session.user.email },
-      { $set: updateData }
-    );
+    const result = await updateUserProfile(session.user.email, updateData);
 
     if (result.matchedCount === 0) {
       return NextResponse.json({ message: "User not found" }, { status: 404 });
@@ -70,3 +62,4 @@ export async function PUT(req: Request) {
     return NextResponse.json({ message: "Internal server error" }, { status: 500 });
   }
 }
+
