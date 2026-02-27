@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -13,12 +13,48 @@ import {
   Clock,
   Package,
   NotebookPen,
+  LogOut,
+  Settings,
+  ShieldCheck,
+  Calendar,
+  Zap,
+  Coins
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { AuthModal } from "./AuthModal";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu";
+
+import { useSession, signOut } from "next-auth/react";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [authMode, setAuthMode] = useState<"login" | "signup">("login");
+  const { data: session } = useSession();
+  const user = session?.user;
+
+  const openAuth = (mode: "login" | "signup") => {
+    setAuthMode(mode);
+    setIsAuthModalOpen(true);
+  };
+
+  useEffect(() => {
+    if (session?.user && !session.user.role) {
+      setAuthMode("signup");
+      setIsAuthModalOpen(true);
+    }
+  }, [session]);
+
+  const handleLogout = () => {
+    signOut();
+  };
 
   const navItems = [
     { icon: Home, label: "Home", href: "/" },
@@ -30,34 +66,94 @@ const Navbar = () => {
 
   const pathname = usePathname();
 
+  const handleUpgradeClick = (e: React.MouseEvent) => {
+    if (pathname === "/") {
+      e.preventDefault();
+      const pricingSection = document.getElementById("pricing");
+      if (pricingSection) {
+        pricingSection.scrollIntoView({ behavior: "smooth" });
+      }
+      setIsOpen(false);
+    }
+  };
+
+  const UserMenu = ({ isMobile = false }: { isMobile?: boolean }) => (
+    <div className={cn("flex items-center", isMobile ? "flex-col w-full gap-3" : "gap-3")}>
+      {!user ? (
+        <Button
+          onClick={() => openAuth("login")}
+          variant="outline"
+          className={cn(
+            "bg-gradient-primary hover:opacity-90 text-white cursor-pointer transition-all duration-300 ease-in-out border-none",
+            isMobile ? "w-full py-6 h-auto text-base" : ""
+          )}>
+          <User className="h-4 w-4" />
+          Sign In
+        </Button>
+      ) : (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button 
+              variant="ghost" 
+              className={cn(
+                "p-0 w-10 h-10 hover:bg-accent/40 rounded-full flex items-center justify-center",
+                isMobile ? "w-12 h-12" : ""
+              )}
+            >
+              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold text-xs shadow-sm ring-2 ring-white ring-offset-2 ring-offset-gray-50">
+                {user.email?.[0]?.toUpperCase() || "U"}
+              </div>
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-56 p-2 rounded-2xl shadow-xl border-gray-100">
+            <div className="px-2 py-3">
+              <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Signed in as</p>
+              <p className="text-sm font-bold text-gray-900 truncate">{user.email || "User"}</p>
+            </div>
+            <DropdownMenuSeparator className="bg-gray-50" />
+            <DropdownMenuItem className="rounded-xl py-2.5 cursor-pointer font-medium focus:bg-blue-50 focus:text-blue-700">
+              <User className="mr-2 h-4 w-4" />
+              <span>Profile</span>
+            </DropdownMenuItem>
+            <DropdownMenuItem className="rounded-xl py-2.5 cursor-pointer font-medium focus:bg-blue-50 focus:text-blue-700">
+              <ShieldCheck className="mr-2 h-4 w-4" />
+              <span>My Progress</span>
+            </DropdownMenuItem>
+            <DropdownMenuItem className="rounded-xl py-2.5 cursor-pointer font-medium focus:bg-blue-50 focus:text-blue-700">
+              <Settings className="mr-2 h-4 w-4" />
+              <span>Settings</span>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator className="bg-gray-50" />
+            <DropdownMenuItem 
+              onClick={handleLogout}
+              className="rounded-xl py-2.5 cursor-pointer font-medium focus:bg-red-50 focus:text-red-600 text-red-500"
+            >
+              <LogOut className="mr-2 h-4 w-4" />
+              <span>Sign Out</span>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
+    </div>
+  );
+
   return (
     <>
       {/* Desktop Navigation */}
       <nav className="hidden lg:block fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b ">
-        <div className="container mx-auto w-full">
-          <div
-            className="flex justify-between
-           py-3 items-center">
+        <div className="container mx-auto w-full px-6">
+          <div className="flex justify-between py-3 items-center">
             {/* Logo */}
             <div className="flex items-center">
-              <div className=" rounded-xl flex items-left justify-left">
-                <Image
-                  src="/assets/logo.png"
-                  alt="Logo"
-                  width={40}
-                  height={40}
-                />
-              </div>
+              <Link href="/" className="flex items-center gap-2">
+                <Image src="/assets/logo.png" alt="Logo" width={40} height={40} />
+              </Link>
             </div>
 
             {/* Navigation Links */}
             <div className="flex items-center gap-1">
               {navItems.map((item) => {
-                // active if exact or pathname starts with item.href (excluding just '/') for nested pages
-                const isExact = pathname === item.href;
-                const isNested =
-                  item.href !== "/" && pathname.startsWith(item.href + "/");
-                const isActive = isExact || isNested;
+                const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href + "/"));
                 return (
                   <Link
                     key={item.label}
@@ -67,9 +163,9 @@ const Navbar = () => {
                       variant="ghost"
                       size="sm"
                       className={cn(
-                        "gap-2 transition relative",
+                        "gap-2 transition relative h-10 px-4 rounded-xl",
                         isActive
-                          ? "text-foreground font-semibold after:absolute after:-bottom-2 after:left-3 after:right-3 after:h-0.5 after:rounded-full after:bg-gradient-to-r after:from-blue-500 after:to-purple-500"
+                          ? "text-blue-600 font-bold bg-blue-50/50"
                           : "text-muted-foreground hover:text-foreground hover:bg-accent/40"
                       )}>
                       <item.icon className="h-4 w-4" />
@@ -82,139 +178,151 @@ const Navbar = () => {
 
             {/* User Actions */}
             <div className="flex items-center gap-3">
-              <Badge className="bg-blue-100 text-blue-700">
-                <Package />
-                Free Plan
-              </Badge>
-              <Button
-                variant="outline"
-                className="bg-gradient-primary hover:bg-gradient-primary-hover hover:text-white text-white cursor-pointer transition-all duration-300 ease-in-out">
-                <User className="h-4 w-4" />
+              {user && (
+                <div className="relative group">
+                  <Badge className="bg-blue-50 text-blue-600 border border-blue-100/50 px-3 py-1.5 font-bold flex gap-1.5 items-center cursor-default hover:bg-blue-100/50 transition-colors duration-200">
+                    <Package className="h-3.5 w-3.5 stroke-[2.5px]" />
+                    <span>{user.plan || "Free Plan"}</span>
+                    <span className="w-1 h-1 rounded-full bg-blue-300 mx-0.5" />
+                    <span className="text-blue-500">{user.credits || 0} Credits</span>
+                  </Badge>
+
+                  {/* Hover Card */}
+                  <div className="absolute top-full right-0 mt-2 w-64 bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[60] translate-y-2 group-hover:translate-y-0">
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center">
+                            <Zap className="h-4 w-4 text-blue-600" />
+                          </div>
+                          <div>
+                            <p className="text-xs font-medium text-gray-500">Available Credits</p>
+                            <p className="text-sm font-bold text-gray-900">{user.credits || 0} Credits</p>
+                          </div>
+                        </div>
+                        <Badge variant="outline" className="text-[10px] uppercase tracking-wider bg-gray-50 text-gray-600 border-gray-200">
+                          {user.plan || "Free"}
+                        </Badge>
+                      </div>
+
+                      <div className="flex items-center gap-2 px-1">
+                        <Calendar className="h-4 w-4 text-gray-400" />
+                        <div>
+                          <p className="text-[11px] text-gray-400">Next Renewal</p>
+                          <p className="text-xs font-medium text-gray-700">
+                            {user.renewalDate
+                              ? new Date(user.renewalDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+                              : "N/A"}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="pt-2">
+                        <Link
+                          href="/#pricing"
+                          className="block w-full"
+                          onClick={handleUpgradeClick}
+                        >
+                          <Button className="w-full bg-gradient-primary hover:opacity-90 text-white border-none rounded-xl h-9 text-xs font-bold gap-2">
+                            <Coins className="h-3.5 w-3.5" />
+                            Upgrade to Pro
+                          </Button>
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+              <UserMenu />
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Tablet & Mobile Navigation Simplified for readability */}
+      <nav className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-lg border-b border-border h-16">
+        <div className="flex items-center justify-between h-full px-4">
+          <Link href="/" className="flex items-center gap-2">
+            <Image src="/assets/logo.png" alt="Logo" width={32} height={32} />
+            <div className="font-bold text-sm tracking-tight">IELTS Wallet</div>
+          </Link>
+          <div className="flex items-center gap-2">
+            {!user && (
+              <Button 
+                size="sm" 
+                onClick={() => openAuth("login")}
+                className="bg-gradient-primary text-white border-none rounded-xl"
+              >
                 Sign In
               </Button>
-            </div>
+            )}
+            <Button variant="ghost" size="sm" onClick={() => setIsOpen(!isOpen)} className="rounded-xl">
+              {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </Button>
           </div>
-        </div>
-      </nav>
-
-      {/* Tablet Navigation */}
-      <nav className="hidden md:block lg:hidden fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b">
-        <div className="container mx-auto px-4">
-          <div className="flex justify-between py-3 items-center">
-            {/* Logo */}
-            <div className="flex items-center">
-              <Image src="/assets/logo.png" alt="Logo" width={36} height={36} />
-            </div>
-
-            {/* Compact Navigation Links */}
-            <div className="flex items-center gap-1">
-              {navItems.slice(0, 4).map((item) => {
-                const isExact = pathname === item.href;
-                const isNested =
-                  item.href !== "/" && pathname.startsWith(item.href + "/");
-                const isActive = isExact || isNested;
-                return (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    aria-current={isActive ? "page" : undefined}>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className={cn(
-                        "gap-1 transition relative px-2",
-                        isActive
-                          ? "text-foreground font-semibold after:absolute after:-bottom-2 after:left-2 after:right-2 after:h-0.5 after:rounded-full after:bg-gradient-to-r after:from-blue-500 after:to-purple-500"
-                          : "text-muted-foreground hover:text-foreground hover:bg-accent/40"
-                      )}>
-                      <item.icon className="h-4 w-4" />
-                      <span className="hidden sm:inline">{item.label}</span>
-                    </Button>
-                  </Link>
-                );
-              })}
-            </div>
-
-            {/* User Actions */}
-            <div className="flex items-center gap-2">
-              <Badge className="bg-blue-100 text-blue-700 text-xs">
-                <Package className="h-3 w-3" />
-                Free
-              </Badge>
-              <Button
-                variant="outline"
-                size="sm"
-                className="bg-gradient-primary hover:bg-gradient-primary-hover text-white cursor-pointer transition-all duration-300 ease-in-out">
-                <User className="h-3 w-3" />
-                <span className="hidden sm:inline ml-1">Sign In</span>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </nav>
-
-      {/* Mobile Navigation */}
-      <nav className="md:hidden fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-lg border-b border-border">
-        <div className="flex items-center justify-between h-16 px-4">
-          {/* Logo */}
-          <div className="flex items-center gap-2">
-            <Image src="/assets/logo.png" alt="Logo" width={32} height={32} />
-            <div className="font-bold text-sm">IELTS Wallet</div>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <Button variant="ghost" size="sm" onClick={() => setIsOpen(!isOpen)}>
-            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </Button>
         </div>
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="absolute top-16 left-0 right-0 bg-background/95 backdrop-blur-lg border-b border-border shadow-lg">
-            <div className="p-4 space-y-2 max-h-[calc(100vh-4rem)] overflow-y-auto">
+          <div className="absolute top-16 left-0 right-0 bg-background backdrop-blur-xl border-b border-border shadow-2xl h-[calc(100vh-4rem)] overflow-y-auto animae-in fade-in slide-in-from-top-4 duration-300">
+            <div className="p-4 space-y-2">
+              <div className="pb-4 mb-4 border-b">
+                <UserMenu isMobile />
+                {user && (
+                  <div className="mt-4 px-2">
+                    <div className="flex items-center justify-between p-3 bg-blue-50/50 rounded-2xl border border-blue-100/50">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center">
+                          <Package className="h-5 w-5 text-blue-600" />
+                        </div>
+                        <div>
+                          <p className="text-xs font-bold text-gray-500 uppercase tracking-tight">{user.plan || "Free Plan"}</p>
+                          <p className="text-sm font-bold text-blue-700">{user.credits || 0} Credits</p>
+                        </div>
+                      </div>
+                      <Link 
+                        href="/#pricing" 
+                        onClick={(e) => {
+                          handleUpgradeClick(e);
+                          setIsOpen(false);
+                        }}
+                      >
+                        <Button size="sm" className="bg-gradient-primary text-white border-none rounded-xl h-8 text-[10px] font-bold">
+                          Upgrade
+                        </Button>
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </div>
               {navItems.map((item) => {
-                const isExact = pathname === item.href;
-                const isNested =
-                  item.href !== "/" && pathname.startsWith(item.href + "/");
-                const isActive = isExact || isNested;
+                const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href + "/"));
                 return (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    aria-current={isActive ? "page" : undefined}>
+                  <Link key={item.label} href={item.href} onClick={() => setIsOpen(false)}>
                     <Button
                       variant="ghost"
                       className={cn(
-                        "w-full justify-start gap-3 transition py-3 h-auto",
-                        isActive
-                          ? "text-foreground font-semibold bg-accent/40"
-                          : "text-muted-foreground hover:text-foreground hover:bg-accent/40"
+                        "w-full justify-start gap-4 transition py-4 h-auto rounded-2xl text-base mb-1",
+                        isActive ? "text-blue-600 font-bold bg-blue-50" : "text-muted-foreground"
                       )}
-                      onClick={() => setIsOpen(false)}>
+                    >
                       <item.icon className="h-5 w-5" />
-                      <span className="text-base">{item.label}</span>
+                      {item.label}
                     </Button>
                   </Link>
                 );
               })}
-
-              <div className="pt-4 border-t border-border space-y-3">
-                <Button
-                  variant="outline"
-                  className="w-full bg-gradient-primary hover:bg-gradient-primary-hover text-white border-0 py-3 h-auto">
-                  <User className="h-4 w-4 mr-2" />
-                  <span className="text-base">Sign In</span>
-                </Button>
-                <Button className="w-full bg-gradient-success hover:bg-gradient-primary-hover text-white py-3 h-auto">
-                  <span className="text-base">Upgrade to Premium</span>
-                </Button>
-              </div>
             </div>
           </div>
         )}
       </nav>
 
-      {/* Spacer for fixed navigation */}
+      <AuthModal 
+        isOpen={isAuthModalOpen} 
+        onClose={() => setIsAuthModalOpen(false)} 
+        initialMode={authMode}
+      />
+
       <div className="h-16"></div>
     </>
   );

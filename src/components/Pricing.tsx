@@ -49,10 +49,11 @@ const pricingPlans = [
   {
     title: "Free Access",
     badge: "Books 1-5",
+    price: "0",
     description: "Start your preparation with the first 5 Cambridge books",
     features: [
       "20 complete practice tests",
-      "Basic highlighting features",
+      "5 Credits for AI evaluation",
       "Standard timer functionality"
     ],
     buttonText: "Current Package",
@@ -65,13 +66,14 @@ const pricingPlans = [
   },
   {
     title: "Premium Access",
-    badge: "Books 1-19",
-    description: "Complete access to all Cambridge materials",
+    badge: "Individual",
+    price: "200",
+    description: "Complete access to all Cambridge materials for individuals",
     features: [
       "76 complete practice tests",
-      "Advanced highlighting & notes",
+      "50 Credits/Month",
       "Progress tracking",
-      "Unlimited AI feedback"
+      "Priority AI feedback"
     ],
     buttonText: "Upgrade to Premium",
     variant: "premium",
@@ -82,16 +84,17 @@ const pricingPlans = [
     textColor: "text-[#9333EA]"
   },
   {
-    title: "Study Materials",
-    badge: "Resources",
-    description: "Additional resources for comprehensive preparation",
+    title: "Institute Plan",
+    badge: "Institute",
+    price: "500",
+    description: "Multi-user access for coaching centers and institutes",
     features: [
-      "Vocabulary builder",
-      "Grammar exercises",
-      "Speaking topics database",
-      "Band score guidelines"
+      "Unlimited student accounts",
+      "White-label reports",
+      "Bulk credit management",
+      "Institution dashboard"
     ],
-    buttonText: "Explore Resources",
+    buttonText: "Get Started",
     variant: "outline",
     bg: "bg-[#E8F5E9]",
     iconBg: "bg-[#81C784]",
@@ -173,9 +176,13 @@ const Pricing = () => {
                 </div>
 
                 <div className="relative z-10 flex-grow">
-                  <h3 className="text-2xl font-extrabold mb-2 text-gray-900 tracking-tight">
+                  <h3 className="text-2xl font-extrabold mb-1 text-gray-900 tracking-tight">
                     {plan.title}
                   </h3>
+                  <div className="flex items-baseline gap-1 mb-3">
+                    <span className="text-3xl font-black text-gray-900">{plan.price}</span>
+                    <span className="text-sm font-bold text-gray-500">{plan.price === "0" ? "BDT" : "Tk/Month"}</span>
+                  </div>
                   <p className="text-sm text-gray-600 font-semibold mb-6 leading-relaxed">
                     {plan.description}
                   </p>
