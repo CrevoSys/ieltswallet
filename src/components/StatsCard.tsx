@@ -35,27 +35,27 @@ const FlowerShape = () => (
 
 const variants = [
   {
-    bg: "bg-[#E0F7FF]",
-    iconBg: "bg-[#7BDDFF]",
-    textColor: "text-[#00A3E0]",
+    bg: "bg-[#E0F7FF] dark:bg-blue-950/30",
+    iconBg: "bg-[#7BDDFF] dark:bg-blue-400",
+    textColor: "text-[#00A3E0] dark:text-blue-400",
     shape: "flower"
   },
   {
-    bg: "bg-[#F7E0FF]",
-    iconBg: "bg-[#D8B4FE]",
-    textColor: "text-[#9333EA]",
+    bg: "bg-[#F7E0FF] dark:bg-purple-950/30",
+    iconBg: "bg-[#D8B4FE] dark:bg-purple-400",
+    textColor: "text-[#9333EA] dark:text-purple-400",
     shape: "semi-circle"
   },
   {
-    bg: "bg-[#E8F5E9]",
-    iconBg: "bg-[#81C784]",
-    textColor: "text-[#2E7D32]",
+    bg: "bg-[#E8F5E9] dark:bg-emerald-950/30",
+    iconBg: "bg-[#81C784] dark:bg-emerald-400",
+    textColor: "text-[#2E7D32] dark:text-emerald-400",
     shape: "flower"
   },
   {
-    bg: "bg-[#FFF4D2]",
-    iconBg: "bg-[#FFCC3D]",
-    textColor: "text-[#D97706]",
+    bg: "bg-[#FFF4D2] dark:bg-amber-950/30",
+    iconBg: "bg-[#FFCC3D] dark:bg-amber-400",
+    textColor: "text-[#D97706] dark:text-amber-400",
     shape: "semi-circle"
   }
 ];
@@ -83,7 +83,7 @@ const StatsCard = ({ label, value, icon: Icon, delay = 0, index = 0 }: StatsCard
 
         {/* Icon */}
         <div className={cn(
-          "w-14 h-14 rounded-full flex items-center justify-center relative z-10 border-4 border-white shadow-sm mb-4 transition-transform duration-500 group-hover:rotate-12",
+          "w-14 h-14 rounded-full flex items-center justify-center relative z-10 border-4 border-background shadow-sm mb-4 transition-transform duration-500 group-hover:rotate-12",
           variant.iconBg
         )}>
           <Icon className="w-7 h-7 text-white stroke-[2.5px]" />
@@ -97,7 +97,7 @@ const StatsCard = ({ label, value, icon: Icon, delay = 0, index = 0 }: StatsCard
           )}>
             {value}
           </div>
-          <div className="text-gray-600 font-bold text-sm tracking-wide uppercase">
+          <div className="text-muted-foreground font-bold text-sm tracking-wide uppercase">
             {label}
           </div>
         </div>

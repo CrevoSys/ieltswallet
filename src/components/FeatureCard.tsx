@@ -47,32 +47,32 @@ const features = [
   {
     title: "Timed Mock Tests",
     description: "Experience real IELTS conditions with auto-submission and precise timing.",
-    bg: "bg-[#E0F7FF]",
-    iconBg: "bg-[#7BDDFF]",
+    bg: "bg-[#E0F7FF] dark:bg-blue-950/30",
+    iconBg: "bg-[#7BDDFF] dark:bg-blue-400",
     icon: Clock,
     shape: "flower"
   },
   {
     title: "AI Writing Review",
     description: "Get instant feedback on grammar, vocabulary, and band score predictions.",
-    bg: "bg-[#F7E0FF]",
-    iconBg: "bg-[#D8B4FE]",
+    bg: "bg-[#F7E0FF] dark:bg-purple-950/30",
+    iconBg: "bg-[#D8B4FE] dark:bg-purple-400",
     icon: PenTool,
     shape: "semi-circle"
   },
   {
     title: "Accent Matcher",
     description: "Practice pronunciation with AI-powered accent comparison.",
-    bg: "bg-[#E8F5E9]",
-    iconBg: "bg-[#81C784]",
+    bg: "bg-[#E8F5E9] dark:bg-emerald-950/30",
+    iconBg: "bg-[#81C784] dark:bg-emerald-400",
     icon: Mic,
     shape: "flower"
   },
   {
     title: "AI Study Assistant",
     description: "24/7 chatbot for vocabulary, grammar, and study strategies.",
-    bg: "bg-[#FFF4D2]",
-    iconBg: "bg-[#FFCC3D]",
+    bg: "bg-[#FFF4D2] dark:bg-amber-950/30",
+    iconBg: "bg-[#FFCC3D] dark:bg-amber-400",
     icon: MessageCircle,
     shape: "semi-circle"
   }
@@ -126,7 +126,7 @@ export default function FeatureCard() {
   };
 
   return (
-    <section className="py-16 px-6 md:px-12 bg-white overflow-hidden" id="features">
+    <section className="py-16 px-6 md:px-12 bg-background overflow-hidden" id="features">
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
         {/* Left Side: Original Heading & Description */}
         <div className="lg:w-2/5 text-left">
@@ -134,7 +134,7 @@ export default function FeatureCard() {
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="text-4xl md:text-5xl font-black mb-4 text-gray-900 leading-tight tracking-tight"
+            className="text-4xl md:text-5xl font-black mb-4 text-foreground leading-tight tracking-tight"
           >
             Comprehensive <br /> IELTS Preparation
           </motion.h2>
@@ -152,7 +152,7 @@ export default function FeatureCard() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.5 }}
-            className="text-lg text-gray-600 leading-relaxed max-w-md font-medium"
+            className="text-lg text-muted-foreground leading-relaxed max-w-md font-medium"
           >
             Master all four IELTS skills with our AI-powered platform. Get personalized feedback, practice with real test conditions, and track your progress to achieve your target band score.
           </motion.p>
@@ -184,7 +184,7 @@ export default function FeatureCard() {
                   
                   {/* Icon */}
                   <div className={cn(
-                    "w-16 h-16 rounded-full flex items-center justify-center relative z-10 border-4 border-white shadow-sm",
+                    "w-16 h-16 rounded-full flex items-center justify-center relative z-10 border-4 border-background shadow-sm",
                     feature.iconBg
                   )}>
                     <feature.icon className="w-8 h-8 text-white stroke-[2.5px]" />
@@ -192,10 +192,10 @@ export default function FeatureCard() {
 
                   {/* Text Content */}
                   <div className="relative z-10">
-                    <h3 className="text-2xl font-extrabold mb-3 text-gray-900 tracking-tight">
+                    <h3 className="text-2xl font-extrabold mb-3 text-foreground tracking-tight">
                       {feature.title}
                     </h3>
-                    <p className="text-gray-600 font-semibold leading-relaxed">
+                    <p className="text-muted-foreground font-semibold leading-relaxed">
                       {feature.description}
                     </p>
                   </div>
@@ -222,7 +222,7 @@ export default function FeatureCard() {
                   }}
                   className={cn(
                     "h-3 rounded-full transition-all duration-500",
-                    activeTab === i ? "w-14 bg-black" : "w-8 bg-gray-200 hover:bg-gray-300"
+                    activeTab === i ? "w-14 bg-primary" : "w-8 bg-muted hover:bg-muted/80"
                   )}
                   aria-label={`Go to slide ${i + 1}`}
                 />

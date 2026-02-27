@@ -127,7 +127,7 @@ const Testimonials = () => {
   };
 
   return (
-    <section className="py-24 px-4 relative overflow-hidden bg-white">
+    <section className="py-24 px-4 relative overflow-hidden bg-background">
       {/* Background Ripple Effect */}
       <div className="absolute inset-0 z-0">
         <BackgroundRippleEffect rows={20} cols={40} />
@@ -146,7 +146,7 @@ const Testimonials = () => {
             repeat: Infinity,
             ease: "linear"
           }}
-          className="absolute top-[-10%] left-[-5%] w-[40rem] h-[40rem] bg-blue-200/30 rounded-full blur-[120px]" 
+          className="absolute top-[-10%] left-[-5%] w-[40rem] h-[40rem] bg-blue-500/10 rounded-full blur-[120px]" 
         />
         <motion.div 
           animate={{
@@ -159,18 +159,18 @@ const Testimonials = () => {
             repeat: Infinity,
             ease: "linear"
           }}
-          className="absolute bottom-[-10%] right-[-5%] w-[45rem] h-[45rem] bg-purple-200/30 rounded-full blur-[150px]" 
+          className="absolute bottom-[-10%] right-[-5%] w-[45rem] h-[45rem] bg-purple-500/10 rounded-full blur-[150px]" 
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-100/20 via-transparent to-purple-100/20 animate-gradient-xy opacity-70" />
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 via-transparent to-purple-500/10 animate-gradient-xy opacity-70" />
       </div>
 
       <div className="container mx-auto max-w-7xl relative z-10">
         {/* Header Text */}
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-extrabold text-[#0a0a0a] mb-6 tracking-tight">
+          <h2 className="text-4xl md:text-5xl font-extrabold text-foreground mb-6 tracking-tight">
             What Our Learners Say
           </h2>
-          <p className="text-lg text-gray-500 font-medium">
+          <p className="text-lg text-muted-foreground font-medium">
             Our clients send smiles with our services — and we love it!
           </p>
         </div>
@@ -184,7 +184,7 @@ const Testimonials = () => {
                <circle cx="500" cy="800" r="750" fill="none" stroke="#2563eb" strokeWidth="1.5" strokeDasharray="4 4" className="animate-[spin_60s_linear_infinite]" style={{ transformOrigin: '500px 800px' }} />
                <circle cx="500" cy="800" r="600" fill="none" stroke="#2563eb" strokeWidth="1" className="animate-[spin_40s_linear_infinite_reverse]" style={{ transformOrigin: '500px 800px' }} />
             </svg>
-            <div className="absolute bottom-[-100px] w-full h-[600px] bg-gradient-to-t from-blue-50/30 to-transparent blur-3xl pointer-events-none" />
+            <div className="absolute bottom-[-100px] w-full h-[600px] bg-gradient-to-t from-blue-500/5 to-transparent blur-3xl pointer-events-none" />
           </div>
 
           {/* Profile Avatars Layout */}
@@ -210,9 +210,9 @@ const Testimonials = () => {
                       width: `${pos.size}px`,
                       height: `${pos.size}px`,
                     }}
-                    className={`relative rounded-full bg-white shadow-xl overflow-hidden border-2 border-white transition-all duration-500 will-change-transform transform-gpu ${
+                    className={`relative rounded-full bg-card shadow-xl overflow-hidden border-2 border-background transition-all duration-500 will-change-transform transform-gpu ${
                       isActive 
-                        ? "ring-8 ring-blue-50/80 shadow-[0_0_40px_rgba(37,99,235,0.1)] scale-100" 
+                        ? "ring-8 ring-blue-500/20 shadow-[0_0_40px_rgba(37,99,235,0.2)] scale-100" 
                         : "grayscale group-hover:grayscale-0 group-hover:scale-110 group-active:scale-95"
                     }`}
                   >
@@ -236,7 +236,7 @@ const Testimonials = () => {
             <div className="flex flex-col items-center">
               <div className="flex justify-center items-center gap-6 group">
                 {/* Quotation mark left */}
-                <span className="text-blue-700 text-7xl font-serif opacity-20 leading-none h-10 select-none transition-transform group-hover:-translate-x-2">“</span>
+                <span className="text-primary text-7xl font-serif opacity-20 leading-none h-10 select-none transition-transform group-hover:-translate-x-2">“</span>
                 
                 <AnimatePresence mode="wait">
                   <motion.p 
@@ -245,14 +245,14 @@ const Testimonials = () => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.5 }}
-                    className="text-xl md:text-xl text-[#1a1a1a] leading-relaxed max-w-2xl"
+                    className="text-xl md:text-xl text-foreground leading-relaxed max-w-2xl"
                   >
                     {testimonials[activeIndex].quote}
                   </motion.p>
                 </AnimatePresence>
 
                 {/* Quotation mark right */}
-                <span className="text-blue-700 text-7xl font-serif opacity-20 leading-none h-10 select-none translate-y-4 transition-transform group-hover:translate-x-2">”</span>
+                <span className="text-primary text-7xl font-serif opacity-20 leading-none h-10 select-none translate-y-4 transition-transform group-hover:translate-x-2">”</span>
               </div>
             </div>
           </div>

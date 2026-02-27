@@ -17,8 +17,8 @@ const FloatingCircle = ({ className, delay = 0 }: { className?: string; delay?: 
 
 const SemiCircle = () => (
   <svg className="absolute -top-24 -right-24 w-96 h-96 opacity-[0.08] pointer-events-none" viewBox="0 0 200 200" fill="none">
-    <circle cx="200" cy="0" r="100" fill="#4361EE" />
-    <circle cx="200" cy="0" r="140" stroke="#4361EE" strokeWidth="2" strokeDasharray="12 12" />
+    <circle cx="200" cy="0" r="100" fill="currentColor" className="text-primary" />
+    <circle cx="200" cy="0" r="140" stroke="currentColor" strokeWidth="2" strokeDasharray="12 12" className="text-primary" />
   </svg>
 );
 
@@ -27,7 +27,8 @@ const FlowerShape = () => (
     {[0, 30, 60, 90, 120, 150].map((rotate, i) => (
       <path 
         key={i}
-        fill="#4361EE" 
+        fill="currentColor" 
+        className="text-primary"
         d="M100 0C105.523 0 110 44.7715 110 100C110 155.228 105.523 200 100 200C94.4772 200 90 155.228 90 100C90 44.7715 94.4772 0 100 0Z" 
         transform={`rotate(${rotate} 100 100)`} 
       />
@@ -37,7 +38,7 @@ const FlowerShape = () => (
 
 const HeroSection = () => {
   return (
-    <section className="relative overflow-hidden bg-gradient-card pt-14">
+    <section className="relative overflow-hidden bg-background pt-14">
       {/* Decorative Background Elements */}
       <SemiCircle />
       <FlowerShape />
@@ -56,7 +57,7 @@ const HeroSection = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <Badge className="mb-6 bg-white/80 backdrop-blur-sm text-[#4361EE] hover:bg-white border-none px-6 py-2 text-sm font-bold rounded-full shadow-sm">
+              <Badge className="mb-6 bg-background/80 backdrop-blur-sm text-primary hover:bg-background border-none px-6 py-2 text-sm font-bold rounded-full shadow-sm">
                 🚀 Ultimate IELTS Preparation Platform
               </Badge>
             </motion.div>
@@ -65,7 +66,7 @@ const HeroSection = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8 }}
-              className="text-5xl md:text-[8rem] font-black text-gray-900/5 leading-none tracking-tighter uppercase select-none"
+              className="text-5xl md:text-[8rem] font-black text-foreground/5 dark:text-foreground/10 leading-none tracking-tighter uppercase select-none"
             >
               IELTS WALLET
             </motion.h1>
@@ -74,7 +75,7 @@ const HeroSection = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-4xl md:text-7xl font-black text-gray-900 leading-[1.1] tracking-tight uppercase"
+              className="text-4xl md:text-7xl font-black text-foreground leading-[1.1] tracking-tight uppercase"
             >
               Master IELTS with <br />
               <span className="text-gradient-primary text-transparent bg-clip-text">
@@ -100,13 +101,13 @@ const HeroSection = () => {
                 { label: "SPEAKING MOCK", active: false },
                 { label: "READING PRACTICE", active: false },
                 { label: "LISTENING TEST", active: false }
-              ].map((item, i) => (
+              ].map((item) => (
                 <div 
                   key={item.label} 
                   className={`text-base md:text-lg font-black tracking-widest transition-all duration-300 ${
                     item.active 
-                      ? "text-gray-900 translate-x-2" 
-                      : "text-gray-400 hover:text-gray-600 cursor-pointer hover:translate-x-1"
+                      ? "text-foreground translate-x-2" 
+                      : "text-muted-foreground/60 dark:text-muted-foreground hover:text-foreground cursor-pointer hover:translate-x-1"
                   }`}
                 >
                   {item.label}
@@ -157,45 +158,45 @@ const HeroSection = () => {
             <div className="flex flex-col gap-10 md:items-start items-center">
               {/* Stat Item 1 */}
               <div className="flex items-center gap-5 group w-full justify-center md:justify-start">
-                <div className="w-14 h-14 rounded-full bg-orange-100 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform flex-shrink-0">
+                <div className="w-14 h-14 rounded-full bg-orange-500/10 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform flex-shrink-0">
                   <Star className="h-7 w-7 text-orange-500 fill-current" />
                 </div>
                 <div>
-                  <div className="font-black text-2xl text-gray-900 leading-none">4.9/5</div>
-                  <div className="text-sm font-bold text-gray-400 uppercase tracking-wider mt-1">Overall Rating</div>
+                  <div className="font-black text-2xl text-foreground leading-none">4.9/5</div>
+                  <div className="text-sm font-bold text-muted-foreground uppercase tracking-wider mt-1">Overall Rating</div>
                 </div>
               </div>
 
               {/* Stat Item 2 */}
               <div className="flex items-center gap-5 group w-full justify-center md:justify-start">
-                <div className="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform flex-shrink-0">
-                  <Users className="h-7 w-7 text-[#4361EE]" />
+                <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform flex-shrink-0">
+                  <Users className="h-7 w-7 text-primary" />
                 </div>
                 <div>
-                  <div className="font-black text-2xl text-gray-900 leading-none">25,000+</div>
-                  <div className="text-sm font-bold text-gray-400 uppercase tracking-wider mt-1">Students</div>
+                  <div className="font-black text-2xl text-foreground leading-none">25,000+</div>
+                  <div className="text-sm font-bold text-muted-foreground uppercase tracking-wider mt-1">Students</div>
                 </div>
               </div>
 
               {/* Stat Item 3 */}
               <div className="flex items-center gap-5 group w-full justify-center md:justify-start">
-                <div className="w-14 h-14 rounded-full bg-pink-100 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform flex-shrink-0">
+                <div className="w-14 h-14 rounded-full bg-pink-500/10 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform flex-shrink-0">
                   <Award className="h-7 w-7 text-pink-500" />
                 </div>
                 <div>
-                  <div className="font-black text-2xl text-gray-900 leading-none">94%</div>
-                  <div className="text-sm font-bold text-gray-400 uppercase tracking-wider mt-1">Success Rate</div>
+                  <div className="font-black text-2xl text-foreground leading-none">94%</div>
+                  <div className="text-sm font-bold text-muted-foreground uppercase tracking-wider mt-1">Success Rate</div>
                 </div>
               </div>
             </div>
 
             {/* Bottom mini branding */}
-            <div className="pt-8 border-t border-gray-200 flex justify-center md:justify-start items-center gap-6 opacity-30 group">
+            <div className="pt-8 border-t border-border flex justify-center md:justify-start items-center gap-6 opacity-40 dark:opacity-60 group">
               <div className="flex items-center gap-2 font-black text-sm tracking-tighter group-hover:opacity-100 transition-opacity">
-                <div className="w-4 h-4 bg-black rounded-[2px]" /> 
+                <div className="w-4 h-4 bg-foreground rounded-[2px]" /> 
                 <span>ACADEMY</span>
               </div>
-              <div className="w-px h-4 bg-gray-300" />
+              <div className="w-px h-4 bg-border" />
               <div className="flex items-center gap-2 font-black text-sm tracking-tighter group-hover:opacity-100 transition-opacity">
                 <div className="w-4 h-4 bg-primary rounded-[2px]" /> 
                 <span>WALLET</span>

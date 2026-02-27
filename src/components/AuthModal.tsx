@@ -245,11 +245,11 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-[95vw] md:max-w-[1000px] p-0 border-none bg-transparent shadow-none overflow-visible [&>button]:hidden">
-        <div className="relative bg-white rounded-[48px] shadow-2xl overflow-hidden flex flex-col md:flex-row min-h-[600px] w-full">
+        <div className="relative bg-card rounded-[48px] shadow-2xl overflow-hidden flex flex-col md:flex-row min-h-[600px] w-full">
           {/* Close Button Inside Relative Container */}
           <button 
             onClick={handleClose}
-            className="absolute top-6 right-6 z-50 w-10 h-10 rounded-full bg-gray-100/50 hover:bg-gray-100 flex items-center justify-center transition-colors text-gray-500"
+            className="absolute top-6 right-6 z-50 w-10 h-10 rounded-full bg-muted/50 hover:bg-muted flex items-center justify-center transition-colors text-muted-foreground"
           >
             <X className="w-5 h-5" />
           </button>
@@ -319,7 +319,7 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
           </div>
 
           {/* Right Side: Forms */}
-          <div className="flex-1 p-12 bg-white relative overflow-hidden flex flex-col justify-center">
+          <div className="flex-1 p-12 bg-card relative overflow-hidden flex flex-col justify-center">
             <FlowerShape />
             
             <AnimatePresence mode="wait">
@@ -330,14 +330,14 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                   animate={{ opacity: 1, scale: 1 }}
                   className="text-center py-10"
                 >
-                  <div className="w-24 h-24 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6">
-                    <CheckCircle2 className="w-12 h-12 text-green-600" />
+                  <div className="w-24 h-24 rounded-full bg-green-500/10 flex items-center justify-center mx-auto mb-6">
+                    <CheckCircle2 className="w-12 h-12 text-green-500" />
                   </div>
-                  <h3 className="text-3xl font-black text-gray-900 mb-2">{mode === "login" ? "Welcome Back!" : "Account Created!"}</h3>
-                  <p className="text-gray-500 font-medium text-lg">
+                  <h3 className="text-3xl font-black text-foreground mb-2">{mode === "login" ? "Welcome Back!" : "Account Created!"}</h3>
+                  <p className="text-muted-foreground font-medium text-lg">
                     Redirecting you to the dashboard...
                   </p>
-                  <div className="mt-8 w-48 h-1.5 bg-gray-100 rounded-full overflow-hidden mx-auto">
+                  <div className="mt-8 w-48 h-1.5 bg-muted rounded-full overflow-hidden mx-auto">
                     <motion.div 
                       initial={{ width: 0 }}
                       animate={{ width: "100%" }}
@@ -354,12 +354,12 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                   exit={{ opacity: 0, x: -20 }}
                 >
                   <div className="mb-10">
-                    <h2 className="text-3xl font-black text-gray-900 mb-2 tracking-tight">Sign In</h2>
-                    <p className="text-gray-500 font-medium">Access your personal workspace.</p>
+                    <h2 className="text-3xl font-black text-foreground mb-2 tracking-tight">Sign In</h2>
+                    <p className="text-muted-foreground font-medium">Access your personal workspace.</p>
                   </div>
 
                   {error && (
-                    <div className="mb-6 p-4 bg-red-50 text-red-600 rounded-2xl font-bold text-sm border border-red-100 italic">
+                    <div className="mb-6 p-4 bg-red-500/10 text-red-500 rounded-2xl font-bold text-sm border border-red-500/20 italic">
                       * {error}
                     </div>
                   )}
@@ -367,14 +367,14 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                   <div className="grid grid-cols-2 gap-3 mb-6">
                     <button 
                       onClick={() => handleSocialLogin("google")}
-                      className="flex items-center justify-center gap-2 h-14 rounded-2xl border-2 border-gray-100 hover:bg-gray-50 transition-all font-bold text-sm"
+                      className="flex items-center justify-center gap-2 h-14 rounded-2xl border-2 border-border hover:bg-muted/50 transition-all font-bold text-sm"
                     >
                       <Image src="https://authjs.dev/img/providers/google.svg" width={20} height={20} alt="Google" />
                       Google
                     </button>
                     <button 
                       onClick={() => handleSocialLogin("github")}
-                      className="flex items-center justify-center gap-2 h-14 rounded-2xl border-2 border-gray-100 bg-zinc-950/80 hover:bg-zinc-900 text-white transition-all font-bold text-sm"
+                      className="flex items-center justify-center gap-2 h-14 rounded-2xl border-2 border-border bg-zinc-950/80 hover:bg-zinc-900 text-white transition-all font-bold text-sm"
                     >
                       <Github className="w-5 h-5" />
                       GitHub
@@ -383,22 +383,22 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
 
                   <div className="relative mb-6">
                     <div className="absolute inset-0 flex items-center">
-                      <div className="w-full border-t border-gray-100"></div>
+                      <div className="w-full border-t border-border"></div>
                     </div>
                     <div className="relative flex justify-center text-xs uppercase">
-                      <span className="bg-white px-4 text-gray-400 font-bold">Or use email</span>
+                      <span className="bg-card px-4 text-muted-foreground/60 font-bold">Or use email</span>
                     </div>
                   </div>
 
                   <form onSubmit={handleLogin} className="space-y-4">
                     <div className="space-y-2">
-                      <label className="text-sm font-bold text-gray-700 ml-1">Email Address</label>
+                      <label className="text-sm font-bold text-foreground ml-1">Email Address</label>
                       <div className="relative">
-                        <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                        <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground/60" />
                         <Input
                           type="email"
                           placeholder="name@example.com"
-                          className="pl-12 h-14 rounded-2xl border-2 border-gray-100 focus:border-blue-500 focus:ring-0 transition-all font-medium"
+                          className="pl-12 h-14 rounded-2xl border-2 border-border focus:border-blue-500 focus:ring-0 transition-all font-medium"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           required
@@ -406,13 +406,13 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <label className="text-sm font-bold text-gray-700 ml-1">Password</label>
+                      <label className="text-sm font-bold text-foreground ml-1">Password</label>
                       <div className="relative">
-                        <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                        <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground/60" />
                         <Input
                           type="password"
                           placeholder="••••••••"
-                          className="pl-12 h-14 rounded-2xl border-2 border-gray-100 focus:border-blue-500 focus:ring-0 transition-all font-medium"
+                          className="pl-12 h-14 rounded-2xl border-2 border-border focus:border-blue-500 focus:ring-0 transition-all font-medium"
                           value={password}
                           onChange={(e) => setPassword(e.target.value)}
                           required
@@ -420,7 +420,7 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                       </div>
                     </div>
                     <Button 
-                      className="w-full h-14 rounded-2xl bg-gray-900 hover:bg-black text-white font-bold text-lg mt-4 shadow-xl shadow-gray-200 transition-all"
+                      className="w-full h-14 rounded-2xl bg-primary hover:opacity-90 text-white font-bold text-lg mt-4 shadow-xl shadow-primary/20 transition-all"
                       disabled={isLoading}
                     >
                       {isLoading ? "Signing in..." : "Login to Account"}
@@ -428,7 +428,7 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                   </form>
 
                   <div className="mt-8 text-center">
-                    <p className="text-gray-500 font-medium">
+                    <p className="text-muted-foreground font-medium">
                       New to IELTS Wallet?{" "}
                       <button onClick={() => setMode("signup")} className="text-blue-600 font-bold hover:underline">
                         Create Account
@@ -443,12 +443,12 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                   animate={{ opacity: 1, x: 0 }}
                 >
                   <div className="mb-10">
-                    <h2 className="text-3xl font-black text-gray-900 mb-2 tracking-tight">Create Account</h2>
-                    <p className="text-gray-500 font-medium">Step 1 of 2: Basic Information</p>
+                    <h2 className="text-3xl font-black text-foreground mb-2 tracking-tight">Create Account</h2>
+                    <p className="text-muted-foreground font-medium">Step 1 of 2: Basic Information</p>
                   </div>
 
                   {error && (
-                    <div className="mb-4 p-4 bg-red-50 text-red-600 rounded-2xl font-bold text-sm border border-red-100 italic">
+                    <div className="mb-4 p-4 bg-red-500/10 text-red-500 rounded-2xl font-bold text-sm border border-red-500/20 italic">
                       * {error}
                     </div>
                   )}
@@ -456,14 +456,14 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                   <div className="grid grid-cols-2 gap-3 mb-6">
                     <button 
                       onClick={() => handleSocialLogin("google")}
-                      className="flex items-center justify-center gap-2 h-14 rounded-2xl border-2 border-gray-100 hover:bg-gray-50 transition-all font-bold text-sm"
+                      className="flex items-center justify-center gap-2 h-14 rounded-2xl border-2 border-border hover:bg-muted/50 transition-all font-bold text-sm"
                     >
                       <Image src="https://authjs.dev/img/providers/google.svg" width={20} height={20} alt="Google" />
                       Google
                     </button>
                     <button 
                       onClick={() => handleSocialLogin("github")}
-                      className="flex items-center justify-center gap-2 h-14 rounded-2xl border-2 border-gray-100 hover:bg-gray-50 transition-all font-bold text-sm"
+                      className="flex items-center justify-center gap-2 h-14 rounded-2xl border-2 border-border hover:bg-muted/50 transition-all font-bold text-sm"
                     >
                       <Github className="w-5 h-5" />
                       GitHub
@@ -472,47 +472,47 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
 
                   <div className="relative mb-6">
                     <div className="absolute inset-0 flex items-center">
-                      <div className="w-full border-t border-gray-100"></div>
+                      <div className="w-full border-t border-border"></div>
                     </div>
                     <div className="relative flex justify-center text-xs uppercase">
-                      <span className="bg-white px-4 text-gray-400 font-bold">Or use email</span>
+                      <span className="bg-card px-4 text-muted-foreground/60 font-bold">Or use email</span>
                     </div>
                   </div>
 
                   <div className="space-y-4">
                     <div className="space-y-2">
-                      <label className="text-sm font-bold text-gray-700 ml-1">Full Name</label>
+                      <label className="text-sm font-bold text-foreground ml-1">Full Name</label>
                       <div className="relative">
-                        <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                        <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground/60" />
                         <Input
                           placeholder="John Doe"
-                          className="pl-12 h-14 rounded-2xl border-2 border-gray-100 focus:border-blue-500 focus:ring-0 transition-all font-medium"
+                          className="pl-12 h-14 rounded-2xl border-2 border-border focus:border-blue-500 focus:ring-0 transition-all font-medium"
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                         />
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <label className="text-sm font-bold text-gray-700 ml-1">Email Address</label>
+                      <label className="text-sm font-bold text-foreground ml-1">Email Address</label>
                       <div className="relative">
-                        <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                        <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground/60" />
                         <Input
                           type="email"
                           placeholder="name@example.com"
-                          className="pl-12 h-14 rounded-2xl border-2 border-gray-100 focus:border-blue-500 focus:ring-0 transition-all font-medium"
+                          className="pl-12 h-14 rounded-2xl border-2 border-border focus:border-blue-500 focus:ring-0 transition-all font-medium"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                         />
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <label className="text-sm font-bold text-gray-700 ml-1">Password</label>
+                      <label className="text-sm font-bold text-foreground ml-1">Password</label>
                       <div className="relative">
-                        <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                        <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground/60" />
                         <Input
                           type="password"
                           placeholder="••••••••"
-                          className="pl-12 h-14 rounded-2xl border-2 border-gray-100 focus:border-blue-500 focus:ring-0 transition-all font-medium"
+                          className="pl-12 h-14 rounded-2xl border-2 border-border focus:border-blue-500 focus:ring-0 transition-all font-medium"
                           value={password}
                           onChange={(e) => setPassword(e.target.value)}
                         />
@@ -520,7 +520,7 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                     </div>
                     <Button 
                       onClick={() => setSignupStep("role")}
-                      className="w-full h-14 rounded-2xl bg-gray-900 hover:bg-black text-white font-bold text-lg mt-8 transition-all group shadow-xl"
+                      className="w-full h-14 rounded-2xl bg-primary hover:opacity-90 text-white font-bold text-lg mt-8 transition-all group shadow-xl shadow-primary/20"
                       disabled={!name || !email || !password}
                     >
                       Continue
@@ -529,7 +529,7 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                   </div>
 
                   <div className="mt-8 text-center">
-                    <p className="text-gray-500 font-medium">
+                    <p className="text-muted-foreground font-medium">
                       Already have an account?{" "}
                       <button onClick={() => setMode("login")} className="text-blue-600 font-bold hover:underline">
                         Sign In
@@ -550,8 +550,8 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                     >
                       ← Back to details
                     </button>
-                    <h2 className="text-3xl font-black text-gray-900 mb-2 tracking-tight">Select Role</h2>
-                    <p className="text-gray-500 font-medium">Step 2 of 2: Workspace Type</p>
+                    <h2 className="text-3xl font-black text-foreground mb-2 tracking-tight">Select Role</h2>
+                    <p className="text-muted-foreground font-medium">Step 2 of 2: Workspace Type</p>
                   </div>
 
                   <div className="grid grid-cols-1 gap-4">
@@ -560,20 +560,20 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                       className={cn(
                         "p-6 rounded-[32px] border-2 transition-all text-left relative overflow-hidden group h-32",
                         role === "Individual" 
-                          ? "bg-blue-50 border-blue-500 shadow-lg shadow-blue-50" 
-                          : "bg-gray-50 border-transparent hover:border-gray-200"
+                          ? "bg-blue-500/10 border-blue-500 shadow-lg shadow-blue-500/10" 
+                          : "bg-muted border-transparent hover:border-border"
                       )}
                     >
                       <div className="relative z-10 flex items-center gap-6">
                         <div className={cn(
                           "w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg",
-                          role === "Individual" ? "bg-blue-500 text-white" : "bg-white text-gray-400"
+                          role === "Individual" ? "bg-blue-500 text-white" : "bg-card text-muted-foreground/40"
                         )}>
                           <User className="w-6 h-6" />
                         </div>
                         <div>
-                          <h4 className="text-xl font-bold text-gray-900 mb-0.5">Individual</h4>
-                          <p className="text-sm text-gray-500 font-medium italic">Standard preparation.</p>
+                          <h4 className="text-xl font-bold text-foreground mb-0.5">Individual</h4>
+                          <p className="text-sm text-muted-foreground font-medium italic">Standard preparation.</p>
                         </div>
                       </div>
                       {role === "Individual" && (
@@ -588,20 +588,20 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                       className={cn(
                         "p-6 rounded-[32px] border-2 transition-all text-left relative overflow-hidden group h-32",
                         role === "Institute" 
-                          ? "bg-purple-50 border-purple-500 shadow-lg shadow-purple-50" 
-                          : "bg-gray-50 border-transparent hover:border-gray-200"
+                          ? "bg-purple-500/10 border-purple-500 shadow-lg shadow-purple-500/10" 
+                          : "bg-muted border-transparent hover:border-border"
                       )}
                     >
                       <div className="relative z-10 flex items-center gap-6">
                         <div className={cn(
                           "w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg",
-                          role === "Institute" ? "bg-purple-500 text-white" : "bg-white text-gray-400"
+                          role === "Institute" ? "bg-purple-500 text-white" : "bg-card text-muted-foreground/40"
                         )}>
                           <Building2 className="w-6 h-6" />
                         </div>
                         <div>
-                          <h4 className="text-xl font-bold text-gray-900 mb-0.5">Institute</h4>
-                          <p className="text-sm text-gray-500 font-medium italic">Management/B2B.</p>
+                          <h4 className="text-xl font-bold text-foreground mb-0.5">Institute</h4>
+                          <p className="text-sm text-muted-foreground font-medium italic">Management/B2B.</p>
                         </div>
                       </div>
                       {role === "Institute" && (
@@ -635,12 +635,12 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                     >
                       ← Back to role
                     </button>
-                    <h2 className="text-3xl font-black text-gray-900 mb-2 tracking-tight">Tell us more</h2>
-                    <p className="text-gray-500 font-medium">Help us personalize your experience.</p>
+                    <h2 className="text-3xl font-black text-foreground mb-2 tracking-tight">Tell us more</h2>
+                    <p className="text-muted-foreground font-medium">Help us personalize your experience.</p>
                   </div>
 
                   {error && (
-                    <div className="mb-4 p-4 bg-red-50 text-red-600 rounded-2xl font-bold text-sm border border-red-100 italic onboarding-item">
+                    <div className="mb-4 p-4 bg-red-500/10 text-red-500 rounded-2xl font-bold text-sm border border-red-500/20 italic onboarding-item">
                       * {error}
                     </div>
                   )}
@@ -649,11 +649,11 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                     {role === "Individual" ? (
                       <>
                         <div className="space-y-2 onboarding-item">
-                          <label className="text-sm font-bold text-gray-700 ml-1 flex items-center gap-2">
+                          <label className="text-sm font-bold text-foreground ml-1 flex items-center gap-2">
                             <BookOpen className="w-4 h-4 text-blue-500" /> Learning Type
                           </label>
                           <select 
-                            className="w-full h-14 px-4 rounded-2xl border-2 border-gray-100 focus:border-blue-500 focus:ring-0 transition-all font-medium bg-white appearance-none"
+                            className="w-full h-14 px-4 rounded-2xl border-2 border-border focus:border-blue-500 focus:ring-0 transition-all font-medium bg-card appearance-none"
                             value={onboardingData.learningType}
                             onChange={(e) => setOnboardingData({...onboardingData, learningType: e.target.value})}
                           >
@@ -665,12 +665,12 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                         </div>
 
                         <div className="space-y-2 onboarding-item">
-                          <label className="text-sm font-bold text-gray-700 ml-1 flex items-center gap-2">
+                          <label className="text-sm font-bold text-foreground ml-1 flex items-center gap-2">
                             <GraduationCap className="w-4 h-4 text-blue-500" /> Current Education
                           </label>
                           <Input
                             placeholder="e.g. Undergraduate (CS)"
-                            className="h-14 rounded-2xl border-2 border-gray-100 focus:border-blue-500 focus:ring-0 transition-all font-medium"
+                            className="h-14 rounded-2xl border-2 border-border focus:border-blue-500 focus:ring-0 transition-all font-medium"
                             value={onboardingData.currentEducation}
                             onChange={(e) => setOnboardingData({...onboardingData, currentEducation: e.target.value})}
                           />
@@ -678,22 +678,22 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
 
                         <div className="grid grid-cols-2 gap-4 onboarding-item">
                           <div className="space-y-2">
-                            <label className="text-sm font-bold text-gray-700 ml-1 flex items-center gap-2">
+                            <label className="text-sm font-bold text-foreground ml-1 flex items-center gap-2">
                               <Globe2 className="w-4 h-4 text-blue-500" /> Target Country
                             </label>
                             <Input
                               placeholder="e.g. Canada"
-                              className="h-14 rounded-2xl border-2 border-gray-100 focus:border-blue-500 focus:ring-0 transition-all font-medium"
+                              className="h-14 rounded-2xl border-2 border-border focus:border-blue-500 focus:ring-0 transition-all font-medium"
                               value={onboardingData.targetCountry}
                               onChange={(e) => setOnboardingData({...onboardingData, targetCountry: e.target.value})}
                             />
                           </div>
                           <div className="space-y-2">
-                            <label className="text-sm font-bold text-gray-700 ml-1 flex items-center gap-2">
+                            <label className="text-sm font-bold text-foreground ml-1 flex items-center gap-2">
                               <Calendar className="w-4 h-4 text-blue-500" /> Study Duration
                             </label>
                             <select 
-                              className="w-full h-14 px-4 rounded-2xl border-2 border-gray-100 focus:border-blue-500 focus:ring-0 transition-all font-medium bg-white appearance-none"
+                              className="w-full h-14 px-4 rounded-2xl border-2 border-border focus:border-blue-500 focus:ring-0 transition-all font-medium bg-card appearance-none"
                               value={onboardingData.targetLearningLength}
                               onChange={(e) => setOnboardingData({...onboardingData, targetLearningLength: e.target.value})}
                             >
@@ -709,22 +709,22 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                     ) : (
                       <>
                         <div className="space-y-2 onboarding-item">
-                        <label className="text-sm font-bold text-gray-700 ml-1 flex items-center gap-2">
+                        <label className="text-sm font-bold text-foreground ml-1 flex items-center gap-2">
                           <Building2 className="w-4 h-4 text-purple-500" /> Institute Name
                         </label>
                         <Input
                           placeholder="e.g. Cambridge Academy"
-                          className="h-14 rounded-2xl border-2 border-gray-100 focus:border-purple-500 focus:ring-0 transition-all font-medium"
+                          className="h-14 rounded-2xl border-2 border-border focus:border-purple-500 focus:ring-0 transition-all font-medium"
                           value={onboardingData.instituteName}
                           onChange={(e) => setOnboardingData({...onboardingData, instituteName: e.target.value})}
                         />
                       </div>
                       <div className="space-y-2 onboarding-item mt-4">
-                        <label className="text-sm font-bold text-gray-700 ml-1 flex items-center gap-2">
+                        <label className="text-sm font-bold text-foreground ml-1 flex items-center gap-2">
                           <Users className="w-4 h-4 text-purple-500" /> Estimated Students
                         </label>
                         <select 
-                          className="w-full h-14 px-4 rounded-2xl border-2 border-gray-100 focus:border-purple-500 focus:ring-0 transition-all font-medium bg-white appearance-none"
+                          className="w-full h-14 px-4 rounded-2xl border-2 border-border focus:border-purple-500 focus:ring-0 transition-all font-medium bg-card appearance-none"
                           value={onboardingData.estimatedStudents}
                           onChange={(e) => setOnboardingData({...onboardingData, estimatedStudents: e.target.value})}
                         >
@@ -743,8 +743,8 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                       className={cn(
                         "w-full h-14 rounded-2xl text-white font-bold text-lg mt-6 shadow-xl transition-all onboarding-item",
                         role === "Individual" 
-                          ? "bg-blue-600 hover:bg-blue-700 shadow-blue-200" 
-                          : "bg-purple-600 hover:bg-purple-700 shadow-purple-200"
+                          ? "bg-blue-600 hover:bg-blue-700 shadow-blue-500/20" 
+                          : "bg-purple-600 hover:bg-purple-700 shadow-purple-500/20"
                       )}
                       disabled={isLoading || (role === "Individual" ? (!onboardingData.learningType || !onboardingData.targetCountry) : !onboardingData.instituteName)}
                     >
