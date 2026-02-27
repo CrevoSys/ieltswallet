@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
-import connectDB from "@/lib/mongodb";
-import User from "@/models/User";
+import clientPromise from "@/lib/mongodb-client";
 
 export async function POST(req: Request) {
   try {
@@ -24,15 +23,16 @@ export async function POST(req: Request) {
       );
     }
 
-    await connectDB();
+    const client = await clientPromise;
+    const db = client.db();
 
-    const updatedUser = await User.findOneAndUpdate(
+    const result = await db.collection("users").findOneAndUpdate(
       { email: session.user.email },
-      { role },
-      { new: true }
+      { $set: { role } },
+      { returnDocument: 'after' }
     );
 
-    if (!updatedUser) {
+    if (!result) {
       return NextResponse.json(
         { message: "User not found" },
         { status: 404 }
@@ -40,7 +40,7 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json(
-      { message: "Role updated successfully", role: updatedUser.role },
+      { message: "Role updated successfully", role: result.role },
       { status: 200 }
     );
   } catch (error: unknown) {
@@ -51,3 +51,4 @@ export async function POST(req: Request) {
     );
   }
 }
+
