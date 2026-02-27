@@ -104,6 +104,8 @@ export const authOptions: NextAuthOptions = {
         if (session.role) token.role = session.role;
         if (session.credits !== undefined) token.credits = session.credits;
         if (session.plan) token.plan = session.plan;
+        if (session.user?.name) token.name = session.user.name;
+        if (session.user?.image) token.picture = session.user.image;
       }
       return token;
     },
