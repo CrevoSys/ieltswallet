@@ -24,6 +24,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { AuthModal } from "./AuthModal";
 import { ProfileModal } from "./ProfileModal";
+import { SettingsModal } from "./SettingsModal";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -39,6 +40,7 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
+  const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "signup">("login");
   const { data: session } = useSession();
   const user = session?.user;
@@ -129,7 +131,10 @@ const Navbar = () => {
               <ShieldCheck className="mr-2 h-4 w-4" />
               <span>My Progress</span>
             </DropdownMenuItem>
-            <DropdownMenuItem className="rounded-xl py-2.5 cursor-pointer font-medium focus:bg-blue-50 focus:text-blue-700">
+            <DropdownMenuItem 
+              onClick={() => setIsSettingsModalOpen(true)}
+              className="rounded-xl py-2.5 cursor-pointer font-medium focus:bg-blue-50 focus:text-blue-700"
+            >
               <Settings className="mr-2 h-4 w-4" />
               <span>Settings</span>
             </DropdownMenuItem>
@@ -352,6 +357,11 @@ const Navbar = () => {
       <ProfileModal 
         isOpen={isProfileModalOpen}
         onClose={() => setIsProfileModalOpen(false)}
+      />
+
+      <SettingsModal 
+        isOpen={isSettingsModalOpen}
+        onClose={() => setIsSettingsModalOpen(false)}
       />
 
       <div className="h-16"></div>

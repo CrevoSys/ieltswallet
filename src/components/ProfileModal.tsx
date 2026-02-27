@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
 import { 
   X, 
   User as UserIcon, 
@@ -65,6 +66,7 @@ const FlowerShape = () => (
 );
 
 export const ProfileModal = ({ isOpen, onClose }: ProfileModalProps) => {
+  const router = useRouter();
   const { data: session, update } = useSession();
   const [userData, setUserData] = useState<UserData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -234,6 +236,20 @@ export const ProfileModal = ({ isOpen, onClose }: ProfileModalProps) => {
     }
   };
 
+  const handleUpgradeClick = () => {
+    onClose();
+    // Use Next.js router to navigate to home with hash
+    router.push('/#pricing');
+    
+    // Fallback if already on home page to ensure smooth scroll
+    setTimeout(() => {
+      const element = document.getElementById('pricing');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 100);
+  };
+
   if (!isOpen) return null;
 
   return (
@@ -326,8 +342,12 @@ export const ProfileModal = ({ isOpen, onClose }: ProfileModalProps) => {
                   <p className="text-sm font-bold text-foreground">{userData?.credits || 0}</p>
                 </div>
               </div>
-              <Button size="icon" variant="ghost" className="rounded-xl w-8 h-8 hover:bg-blue-500/10 text-blue-500">
-                <Edit3 className="w-3.5 h-3.5" />
+              <Button 
+                size="sm" 
+                className="h-8 px-3 rounded-xl bg-gradient-primary text-white border-none text-[10px] font-black uppercase tracking-wider shadow-sm transition-all hover:scale-105 active:scale-95"
+                onClick={handleUpgradeClick}
+              >
+                Upgrade
               </Button>
             </div>
 
