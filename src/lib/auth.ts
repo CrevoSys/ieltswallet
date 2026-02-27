@@ -47,11 +47,33 @@ export const authOptions: NextAuthOptions = {
           throw new Error("Invalid password");
         }
 
+        // Initialize missing subscription fields for existing users
+        let needsUpdate = false;
+        if (user.credits === undefined) {
+          user.credits = 5;
+          needsUpdate = true;
+        }
+        if (!user.renewalDate) {
+          user.renewalDate = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+          needsUpdate = true;
+        }
+        if (!user.plan) {
+          user.plan = 'Free';
+          needsUpdate = true;
+        }
+
+        if (needsUpdate) {
+          await user.save();
+        }
+
         return {
           id: user._id.toString(),
           email: user.email,
           name: user.name,
           role: user.role,
+          credits: user.credits,
+          plan: user.plan,
+          renewalDate: user.renewalDate,
         };
       },
     }),
@@ -61,19 +83,40 @@ export const authOptions: NextAuthOptions = {
       if (user) {
         token.id = user.id;
         token.role = user.role;
+        token.credits = user.credits ?? 5;
+        token.plan = user.plan ?? 'Free';
+        token.renewalDate = user.renewalDate ?? new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
       }
-      if (trigger === "update" && session?.role) {
-        token.role = session.role;
+      if (trigger === "update" && session) {
+        if (session.role) token.role = session.role;
+        if (session.credits !== undefined) token.credits = session.credits;
+        if (session.plan) token.plan = session.plan;
       }
       return token;
     },
     async session({ session, token }) {
       if (session.user) {
-        session.user.id = token.id;
-        session.user.role = token.role;
+        session.user.id = token.id as string;
+        session.user.role = token.role as string;
+        session.user.credits = token.credits as number;
+        session.user.plan = token.plan as string;
+        session.user.renewalDate = token.renewalDate as Date;
       }
       return session;
     },
+  },
+  events: {
+    async createUser({ user }) {
+      await connectDB();
+      // Initialize credits and renewalDate for OAuth users
+      await User.findByIdAndUpdate(user.id, {
+        $set: {
+          credits: 5,
+          plan: 'Free',
+          renewalDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)
+        }
+      });
+    }
   },
   pages: {
     signIn: "/login",

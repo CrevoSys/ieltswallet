@@ -15,7 +15,10 @@ import {
   NotebookPen,
   LogOut,
   Settings,
-  ShieldCheck
+  ShieldCheck,
+  Calendar,
+  Zap,
+  Coins
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -62,6 +65,17 @@ const Navbar = () => {
   ];
 
   const pathname = usePathname();
+
+  const handleUpgradeClick = (e: React.MouseEvent) => {
+    if (pathname === "/") {
+      e.preventDefault();
+      const pricingSection = document.getElementById("pricing");
+      if (pricingSection) {
+        pricingSection.scrollIntoView({ behavior: "smooth" });
+      }
+      setIsOpen(false);
+    }
+  };
 
   const UserMenu = ({ isMobile = false }: { isMobile?: boolean }) => (
     <div className={cn("flex items-center", isMobile ? "flex-col w-full gap-3" : "gap-3")}>
@@ -164,10 +178,61 @@ const Navbar = () => {
 
             {/* User Actions */}
             <div className="flex items-center gap-3">
-              <Badge className="bg-blue-100/50 text-blue-700 border-none px-3 py-1 font-bold flex gap-1.5 items-center">
-                <Package className="h-3.5 w-3.5 stroke-[2.5px]" />
-                {user?.role === "Institute" ? "Institute Pro" : "Free Plan"}
-              </Badge>
+              {user && (
+                <div className="relative group">
+                  <Badge className="bg-blue-50 text-blue-600 border border-blue-100/50 px-3 py-1.5 font-bold flex gap-1.5 items-center cursor-default hover:bg-blue-100/50 transition-colors duration-200">
+                    <Package className="h-3.5 w-3.5 stroke-[2.5px]" />
+                    <span>{user.plan || "Free Plan"}</span>
+                    <span className="w-1 h-1 rounded-full bg-blue-300 mx-0.5" />
+                    <span className="text-blue-500">{user.credits || 0} Credits</span>
+                  </Badge>
+
+                  {/* Hover Card */}
+                  <div className="absolute top-full right-0 mt-2 w-64 bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[60] translate-y-2 group-hover:translate-y-0">
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center">
+                            <Zap className="h-4 w-4 text-blue-600" />
+                          </div>
+                          <div>
+                            <p className="text-xs font-medium text-gray-500">Available Credits</p>
+                            <p className="text-sm font-bold text-gray-900">{user.credits || 0} Credits</p>
+                          </div>
+                        </div>
+                        <Badge variant="outline" className="text-[10px] uppercase tracking-wider bg-gray-50 text-gray-600 border-gray-200">
+                          {user.plan || "Free"}
+                        </Badge>
+                      </div>
+
+                      <div className="flex items-center gap-2 px-1">
+                        <Calendar className="h-4 w-4 text-gray-400" />
+                        <div>
+                          <p className="text-[11px] text-gray-400">Next Renewal</p>
+                          <p className="text-xs font-medium text-gray-700">
+                            {user.renewalDate
+                              ? new Date(user.renewalDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+                              : "N/A"}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="pt-2">
+                        <Link
+                          href="/#pricing"
+                          className="block w-full"
+                          onClick={handleUpgradeClick}
+                        >
+                          <Button className="w-full bg-gradient-primary hover:opacity-90 text-white border-none rounded-xl h-9 text-xs font-bold gap-2">
+                            <Coins className="h-3.5 w-3.5" />
+                            Upgrade to Pro
+                          </Button>
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
               <UserMenu />
             </div>
           </div>
@@ -203,6 +268,32 @@ const Navbar = () => {
             <div className="p-4 space-y-2">
               <div className="pb-4 mb-4 border-b">
                 <UserMenu isMobile />
+                {user && (
+                  <div className="mt-4 px-2">
+                    <div className="flex items-center justify-between p-3 bg-blue-50/50 rounded-2xl border border-blue-100/50">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center">
+                          <Package className="h-5 w-5 text-blue-600" />
+                        </div>
+                        <div>
+                          <p className="text-xs font-bold text-gray-500 uppercase tracking-tight">{user.plan || "Free Plan"}</p>
+                          <p className="text-sm font-bold text-blue-700">{user.credits || 0} Credits</p>
+                        </div>
+                      </div>
+                      <Link 
+                        href="/#pricing" 
+                        onClick={(e) => {
+                          handleUpgradeClick(e);
+                          setIsOpen(false);
+                        }}
+                      >
+                        <Button size="sm" className="bg-gradient-primary text-white border-none rounded-xl h-8 text-[10px] font-bold">
+                          Upgrade
+                        </Button>
+                      </Link>
+                    </div>
+                  </div>
+                )}
               </div>
               {navItems.map((item) => {
                 const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href + "/"));

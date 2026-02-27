@@ -13,8 +13,13 @@ import {
   Building2,
   X,
   Star,
-  Users
+  Users,
+  GraduationCap,
+  Globe2,
+  Calendar,
+  BookOpen
 } from "lucide-react";
+import gsap from "gsap";
 import {
   Dialog,
   DialogContent,
@@ -26,7 +31,7 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 type AuthMode = "login" | "signup";
-type SignupStep = "details" | "role";
+type SignupStep = "details" | "role" | "onboarding";
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -59,8 +64,37 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [role, setRole] = useState<"Individual" | "Institute">("Individual");
+  
+  // Onboarding States
+  const [onboardingData, setOnboardingData] = useState({
+    learningType: "",
+    currentEducation: "",
+    targetCountry: "",
+    targetLearningLength: "",
+    instituteName: "",
+    estimatedStudents: "",
+  });
+
   const { data: session, update: updateSession } = useSession();
   const lenis = useLenis();
+  const onboardingRef = React.useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (signupStep === "onboarding" && onboardingRef.current) {
+      gsap.fromTo(
+        onboardingRef.current.querySelectorAll(".onboarding-item"),
+        { opacity: 0, y: 30, scale: 0.95 },
+        { 
+          opacity: 1, 
+          y: 0, 
+          scale: 1, 
+          duration: 0.6, 
+          stagger: 0.1, 
+          ease: "back.out(1.7)" 
+        }
+      );
+    }
+  }, [signupStep]);
 
   useEffect(() => {
     if (session?.user && !session.user.role && isOpen) {
@@ -132,39 +166,72 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
 
         if (res.ok) {
           await updateSession({ role });
-          setSuccess(true);
-          setTimeout(handleClose, 2000);
+          setSignupStep("onboarding");
         } else {
           const data = await res.json();
           setError(data.message || "Failed to update role");
         }
       } else {
-        // Complete registration for new credentials user
+        // Step 2: Proceed to onboarding
+        setSignupStep("onboarding");
+      }
+    } catch {
+      setError("An error occurred. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleOnboardingSubmit = async () => {
+    setIsLoading(true);
+    setError("");
+
+    try {
+      if (!session?.user) {
+        // Complete actual registration for new credentials user first
         const res = await fetch("/api/register", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ name, email, password, role }),
         });
 
-        if (res.ok) {
-          const result = await signIn("credentials", {
-            email,
-            password,
-            redirect: false,
-          });
-
-          if (result?.error) {
-            setError(result.error);
-          } else {
-            setSuccess(true);
-            setTimeout(handleClose, 2000);
-          }
-        } else {
+        if (!res.ok) {
           const data = await res.json();
           setError(data.message || "Registration failed");
+          setIsLoading(false);
+          return;
+        }
+
+        // Sign in to get session
+        const result = await signIn("credentials", {
+          email,
+          password,
+          redirect: false,
+        });
+
+        if (result?.error) {
+          setError(result.error);
+          setIsLoading(false);
+          return;
         }
       }
-    } catch {
+
+      // Save onboarding data
+      const res = await fetch("/api/user/onboarding", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ onboardingData }),
+      });
+
+      if (res.ok) {
+        setSuccess(true);
+        setTimeout(handleClose, 2000);
+      } else {
+        const data = await res.json();
+        setError(data.message || "Failed to save onboarding info");
+      }
+    } catch (e) {
+      console.error(e);
       setError("An error occurred. Please try again.");
     } finally {
       setIsLoading(false);
@@ -208,7 +275,7 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -20 }}
                   >
-                    <h2 className="text-4xl font-black mb-6 leading-tight">Welcome Back to Mastery.</h2>
+                    <h2 className="text-4xl font-black mb-6 leading-tight">Welcome Back to IELTS Wallet.</h2>
                     <p className="text-blue-100 text-lg font-medium leading-relaxed opacity-90">
                       Sign in to continue your journey. Your AI tutor and progress are waiting for you.
                     </p>
@@ -307,7 +374,7 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                     </button>
                     <button 
                       onClick={() => handleSocialLogin("github")}
-                      className="flex items-center justify-center gap-2 h-14 rounded-2xl border-2 border-gray-100 hover:bg-gray-50 transition-all font-bold text-sm"
+                      className="flex items-center justify-center gap-2 h-14 rounded-2xl border-2 border-gray-100 bg-zinc-950/80 hover:bg-zinc-900 text-white transition-all font-bold text-sm"
                     >
                       <Github className="w-5 h-5" />
                       GitHub
@@ -470,7 +537,7 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                     </p>
                   </div>
                 </motion.div>
-              ) : (
+              ) : signupStep === "role" ? (
                 <motion.div
                   key="signup-role"
                   initial={{ opacity: 0, x: 20 }}
@@ -550,8 +617,140 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                     className="w-full h-14 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-700 hover:opacity-90 text-white font-bold text-lg mt-10 shadow-xl transition-all"
                     disabled={isLoading}
                   >
-                    {isLoading ? "Creating Account..." : "Complete Registration"}
+                    {isLoading ? "Processing..." : "Continue to Onboarding"}
                   </Button>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="signup-onboarding"
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  ref={onboardingRef}
+                  className="w-full"
+                >
+                  <div className="mb-8 onboarding-item">
+                    <button 
+                      onClick={() => setSignupStep("role")}
+                      className="text-sm font-bold text-blue-600 hover:underline mb-4 flex items-center"
+                    >
+                      ← Back to role
+                    </button>
+                    <h2 className="text-3xl font-black text-gray-900 mb-2 tracking-tight">Tell us more</h2>
+                    <p className="text-gray-500 font-medium">Help us personalize your experience.</p>
+                  </div>
+
+                  {error && (
+                    <div className="mb-4 p-4 bg-red-50 text-red-600 rounded-2xl font-bold text-sm border border-red-100 italic onboarding-item">
+                      * {error}
+                    </div>
+                  )}
+
+                  <div className="space-y-5">
+                    {role === "Individual" ? (
+                      <>
+                        <div className="space-y-2 onboarding-item">
+                          <label className="text-sm font-bold text-gray-700 ml-1 flex items-center gap-2">
+                            <BookOpen className="w-4 h-4 text-blue-500" /> Learning Type
+                          </label>
+                          <select 
+                            className="w-full h-14 px-4 rounded-2xl border-2 border-gray-100 focus:border-blue-500 focus:ring-0 transition-all font-medium bg-white appearance-none"
+                            value={onboardingData.learningType}
+                            onChange={(e) => setOnboardingData({...onboardingData, learningType: e.target.value})}
+                          >
+                            <option value="">Select learning type</option>
+                            <option value="Self-study">Self-study</option>
+                            <option value="Tutor">With Private Tutor</option>
+                            <option value="Coaching">Coaching Center</option>
+                          </select>
+                        </div>
+
+                        <div className="space-y-2 onboarding-item">
+                          <label className="text-sm font-bold text-gray-700 ml-1 flex items-center gap-2">
+                            <GraduationCap className="w-4 h-4 text-blue-500" /> Current Education
+                          </label>
+                          <Input
+                            placeholder="e.g. Undergraduate (CS)"
+                            className="h-14 rounded-2xl border-2 border-gray-100 focus:border-blue-500 focus:ring-0 transition-all font-medium"
+                            value={onboardingData.currentEducation}
+                            onChange={(e) => setOnboardingData({...onboardingData, currentEducation: e.target.value})}
+                          />
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-4 onboarding-item">
+                          <div className="space-y-2">
+                            <label className="text-sm font-bold text-gray-700 ml-1 flex items-center gap-2">
+                              <Globe2 className="w-4 h-4 text-blue-500" /> Target Country
+                            </label>
+                            <Input
+                              placeholder="e.g. Canada"
+                              className="h-14 rounded-2xl border-2 border-gray-100 focus:border-blue-500 focus:ring-0 transition-all font-medium"
+                              value={onboardingData.targetCountry}
+                              onChange={(e) => setOnboardingData({...onboardingData, targetCountry: e.target.value})}
+                            />
+                          </div>
+                          <div className="space-y-2">
+                            <label className="text-sm font-bold text-gray-700 ml-1 flex items-center gap-2">
+                              <Calendar className="w-4 h-4 text-blue-500" /> Study Duration
+                            </label>
+                            <select 
+                              className="w-full h-14 px-4 rounded-2xl border-2 border-gray-100 focus:border-blue-500 focus:ring-0 transition-all font-medium bg-white appearance-none"
+                              value={onboardingData.targetLearningLength}
+                              onChange={(e) => setOnboardingData({...onboardingData, targetLearningLength: e.target.value})}
+                            >
+                              <option value="">Duration</option>
+                              <option value="1 month">1 Month</option>
+                              <option value="3 months">3 Months</option>
+                              <option value="6 months">6 Months</option>
+                              <option value="1 year">1 Year+</option>
+                            </select>
+                          </div>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div className="space-y-2 onboarding-item">
+                        <label className="text-sm font-bold text-gray-700 ml-1 flex items-center gap-2">
+                          <Building2 className="w-4 h-4 text-purple-500" /> Institute Name
+                        </label>
+                        <Input
+                          placeholder="e.g. Cambridge Academy"
+                          className="h-14 rounded-2xl border-2 border-gray-100 focus:border-purple-500 focus:ring-0 transition-all font-medium"
+                          value={onboardingData.instituteName}
+                          onChange={(e) => setOnboardingData({...onboardingData, instituteName: e.target.value})}
+                        />
+                      </div>
+                      <div className="space-y-2 onboarding-item mt-4">
+                        <label className="text-sm font-bold text-gray-700 ml-1 flex items-center gap-2">
+                          <Users className="w-4 h-4 text-purple-500" /> Estimated Students
+                        </label>
+                        <select 
+                          className="w-full h-14 px-4 rounded-2xl border-2 border-gray-100 focus:border-purple-500 focus:ring-0 transition-all font-medium bg-white appearance-none"
+                          value={onboardingData.estimatedStudents}
+                          onChange={(e) => setOnboardingData({...onboardingData, estimatedStudents: e.target.value})}
+                        >
+                          <option value="">Select range</option>
+                          <option value="1-50">1-50 Students</option>
+                          <option value="51-200">51-200 Students</option>
+                          <option value="201-500">201-500 Students</option>
+                          <option value="500+">500+ Students</option>
+                        </select>
+                      </div>
+                    </>
+                    )}
+
+                    <Button 
+                      onClick={handleOnboardingSubmit}
+                      className={cn(
+                        "w-full h-14 rounded-2xl text-white font-bold text-lg mt-6 shadow-xl transition-all onboarding-item",
+                        role === "Individual" 
+                          ? "bg-blue-600 hover:bg-blue-700 shadow-blue-200" 
+                          : "bg-purple-600 hover:bg-purple-700 shadow-purple-200"
+                      )}
+                      disabled={isLoading || (role === "Individual" ? (!onboardingData.learningType || !onboardingData.targetCountry) : !onboardingData.instituteName)}
+                    >
+                      {isLoading ? "Saving..." : "Start Exploring"}
+                    </Button>
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -559,5 +758,6 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
         </div>
       </DialogContent>
     </Dialog>
+
   );
 };
