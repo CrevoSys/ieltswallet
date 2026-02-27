@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useLenis } from "lenis/react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
+  Github,
   User, 
   Mail, 
   Lock, 
@@ -20,7 +21,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { signIn } from "next-auth/react";
+import { signIn, useSession } from "next-auth/react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
@@ -58,7 +59,15 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [role, setRole] = useState<"Individual" | "Institute">("Individual");
+  const { data: session, update: updateSession } = useSession();
   const lenis = useLenis();
+
+  useEffect(() => {
+    if (session?.user && !session.user.role && isOpen) {
+      setMode("signup");
+      setSignupStep("role");
+    }
+  }, [session, isOpen]);
 
   useEffect(() => {
     if (isOpen) {
@@ -113,28 +122,47 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
     setError("");
 
     try {
-      const res = await fetch("/api/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, password, role }),
-      });
-
-      if (res.ok) {
-        const result = await signIn("credentials", {
-          email,
-          password,
-          redirect: false,
+      if (session?.user) {
+        // Just update the role for existing (social) user
+        const res = await fetch("/api/user/role", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ role }),
         });
 
-        if (result?.error) {
-          setError(result.error);
-        } else {
+        if (res.ok) {
+          await updateSession({ role });
           setSuccess(true);
           setTimeout(handleClose, 2000);
+        } else {
+          const data = await res.json();
+          setError(data.message || "Failed to update role");
         }
       } else {
-        const data = await res.json();
-        setError(data.message || "Registration failed");
+        // Complete registration for new credentials user
+        const res = await fetch("/api/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, password, role }),
+        });
+
+        if (res.ok) {
+          const result = await signIn("credentials", {
+            email,
+            password,
+            redirect: false,
+          });
+
+          if (result?.error) {
+            setError(result.error);
+          } else {
+            setSuccess(true);
+            setTimeout(handleClose, 2000);
+          }
+        } else {
+          const data = await res.json();
+          setError(data.message || "Registration failed");
+        }
       }
     } catch {
       setError("An error occurred. Please try again.");
@@ -278,11 +306,11 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                       Google
                     </button>
                     <button 
-                      onClick={() => handleSocialLogin("facebook")}
+                      onClick={() => handleSocialLogin("github")}
                       className="flex items-center justify-center gap-2 h-14 rounded-2xl border-2 border-gray-100 hover:bg-gray-50 transition-all font-bold text-sm"
                     >
-                      <Image src="https://authjs.dev/img/providers/facebook.svg" width={20} height={20} alt="Facebook" />
-                      Facebook
+                      <Github className="w-5 h-5" />
+                      GitHub
                     </button>
                   </div>
 
@@ -357,6 +385,32 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                       * {error}
                     </div>
                   )}
+
+                  <div className="grid grid-cols-2 gap-3 mb-6">
+                    <button 
+                      onClick={() => handleSocialLogin("google")}
+                      className="flex items-center justify-center gap-2 h-14 rounded-2xl border-2 border-gray-100 hover:bg-gray-50 transition-all font-bold text-sm"
+                    >
+                      <Image src="https://authjs.dev/img/providers/google.svg" width={20} height={20} alt="Google" />
+                      Google
+                    </button>
+                    <button 
+                      onClick={() => handleSocialLogin("github")}
+                      className="flex items-center justify-center gap-2 h-14 rounded-2xl border-2 border-gray-100 hover:bg-gray-50 transition-all font-bold text-sm"
+                    >
+                      <Github className="w-5 h-5" />
+                      GitHub
+                    </button>
+                  </div>
+
+                  <div className="relative mb-6">
+                    <div className="absolute inset-0 flex items-center">
+                      <div className="w-full border-t border-gray-100"></div>
+                    </div>
+                    <div className="relative flex justify-center text-xs uppercase">
+                      <span className="bg-white px-4 text-gray-400 font-bold">Or use email</span>
+                    </div>
+                  </div>
 
                   <div className="space-y-4">
                     <div className="space-y-2">

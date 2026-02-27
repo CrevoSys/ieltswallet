@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -13,7 +13,6 @@ import {
   Clock,
   Package,
   NotebookPen,
-  ChevronDown,
   LogOut,
   Settings,
   ShieldCheck
@@ -42,6 +41,13 @@ const Navbar = () => {
     setAuthMode(mode);
     setIsAuthModalOpen(true);
   };
+
+  useEffect(() => {
+    if (session?.user && !session.user.role) {
+      setAuthMode("signup");
+      setIsAuthModalOpen(true);
+    }
+  }, [session]);
 
   const handleLogout = () => {
     signOut();
@@ -76,24 +82,13 @@ const Navbar = () => {
             <Button 
               variant="ghost" 
               className={cn(
-                "gap-2 px-2 hover:bg-accent/40 rounded-2xl",
-                isMobile ? "w-full justify-between py-6 h-auto" : ""
+                "p-0 w-10 h-10 hover:bg-accent/40 rounded-full flex items-center justify-center",
+                isMobile ? "w-12 h-12" : ""
               )}
             >
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold text-xs shadow-sm">
-                  {user.email?.[0]?.toUpperCase() || "U"}
-                </div>
-                <div className="flex flex-col items-start leading-none">
-                  <span className="text-sm font-bold text-gray-900 truncate max-w-[100px]">
-                    {user.email?.split('@')[0] || "User"}
-                  </span>
-                  <span className="text-[10px] font-medium text-gray-500">
-                    {user.role}
-                  </span>
-                </div>
+              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold text-xs shadow-sm ring-2 ring-white ring-offset-2 ring-offset-gray-50">
+                {user.email?.[0]?.toUpperCase() || "U"}
               </div>
-              <ChevronDown className="h-4 w-4 text-gray-400" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-56 p-2 rounded-2xl shadow-xl border-gray-100">
