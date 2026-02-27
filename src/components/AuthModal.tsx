@@ -262,7 +262,14 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
             <div className="relative z-10">
               <div className="flex items-center gap-2 mb-12">
                 <div className="w-10 h-10 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center">
-                  <Image src="/assets/logo.png" width={24} height={24} alt="IELTS Wallet" />
+                  <Image 
+                    src="/assets/logo.png" 
+                    width={24} 
+                    height={24} 
+                    alt="IELTS Wallet" 
+                    priority
+                    style={{ width: 'auto', height: 'auto' }}
+                  />
                 </div>
                 <span className="font-black text-xl tracking-tight">IELTS WALLET</span>
               </div>
