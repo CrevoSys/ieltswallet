@@ -9,7 +9,7 @@ import gsap from "gsap";
 // Profile Sub-components
 import { ProfileSidebar } from "./profile/ProfileSidebar";
 import { ProfileForm } from "./profile/ProfileForm";
-import { SemiCircle, FlowerShape } from "./ModalDecorations";
+import { SemiCircle, FlowerShape } from "../ui/DecorativeShapes";
 
 interface ProfileModalProps {
   isOpen: boolean;

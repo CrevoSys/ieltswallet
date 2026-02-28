@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { SemiCircle, FlowerShape } from "@/components/ui/DecorativeShapes";
 
 // Types
 interface TimeLeft {
@@ -91,46 +92,6 @@ const modules: TestModule[] = [
 ];
 
 // Components
-const SmallSemiCircle = () => (
-  <svg className="absolute top-0 right-0 w-32 h-32 opacity-20 -mr-8 -mt-8 pointer-events-none" viewBox="0 0 200 200" fill="none">
-    <circle cx="200" cy="0" r="100" fill="currentColor" />
-    <circle cx="200" cy="0" r="140" stroke="currentColor" strokeWidth="2" strokeDasharray="12 12" />
-  </svg>
-);
-
-const SmallFlowerShape = () => (
-  <svg className="absolute top-0 right-0 w-36 h-36 opacity-20 -mr-8 -mt-8 pointer-events-none" viewBox="0 0 200 200" fill="none">
-    {[0, 30, 60, 90, 120, 150].map((rotate, i) => (
-      <path 
-        key={i}
-        fill="currentColor" 
-        d="M100 0C105.523 0 110 44.7715 110 100C110 155.228 105.523 200 100 200C94.4772 200 90 155.228 90 100C90 44.7715 94.4772 0 100 0Z" 
-        transform={`rotate(${rotate} 100 100)`} 
-      />
-    ))}
-  </svg>
-);
-
-const SemiCircle = () => (
-  <svg className="absolute top-0 right-0 w-96 h-96 opacity-[0.05] -mr-24 -mt-24 pointer-events-none" viewBox="0 0 200 200" fill="none">
-    <circle cx="200" cy="0" r="100" fill="currentColor" className="text-primary" />
-    <circle cx="200" cy="0" r="140" stroke="currentColor" strokeWidth="2" strokeDasharray="12 12" className="text-primary" />
-  </svg>
-);
-
-const FlowerShape = () => (
-  <svg className="absolute bottom-0 left-0 w-[45rem] h-[45rem] opacity-[0.05] -ml-40 -mb-40 pointer-events-none" viewBox="0 0 200 200" fill="none">
-    {[0, 30, 60, 90, 120, 150].map((rotate, i) => (
-      <path 
-        key={i}
-        fill="currentColor" 
-        className="text-primary"
-        d="M100 0C105.523 0 110 44.7715 110 100C110 155.228 105.523 200 100 200C94.4772 200 90 155.228 90 100C90 44.7715 94.4772 0 100 0Z" 
-        transform={`rotate(${rotate} 100 100)`} 
-      />
-    ))}
-  </svg>
-);
 
 const CountdownUnit = ({ value, label }: { value: number, label: string }) => (
   <div className="flex flex-col items-center p-4 min-w-[100px] rounded-3xl bg-card/50 backdrop-blur-md border border-border shadow-xl">
@@ -182,8 +143,8 @@ export default function MockTestRouterPage() {
   return (
     <div className="min-h-screen relative overflow-hidden bg-background selection:bg-primary/20">
       <Navbar />
-      <SemiCircle />
-      <FlowerShape />
+      <SemiCircle className="absolute top-0 right-0 w-96 h-96 opacity-[0.05] -mr-24 -mt-24 text-primary" />
+      <FlowerShape className="absolute bottom-0 left-0 w-[45rem] h-[45rem] opacity-[0.05] -ml-40 -mb-40 text-primary" />
 
       <main className="pt-28 pb-20 px-4 relative z-10">
         <div className="container mx-auto max-w-7xl">
@@ -305,7 +266,7 @@ export default function MockTestRouterPage() {
             >
             <Card className="h-full rounded-[48px] bg-blue-50 dark:bg-blue-950/20 p-10 md:p-12 border-none shadow-none relative overflow-hidden group transition-all duration-300 hover:scale-[1.02]">
                 <div className="text-[#3B82F6]">
-                  <SmallFlowerShape />
+                  <FlowerShape className="absolute top-0 right-0 w-36 h-36 opacity-20 -mr-8 -mt-8" />
                 </div>
                 
                 <div className="relative z-10 flex flex-col h-full justify-between gap-12">
@@ -400,7 +361,11 @@ export default function MockTestRouterPage() {
                       )}>
                         {/* Decorative Background Shape */}
                         <div style={{ color: module.accent }}>
-                          {index % 2 === 0 ? <SmallFlowerShape /> : <SmallSemiCircle />}
+                          {index % 2 === 0 ? (
+                            <FlowerShape className="absolute top-0 right-0 w-36 h-36 opacity-20 -mr-8 -mt-8" />
+                          ) : (
+                            <SemiCircle className="absolute top-0 right-0 w-32 h-32 opacity-20 -mr-8 -mt-8" />
+                          )}
                         </div>
 
                         <div className="flex justify-between items-start relative z-10">

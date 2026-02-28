@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Minus, HelpCircle, MessageCircle, Info, HelpCircle as QuestionIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { SemiCircle, FlowerShape } from "./ui/DecorativeShapes";
 
 interface FAQItem {
   id: number;
@@ -62,25 +63,6 @@ const WavyArrow = () => (
   </svg>
 );
 
-const SemiCircle = ({ color }: { color: string }) => (
-  <svg className="absolute top-0 right-0 w-32 h-32 opacity-20 -mr-8 -mt-8 pointer-events-none" viewBox="0 0 200 200" fill="none">
-    <circle cx="200" cy="0" r="100" fill={color} />
-    <circle cx="200" cy="0" r="140" stroke={color} strokeWidth="2" strokeDasharray="12 12" />
-  </svg>
-);
-
-const FlowerShape = ({ color }: { color: string }) => (
-  <svg className="absolute top-0 right-0 w-36 h-36 opacity-20 -mr-8 -mt-8 pointer-events-none" viewBox="0 0 200 200" fill="none">
-    {[0, 30, 60, 90, 120, 150].map((rotate, i) => (
-      <path 
-        key={i}
-        fill={color} 
-        d="M100 0C105.523 0 110 44.7715 110 100C110 155.228 105.523 200 100 200C94.4772 200 90 155.228 90 100C90 44.7715 94.4772 0 100 0Z" 
-        transform={`rotate(${rotate} 100 100)`} 
-      />
-    ))}
-  </svg>
-);
 
 const cardStyles = [
   {
@@ -138,9 +120,9 @@ const FAQItemComponent: React.FC<{
       {/* Decorative Background Shape */}
       <div className={style.textColor}>
         {style.shape === "semi-circle" ? (
-          <SemiCircle color="currentColor" />
+          <SemiCircle className="absolute top-0 right-0 w-32 h-32 opacity-20 -mr-8 -mt-8" />
         ) : (
-          <FlowerShape color="currentColor" />
+          <FlowerShape className="absolute top-0 right-0 w-36 h-36 opacity-20 -mr-8 -mt-8" />
         )}
       </div>
 
