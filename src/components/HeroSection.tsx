@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Star, Users, Award, MoveRight } from "lucide-react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { SemiCircle, FlowerShape } from "@/components/ui/DecorativeShapes";
 
 const FloatingCircle = ({ className, delay = 0 }: { className?: string; delay?: number }) => (
   <motion.div
@@ -15,33 +16,13 @@ const FloatingCircle = ({ className, delay = 0 }: { className?: string; delay?: 
   />
 );
 
-const SemiCircle = () => (
-  <svg className="absolute -top-24 -right-24 w-96 h-96 opacity-[0.08] pointer-events-none" viewBox="0 0 200 200" fill="none">
-    <circle cx="200" cy="0" r="100" fill="currentColor" className="text-primary" />
-    <circle cx="200" cy="0" r="140" stroke="currentColor" strokeWidth="2" strokeDasharray="12 12" className="text-primary" />
-  </svg>
-);
-
-const FlowerShape = () => (
-  <svg className="absolute -bottom-32 -left-32 w-[30rem] h-[30rem] opacity-[0.08] pointer-events-none" viewBox="0 0 200 200" fill="none">
-    {[0, 30, 60, 90, 120, 150].map((rotate, i) => (
-      <path 
-        key={i}
-        fill="currentColor" 
-        className="text-primary"
-        d="M100 0C105.523 0 110 44.7715 110 100C110 155.228 105.523 200 100 200C94.4772 200 90 155.228 90 100C90 44.7715 94.4772 0 100 0Z" 
-        transform={`rotate(${rotate} 100 100)`} 
-      />
-    ))}
-  </svg>
-);
 
 const HeroSection = () => {
   return (
     <section className="relative overflow-hidden bg-background pt-14">
       {/* Decorative Background Elements */}
-      <SemiCircle />
-      <FlowerShape />
+      <SemiCircle className="absolute -top-24 -right-24 w-96 h-96 opacity-[0.08] text-primary" />
+      <FlowerShape className="absolute -bottom-32 -left-32 w-[30rem] h-[30rem] opacity-[0.08] text-primary" />
       
       <div className="absolute top-40 left-[8%] z-0 hidden lg:block">
         <FloatingCircle className="w-12 h-12 rounded-full bg-black flex items-center justify-center opacity-5" />

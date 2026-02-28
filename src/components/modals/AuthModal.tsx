@@ -15,7 +15,7 @@ import { SignupForm } from "./auth/SignupForm";
 import { RoleSelection } from "./auth/RoleSelection";
 import { OnboardingForm } from "./auth/OnboardingForm";
 import { SuccessView } from "./auth/SuccessView";
-import { FlowerShape, SemiCircle } from "./ModalDecorations";
+import { FlowerShape, SemiCircle } from "../ui/DecorativeShapes";
 
 type AuthMode = "login" | "signup";
 type SignupStep = "details" | "role" | "onboarding";

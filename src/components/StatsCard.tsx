@@ -4,6 +4,7 @@ import { LucideIcon } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { SemiCircle, FlowerShape } from "./ui/DecorativeShapes";
 
 interface StatsCardProps {
   label: string;
@@ -13,25 +14,6 @@ interface StatsCardProps {
   index?: number;
 }
 
-const SemiCircle = () => (
-  <svg className="absolute top-0 right-0 w-32 h-32 opacity-20 -mr-12 -mt-12 pointer-events-none" viewBox="0 0 200 200" fill="none">
-    <circle cx="200" cy="0" r="100" fill="currentColor" />
-    <circle cx="200" cy="0" r="140" stroke="currentColor" strokeWidth="2" strokeDasharray="12 12" />
-  </svg>
-);
-
-const FlowerShape = () => (
-  <svg className="absolute top-0 right-0 w-36 h-36 opacity-20 -mr-12 -mt-12 pointer-events-none" viewBox="0 0 200 200" fill="none">
-    {[0, 30, 60, 90, 120, 150].map((rotate, i) => (
-      <path 
-        key={i}
-        fill="currentColor" 
-        d="M100 0C105.523 0 110 44.7715 110 100C110 155.228 105.523 200 100 200C94.4772 200 90 155.228 90 100C90 44.7715 94.4772 0 100 0Z" 
-        transform={`rotate(${rotate} 100 100)`} 
-      />
-    ))}
-  </svg>
-);
 
 const variants = [
   {
@@ -78,7 +60,11 @@ const StatsCard = ({ label, value, icon: Icon, delay = 0, index = 0 }: StatsCard
       >
         {/* Decorative Background Shape */}
         <div className={variant.textColor}>
-          {variant.shape === "semi-circle" ? <SemiCircle /> : <FlowerShape />}
+          {variant.shape === "semi-circle" ? (
+            <SemiCircle className="absolute top-0 right-0 w-32 h-32 opacity-20 -mr-12 -mt-12" />
+          ) : (
+            <FlowerShape className="absolute top-0 right-0 w-36 h-36 opacity-20 -mr-12 -mt-12" />
+          )}
         </div>
 
         {/* Icon */}

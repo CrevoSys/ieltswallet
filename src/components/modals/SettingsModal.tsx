@@ -21,7 +21,7 @@ import { GeneralTab } from "./settings/GeneralTab";
 import { AppearanceTab } from "./settings/AppearanceTab";
 import { DevicesTab } from "./settings/DevicesTab";
 import { SecurityTab } from "./settings/SecurityTab";
-import { SemiCircle, FlowerShape } from "./ModalDecorations";
+import { SemiCircle, FlowerShape } from "../ui/DecorativeShapes";
 
 interface SettingsModalProps {
   isOpen: boolean;
