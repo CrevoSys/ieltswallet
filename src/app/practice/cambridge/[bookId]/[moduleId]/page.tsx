@@ -124,7 +124,7 @@ export default function ModulePage({
       <SemiCircle />
       <FlowerShape />
 
-      <main className="pt-28 pb-20 px-4 relative z-10">
+      <main className="pt-16 pb-20 px-4 relative z-10">
         <div className="container mx-auto max-w-7xl">
           <motion.div
             initial={{ opacity: 0, x: 20 }}
