@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { BookOpen, ChevronLeft, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import Link from "next/link";
 
 const SemiCircle = () => (
@@ -38,19 +39,72 @@ const FlowerShape = () => (
   </svg>
 );
 
-const cambridgeBooks = Array.from({ length: 19 }, (_, i) => ({
-  id: i + 1,
-  title: `Cambridge IELTS ${i + 1}`,
-  year: 2024 - (19 - (i + 1)),
-  difficulty: i < 5 ? "Classic" : i < 15 ? "Standard" : "Academic",
-  tests: 4,
-}));
+const cambridgeBooks = Array.from({ length: 19 }, (_, i) => {
+  const id = i + 1;
+  let theme;
+  
+  if (id <= 5) {
+    theme = {
+      bg: "bg-[#E0F7FF] dark:bg-blue-950/30",
+      iconBg: "bg-[#7BDDFF] dark:bg-blue-400",
+      accent: "#00A3E0",
+      difficulty: "Classic",
+      shape: "semi-circle"
+    };
+  } else if (id <= 15) {
+    theme = {
+      bg: "bg-[#F7E0FF] dark:bg-purple-950/30",
+      iconBg: "bg-[#D8B4FE] dark:bg-purple-400",
+      accent: "#9333EA",
+      difficulty: "Standard",
+      shape: "flower"
+    };
+  } else {
+    theme = {
+      bg: "bg-[#E8F5E9] dark:bg-emerald-950/30",
+      iconBg: "bg-[#81C784] dark:bg-emerald-400",
+      accent: "#2E7D32",
+      difficulty: "Academic",
+      shape: "semi-circle"
+    };
+  }
 
-const difficultyColors: Record<string, string> = {
-  Classic: "text-emerald-600 dark:text-emerald-400",
-  Standard: "text-blue-600 dark:text-blue-400",
-  Academic: "text-purple-600 dark:text-purple-400",
-};
+  return {
+    id,
+    title: `Cambridge IELTS ${id}`,
+    year: 2024 - (19 - id),
+    tests: 4,
+    ...theme
+  };
+});
+
+const SmallFlowerShape = () => (
+  <svg
+    className="absolute top-0 right-0 w-24 h-24 opacity-20 -mr-4 -mt-4 pointer-events-none"
+    viewBox="0 0 200 200"
+    fill="none"
+  >
+    {[0, 30, 60, 90, 120, 150].map((rotate, i) => (
+      <path
+        key={i}
+        fill="currentColor"
+        d="M100 0C105.523 0 110 44.7715 110 100C110 155.228 105.523 200 100 200C94.4772 200 90 155.228 90 100C90 44.7715 94.4772 0 100 0Z"
+        transform={`rotate(${rotate} 100 100)`}
+      />
+    ))}
+  </svg>
+);
+
+const SmallSemiCircle = () => (
+  <svg
+    className="absolute top-0 right-0 w-20 h-20 opacity-20 -mr-4 -mt-4 pointer-events-none"
+    viewBox="0 0 200 200"
+    fill="none"
+  >
+    <circle cx="200" cy="0" r="100" fill="currentColor" />
+    <circle cx="200" cy="0" r="140" stroke="currentColor" strokeWidth="2" strokeDasharray="12 12" />
+  </svg>
+);
 
 export default function CambridgeBooksPage() {
   return (
@@ -101,32 +155,44 @@ export default function CambridgeBooksPage() {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.03 }}
-                  whileHover={{ y: -8 }}
+                  whileHover={{ y: -8, scale: 1.02 }}
                 >
                   <Link href={`/practice/cambridge/book${book.id}`}>
-                    <Card className="p-6 rounded-[32px] border-none shadow-sm bg-card hover:shadow-2xl transition-all duration-500 flex flex-col items-center gap-4 text-center group cursor-pointer relative overflow-hidden">
-                      {/* Subtle glow on hover */}
-                      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/0 to-purple-500/0 group-hover:from-blue-500/5 group-hover:to-purple-500/5 transition-all duration-500" />
-
-                      <div className="relative z-10 w-16 h-20 rounded-xl bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/30 dark:to-blue-800/30 flex items-center justify-center border border-blue-200 dark:border-blue-700 group-hover:scale-110 transition-transform duration-500">
-                        <BookOpen className="w-8 h-8 text-blue-500" />
+                    <Card 
+                      className={cn(
+                        "rounded-[40px] border-none shadow-none p-6 flex flex-col items-center gap-6 text-center group cursor-pointer relative overflow-hidden transition-all duration-500 hover:ring-2 hover:ring-primary/20",
+                        book.bg
+                      )}
+                    >
+                      {/* Decorative Shape */}
+                      <div style={{ color: book.accent }}>
+                        {book.shape === "flower" ? <SmallFlowerShape /> : <SmallSemiCircle />}
                       </div>
-                      <div className="relative z-10">
-                        <h4 className="font-black text-foreground text-sm">
+
+                      <div className={cn(
+                        "relative z-10 w-16 h-16 rounded-full flex items-center justify-center border-4 border-background shadow-sm transition-transform duration-500 group-hover:scale-110",
+                        book.iconBg
+                      )}>
+                        <BookOpen className="w-8 h-8 text-white stroke-[2.5px]" />
+                      </div>
+
+                      <div className="relative z-10 w-full">
+                        <Badge className="mb-2 bg-background/50 text-foreground border-none px-3 py-0.5 rounded-full font-black text-[8px] tracking-widest uppercase">
+                          {book.difficulty}
+                        </Badge>
+                        <h4 className="font-black text-foreground text-lg tracking-tight">
                           Book {book.id}
                         </h4>
-                        <span
-                          className={`text-[10px] font-black uppercase tracking-widest ${
-                            difficultyColors[book.difficulty]
-                          }`}
-                        >
-                          {book.difficulty}
-                        </span>
-                        <div className="flex items-center justify-center gap-1 mt-2">
+                        <div className="flex items-center justify-center gap-1 mt-2 mb-4">
                           <Sparkles className="w-3 h-3 text-muted-foreground" />
-                          <span className="text-[10px] font-bold text-muted-foreground">
-                            {book.tests} Tests
+                          <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
+                            {book.tests} Full Tests
                           </span>
+                        </div>
+                        <div className="pt-2">
+                          <div className="w-full h-10 rounded-xl bg-background border-2 border-primary/5 text-primary text-[10px] font-black uppercase tracking-widest flex items-center justify-center transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:border-primary">
+                            Explore Book
+                          </div>
                         </div>
                       </div>
                     </Card>

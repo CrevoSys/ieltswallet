@@ -86,7 +86,7 @@ const modules = [
     badge: "4 Tests",
     bg: "bg-[#E0F7FF] dark:bg-blue-950/30",
     iconBg: "bg-[#7BDDFF] dark:bg-blue-400",
-    accent: "#3B82F6",
+    accent: "#00A3E0",
   },
   {
     id: "reading",
@@ -97,7 +97,7 @@ const modules = [
     badge: "4 Tests",
     bg: "bg-[#E8F5E9] dark:bg-emerald-950/30",
     iconBg: "bg-[#81C784] dark:bg-emerald-400",
-    accent: "#10B981",
+    accent: "#2E7D32",
   },
   {
     id: "writing",
@@ -108,7 +108,7 @@ const modules = [
     badge: "4 Tests",
     bg: "bg-[#F7E0FF] dark:bg-purple-950/30",
     iconBg: "bg-[#D8B4FE] dark:bg-purple-400",
-    accent: "#8B5CF6",
+    accent: "#9333EA",
   },
   {
     id: "speaking",
@@ -119,7 +119,7 @@ const modules = [
     badge: "4 Tests",
     bg: "bg-[#FFF4D2] dark:bg-amber-950/30",
     iconBg: "bg-[#FFCC3D] dark:bg-amber-400",
-    accent: "#F59E0B",
+    accent: "#D97706",
   },
 ];
 
@@ -188,7 +188,7 @@ export default function BookPage({
                   >
                     <Card
                       className={cn(
-                        "p-8 rounded-[48px] border-none shadow-none flex flex-col justify-between h-[420px] overflow-hidden transition-all duration-500 relative group cursor-pointer",
+                        "p-8 rounded-[48px] border-none shadow-none flex flex-col justify-between h-[420px] overflow-hidden transition-all duration-500 relative group cursor-pointer hover:ring-2 hover:ring-primary/20",
                         mod.bg
                       )}
                     >
