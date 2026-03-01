@@ -10,6 +10,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { Card } from "./ui/card";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
+import { SemiCircle, FlowerShape } from "./ui/DecorativeShapes";
 
 const WavyArrow = () => (
   <svg width="140" height="30" viewBox="0 0 140 30" fill="none" className="mb-8 opacity-90">
@@ -23,25 +24,6 @@ const WavyArrow = () => (
   </svg>
 );
 
-const SemiCircle = () => (
-  <svg className="absolute top-0 right-0 w-44 h-44 opacity-20 -mr-16 -mt-16 pointer-events-none" viewBox="0 0 200 200" fill="none">
-    <circle cx="200" cy="0" r="100" fill="#8B5CF6" />
-    <circle cx="200" cy="0" r="140" stroke="#8B5CF6" strokeWidth="2" strokeDasharray="12 12" />
-  </svg>
-);
-
-const FlowerShape = () => (
-  <svg className="absolute top-0 right-0 w-48 h-48 opacity-20 -mr-16 -mt-16 pointer-events-none" viewBox="0 0 200 200" fill="none">
-    {[0, 30, 60, 90, 120, 150].map((rotate, i) => (
-      <path 
-        key={i}
-        fill="#8B5CF6" 
-        d="M100 0C105.523 0 110 44.7715 110 100C110 155.228 105.523 200 100 200C94.4772 200 90 155.228 90 100C90 44.7715 94.4772 0 100 0Z" 
-        transform={`rotate(${rotate} 100 100)`} 
-      />
-    ))}
-  </svg>
-);
 
 const features = [
   {
@@ -180,7 +162,11 @@ export default function FeatureCard() {
                   feature.bg
                 )}>
                   {/* Decorative Background Shape */}
-                  {feature.shape === "semi-circle" ? <SemiCircle /> : <FlowerShape />}
+                  {feature.shape === "semi-circle" ? (
+                    <SemiCircle className="absolute top-0 right-0 w-44 h-44 opacity-20 -mr-16 -mt-16 text-[#8B5CF6]" />
+                  ) : (
+                    <FlowerShape className="absolute top-0 right-0 w-48 h-48 opacity-20 -mr-16 -mt-16 text-[#8B5CF6]" />
+                  )}
                   
                   {/* Icon */}
                   <div className={cn(

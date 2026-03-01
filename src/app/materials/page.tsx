@@ -22,6 +22,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { SemiCircle, FlowerShape } from "@/components/ui/DecorativeShapes";
 
 const categories = [
   { id: "all", label: "All Library", icon: LayoutGrid, color: "text-muted-foreground" },
@@ -118,46 +119,6 @@ const materials = [
   },
 ];
 
-const SmallSemiCircle = () => (
-  <svg className="absolute top-0 right-0 w-32 h-32 opacity-20 -mr-8 -mt-8 pointer-events-none" viewBox="0 0 200 200" fill="none">
-    <circle cx="200" cy="0" r="100" fill="currentColor" />
-    <circle cx="200" cy="0" r="140" stroke="currentColor" strokeWidth="2" strokeDasharray="12 12" />
-  </svg>
-);
-
-const SmallFlowerShape = () => (
-  <svg className="absolute top-0 right-0 w-36 h-36 opacity-20 -mr-8 -mt-8 pointer-events-none" viewBox="0 0 200 200" fill="none">
-    {[0, 30, 60, 90, 120, 150].map((rotate, i) => (
-      <path 
-        key={i}
-        fill="currentColor" 
-        d="M100 0C105.523 0 110 44.7715 110 100C110 155.228 105.523 200 100 200C94.4772 200 90 155.228 90 100C90 44.7715 94.4772 0 100 0Z" 
-        transform={`rotate(${rotate} 100 100)`} 
-      />
-    ))}
-  </svg>
-);
-
-const SemiCircle = () => (
-  <svg className="absolute top-0 right-0 w-96 h-96 opacity-[0.05] -mr-24 -mt-24 pointer-events-none" viewBox="0 0 200 200" fill="none">
-    <circle cx="200" cy="0" r="100" fill="currentColor" className="text-primary" />
-    <circle cx="200" cy="0" r="140" stroke="currentColor" strokeWidth="2" strokeDasharray="12 12" className="text-primary" />
-  </svg>
-);
-
-const FlowerShape = () => (
-  <svg className="absolute bottom-0 left-0 w-[45rem] h-[45rem] opacity-[0.05] -ml-40 -mb-40 pointer-events-none" viewBox="0 0 200 200" fill="none">
-    {[0, 30, 60, 90, 120, 150].map((rotate, i) => (
-      <path 
-        key={i}
-        fill="currentColor" 
-        className="text-primary"
-        d="M100 0C105.523 0 110 44.7715 110 100C110 155.228 105.523 200 100 200C94.4772 200 90 155.228 90 100C90 44.7715 94.4772 0 100 0Z" 
-        transform={`rotate(${rotate} 100 100)`} 
-      />
-    ))}
-  </svg>
-);
 
 const LibraryIcon = ({ className }: { className?: string }) => (
   <svg 
@@ -193,8 +154,8 @@ export default function MaterialsPage() {
   return (
     <div className="min-h-screen relative overflow-hidden bg-background selection:bg-primary/20">
       <Navbar />
-      <SemiCircle />
-      <FlowerShape />
+      <SemiCircle className="absolute top-0 right-0 w-96 h-96 opacity-[0.05] -mr-24 -mt-24 text-primary" />
+      <FlowerShape className="absolute bottom-0 left-0 w-[45rem] h-[45rem] opacity-[0.05] -ml-40 -mb-40 text-primary" />
 
       {/* Hero Dashboard Header */}
       <header className="pt-28 pb-12 px-4 relative z-10 overflow-hidden">
@@ -372,7 +333,11 @@ export default function MaterialsPage() {
                     )}>
                       {/* Decorative Background Shape */}
                       <div style={{ color: item.accent }}>
-                        {item.shape === "semi-circle" ? <SmallSemiCircle /> : <SmallFlowerShape />}
+                        {item.shape === "semi-circle" ? (
+                          <SemiCircle className="absolute top-0 right-0 w-32 h-32 opacity-20 -mr-8 -mt-8" />
+                        ) : (
+                          <FlowerShape className="absolute top-0 right-0 w-36 h-36 opacity-20 -mr-8 -mt-8" />
+                        )}
                       </div>
 
                       {/* Icon Container similar to Pricing/Features */}
