@@ -202,11 +202,11 @@ const Navbar = () => {
             <div className="flex items-center gap-3">
               {user && (
                 <div className="relative group">
-                  <Badge className="bg-primary/10 text-primary border border-primary/20 px-3 py-1.5 font-bold flex gap-1.5 items-center cursor-default hover:bg-primary/20 transition-colors duration-200 shadow-sm">
-                    <Package className="h-3.5 w-3.5 stroke-[2.5px]" />
-                    <span>{user.plan || "Free Plan"}</span>
-                    <span className="w-1 h-1 rounded-full bg-primary/40 mx-0.5" />
-                    <span className="text-primary/80">{user.credits || 0} Credits</span>
+                  <Badge className="bg-primary/[0.08] dark:bg-primary/15 text-primary border border-primary/20 px-3 py-1.5 font-bold flex gap-1.5 items-center cursor-default hover:bg-primary/15 transition-colors duration-200 shadow-sm">
+                    <Package className="h-3.5 w-3.5 stroke-[2.5px] text-primary" />
+                    <span className="text-primary tracking-tight font-black">{user.plan || "Free Plan"}</span>
+                    <span className="w-px h-3 bg-primary/20 mx-1" />
+                    <span className="text-primary font-black">{user.credits || 0} Credits</span>
                   </Badge>
 
                   {/* Hover Card */}
@@ -303,12 +303,12 @@ const Navbar = () => {
                   <div className="mt-4 px-2">
                     <div className="flex items-center justify-between p-3 bg-primary/5 rounded-2xl border border-primary/10">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-background shadow-sm flex items-center justify-center">
-                          <Package className="h-5 w-5 text-primary" />
+                        <div className="w-10 h-10 rounded-xl bg-primary/10 shadow-sm flex items-center justify-center border border-primary/20">
+                          <Package className="h-5 w-5 text-primary stroke-[2.5px]" />
                         </div>
                         <div>
-                          <p className="text-xs font-bold text-muted-foreground uppercase tracking-tight">{user.plan || "Free Plan"}</p>
-                          <p className="text-sm font-bold text-primary">{user.credits || 0} Credits</p>
+                          <p className="text-xs font-black text-primary/60 dark:text-primary/70 uppercase tracking-tighter">{user.plan || "Free Plan"}</p>
+                          <p className="text-base font-black text-primary">{user.credits || 0} Credits</p>
                         </div>
                       </div>
                       <Link 
