@@ -57,7 +57,7 @@ export const SignupForm = ({
         </button>
         <button
           onClick={() => handleSocialLogin("github")}
-          className="flex items-center justify-center gap-2 h-14 rounded-2xl border-2 border-border hover:bg-muted/50 transition-all font-bold text-sm"
+          className="flex items-center justify-center gap-2 h-14 rounded-2xl border-2 border-border bg-zinc-950/80 hover:bg-zinc-900 text-white transition-all font-bold text-sm"
         >
           <Github className="w-5 h-5" />
           GitHub
@@ -68,8 +68,8 @@ export const SignupForm = ({
         <div className="absolute inset-0 flex items-center">
           <div className="w-full border-t border-border"></div>
         </div>
-        <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-card px-4 text-muted-foreground/60 font-bold">Or use email</span>
+        <div className="relative flex justify-center text-[10px] uppercase font-bold tracking-widest text-muted-foreground/40">
+          <span className="bg-background px-4">OR USE EMAIL</span>
         </div>
       </div>
 
