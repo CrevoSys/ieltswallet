@@ -146,7 +146,7 @@ export default function MockTestRouterPage() {
       <SemiCircle className="absolute top-0 right-0 w-96 h-96 opacity-[0.05] -mr-24 -mt-24 text-primary" />
       <FlowerShape className="absolute bottom-0 left-0 w-[45rem] h-[45rem] opacity-[0.05] -ml-40 -mb-40 text-primary" />
 
-      <main className="pt-28 pb-20 px-4 relative z-10">
+      <main className="pt-16 pb-20 px-4 relative z-10">
         <div className="container mx-auto max-w-7xl">
           
           {/* Header Section */}
@@ -161,7 +161,6 @@ export default function MockTestRouterPage() {
                   <Trophy className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <span className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">Simulation Engine</span>
                   <p className="text-sm font-black text-foreground">Advanced IELTS Testing Environment</p>
                 </div>
               </div>
