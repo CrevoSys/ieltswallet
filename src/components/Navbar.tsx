@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -44,6 +44,8 @@ const Navbar = () => {
   const [authMode, setAuthMode] = useState<"login" | "signup">("login");
   const { data: session } = useSession();
   const user = session?.user;
+  const searchParams = useSearchParams();
+  const callbackUrl = searchParams.get("callbackUrl");
 
   const openAuth = (mode: "login" | "signup") => {
     setAuthMode(mode);
@@ -56,6 +58,13 @@ const Navbar = () => {
       setIsAuthModalOpen(true);
     }
   }, [session]);
+
+  useEffect(() => {
+    if (callbackUrl && !session) {
+      setAuthMode("login");
+      setIsAuthModalOpen(true);
+    }
+  }, [callbackUrl, session]);
 
   const handleLogout = () => {
     signOut();
