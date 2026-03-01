@@ -191,8 +191,8 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
     <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-[95vw] md:max-w-[1000px] p-0 border-none bg-transparent shadow-none overflow-visible [&>button]:hidden">
         <div className="relative bg-card rounded-[48px] shadow-2xl overflow-hidden flex flex-col md:flex-row min-h-[600px] w-full border border-border/50">
-          <FlowerShape className="top-1/2 -translate-y-1/2 -left-32 w-64 h-64" />
-          <SemiCircle className="top-0 right-0 w-64 h-64 -mr-24 -mt-24" />
+          <FlowerShape className="absolute top-1/2 -translate-y-1/2 -left-32 w-64 h-64 opacity-20" />
+          <SemiCircle className="absolute top-0 right-0 w-64 h-64 -mr-24 -mt-24 opacity-20" />
           <button 
             onClick={handleClose}
             className="absolute top-6 right-6 z-50 w-10 h-10 rounded-full bg-muted/50 hover:bg-muted flex items-center justify-center transition-colors text-muted-foreground"
@@ -263,7 +263,7 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
 
           {/* Right Side: Forms */}
           <div className="flex-1 p-12 bg-background relative overflow-hidden flex flex-col justify-center">
-            <FlowerShape className="top-1/2 -translate-y-1/2 -right-32 w-64 h-64 rotate-180" />
+            <FlowerShape className="absolute top-0 right-0 w-80 h-80 -mr-32 -mt-32 opacity-[0.03] text-foreground rotate-12" />
             
             <AnimatePresence mode="wait">
               {success ? (
