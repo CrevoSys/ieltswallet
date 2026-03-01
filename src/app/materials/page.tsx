@@ -158,7 +158,7 @@ export default function MaterialsPage() {
       <FlowerShape className="absolute bottom-0 left-0 w-[45rem] h-[45rem] opacity-[0.05] -ml-40 -mb-40 text-primary" />
 
       {/* Hero Dashboard Header */}
-      <header className="pt-28 pb-12 px-4 relative z-10 overflow-hidden">
+      <header className="pt-16 pb-12 px-4 relative z-10 overflow-hidden">
         <div className="container mx-auto max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             
