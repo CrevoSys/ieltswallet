@@ -211,8 +211,8 @@ export const ProfileModal = ({ isOpen, onClose }: ProfileModalProps) => {
         data-lenis-prevent
         className="relative w-full max-w-5xl bg-card border border-border/50 rounded-[2.5rem] shadow-[0_0_50px_-12px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col md:flex-row h-full max-h-[90vh] bg-gradient-card pointer-events-auto"
       >
-        <SemiCircle className="top-0 right-0 w-64 h-64 -mr-24 -mt-24" />
-        <FlowerShape className="top-1/2 -translate-y-1/2 -left-40 w-80 h-80" />
+        <SemiCircle className="absolute top-0 right-0 w-64 h-64 -mr-24 -mt-24 opacity-20" />
+        <FlowerShape className="absolute top-1/2 -translate-y-1/2 -left-40 w-80 h-80 opacity-20" />
 
         <ProfileSidebar
           userData={userData}
