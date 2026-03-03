@@ -35,7 +35,7 @@ const pricingPlans = [
     price: "0",
     description: "Start your preparation with the first 5 Cambridge books",
     features: [
-      "20 complete practice tests",
+      "5 complete practice tests /month",
       "5 Credits for AI evaluation",
       "Standard timer functionality"
     ],
@@ -50,13 +50,13 @@ const pricingPlans = [
   {
     title: "Premium Access",
     badge: "Individual",
-    price: "200",
+    price: "299",
     description: "Complete access to all Cambridge materials for individuals",
     features: [
-      "76 complete practice tests",
-      "50 Credits/Month",
-      "Progress tracking",
-      "Priority AI feedback"
+      "20 complete practice tests/month",
+      "Progress tracking dashboard",
+      "Priority AI feedback",
+      "Full material access"
     ],
     buttonText: "Upgrade to Premium",
     variant: "premium",
@@ -69,7 +69,7 @@ const pricingPlans = [
   {
     title: "Institute Plan",
     badge: "Institute",
-    price: "500",
+    price: "999",
     description: "Multi-user access for coaching centers and institutes",
     features: [
       "Unlimited student accounts",
