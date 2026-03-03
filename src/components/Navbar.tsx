@@ -91,76 +91,6 @@ const Navbar = () => {
     }
   };
 
-  const UserMenu = ({ isMobile = false }: { isMobile?: boolean }) => (
-    <div className={cn("flex items-center", isMobile ? "flex-col w-full gap-3" : "gap-3")}>
-      {!user ? (
-        <Button
-          onClick={() => openAuth("login")}
-          variant="outline"
-          className={cn(
-            "bg-gradient-primary hover:opacity-90 text-white cursor-pointer transition-all duration-300 ease-in-out border-none",
-            isMobile ? "w-full py-6 h-auto text-base" : ""
-          )}>
-          <User className="h-4 w-4" />
-          Sign In
-        </Button>
-      ) : (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button 
-              variant="ghost" 
-              className={cn(
-                "p-0 w-10 h-10 hover:bg-accent/40 rounded-full flex items-center justify-center",
-                isMobile ? "w-12 h-12" : ""
-              )}
-            >
-              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold text-xs shadow-sm ring-2 ring-primary/20 ring-offset-2 ring-offset-background overflow-hidden">
-                {user.image ? (
-                  <Image src={user.image} alt="User" width={32} height={32} unoptimized className="w-full h-full object-cover" style={{ width: '100%', height: '100%' }} />
-                ) : (
-                  user.email?.[0]?.toUpperCase() || "U"
-                )}
-              </div>
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-56 p-2 rounded-2xl shadow-xl border-border bg-card">
-            <div className="px-2 py-3">
-              <p className="text-xs font-bold text-muted-foreground/60 uppercase tracking-wider mb-1">Signed in as</p>
-              <p className="text-sm font-bold text-foreground truncate">{user.name || user.email || "User"}</p>
-            </div>
-            <DropdownMenuSeparator className="bg-border/50" />
-            <DropdownMenuItem 
-              onClick={() => setIsProfileModalOpen(true)}
-              className="rounded-xl py-2.5 cursor-pointer font-medium focus:bg-primary/10 focus:text-primary"
-            >
-              <User className="mr-2 h-4 w-4" />
-              <span>Profile</span>
-            </DropdownMenuItem>
-            <DropdownMenuItem className="rounded-xl py-2.5 cursor-pointer font-medium focus:bg-primary/10 focus:text-primary">
-              <ShieldCheck className="mr-2 h-4 w-4" />
-              <span>My Progress</span>
-            </DropdownMenuItem>
-            <DropdownMenuItem 
-              onClick={() => setIsSettingsModalOpen(true)}
-              className="rounded-xl py-2.5 cursor-pointer font-medium focus:bg-blue-50 focus:text-blue-700"
-            >
-              <Settings className="mr-2 h-4 w-4" />
-              <span>Settings</span>
-            </DropdownMenuItem>
-            <DropdownMenuSeparator className="bg-border/50" />
-            <DropdownMenuItem 
-              onClick={handleLogout}
-              className="rounded-xl py-2.5 cursor-pointer font-medium focus:bg-red-50 focus:text-red-600 text-red-500"
-            >
-              <LogOut className="mr-2 h-4 w-4" />
-              <span>Sign Out</span>
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      )}
-    </div>
-  );
-
   return (
     <>
       {/* Desktop Navigation */}
@@ -219,8 +149,8 @@ const Navbar = () => {
                   </Badge>
 
                   {/* Hover Card */}
-                  <div className="absolute top-full right-0 mt-2 w-64 bg-card rounded-2xl shadow-2xl border border-border p-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[60] translate-y-2 group-hover:translate-y-0">
-                    <div className="space-y-4">
+                  <div className="absolute top-full right-0 w-64 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[60]">
+                    <div className="bg-card rounded-2xl shadow-2xl border border-border p-4 translate-y-2 group-hover:translate-y-0 transition-all duration-300 space-y-4">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center">
@@ -265,7 +195,13 @@ const Navbar = () => {
                 </div>
               )}
               <ThemeToggle />
-              <UserMenu />
+              <UserMenu 
+                user={user} 
+                openAuth={openAuth} 
+                setIsProfileModalOpen={setIsProfileModalOpen} 
+                setIsSettingsModalOpen={setIsSettingsModalOpen} 
+                handleLogout={handleLogout}
+              />
             </div>
           </div>
         </div>
@@ -307,7 +243,14 @@ const Navbar = () => {
           <div className="absolute top-16 left-0 right-0 bg-background backdrop-blur-xl border-b border-border shadow-2xl h-[calc(100vh-4rem)] overflow-y-auto animae-in fade-in slide-in-from-top-4 duration-300">
             <div className="p-4 space-y-2">
               <div className="pb-4 mb-4 border-b">
-                <UserMenu isMobile />
+                <UserMenu 
+                  isMobile 
+                  user={user} 
+                  openAuth={openAuth} 
+                  setIsProfileModalOpen={setIsProfileModalOpen} 
+                  setIsSettingsModalOpen={setIsSettingsModalOpen} 
+                  handleLogout={handleLogout}
+                />
                 {user && (
                   <div className="mt-4 px-2">
                     <div className="flex items-center justify-between p-3 bg-primary/5 rounded-2xl border border-primary/10">
@@ -377,5 +320,89 @@ const Navbar = () => {
     </>
   );
 };
+
+const UserMenu = ({ 
+  isMobile = false, 
+  user, 
+  openAuth, 
+  setIsProfileModalOpen, 
+  setIsSettingsModalOpen, 
+  handleLogout 
+}: { 
+  isMobile?: boolean; 
+  user: any;
+  openAuth: (mode: "login" | "signup") => void;
+  setIsProfileModalOpen: (open: boolean) => void;
+  setIsSettingsModalOpen: (open: boolean) => void;
+  handleLogout: () => void;
+}) => (
+  <div className={cn("flex items-center", isMobile ? "flex-col w-full gap-3" : "gap-3")}>
+    {!user ? (
+      <Button
+        onClick={() => openAuth("login")}
+        variant="outline"
+        className={cn(
+          "bg-gradient-primary hover:opacity-90 text-white cursor-pointer transition-all duration-300 ease-in-out border-none",
+          isMobile ? "w-full py-6 h-auto text-base" : ""
+        )}>
+        <User className="h-4 w-4" />
+        Sign In
+      </Button>
+    ) : (
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button 
+            variant="ghost" 
+            className={cn(
+              "p-0 w-10 h-10 hover:bg-accent/40 rounded-full flex items-center justify-center",
+              isMobile ? "w-12 h-12" : ""
+            )}
+          >
+            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold text-xs shadow-sm ring-2 ring-primary/20 ring-offset-2 ring-offset-background overflow-hidden border-none outline-none">
+              {user.image ? (
+                <Image src={user.image} alt="User" width={32} height={32} unoptimized className="w-full h-full object-cover" />
+              ) : (
+                user.email?.[0]?.toUpperCase() || "U"
+              )}
+            </div>
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" sideOffset={8} className="w-56 p-2 rounded-2xl shadow-xl border-border bg-card">
+          <div className="px-2 py-3">
+            <p className="text-xs font-bold text-muted-foreground/60 uppercase tracking-wider mb-1">Signed in as</p>
+            <p className="text-sm font-bold text-foreground truncate">{user.name || user.email || "User"}</p>
+          </div>
+          <DropdownMenuSeparator className="bg-border/50" />
+          <DropdownMenuItem 
+            onClick={() => setIsProfileModalOpen(true)}
+            className="rounded-xl py-2.5 cursor-pointer font-medium focus:bg-primary/10 focus:text-primary"
+          >
+            <User className="mr-2 h-4 w-4" />
+            <span>Profile</span>
+          </DropdownMenuItem>
+          <DropdownMenuItem className="rounded-xl py-2.5 cursor-pointer font-medium focus:bg-primary/10 focus:text-primary">
+            <ShieldCheck className="mr-2 h-4 w-4" />
+            <span>My Progress</span>
+          </DropdownMenuItem>
+          <DropdownMenuItem 
+            onClick={() => setIsSettingsModalOpen(true)}
+            className="rounded-xl py-2.5 cursor-pointer font-medium focus:bg-blue-50 focus:text-blue-700"
+          >
+            <Settings className="mr-2 h-4 w-4" />
+            <span>Settings</span>
+          </DropdownMenuItem>
+          <DropdownMenuSeparator className="bg-border/50" />
+          <DropdownMenuItem 
+            onClick={handleLogout}
+            className="rounded-xl py-2.5 cursor-pointer font-medium focus:bg-red-50 focus:text-red-600 text-red-500"
+          >
+            <LogOut className="mr-2 h-4 w-4" />
+            <span>Sign Out</span>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    )}
+  </div>
+);
 
 export default Navbar;
