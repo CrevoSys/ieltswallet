@@ -330,6 +330,7 @@ const UserMenu = ({
   handleLogout 
 }: { 
   isMobile?: boolean; 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   user: any;
   openAuth: (mode: "login" | "signup") => void;
   setIsProfileModalOpen: (open: boolean) => void;

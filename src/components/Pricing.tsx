@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import { useState } from "react";
 import { 
   BookOpen, 
   Library, 
@@ -13,6 +13,7 @@ import { Button } from "./ui/button";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { SemiCircle, FlowerShape } from "./ui/DecorativeShapes";
+import { PaymentModal } from "./modals/PaymentModal";
 
 const WavyArrow = () => (
   <svg width="140" height="30" viewBox="0 0 140 30" fill="none" className="mb-8 opacity-90 mx-auto">
@@ -77,7 +78,7 @@ const pricingPlans = [
       "Institution dashboard"
     ],
     buttonText: "Get Started",
-    variant: "outline",
+    variant: "institute",
     bg: "bg-[#E8F5E9] dark:bg-emerald-950/30",
     iconBg: "bg-[#81C784] dark:bg-emerald-400",
     icon: Star,
@@ -87,6 +88,15 @@ const pricingPlans = [
 ];
 
 const Pricing = () => {
+  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState<typeof pricingPlans[0] | null>(null);
+
+  const handleUpgrade = (plan: typeof pricingPlans[0]) => {
+    if (plan.price === "0") return;
+    setSelectedPlan(plan);
+    setIsPaymentModalOpen(true);
+  };
+
   return (
     <section className="py-16 px-6 md:px-12 bg-background bg-gradient-card overflow-hidden" id="pricing">
       <div className="max-w-7xl mx-auto">
@@ -185,7 +195,10 @@ const Pricing = () => {
 
                 <div className="mt-8 relative z-10">
                   {plan.variant === "premium" ? (
-                    <Button className="w-full rounded-2xl h-14 text-lg font-bold bg-gradient-primary hover:opacity-90 text-white transition-all transform active:scale-[0.98] shadow-lg shadow-primary/20">
+                    <Button 
+                      onClick={() => handleUpgrade(plan)}
+                      className="w-full rounded-2xl h-14 text-lg font-bold bg-gradient-primary hover:opacity-90 text-white transition-all transform active:scale-[0.98] shadow-lg shadow-primary/20"
+                    >
                       {plan.buttonText}
                     </Button>
                   ) : plan.variant === "current" ? (
@@ -193,7 +206,9 @@ const Pricing = () => {
                       {plan.buttonText}
                     </Button>
                   ) : (
-                    <Button variant="outline" className="w-full rounded-2xl h-14 text-lg font-bold border-2 bg-background/20 hover:bg-background/40 border-foreground/5 text-foreground transition-all">
+                    <Button 
+                      onClick={() => handleUpgrade(plan)}
+                      variant="outline" className="w-full rounded-2xl h-14 text-lg font-bold border-2 bg-background/20 hover:bg-background/40 border-foreground/5 text-foreground transition-all">
                       {plan.buttonText}
                     </Button>
                   )}
@@ -203,9 +218,14 @@ const Pricing = () => {
           ))}
         </div>
       </div>
+
+      <PaymentModal 
+        isOpen={isPaymentModalOpen} 
+        onClose={() => setIsPaymentModalOpen(false)}
+        plan={selectedPlan}
+      />
     </section>
   );
 };
 
 export default Pricing;
-
