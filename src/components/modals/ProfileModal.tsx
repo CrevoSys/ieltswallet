@@ -187,13 +187,7 @@ export const ProfileModal = ({ isOpen, onClose }: ProfileModalProps) => {
 
   const handleUpgradeClick = () => {
     onClose();
-    router.push('/#pricing');
-    setTimeout(() => {
-      const element = document.getElementById('pricing');
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
-    }, 100);
+    router.push('/pricing');
   };
 
   if (!isOpen) return null;
