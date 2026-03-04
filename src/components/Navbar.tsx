@@ -43,9 +43,28 @@ const Navbar = () => {
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "signup">("login");
   const { data: session } = useSession();
-  const user = session?.user;
+  const [dbUser, setDbUser] = useState<any>(null);
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get("callbackUrl");
+
+  useEffect(() => {
+    const fetchUserData = async () => {
+      if (session?.user?.email) {
+        try {
+          const response = await fetch('/api/user/profile');
+          if (response.ok) {
+            const data = await response.json();
+            setDbUser(data);
+          }
+        } catch (error) {
+          console.error("Error fetching user data:", error);
+        }
+      }
+    };
+    fetchUserData();
+  }, [session]);
+
+  const user = dbUser || session?.user;
 
   const openAuth = (mode: "login" | "signup") => {
     setAuthMode(mode);
@@ -143,9 +162,9 @@ const Navbar = () => {
                 <div className="relative group">
                   <Badge className="bg-primary/[0.08] dark:bg-primary/15 text-primary border border-primary/20 px-3 py-1.5 font-bold flex gap-1.5 items-center cursor-default hover:bg-primary/15 transition-colors duration-200 shadow-sm">
                     <Package className="h-3.5 w-3.5 stroke-[2.5px] text-primary" />
-                    <span className="text-primary tracking-tight font-black">{user.plan || "Free Plan"}</span>
+                    <span className="text-primary tracking-tight font-black">{user.plan?.toLowerCase() === "premium" ? "Pro" : "Free"}</span>
                     <span className="w-px h-3 bg-primary/20 mx-1" />
-                    <span className="text-primary font-black">{user.credits || 0} Credits</span>
+                    <span className="text-primary font-black">{user.credits ?? (user.plan?.toLowerCase() === "premium" ? 50 : 5)} Credits</span>
                   </Badge>
 
                   {/* Hover Card */}
@@ -158,11 +177,11 @@ const Navbar = () => {
                           </div>
                           <div>
                             <p className="text-[10px] font-black text-muted-foreground uppercase tracking-wider">Available Credits</p>
-                            <p className="text-sm font-bold text-foreground">{user.credits || 0} Credits</p>
+                            <p className="text-sm font-bold text-foreground">{user.credits ?? (user.plan?.toLowerCase() === "premium" ? 50 : 5)} Credits</p>
                           </div>
                         </div>
                         <Badge variant="outline" className="text-[10px] uppercase tracking-wider bg-muted text-muted-foreground border-border">
-                          {user.plan || "Free"}
+                          {user.plan?.toLowerCase() === "premium" ? "Pro" : "Free"}
                         </Badge>
                       </div>
 
@@ -259,8 +278,8 @@ const Navbar = () => {
                           <Package className="h-5 w-5 text-primary stroke-[2.5px]" />
                         </div>
                         <div>
-                          <p className="text-xs font-black text-primary/60 dark:text-primary/70 uppercase tracking-tighter">{user.plan || "Free Plan"}</p>
-                          <p className="text-base font-black text-primary">{user.credits || 0} Credits</p>
+                          <p className="text-xs font-black text-primary/60 dark:text-primary/70 uppercase tracking-tighter">{user.plan?.toLowerCase() === "premium" ? "Pro" : "Free"}</p>
+                          <p className="text-base font-black text-primary">{user.credits ?? (user.plan?.toLowerCase() === "premium" ? 50 : 5)} Credits</p>
                         </div>
                       </div>
                       <Link 
