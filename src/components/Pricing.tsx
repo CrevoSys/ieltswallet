@@ -15,6 +15,8 @@ import { motion } from "framer-motion";
 import { SemiCircle, FlowerShape } from "./ui/DecorativeShapes";
 import { PaymentModal } from "./modals/PaymentModal";
 
+import { useSession } from "next-auth/react";
+
 const WavyArrow = () => (
   <svg width="140" height="30" viewBox="0 0 140 30" fill="none" className="mb-8 opacity-90 mx-auto">
     <path 
@@ -39,21 +41,23 @@ const pricingPlans = [
       "5 Credits for AI evaluation",
       "Standard timer functionality"
     ],
-    buttonText: "Current Package",
-    variant: "current",
+    buttonText: "Upgrade",
+    variant: "free",
     bg: "bg-[#E0F7FF] dark:bg-blue-950/30",
     iconBg: "bg-[#7BDDFF] dark:bg-blue-400",
     icon: BookOpen,
     shape: "flower",
-    textColor: "text-[#00A3E0] dark:text-blue-400"
+    textColor: "text-[#00A3E0] dark:text-blue-400",
+    planType: "Free"
   },
   {
     title: "Premium Access",
     badge: "Individual",
-    price: "299",
+    price: "199",
     description: "Complete access to all Cambridge materials for individuals",
     features: [
       "20 complete practice tests/month",
+      "50 Credits for AI evaluation",
       "Progress tracking dashboard",
       "Priority AI feedback",
       "Full material access"
@@ -64,7 +68,8 @@ const pricingPlans = [
     iconBg: "bg-[#D8B4FE] dark:bg-purple-400",
     icon: Library,
     shape: "semi-circle",
-    textColor: "text-[#9333EA] dark:text-purple-400"
+    textColor: "text-[#9333EA] dark:text-purple-400",
+    planType: "Premium"
   },
   {
     title: "Institute Plan",
@@ -83,16 +88,19 @@ const pricingPlans = [
     iconBg: "bg-[#81C784] dark:bg-emerald-400",
     icon: Star,
     shape: "flower",
-    textColor: "text-[#2E7D32] dark:text-emerald-400"
+    textColor: "text-[#2E7D32] dark:text-emerald-400",
+    planType: "Institute"
   }
 ];
 
 const Pricing = () => {
+  const { data: session } = useSession();
+  const currentPlan = session?.user?.plan || "Free";
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<typeof pricingPlans[0] | null>(null);
 
   const handleUpgrade = (plan: typeof pricingPlans[0]) => {
-    if (plan.price === "0") return;
+    if (plan.price === "0" || plan.planType === currentPlan) return;
     setSelectedPlan(plan);
     setIsPaymentModalOpen(true);
   };
@@ -130,92 +138,95 @@ const Pricing = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {pricingPlans.map((plan, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-            >
-              <Card className={cn(
-                "relative h-full rounded-[48px] border-none shadow-none p-8 flex flex-col justify-between overflow-hidden transition-all duration-300 hover:scale-[1.02]",
-                plan.bg,
-                plan.variant === "premium" && "shadow-glow ring-1 ring-primary/20",
-                plan.variant === "current" && "ring-2 ring-sky-400"
-              )}>
-                {/* Decorative Background Shape */}
-                <div className={plan.textColor}>
-                  {plan.shape === "semi-circle" ? (
-                    <SemiCircle className="absolute top-0 right-0 w-44 h-44 opacity-20 -mr-16 -mt-16" />
-                  ) : (
-                    <FlowerShape className="absolute top-0 right-0 w-48 h-48 opacity-20 -mr-16 -mt-16" />
-                  )}
-                </div>
-
-                <div className="flex justify-between items-start relative z-10 mb-6">
-                  <div className={cn(
-                    "w-16 h-16 rounded-full flex items-center justify-center border-4 border-background shadow-sm",
-                    plan.iconBg
-                  )}>
-                    <plan.icon className="w-8 h-8 text-white stroke-[2.5px]" />
+          {pricingPlans.map((plan, index) => {
+            const isCurrent = plan.planType === currentPlan;
+            return (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+              >
+                <Card className={cn(
+                  "relative h-full rounded-[48px] border-none shadow-none p-8 flex flex-col justify-between overflow-hidden transition-all duration-300 hover:scale-[1.02]",
+                  plan.bg,
+                  plan.variant === "premium" && "shadow-glow ring-1 ring-primary/20",
+                  isCurrent && "ring-2 ring-sky-400"
+                )}>
+                  {/* Decorative Background Shape */}
+                  <div className={plan.textColor}>
+                    {plan.shape === "semi-circle" ? (
+                      <SemiCircle className="absolute top-0 right-0 w-44 h-44 opacity-20 -mr-16 -mt-16" />
+                    ) : (
+                      <FlowerShape className="absolute top-0 right-0 w-48 h-48 opacity-20 -mr-16 -mt-16" />
+                    )}
                   </div>
-                  <Badge
-                    variant="outline"
-                    className={cn(
-                      "font-bold px-4 py-1.5 rounded-full border-2 bg-background/50",
-                      plan.variant === "premium" 
-                        ? "border-primary/50 text-primary" 
-                        : "border-gray-400 text-gray-700"
+
+                  <div className="flex justify-between items-start relative z-10 mb-6">
+                    <div className={cn(
+                      "w-16 h-16 rounded-full flex items-center justify-center border-4 border-background shadow-sm",
+                      plan.iconBg
                     )}>
-                    {plan.badge}
-                  </Badge>
-                </div>
-
-                <div className="relative z-10 flex-grow">
-                  <h3 className="text-2xl font-extrabold mb-1 text-foreground tracking-tight">
-                    {plan.title}
-                  </h3>
-                  <div className="flex items-baseline gap-1 mb-3">
-                    <span className="text-3xl font-black text-foreground">{plan.price}</span>
-                    <span className="text-sm font-bold text-muted-foreground">{plan.price === "0" ? "BDT" : "Tk/Month"}</span>
+                      <plan.icon className="w-8 h-8 text-white stroke-[2.5px]" />
+                    </div>
+                    <Badge
+                      variant="outline"
+                      className={cn(
+                        "font-bold px-4 py-1.5 rounded-full border-2 bg-background/50",
+                        plan.variant === "premium" 
+                          ? "border-primary/50 text-primary" 
+                          : "border-gray-400 text-gray-700"
+                      )}>
+                      {plan.badge}
+                    </Badge>
                   </div>
-                  <p className="text-sm text-muted-foreground font-semibold mb-6 leading-relaxed">
-                    {plan.description}
-                  </p>
-                  
-                  <ul className="space-y-3">
-                    {plan.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-center gap-2 text-muted-foreground font-semibold text-sm">
-                        <CheckCircle2 className={cn("w-4 h-4", plan.textColor)} />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
 
-                <div className="mt-8 relative z-10">
-                  {plan.variant === "premium" ? (
-                    <Button 
-                      onClick={() => handleUpgrade(plan)}
-                      className="w-full rounded-2xl h-14 text-lg font-bold bg-gradient-primary hover:opacity-90 text-white transition-all transform active:scale-[0.98] shadow-lg shadow-primary/20"
-                    >
-                      {plan.buttonText}
-                    </Button>
-                  ) : plan.variant === "current" ? (
-                    <Button variant="outline" className="w-full rounded-2xl h-14 text-lg font-bold border-2 bg-background border-sky-400 text-sky-600 cursor-default hover:bg-background">
-                      {plan.buttonText}
-                    </Button>
-                  ) : (
-                    <Button 
-                      onClick={() => handleUpgrade(plan)}
-                      variant="outline" className="w-full rounded-2xl h-14 text-lg font-bold border-2 bg-background/20 hover:bg-background/40 border-foreground/5 text-foreground transition-all">
-                      {plan.buttonText}
-                    </Button>
-                  )}
-                </div>
-              </Card>
-            </motion.div>
-          ))}
+                  <div className="relative z-10 flex-grow">
+                    <h3 className="text-2xl font-extrabold mb-1 text-foreground tracking-tight">
+                      {plan.title}
+                    </h3>
+                    <div className="flex items-baseline gap-1 mb-3">
+                      <span className="text-3xl font-black text-foreground">{plan.price}</span>
+                      <span className="text-sm font-bold text-muted-foreground">{plan.price === "0" ? "BDT" : "Tk/Month"}</span>
+                    </div>
+                    <p className="text-sm text-muted-foreground font-semibold mb-6 leading-relaxed">
+                      {plan.description}
+                    </p>
+                    
+                    <ul className="space-y-3">
+                      {plan.features.map((feature, idx) => (
+                        <li key={idx} className="flex items-center gap-2 text-muted-foreground font-semibold text-sm">
+                          <CheckCircle2 className={cn("w-4 h-4", plan.textColor)} />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-8 relative z-10">
+                    {isCurrent ? (
+                      <Button variant="outline" className="w-full rounded-2xl h-14 text-lg font-bold border-2 bg-background border-sky-400 text-sky-600 cursor-default hover:bg-background">
+                        Current Package
+                      </Button>
+                    ) : plan.variant === "premium" ? (
+                      <Button 
+                        onClick={() => handleUpgrade(plan)}
+                        className="w-full rounded-2xl h-14 text-lg font-bold bg-gradient-primary hover:opacity-90 text-white transition-all transform active:scale-[0.98] shadow-lg shadow-primary/20"
+                      >
+                        {plan.buttonText}
+                      </Button>
+                    ) : (
+                      <Button 
+                        onClick={() => handleUpgrade(plan)}
+                        variant="outline" className="w-full rounded-2xl h-14 text-lg font-bold border-2 bg-background/20 hover:bg-background/40 border-foreground/5 text-foreground transition-all">
+                        {plan.buttonText}
+                      </Button>
+                    )}
+                  </div>
+                </Card>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
 
