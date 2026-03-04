@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import { motion } from "framer-motion";
-import { X, CreditCard, ShieldCheck, Loader2, CheckCircle2 } from "lucide-react";
+import { X, CreditCard, ShieldCheck, Loader2, CheckCircle2, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { SemiCircle, FlowerShape } from "../ui/DecorativeShapes";
@@ -142,6 +142,7 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
   const [tranId, setTranId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
+  const [activeTab, setActiveTab] = useState<"card" | "mobile">("card");
 
   const overlayRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -188,6 +189,7 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
       setClientSecret(null);
       setTranId(null);
       setPaymentSuccess(false);
+      setActiveTab("card");
     }
   }, [isOpen, plan, createPaymentIntent]);
 
@@ -257,21 +259,50 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
             </div>
           </div>
 
-          <nav className="space-y-3 flex-grow">
+          <nav className="space-y-4 flex-grow">
             <button
+              onClick={() => setActiveTab("card")}
               className={cn(
                 "w-full flex items-center gap-4 px-5 py-4 rounded-2xl transition-all duration-300 group text-left",
-                "bg-primary text-white shadow-xl shadow-primary/20 scale-[1.02]"
+                activeTab === "card"
+                  ? "bg-primary text-white shadow-xl shadow-primary/20 scale-[1.02]"
+                  : "hover:bg-muted text-muted-foreground hover:translate-x-1"
               )}
             >
               <CreditCard
                 className={cn(
-                  "w-5 h-5 transition-transform duration-300 group-hover:scale-110 text-white"
+                  "w-5 h-5 transition-transform duration-300 group-hover:scale-110",
+                  activeTab === "card" ? "text-white" : "text-primary"
                 )}
               />
               <span className="font-bold text-sm tracking-tight">
                 Credit / Debit Card
               </span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab("mobile")}
+              className={cn(
+                "w-full flex items-center gap-4 px-5 py-4 rounded-2xl transition-all duration-300 group text-left",
+                activeTab === "mobile"
+                  ? "bg-primary text-white shadow-xl shadow-primary/20 scale-[1.02]"
+                  : "hover:bg-muted text-muted-foreground hover:translate-x-1"
+              )}
+            >
+              <Smartphone
+                className={cn(
+                  "w-5 h-5 transition-transform duration-300 group-hover:scale-110",
+                  activeTab === "mobile" ? "text-white" : "text-primary"
+                )}
+              />
+              <div className="flex flex-col">
+                <span className="font-bold text-sm tracking-tight">
+                  Mobile Banking
+                </span>
+                <span className="text-[9px] uppercase tracking-widest font-black opacity-50">
+                  Coming Soon
+                </span>
+              </div>
             </button>
           </nav>
 
@@ -343,7 +374,7 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
                 </Button>
               </motion.div>
             </div>
-          ) : (
+          ) : activeTab === "card" ? (
             <div className="max-w-2xl mx-auto space-y-8 w-full">
               <div>
                 <h2 className="text-3xl font-black text-foreground tracking-tight mb-2">
@@ -438,6 +469,39 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
                   </Button>
                 </div>
               )}
+            </div>
+          ) : (
+            <div className="flex-1 flex items-center justify-center">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="text-center space-y-6 max-w-sm"
+              >
+                <div className="w-20 h-20 mx-auto bg-primary/10 rounded-[2rem] flex items-center justify-center rotate-3">
+                  <Smartphone className="w-10 h-10 text-primary" />
+                </div>
+                <div className="space-y-2">
+                  <h2 className="text-2xl font-black text-foreground tracking-tight">
+                    Mobile Banking
+                  </h2>
+                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/20 rounded-full">
+                    <div className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                    <span className="text-[10px] uppercase font-black text-amber-600 tracking-widest">
+                      Under Development
+                    </span>
+                  </div>
+                </div>
+                <p className="text-muted-foreground text-sm font-medium leading-relaxed">
+                  bKash, Nagad, and Rocket payments are coming soon. We&apos;re
+                  working hard to bring you more payment options.
+                </p>
+                <Button
+                  onClick={() => setActiveTab("card")}
+                  className="w-full rounded-2xl h-14 font-bold border-2 border-primary/20 hover:bg-primary/5 transition-all text-primary bg-transparent"
+                >
+                  Pay with Card Instead
+                </Button>
+              </motion.div>
             </div>
           )}
         </div>
