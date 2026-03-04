@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { X, CreditCard, ShieldCheck, Loader2, CheckCircle2, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useTheme } from "next-themes";
 import { SemiCircle, FlowerShape } from "../ui/DecorativeShapes";
 import gsap from "gsap";
 import { loadStripe } from "@stripe/stripe-js";
@@ -140,6 +141,8 @@ const StripePaymentForm = ({
 export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [tranId, setTranId] = useState<string | null>(null);
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
   const [isLoading, setIsLoading] = useState(false);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
   const [activeTab, setActiveTab] = useState<"card" | "mobile">("card");
@@ -407,9 +410,9 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
                     appearance: {
                       theme: "stripe",
                       variables: {
-                        colorPrimary: "#7c3aed",
-                        colorBackground: "#ffffff",
-                        colorText: "#1a1a2e",
+                        colorPrimary: isDark ? "#a78bfa" : "#7c3aed",
+                        colorBackground: isDark ? "#1e293b" : "#ffffff",
+                        colorText: isDark ? "#f8fafc" : "#1a1a2e",
                         colorDanger: "#ef4444",
                         fontFamily: "system-ui, sans-serif",
                         borderRadius: "12px",
@@ -417,14 +420,17 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
                       },
                       rules: {
                         ".Input": {
-                          border: "1.5px solid #e2e8f0",
+                          border: isDark ? "1.5px solid #334155" : "1.5px solid #e2e8f0",
+                          backgroundColor: isDark ? "#0f172a" : "#ffffff",
                           boxShadow: "none",
                           padding: "12px 16px",
                           fontSize: "15px",
                         },
                         ".Input:focus": {
-                          border: "1.5px solid #7c3aed",
-                          boxShadow: "0 0 0 3px rgba(124, 58, 237, 0.1)",
+                          border: isDark ? "1.5px solid #a78bfa" : "1.5px solid #7c3aed",
+                          boxShadow: isDark 
+                            ? "0 0 0 3px rgba(167, 139, 250, 0.1)" 
+                            : "0 0 0 3px rgba(124, 58, 237, 0.1)",
                         },
                         ".Label": {
                           fontWeight: "700",
@@ -432,15 +438,25 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
                           textTransform: "uppercase",
                           letterSpacing: "0.05em",
                           marginBottom: "8px",
+                          color: isDark ? "#94a3b8" : "#64748b",
                         },
                         ".Tab": {
                           borderRadius: "12px",
-                          border: "1.5px solid #e2e8f0",
+                          border: isDark ? "1.5px solid #334155" : "1.5px solid #e2e8f0",
+                          backgroundColor: isDark ? "#0f172a" : "#ffffff",
                           padding: "12px 16px",
                         },
                         ".Tab--selected": {
-                          border: "1.5px solid #7c3aed",
-                          backgroundColor: "rgba(124, 58, 237, 0.05)",
+                          border: isDark ? "1.5px solid #a78bfa" : "1.5px solid #7c3aed",
+                          backgroundColor: isDark 
+                            ? "rgba(167, 139, 250, 0.1)" 
+                            : "rgba(124, 58, 237, 0.05)",
+                        },
+                        ".TabLabel": {
+                          color: isDark ? "#f8fafc" : "#1a1a2e",
+                        },
+                        ".TabIcon": {
+                          fill: isDark ? "#a78bfa" : "#7c3aed",
                         },
                       },
                     },
