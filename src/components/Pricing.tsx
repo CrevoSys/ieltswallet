@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { 
   BookOpen, 
   Library, 
@@ -95,7 +95,26 @@ const pricingPlans = [
 
 const Pricing = () => {
   const { data: session } = useSession();
-  const currentPlan = session?.user?.plan || "Free";
+  const [dbUser, setDbUser] = useState<{ plan?: string; credits?: number } | null>(null);
+  
+  useEffect(() => {
+    const fetchUserData = async () => {
+      if (session?.user?.email) {
+        try {
+          const response = await fetch('/api/user/profile');
+          if (response.ok) {
+            const data = await response.json();
+            setDbUser(data);
+          }
+        } catch (error) {
+          console.error("Error fetching user data:", error);
+        }
+      }
+    };
+    fetchUserData();
+  }, [session]);
+
+  const currentPlan = dbUser?.plan || session?.user?.plan || "Free";
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<typeof pricingPlans[0] | null>(null);
 
@@ -139,7 +158,9 @@ const Pricing = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {pricingPlans.map((plan, index) => {
-            const isCurrent = plan.planType === currentPlan;
+            const isCurrent = plan.planType.toLowerCase() === currentPlan.toLowerCase();
+            const isPremium = currentPlan.toLowerCase() === "premium";
+            const isFreePlan = plan.planType.toLowerCase() === "free";
             return (
               <motion.div
                 key={index}
@@ -218,8 +239,12 @@ const Pricing = () => {
                     ) : (
                       <Button 
                         onClick={() => handleUpgrade(plan)}
-                        variant="outline" className="w-full rounded-2xl h-14 text-lg font-bold border-2 bg-background/20 hover:bg-background/40 border-foreground/5 text-foreground transition-all">
-                        {plan.buttonText}
+                        disabled={isPremium && isFreePlan}
+                        variant="outline" className={cn(
+                          "w-full rounded-2xl h-14 text-lg font-bold border-2 bg-background/20 border-foreground/5 text-foreground transition-all",
+                          isPremium && isFreePlan ? "opacity-50 cursor-not-allowed" : "hover:bg-background/40"
+                        )}>
+                        {isPremium && isFreePlan ? "Free Plan" : plan.buttonText}
                       </Button>
                     )}
                   </div>
