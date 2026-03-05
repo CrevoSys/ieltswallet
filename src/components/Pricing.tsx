@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { 
   BookOpen, 
   Library, 
@@ -95,12 +95,32 @@ const pricingPlans = [
 
 const Pricing = () => {
   const { data: session } = useSession();
-  const currentPlan = session?.user?.plan || "Free";
+  const [dbUser, setDbUser] = useState<{ plan?: string; credits?: number } | null>(null);
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<typeof pricingPlans[0] | null>(null);
 
+  useEffect(() => {
+    const fetchUserData = async () => {
+      if (session?.user?.email) {
+        try {
+          const response = await fetch('/api/user/profile');
+          if (response.ok) {
+            const data = await response.json();
+            setDbUser(data);
+          }
+        } catch (error) {
+          console.error("Error fetching user data in Pricing:", error);
+        }
+      }
+    };
+    fetchUserData();
+  }, [session]);
+
+  const user = dbUser || session?.user;
+  const currentPlan = user?.plan || "Free";
+
   const handleUpgrade = (plan: typeof pricingPlans[0]) => {
-    if (plan.price === "0" || plan.planType === currentPlan) return;
+    if (plan.price === "0" || plan.planType.toLowerCase() === currentPlan.toLowerCase()) return;
     setSelectedPlan(plan);
     setIsPaymentModalOpen(true);
   };
@@ -139,7 +159,7 @@ const Pricing = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {pricingPlans.map((plan, index) => {
-            const isCurrent = plan.planType === currentPlan;
+            const isCurrent = plan.planType.toLowerCase() === currentPlan.toLowerCase();
             return (
               <motion.div
                 key={index}
@@ -207,6 +227,14 @@ const Pricing = () => {
                     {isCurrent ? (
                       <Button variant="outline" className="w-full rounded-2xl h-14 text-lg font-bold border-2 bg-background border-sky-400 text-sky-600 cursor-default hover:bg-background">
                         Current Package
+                      </Button>
+                    ) : (plan.planType === "Free" && currentPlan.toLowerCase() !== "free") ? (
+                      <Button 
+                        disabled 
+                        variant="outline" 
+                        className="w-full rounded-2xl h-14 text-lg font-bold border-2 bg-background/10 border-foreground/5 text-muted-foreground cursor-not-allowed opacity-50"
+                      >
+                        Plan Restricted
                       </Button>
                     ) : plan.variant === "premium" ? (
                       <Button 

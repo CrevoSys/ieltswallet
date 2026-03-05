@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { X, CreditCard, ShieldCheck, Loader2, CheckCircle2, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -487,37 +488,84 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
               )}
             </div>
           ) : (
-            <div className="flex-1 flex items-center justify-center">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="text-center space-y-6 max-w-sm"
-              >
-                <div className="w-20 h-20 mx-auto bg-primary/10 rounded-[2rem] flex items-center justify-center rotate-3">
-                  <Smartphone className="w-10 h-10 text-primary" />
-                </div>
-                <div className="space-y-2">
-                  <h2 className="text-2xl font-black text-foreground tracking-tight">
-                    Mobile Banking
-                  </h2>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/20 rounded-full">
-                    <div className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
-                    <span className="text-[10px] uppercase font-black text-amber-600 tracking-widest">
-                      Under Development
-                    </span>
+            <div className="max-w-2xl mx-auto space-y-8 w-full">
+              <div>
+                <h2 className="text-3xl font-black text-foreground tracking-tight mb-2">
+                  Mobile Banking
+                </h2>
+                <p className="text-muted-foreground">
+                  Select your preferred mobile banking provider to complete the payment.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <button
+                  onClick={async () => {
+                    setIsLoading(true);
+                    try {
+                      const res = await fetch("/api/payment/bkash/create", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                          planId: plan.variant || "premium",
+                        }),
+                      });
+                      const data = await res.json();
+                      if (data.bkashURL) {
+                        window.location.href = data.bkashURL;
+                      } else {
+                        alert(data.message || "Failed to initiate bKash payment");
+                      }
+                    } catch (err) {
+                      console.error("bKash error:", err);
+                      alert("An error occurred. Please try again.");
+                    } finally {
+                      setIsLoading(false);
+                    }
+                  }}
+                  disabled={isLoading}
+                  className="relative group p-6 rounded-3xl border-2 border-border hover:border-[#E2136E] transition-all duration-300 bg-background hover:bg-[#E2136E]/5 flex flex-col items-center gap-4"
+                >
+                  <div className="w-24 h-16 relative group-hover:scale-110 transition-transform duration-300 flex items-center justify-center">
+                    <Image 
+                      src="https://mohammadalinijhoom.com/wp-content/uploads/2024/07/bKash-Logo.png" 
+                      alt="bKash" 
+                      width={120} 
+                      height={60} 
+                      className="object-contain"
+                    />
+                  </div>
+                  <div className="text-center">
+                    <span className="font-bold text-foreground block">Pay with bKash</span>
+                    <span className="text-[10px] uppercase tracking-widest font-black text-muted-foreground">Fast & Secure</span>
+                  </div>
+                  {isLoading && (
+                    <div className="absolute inset-0 bg-background/50 backdrop-blur-sm rounded-3xl flex items-center justify-center">
+                      <Loader2 className="w-6 h-6 text-[#E2136E] animate-spin" />
+                    </div>
+                  )}
+                </button>
+
+                <div className="p-6 rounded-3xl border-2 border-dashed border-border flex flex-col items-center justify-center gap-4 opacity-50 grayscale cursor-not-allowed group">
+                  <div className="w-24 h-16 relative flex items-center justify-center">
+                    <Image 
+                      src="https://www.logo.wine/a/logo/Nagad/Nagad-Logo.wine.svg" 
+                      alt="Nagad" 
+                      width={120} 
+                      height={60} 
+                      className="object-contain"
+                    />
+                  </div>
+                  <div className="text-center">
+                    <span className="font-bold text-foreground block">Nagad</span>
+                    <span className="text-[9px] uppercase tracking-widest font-black text-amber-600">Coming Soon</span>
                   </div>
                 </div>
-                <p className="text-muted-foreground text-sm font-medium leading-relaxed">
-                  bKash, Nagad, and Rocket payments are coming soon. We&apos;re
-                  working hard to bring you more payment options.
-                </p>
-                <Button
-                  onClick={() => setActiveTab("card")}
-                  className="w-full rounded-2xl h-14 font-bold border-2 border-primary/20 hover:bg-primary/5 transition-all text-primary bg-transparent"
-                >
-                  Pay with Card Instead
-                </Button>
-              </motion.div>
+              </div>
+
+              <p className="text-center text-[11px] font-bold text-muted-foreground uppercase tracking-widest">
+                Transactions are processed securely by bKash Limited
+              </p>
             </div>
           )}
         </div>
