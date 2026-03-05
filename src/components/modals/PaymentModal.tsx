@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { X, CreditCard, ShieldCheck, Loader2, CheckCircle2, Smartphone } from "lucide-react";
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useTheme } from "next-themes";

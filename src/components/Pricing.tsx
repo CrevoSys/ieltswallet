@@ -97,6 +97,8 @@ const Pricing = () => {
   const { data: session, status } = useSession();
   const isLoadingSession = status === "loading";
   const [dbUser, setDbUser] = useState<{ plan?: string; credits?: number } | null>(null);
+  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState<typeof pricingPlans[0] | null>(null);
   
   useEffect(() => {
     const fetchUserData = async () => {
@@ -116,11 +118,9 @@ const Pricing = () => {
   }, [session]);
 
   const currentPlan = (dbUser?.plan || session?.user?.plan || "Free").toLowerCase();
-  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
-  const [selectedPlan, setSelectedPlan] = useState<typeof pricingPlans[0] | null>(null);
 
   const handleUpgrade = (plan: typeof pricingPlans[0]) => {
-    if (plan.price === "0" || plan.planType === currentPlan) return;
+    if (plan.price === "0" || plan.planType.toLowerCase() === currentPlan.toLowerCase()) return;
     setSelectedPlan(plan);
     setIsPaymentModalOpen(true);
   };
@@ -229,6 +229,14 @@ const Pricing = () => {
                     {isCurrent ? (
                       <Button variant="outline" className="w-full rounded-2xl h-14 text-lg font-bold border-2 bg-background border-sky-400 text-sky-600 cursor-default hover:bg-background">
                         Current Package
+                      </Button>
+                    ) : (plan.planType === "Free" && currentPlan.toLowerCase() !== "free") ? (
+                      <Button 
+                        disabled 
+                        variant="outline" 
+                        className="w-full rounded-2xl h-14 text-lg font-bold border-2 bg-background/10 border-foreground/5 text-muted-foreground cursor-not-allowed opacity-50"
+                      >
+                        Plan Restricted
                       </Button>
                     ) : plan.variant === "premium" ? (
                       <Button 
