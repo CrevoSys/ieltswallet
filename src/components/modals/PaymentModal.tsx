@@ -235,7 +235,11 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
     setIsLoading(true);
 
     try {
-      const response = await fetch(`/api/payment/mobile-banking/${method}`, {
+      const endpoint = method === "bkash" 
+        ? "/api/payment/mobile-banking/bkash/create" 
+        : `/api/payment/mobile-banking/${method}`;
+
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -245,9 +249,10 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
 
       const data = await response.json();
 
-      if (response.ok && data.paymentUrl) {
-        window.location.href = data.paymentUrl;
+      if (response.ok && (data.paymentUrl || data.bkashURL)) {
+        window.location.href = data.paymentUrl || data.bkashURL;
       } else {
+        console.error(`Failed to create ${method} payment:`, data.message);
         alert(data.message || `Failed to initiate ${method} payment`);
       }
     } catch (error) {
@@ -286,7 +291,7 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
                 Secure Payment
               </h3>
               <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest">
-                Stripe Secured
+                Stripe & bKash Secured
               </p>
             </div>
           </div>
