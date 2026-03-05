@@ -1,4 +1,4 @@
-"use server"
+
 
 import axios from "axios"
 import { v4 as uuidv4 } from "uuid";
@@ -30,9 +30,9 @@ interface BkashConfig {
 }
 
 interface PaymentDetails {
-    amount: number,
-    callbackURL: string,
-    orderID: string,
+    amount: number,       // your product price
+    callbackURL: string,  // your callback route
+    orderID: string,      // your orderID
     reference: string,
     name: string,
     email: string,
