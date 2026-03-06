@@ -7,6 +7,7 @@ import {
   Mic,
 } from "lucide-react";
 import React from "react";
+import Link from "next/link";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
@@ -35,6 +36,7 @@ const testTypes = [
     questions: 40,
     difficulty: "Intermediate",
     available: true,
+    href: "/practice?module=listening",
     bg: "bg-[#E0F7FF] dark:bg-blue-950/30",
     iconBg: "bg-[#7BDDFF] dark:bg-blue-400",
     icon: Headphones,
@@ -48,6 +50,7 @@ const testTypes = [
     questions: 40,
     difficulty: "Advanced",
     available: true,
+    href: "/practice?module=reading",
     bg: "bg-[#F7E0FF] dark:bg-purple-950/30",
     iconBg: "bg-[#D8B4FE] dark:bg-purple-400",
     icon: BookOpen,
@@ -61,6 +64,7 @@ const testTypes = [
     questions: 2,
     difficulty: "Advanced",
     available: true,
+    href: "/practice?module=writing",
     bg: "bg-[#E8F5E9] dark:bg-emerald-950/30",
     iconBg: "bg-[#81C784] dark:bg-emerald-400",
     icon: PenTool,
@@ -74,6 +78,7 @@ const testTypes = [
     questions: "",
     difficulty: "Upcoming",
     available: false,
+    href: "#",
     bg: "bg-[#FFF4D2] dark:bg-amber-950/30",
     iconBg: "bg-[#FFCC3D] dark:bg-amber-400",
     icon: Mic,
@@ -176,9 +181,11 @@ export default function TestCard() {
 
                 <div className="mt-6 relative z-10">
                   {test.available ? (
-                    <Button className="w-full rounded-2xl h-14 text-lg font-bold bg-gradient-primary hover:opacity-90 text-white transition-all transform active:scale-[0.98]">
-                      Start Now
-                    </Button>
+                    <Link href={test.href}>
+                      <Button className="w-full rounded-2xl h-14 text-lg font-bold bg-gradient-primary hover:opacity-90 text-white transition-all transform active:scale-[0.98]">
+                        Start Now
+                      </Button>
+                    </Link>
                   ) : (
                     <Button variant="outline" disabled className="w-full rounded-2xl h-14 text-lg font-bold border-2 bg-transparent border-gray-400 text-gray-500">
                       Coming Soon

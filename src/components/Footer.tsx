@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 import { motion } from "framer-motion";
 import { 
@@ -9,7 +10,6 @@ import {
   Linkedin, 
   Instagram,
   Mail,
-  Phone,
   ArrowRight,
   Globe,
   MapPin,
@@ -38,8 +38,8 @@ const Footer = () => {
     {
       title: "Product",
       links: [
-        { name: "Practice Tests", href: "#" },
-        { name: "AI Writing Review", href: "#" },
+        { name: "Practice Tests", href: "/practice" },
+        { name: "AI Writing Review", href: "/practice?module=writing" },
         { name: "Speaking Coach", href: "#" },
         { name: "Study Materials", href: "/materials" },
         { name: "Pricing", href: "/pricing" },
@@ -48,10 +48,10 @@ const Footer = () => {
     {
       title: "Resources",
       links: [
-        { name: "IELTS Guide", href: "#" },
-        { name: "Tips & Tricks", href: "#" },
-        { name: "Success Stories", href: "#" },
-        { name: "Band Score Calculator", href: "#" },
+        { name: "IELTS Guide", href: "/materials" },
+        { name: "Mock Tests", href: "/mock-tests" },
+        { name: "Cambridge Practice", href: "/practice/cambridge" },
+        { name: "Prep Materials", href: "/practice/prep-materials" },
         { name: "Blog", href: "#" },
       ],
     },
@@ -130,7 +130,7 @@ const Footer = () => {
           {/* Logo & Info Column */}
           <div className="lg:col-span-2 space-y-8">
             <div className="space-y-6">
-              <a href="#" className="flex items-center gap-3 transition-opacity hover:opacity-80">
+              <Link href="/" className="flex items-center gap-3 transition-opacity hover:opacity-80">
                 <div className="relative w-12 h-12 rounded-2xl bg-gradient-primary flex items-center justify-center overflow-hidden group shadow-lg shadow-primary/20">
                    <div className="absolute inset-0 bg-primary/20 translate-y-12 group-hover:translate-y-0 transition-transform duration-300" />
                    <Image
@@ -143,25 +143,25 @@ const Footer = () => {
                   />
                 </div>
                 <span className="font-black text-3xl text-foreground tracking-tighter uppercase">IELTS Wallet</span>
-              </a>
+              </Link>
               <p className="text-muted-foreground font-medium leading-relaxed max-w-sm text-lg">
                 The ultimate AI-powered preparation platform for IELTS aspirants. Master speaking, writing, and more with personalized feedback.
               </p>
             </div>
 
             <div className="space-y-4">
-              <div className="flex items-center gap-4 text-muted-foreground font-bold group cursor-pointer hover:text-primary transition-colors">
+              <a href="mailto:ieltswalletofficial@gmail.com" className="flex items-center gap-4 text-muted-foreground font-bold group cursor-pointer hover:text-primary transition-colors">
                 <div className="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform shadow-sm">
                   <Mail className="w-5 h-5" />
                 </div>
-                <span>support@ielts-wallet.com</span>
-              </div>
-              <div className="flex items-center gap-4 text-muted-foreground font-bold group cursor-pointer hover:text-primary transition-colors">
+                <span>ieltswalletofficial@gmail.com</span>
+              </a>
+              <a href="https://maps.google.com/?q=Sylhet,Bangladesh" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 text-muted-foreground font-bold group cursor-pointer hover:text-primary transition-colors">
                 <div className="w-10 h-10 rounded-full bg-purple-500/10 flex items-center justify-center text-purple-400 group-hover:scale-110 transition-transform shadow-sm">
-                  <Phone className="w-5 h-5" />
+                  <MapPin className="w-5 h-5" />
                 </div>
-                <span>+880 768 473 4978</span>
-              </div>
+                <span>Sylhet, Bangladesh</span>
+              </a>
             </div>
 
             <div className="flex gap-4">
@@ -192,13 +192,13 @@ const Footer = () => {
               <ul className="space-y-5">
                 {column.links.map((link, linkIdx) => (
                   <li key={linkIdx}>
-                    <a
+                    <Link
                       href={link.href}
                       className="text-muted-foreground font-bold hover:text-primary transition-all duration-200 flex items-center group gap-2"
                     >
                       <span className="w-0 overflow-hidden group-hover:w-3 transition-all duration-300 h-1 bg-primary rounded-full block" />
                       {link.name}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -219,7 +219,7 @@ const Footer = () => {
             </div>
             <div className="flex items-center gap-3 text-xs font-black text-muted-foreground uppercase tracking-widest cursor-pointer hover:text-foreground transition-colors">
               <MapPin className="w-4 h-4 text-primary" />
-              <span>Dhaka, BD</span>
+              <span>Sylhet, Bangladesh</span>
             </div>
           </div>
         </div>
