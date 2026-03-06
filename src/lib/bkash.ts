@@ -1,150 +1,167 @@
 import axios from "axios";
-import clientPromise from "./mongodb-client";
+import BkashToken from "@/lib/bkashToken";
 
-const BKASH_CONFIG = {
-    username: process.env.BKASH_USERNAME,
-    password: process.env.BKASH_PASSWORD,
-    app_key: process.env.BKASH_APP_KEY,
-    app_secret: process.env.BKASH_APP_SECRET,
-    base_url: process.env.BKASH_BASE_URL,
-};
-
-interface PaymentDetails {
-    amount: string;
-    callbackURL: string;
-    orderID: string;
-    reference?: string;
+export interface BkashConfig {
+    base_url: string;
+    username: string;
+    password: string;
+    app_key: string;
+    app_secret: string;
 }
 
-const getAuthHeaders = async () => {
-    const token = await grantToken();
+export interface PaymentDetails {
+    amount: number;
+    callbackURL: string;
+    orderID: string;
+    reference: string;
+}
+
+const getBkashConfig = (): BkashConfig => {
+    const isSandbox = process.env.BKASH_IS_SANDBOX === 'true';
     return {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-        Authorization: token,
-        "x-app-key": BKASH_CONFIG.app_key,
+        base_url: isSandbox 
+            ? "https://tokenized.sandbox.bka.sh/v1.2.0-beta" 
+            : "https://tokenized.pay.bka.sh/v1.2.0-beta",
+        username: process.env.BKASH_USERNAME || "",
+        password: process.env.BKASH_PASSWORD || "",
+        app_key: process.env.BKASH_APP_KEY || "",
+        app_secret: process.env.BKASH_APP_SECRET || "",
     };
 };
 
-const grantToken = async () => {
+export const grantToken = async () => {
+    const config = getBkashConfig();
     try {
-        const client = await clientPromise;
-        const db = client.db();
-        const collection = db.collection("bkash_tokens");
+        const tokenDoc = await BkashToken.findOne({});
 
-        const findToken = await collection.findOne({});
-
-        // Check if token exists and is less than 50 minutes old (bkash tokens expire in 1 hour)
-        if (findToken && findToken.updatedAt > new Date(Date.now() - 50 * 60 * 1000)) {
-            return findToken.token;
+        // Token is valid for 1 hour, check if it exists and is less than 50 mins old
+        if (tokenDoc && tokenDoc.updatedAt > new Date(Date.now() - 50 * 60 * 1000)) {
+            return tokenDoc.idToken;
         }
 
         const response = await axios.post(
-            `${BKASH_CONFIG.base_url}/tokenized/checkout/token/grant`,
+            `${config.base_url}/tokenized/checkout/token/grant`,
             {
-                app_key: BKASH_CONFIG.app_key,
-                app_secret: BKASH_CONFIG.app_secret,
+                app_key: config.app_key,
+                app_secret: config.app_secret,
             },
             {
                 headers: {
                     "Content-Type": "application/json",
                     Accept: "application/json",
-                    username: BKASH_CONFIG.username,
-                    password: BKASH_CONFIG.password,
+                    username: config.username,
+                    password: config.password,
                 },
             }
         );
 
-        const newToken = response.data.id_token;
-
-        if (findToken) {
-            await collection.updateOne(
-                { _id: findToken._id },
-                { $set: { token: newToken, updatedAt: new Date() } }
-            );
-        } else {
-            await collection.insertOne({
-                token: newToken,
-                updatedAt: new Date(),
-                createdAt: new Date(),
-            });
-        }
-
-        return newToken;
-    } catch (error) {
-        if (axios.isAxiosError(error)) {
-            console.error("Bkash Grant Token Error:", error.response?.data || error.message);
-        } else {
-            console.error("Bkash Grant Token Error:", error);
+        if (response.data?.id_token) {
+            if (tokenDoc) {
+                tokenDoc.idToken = response.data.id_token;
+                tokenDoc.refreshToken = response.data.refresh_token;
+                await tokenDoc.save();
+            } else {
+                await BkashToken.create({
+                    idToken: response.data.id_token,
+                    refreshToken: response.data.refresh_token,
+                });
+            }
+            return response.data.id_token;
         }
         throw new Error("Failed to grant bKash token");
+    } catch (e: unknown) {
+        if (axios.isAxiosError(e)) {
+            console.error("bKash Grant Token Error:", e.response?.data || e.message);
+        } else {
+            console.error("bKash Grant Token Error:", e);
+        }
+        throw e;
     }
 };
 
-export const createBkashPayment = async (paymentDetails: PaymentDetails) => {
+const authHeaders = async () => {
+    const config = getBkashConfig();
+    const token = await grantToken();
+    return {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        Authorization: token,
+        "X-App-Key": config.app_key,
+    };
+};
+
+export async function createBkashPayment(paymentDetails: PaymentDetails) {
+    const config = getBkashConfig();
     try {
-        const headers = await getAuthHeaders();
+        const { amount, callbackURL, orderID, reference } = paymentDetails;
+        
         const response = await axios.post(
-            `${BKASH_CONFIG.base_url}/tokenized/checkout/create`,
+            `${config.base_url}/tokenized/checkout/create`,
             {
                 mode: "0011",
                 currency: "BDT",
                 intent: "sale",
-                amount: paymentDetails.amount,
-                callbackURL: paymentDetails.callbackURL,
-                payerReference: paymentDetails.reference || "1",
-                merchantInvoiceNumber: paymentDetails.orderID,
+                amount: amount.toString(),
+                callbackURL,
+                payerReference: reference || "1",
+                merchantInvoiceNumber: orderID,
             },
-            { headers }
+            {
+                headers: await authHeaders(),
+            }
         );
 
         return response.data;
-    } catch (error) {
-        if (axios.isAxiosError(error)) {
-            console.error("Bkash Create Payment Error:", error.response?.data || error.message);
-            return error.response?.data || { statusMessage: error.message };
+    } catch (e: unknown) {
+        if (axios.isAxiosError(e)) {
+            console.error("Create bKash Payment Error:", e.response?.data || e.message);
+        } else {
+            console.error("Create bKash Payment Error:", e);
         }
-        console.error("Bkash Create Payment Error:", error);
-        return { statusMessage: "An unexpected error occurred" };
+        throw e;
     }
-};
+}
 
-export const executeBkashPayment = async (paymentID: string) => {
+export async function executeBkashPayment(paymentID: string) {
+    const config = getBkashConfig();
     try {
-        const headers = await getAuthHeaders();
         const response = await axios.post(
-            `${BKASH_CONFIG.base_url}/tokenized/checkout/execute`,
+            `${config.base_url}/tokenized/checkout/execute`,
             { paymentID },
-            { headers }
+            {
+                headers: await authHeaders(),
+            }
         );
 
         return response.data;
-    } catch (error) {
-        if (axios.isAxiosError(error)) {
-            console.error("Bkash Execute Payment Error:", error.response?.data || error.message);
-            return error.response?.data || { statusMessage: error.message };
+    } catch (e: unknown) {
+        if (axios.isAxiosError(e)) {
+            console.error("Execute bKash Payment Error:", e.response?.data || e.message);
+        } else {
+            console.error("Execute bKash Payment Error:", e);
         }
-        console.error("Bkash Execute Payment Error:", error);
-        return { statusMessage: "An unexpected error occurred" };
+        throw e;
     }
-};
+}
 
-export const queryBkashPayment = async (paymentID: string) => {
+export async function queryBkashPayment(paymentID: string) {
+    const config = getBkashConfig();
     try {
-        const headers = await getAuthHeaders();
         const response = await axios.post(
-            `${BKASH_CONFIG.base_url}/tokenized/checkout/payment/status`,
+            `${config.base_url}/tokenized/checkout/payment/status`,
             { paymentID },
-            { headers }
+            {
+                headers: await authHeaders(),
+            }
         );
 
         return response.data;
-    } catch (error) {
-        if (axios.isAxiosError(error)) {
-            console.error("Bkash Query Payment Error:", error.response?.data || error.message);
-            return error.response?.data || { statusMessage: error.message };
+    } catch (e: unknown) {
+        if (axios.isAxiosError(e)) {
+            console.error("Query bKash Payment Error:", e.response?.data || e.message);
+        } else {
+            console.error("Query bKash Payment Error:", e);
         }
-        console.error("Bkash Query Payment Error:", error);
-        return { statusMessage: "An unexpected error occurred" };
+        throw e;
     }
-};
+}

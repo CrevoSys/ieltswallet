@@ -42,7 +42,7 @@ const Footer = () => {
         { name: "AI Writing Review", href: "#" },
         { name: "Speaking Coach", href: "#" },
         { name: "Study Materials", href: "/materials" },
-        { name: "Pricing", href: "#" },
+        { name: "Pricing", href: "/pricing" },
       ],
     },
     {

@@ -43,7 +43,7 @@ const Navbar = () => {
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "signup">("login");
   const { data: session } = useSession();
-  const [dbUser, setDbUser] = useState<any>(null);
+  const [dbUser, setDbUser] = useState<{ plan?: string; credits?: number; renewalDate?: string } | null>(null);
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get("callbackUrl");
 
@@ -99,16 +99,7 @@ const Navbar = () => {
 
   const pathname = usePathname();
 
-  const handleUpgradeClick = (e: React.MouseEvent) => {
-    if (pathname === "/") {
-      e.preventDefault();
-      const pricingSection = document.getElementById("pricing");
-      if (pricingSection) {
-        pricingSection.scrollIntoView({ behavior: "smooth" });
-      }
-      setIsOpen(false);
-    }
-  };
+
 
   return (
     <>
@@ -199,9 +190,9 @@ const Navbar = () => {
 
                       <div className="pt-2">
                         <Link
-                          href="/#pricing"
+                          href="/pricing"
                           className="block w-full"
-                          onClick={handleUpgradeClick}
+                          onClick={() => setIsOpen(false)}
                         >
                           <Button className="w-full bg-gradient-primary hover:opacity-90 text-white border-none rounded-xl h-9 text-xs font-bold gap-2">
                             <Coins className="h-3.5 w-3.5" />
@@ -283,9 +274,8 @@ const Navbar = () => {
                         </div>
                       </div>
                       <Link 
-                        href="/#pricing" 
-                        onClick={(e) => {
-                          handleUpgradeClick(e);
+                        href="/pricing" 
+                        onClick={() => {
                           setIsOpen(false);
                         }}
                       >
