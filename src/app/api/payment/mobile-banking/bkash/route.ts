@@ -3,7 +3,23 @@
 import axios from "axios"
 import { v4 as uuidv4 } from "uuid";
 import Bkash from "@/lib/bkashToken";
+import { NextResponse } from "next/server";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import clientPromise from "@/lib/mongodb-client";
 
+const plans = {
+  premium: {
+    title: "Premium Access",
+    price: 200, // BDT
+    credits: 50,
+  },
+  institute: {
+    title: "Institute Plan",
+    price: 500, // BDT
+    credits: 999999,
+  },
+};
 
 interface BkashConfig {
     base_url: string | undefined,
@@ -14,17 +30,88 @@ interface BkashConfig {
 }
 
 interface PaymentDetails {
-    amount: number,       // your product price
-    callbackURL: string,  // your callback route
-    orderID: string,      // your orderID
+    amount: number,
+    callbackURL: string,
+    orderID: string,
     reference: string,
     name: string,
     email: string,
     phone: string,
 }
 
+export async function POST(req: Request) {
+    try {
+        const session = await getServerSession(authOptions);
 
-export async function createPayment(bkashConfig: BkashConfig, paymentDetails: PaymentDetails) {
+        if (!session || !session.user || !session.user.email) {
+            return NextResponse.json(
+                { message: "Unauthorized" },
+                { status: 401 }
+            );
+        }
+
+        const { planId } = await req.json();
+        const plan = plans[planId as keyof typeof plans];
+        if (!plan) {
+            return NextResponse.json(
+                { message: "Invalid plan" },
+                { status: 400 }
+            );
+        }
+
+        const tran_id = `BKASH_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+
+        const client = await clientPromise;
+        const db = client.db();
+        await db.collection("orders").insertOne({
+            tran_id,
+            email: session.user.email,
+            planId,
+            amount: plan.price,
+            status: "PENDING",
+            paymentGateway: "bkash",
+            createdAt: new Date(),
+        });
+
+        const bkashConfig: BkashConfig = {
+            base_url: process.env.BKASH_BASE_URL,
+            username: process.env.BKASH_USERNAME,
+            password: process.env.BKASH_PASSWORD,
+            app_key: process.env.BKASH_APP_KEY,
+            app_secret: process.env.BKASH_APP_SECRET,
+        };
+
+        const paymentDetails: PaymentDetails = {
+            amount: plan.price,
+            callbackURL: process.env.BKASH_CALLBACK_URL || "http://localhost:3000/api/payment/bkash/callback",
+            orderID: tran_id,
+            reference: "1",
+            name: session.user.name || "User",
+            email: session.user.email,
+            phone: "01XXXXXXXXX",
+        };
+
+        const result = await createPayment(bkashConfig, paymentDetails);
+
+        if (result?.bkashURL) {
+            return NextResponse.json({
+                paymentUrl: result.bkashURL,
+                tranId: tran_id,
+            });
+        }
+
+        return NextResponse.json(
+            { message: result?.statusMessage || "bKash initialization failed" },
+            { status: 500 }
+        );
+    } catch (e: unknown) {
+        console.error("bKash POST internal error:", e);
+        const message = e instanceof Error ? e.message : "Internal Error";
+        return NextResponse.json({ message }, { status: 500 });
+    }
+}
+
+async function createPayment(bkashConfig: BkashConfig, paymentDetails: PaymentDetails) {
     try {
         const { amount, callbackURL, orderID, reference } = paymentDetails
         if (!amount) {

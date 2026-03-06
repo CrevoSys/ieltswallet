@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import { motion } from "framer-motion";
 import { X, CreditCard, ShieldCheck, Loader2, CheckCircle2, Smartphone } from "lucide-react";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useTheme } from "next-themes";
@@ -229,6 +230,34 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
     setPaymentSuccess(true);
   };
 
+  const handleMobilePayment = async (method: "bkash" | "nagad") => {
+    if (!plan) return;
+    setIsLoading(true);
+
+    try {
+      const response = await fetch(`/api/payment/mobile-banking/${method}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          planId: plan.variant || "premium",
+        }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.paymentUrl) {
+        window.location.href = data.paymentUrl;
+      } else {
+        alert(data.message || `Failed to initiate ${method} payment`);
+      }
+    } catch (error) {
+      console.error(`${method} payment error:`, error);
+      alert("An unexpected error occurred. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   if (!plan || !isOpen) return null;
 
   return (
@@ -303,7 +332,7 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
                   Mobile Banking
                 </span>
                 <span className="text-[9px] uppercase tracking-widest font-black opacity-50">
-                  Coming Soon
+                  bKash / Nagad
                 </span>
               </div>
             </button>
@@ -487,37 +516,68 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
               )}
             </div>
           ) : (
-            <div className="flex-1 flex items-center justify-center">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="text-center space-y-6 max-w-sm"
-              >
-                <div className="w-20 h-20 mx-auto bg-primary/10 rounded-[2rem] flex items-center justify-center rotate-3">
-                  <Smartphone className="w-10 h-10 text-primary" />
-                </div>
-                <div className="space-y-2">
-                  <h2 className="text-2xl font-black text-foreground tracking-tight">
-                    Mobile Banking
-                  </h2>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/20 rounded-full">
-                    <div className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
-                    <span className="text-[10px] uppercase font-black text-amber-600 tracking-widest">
-                      Under Development
-                    </span>
+            <div className="max-w-2xl mx-auto space-y-8 w-full">
+              <div className="text-center md:text-left">
+                <h2 className="text-3xl font-black text-foreground tracking-tight mb-2">
+                  Mobile Banking
+                </h2>
+                <p className="text-muted-foreground">
+                  Select your preferred mobile wallet to complete the purchase.
+                </p>
+              </div>
+
+              {isLoading ? (
+                <div className="flex items-center justify-center py-24">
+                  <div className="text-center space-y-4">
+                    <Loader2 className="w-10 h-10 text-primary animate-spin mx-auto" />
+                    <p className="text-sm font-bold text-muted-foreground">
+                      Redirecting to secure gateway...
+                    </p>
                   </div>
                 </div>
-                <p className="text-muted-foreground text-sm font-medium leading-relaxed">
-                  bKash, Nagad, and Rocket payments are coming soon. We&apos;re
-                  working hard to bring you more payment options.
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                  {/* bKash */}
+                  <button
+                    onClick={() => handleMobilePayment("bkash")}
+                    className="group relative flex flex-col items-center justify-center p-8 rounded-[2.5rem] bg-[#E2136E]/5 border-2 border-[#E2136E]/10 hover:border-[#E2136E]/40 hover:bg-[#E2136E]/10 transition-all duration-500 hover:-translate-y-1"
+                  >
+                    <div className="w-20 h-20 bg-white rounded-3xl flex items-center justify-center mb-4 shadow-xl shadow-[#E2136E]/10 group-hover:scale-110 transition-transform duration-500 rotate-3 group-hover:rotate-0 overflow-hidden p-3 relative">
+                      <Image 
+                        src="https://freelogopng.com/images/all_img/1656227518bkash-logo-png.png" 
+                        alt="bKash" 
+                        fill
+                        className="object-contain p-2"
+                      />
+                    </div>
+                    <span className="font-black text-xl text-[#E2136E] tracking-tight">bKash</span>
+                    <div className="absolute top-4 right-4 w-2 h-2 rounded-full bg-[#E2136E] opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </button>
+
+                  {/* Nagad */}
+                  <button
+                    onClick={() => handleMobilePayment("nagad")}
+                    className="group relative flex flex-col items-center justify-center p-8 rounded-[2.5rem] bg-[#F7941E]/5 border-2 border-[#F7941E]/10 hover:border-[#F7941E]/40 hover:bg-[#F7941E]/10 transition-all duration-500 hover:-translate-y-1"
+                  >
+                    <div className="w-20 h-20 bg-white rounded-3xl flex items-center justify-center mb-4 shadow-xl shadow-[#F7941E]/10 group-hover:scale-110 transition-transform duration-500 -rotate-3 group-hover:rotate-0 overflow-hidden p-3 relative">
+                      <Image 
+                        src="https://freelogopng.com/images/all_img/1656227655nagad-logo-png.png" 
+                        alt="Nagad" 
+                        fill
+                        className="object-contain p-2"
+                      />
+                    </div>
+                    <span className="font-black text-xl text-[#F7941E] tracking-tight">Nagad</span>
+                    <div className="absolute top-4 right-4 w-2 h-2 rounded-full bg-[#F7941E] opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </button>
+                </div>
+              )}
+
+              <div className="pt-8 border-t border-border/50">
+                <p className="text-[10px] text-center text-muted-foreground uppercase font-black tracking-[0.2em]">
+                  Secure & Encrypted Transactions
                 </p>
-                <Button
-                  onClick={() => setActiveTab("card")}
-                  className="w-full rounded-2xl h-14 font-bold border-2 border-primary/20 hover:bg-primary/5 transition-all text-primary bg-transparent"
-                >
-                  Pay with Card Instead
-                </Button>
-              </motion.div>
+              </div>
             </div>
           )}
         </div>

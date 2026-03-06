@@ -94,8 +94,9 @@ const pricingPlans = [
 ];
 
 const Pricing = () => {
-  const { data: session } = useSession();
-  const currentPlan = session?.user?.plan || "Free";
+  const { data: session, status } = useSession();
+  const isLoadingSession = status === "loading";
+  const currentPlan = session?.user?.plan?.toLowerCase() || "free";
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<typeof pricingPlans[0] | null>(null);
 
@@ -139,7 +140,7 @@ const Pricing = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {pricingPlans.map((plan, index) => {
-            const isCurrent = plan.planType === currentPlan;
+            const isCurrent = plan.planType.toLowerCase() === currentPlan;
             return (
               <motion.div
                 key={index}
@@ -211,15 +212,17 @@ const Pricing = () => {
                     ) : plan.variant === "premium" ? (
                       <Button 
                         onClick={() => handleUpgrade(plan)}
-                        className="w-full rounded-2xl h-14 text-lg font-bold bg-gradient-primary hover:opacity-90 text-white transition-all transform active:scale-[0.98] shadow-lg shadow-primary/20"
+                        disabled={isLoadingSession}
+                        className="w-full rounded-2xl h-14 text-lg font-bold bg-gradient-primary hover:opacity-90 text-white transition-all transform active:scale-[0.98] shadow-lg shadow-primary/20 disabled:opacity-50"
                       >
-                        {plan.buttonText}
+                        {isLoadingSession ? "Loading..." : plan.buttonText}
                       </Button>
                     ) : (
                       <Button 
                         onClick={() => handleUpgrade(plan)}
-                        variant="outline" className="w-full rounded-2xl h-14 text-lg font-bold border-2 bg-background/20 hover:bg-background/40 border-foreground/5 text-foreground transition-all">
-                        {plan.buttonText}
+                        disabled={isLoadingSession}
+                        variant="outline" className="w-full rounded-2xl h-14 text-lg font-bold border-2 bg-background/20 hover:bg-background/40 border-foreground/5 text-foreground transition-all disabled:opacity-50">
+                        {isLoadingSession ? "Loading..." : plan.buttonText}
                       </Button>
                     )}
                   </div>
