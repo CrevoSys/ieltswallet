@@ -119,6 +119,26 @@ const Pricing = () => {
 
   const currentPlan = (dbUser?.plan || session?.user?.plan || "Free").toLowerCase();
 
+  useEffect(() => {
+    const fetchUserData = async () => {
+      if (session?.user?.email) {
+        try {
+          const response = await fetch('/api/user/profile');
+          if (response.ok) {
+            const data = await response.json();
+            setDbUser(data);
+          }
+        } catch (error) {
+          console.error("Error fetching user data in Pricing:", error);
+        }
+      }
+    };
+    fetchUserData();
+  }, [session]);
+
+  const user = dbUser || session?.user;
+  const currentPlan = user?.plan || "Free";
+
   const handleUpgrade = (plan: typeof pricingPlans[0]) => {
     if (plan.price === "0" || plan.planType.toLowerCase() === currentPlan.toLowerCase()) return;
     setSelectedPlan(plan);
