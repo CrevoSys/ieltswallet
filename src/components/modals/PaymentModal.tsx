@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { X, CreditCard, ShieldCheck, Loader2, CheckCircle2, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -229,12 +230,16 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
     setPaymentSuccess(true);
   };
 
-  const handleBkashPayment = async () => {
+  const handleMobilePayment = async (method: "bkash" | "nagad") => {
     if (!plan) return;
-
     setIsLoading(true);
+
     try {
-      const response = await fetch("/api/payment/mobile-banking/bkash/create", {
+      const endpoint = method === "bkash" 
+        ? "/api/payment/mobile-banking/bkash/create" 
+        : `/api/payment/mobile-banking/${method}`;
+
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -244,14 +249,14 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
 
       const data = await response.json();
 
-      if (response.ok && data.bkashURL) {
-        window.location.href = data.bkashURL;
+      if (response.ok && (data.paymentUrl || data.bkashURL)) {
+        window.location.href = data.paymentUrl || data.bkashURL;
       } else {
-        console.error("Failed to create bKash payment:", data.message);
-        alert(data.message || "Failed to initialize bKash payment");
+        console.error(`Failed to create ${method} payment:`, data.message);
+        alert(data.message || `Failed to initiate ${method} payment`);
       }
     } catch (error) {
-      console.error("Error creating bKash payment:", error);
+      console.error(`${method} payment error:`, error);
       alert("An unexpected error occurred. Please try again.");
     } finally {
       setIsLoading(false);
@@ -516,57 +521,67 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
               )}
             </div>
           ) : (
-            <div className="max-w-2xl mx-auto space-y-12 w-full py-8">
-              <div>
+            <div className="max-w-2xl mx-auto space-y-8 w-full">
+              <div className="text-center md:text-left">
                 <h2 className="text-3xl font-black text-foreground tracking-tight mb-2">
                   Mobile Banking
                 </h2>
                 <p className="text-muted-foreground">
-                  Select your preferred mobile wallet to pay securely with bKash or Nagad.
+                  Select your preferred mobile wallet to complete the purchase.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={handleBkashPayment}
-                  disabled={isLoading}
-                  className="relative group h-32 rounded-[2rem] bg-[#D12053] overflow-hidden flex flex-col items-center justify-center gap-2 transition-all shadow-xl shadow-[#D12053]/20 disabled:opacity-50"
-                >
-                  <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity" />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="https://scripts.pay.bka.sh/resources/img/bkash_logo.png" alt="bKash" className="h-10 object-contain" />
-                  <span className="text-white font-black uppercase tracking-widest text-[10px]">Pay with bKash</span>
-                </motion.button>
-
-                <div
-                  className="relative opacity-50 cursor-not-allowed group h-32 rounded-[2rem] border-2 border-dashed border-border flex flex-col items-center justify-center gap-2"
-                >
-                   <div className="w-10 h-10 bg-muted rounded-full flex items-center justify-center mt-2">
-                    <Smartphone className="w-5 h-5 text-muted-foreground" />
-                  </div>
-                  <div className="flex flex-col items-center">
-                    <span className="text-muted-foreground font-black uppercase tracking-widest text-[10px]">Nagad</span>
-                    <span className="text-[8px] uppercase font-black text-amber-600 tracking-tighter bg-amber-500/10 px-2 py-0.5 rounded-full">Coming Soon</span>
+              {isLoading ? (
+                <div className="flex items-center justify-center py-24">
+                  <div className="text-center space-y-4">
+                    <Loader2 className="w-10 h-10 text-primary animate-spin mx-auto" />
+                    <p className="text-sm font-bold text-muted-foreground">
+                      Redirecting to secure gateway...
+                    </p>
                   </div>
                 </div>
-              </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                  {/* bKash */}
+                  <button
+                    onClick={() => handleMobilePayment("bkash")}
+                    className="group relative flex flex-col items-center justify-center p-8 rounded-[2.5rem] bg-[#E2136E]/5 border-2 border-[#E2136E]/10 hover:border-[#E2136E]/40 hover:bg-[#E2136E]/10 transition-all duration-500 hover:-translate-y-1"
+                  >
+                    <div className="w-20 h-20 bg-white rounded-3xl flex items-center justify-center mb-4 shadow-xl shadow-[#E2136E]/10 group-hover:scale-110 transition-transform duration-500 rotate-3 group-hover:rotate-0 overflow-hidden p-3 relative">
+                      <Image 
+                        src="https://freelogopng.com/images/all_img/1656227518bkash-logo-png.png" 
+                        alt="bKash" 
+                        fill
+                        className="object-contain p-2"
+                      />
+                    </div>
+                    <span className="font-black text-xl text-[#E2136E] tracking-tight">bKash</span>
+                    <div className="absolute top-4 right-4 w-2 h-2 rounded-full bg-[#E2136E] opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </button>
 
-              {isLoading && (
-                <div className="flex items-center justify-center">
-                  <Loader2 className="w-6 h-6 text-primary animate-spin" />
-                  <span className="ml-3 text-sm font-bold text-muted-foreground">Redirecting to bKash...</span>
+                  {/* Nagad */}
+                  <button
+                    onClick={() => handleMobilePayment("nagad")}
+                    className="group relative flex flex-col items-center justify-center p-8 rounded-[2.5rem] bg-[#F7941E]/5 border-2 border-[#F7941E]/10 hover:border-[#F7941E]/40 hover:bg-[#F7941E]/10 transition-all duration-500 hover:-translate-y-1"
+                  >
+                    <div className="w-20 h-20 bg-white rounded-3xl flex items-center justify-center mb-4 shadow-xl shadow-[#F7941E]/10 group-hover:scale-110 transition-transform duration-500 -rotate-3 group-hover:rotate-0 overflow-hidden p-3 relative">
+                      <Image 
+                        src="https://freelogopng.com/images/all_img/1656227655nagad-logo-png.png" 
+                        alt="Nagad" 
+                        fill
+                        className="object-contain p-2"
+                      />
+                    </div>
+                    <span className="font-black text-xl text-[#F7941E] tracking-tight">Nagad</span>
+                    <div className="absolute top-4 right-4 w-2 h-2 rounded-full bg-[#F7941E] opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </button>
                 </div>
               )}
 
-              <div className="pt-6 border-t border-border/50">
-                 <div className="flex items-center gap-3">
-                    <ShieldCheck className="w-5 h-5 text-emerald-500" />
-                    <p className="text-xs font-semibold text-muted-foreground leading-relaxed">
-                      Your payment is processed securely by bKash. We never store your PIN or OTP.
-                    </p>
-                  </div>
+              <div className="pt-8 border-t border-border/50">
+                <p className="text-[10px] text-center text-muted-foreground uppercase font-black tracking-[0.2em]">
+                  Secure & Encrypted Transactions
+                </p>
               </div>
             </div>
           )}

@@ -94,10 +94,30 @@ const pricingPlans = [
 ];
 
 const Pricing = () => {
-  const { data: session } = useSession();
+  const { data: session, status } = useSession();
+  const isLoadingSession = status === "loading";
   const [dbUser, setDbUser] = useState<{ plan?: string; credits?: number } | null>(null);
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<typeof pricingPlans[0] | null>(null);
+  
+  useEffect(() => {
+    const fetchUserData = async () => {
+      if (session?.user?.email) {
+        try {
+          const response = await fetch('/api/user/profile');
+          if (response.ok) {
+            const data = await response.json();
+            setDbUser(data);
+          }
+        } catch (error) {
+          console.error("Error fetching user data:", error);
+        }
+      }
+    };
+    fetchUserData();
+  }, [session]);
+
+  const currentPlan = (dbUser?.plan || session?.user?.plan || "Free").toLowerCase();
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -240,9 +260,10 @@ const Pricing = () => {
                     ) : plan.variant === "premium" ? (
                       <Button 
                         onClick={() => handleUpgrade(plan)}
-                        className="w-full rounded-2xl h-14 text-lg font-bold bg-gradient-primary hover:opacity-90 text-white transition-all transform active:scale-[0.98] shadow-lg shadow-primary/20"
+                        disabled={isLoadingSession}
+                        className="w-full rounded-2xl h-14 text-lg font-bold bg-gradient-primary hover:opacity-90 text-white transition-all transform active:scale-[0.98] shadow-lg shadow-primary/20 disabled:opacity-50"
                       >
-                        {plan.buttonText}
+                        {isLoadingSession ? "Loading..." : plan.buttonText}
                       </Button>
                     ) : (
                       <Button 
