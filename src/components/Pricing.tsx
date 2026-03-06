@@ -117,27 +117,8 @@ const Pricing = () => {
     fetchUserData();
   }, [session]);
 
-  const currentPlan = (dbUser?.plan || session?.user?.plan || "Free").toLowerCase();
+  const currentPlan = dbUser?.plan || session?.user?.plan || "Free";
 
-  useEffect(() => {
-    const fetchUserData = async () => {
-      if (session?.user?.email) {
-        try {
-          const response = await fetch('/api/user/profile');
-          if (response.ok) {
-            const data = await response.json();
-            setDbUser(data);
-          }
-        } catch (error) {
-          console.error("Error fetching user data in Pricing:", error);
-        }
-      }
-    };
-    fetchUserData();
-  }, [session]);
-
-  const user = dbUser || session?.user;
-  const currentPlan = user?.plan || "Free";
 
   const handleUpgrade = (plan: typeof pricingPlans[0]) => {
     if (plan.price === "0" || plan.planType.toLowerCase() === currentPlan.toLowerCase()) return;
@@ -179,8 +160,8 @@ const Pricing = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {pricingPlans.map((plan, index) => {
-            const isCurrent = plan.planType.toLowerCase() === currentPlan;
-            const isPremium = currentPlan === "premium";
+            const isCurrent = plan.planType.toLowerCase() === currentPlan.toLowerCase();
+            const isPremium = currentPlan.toLowerCase() === "premium";
             const isFreePlan = plan.planType.toLowerCase() === "free";
             return (
               <motion.div
@@ -269,12 +250,12 @@ const Pricing = () => {
                     ) : (
                       <Button 
                         onClick={() => handleUpgrade(plan)}
-                        disabled={isLoadingSession || (isPremium && isFreePlan)}
+                        disabled={isPremium && isFreePlan}
                         variant="outline" className={cn(
-                          "w-full rounded-2xl h-14 text-lg font-bold border-2 bg-background/20 border-foreground/5 text-foreground transition-all disabled:opacity-50",
-                          (isPremium && isFreePlan) ? "opacity-50 cursor-not-allowed" : "hover:bg-background/40"
+                          "w-full rounded-2xl h-14 text-lg font-bold border-2 bg-background/20 border-foreground/5 text-foreground transition-all",
+                          isPremium && isFreePlan ? "opacity-50 cursor-not-allowed" : "hover:bg-background/40"
                         )}>
-                        {isLoadingSession ? "Loading..." : (isPremium && isFreePlan ? "Free Plan" : plan.buttonText)}
+                        {isPremium && isFreePlan ? "Free Plan" : plan.buttonText}
                       </Button>
                     )}
                   </div>

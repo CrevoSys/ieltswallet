@@ -368,7 +368,7 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
           </button>
 
           {/* Success State */}
-          {paymentSuccess ? (
+          {paymentSuccess && (
             <div className="flex-1 flex items-center justify-center">
               <motion.div
                 initial={{ opacity: 0, scale: 0.8 }}
@@ -411,7 +411,10 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
                 </Button>
               </motion.div>
             </div>
-          ) : activeTab === "card" ? (
+          )}
+
+          {/* Card Payment State */}
+          {!paymentSuccess && activeTab === "card" && (
             <div className="max-w-2xl mx-auto space-y-8 w-full">
               <div>
                 <h2 className="text-3xl font-black text-foreground tracking-tight mb-2">
@@ -504,7 +507,7 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
                 </Elements>
               )}
 
-              {/* Error state — failed to create intent */}
+              {/* Error state \u2014 failed to create intent */}
               {!isLoading && !clientSecret && (
                 <div className="text-center py-16 space-y-4">
                   <p className="text-sm font-bold text-muted-foreground">
@@ -520,7 +523,10 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
                 </div>
               )}
             </div>
-          ) : (
+          )}
+
+          {/* Mobile Banking State */}
+          {!paymentSuccess && activeTab === "mobile" && (
             <div className="max-w-2xl mx-auto space-y-8 w-full">
               <div className="text-center md:text-left">
                 <h2 className="text-3xl font-black text-foreground tracking-tight mb-2">
