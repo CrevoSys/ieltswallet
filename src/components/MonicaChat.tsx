@@ -15,14 +15,23 @@ import { motion, AnimatePresence } from "framer-motion";
 import { History, Trash2, Plus, ArrowLeft, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSession } from "next-auth/react";
+import { useRouter, usePathname } from "next/navigation";
 
 interface Message {
   role: "user" | "model";
   content: string;
 }
 
+interface ChatSession {
+  _id: string;
+  title?: string;
+  updatedAt: string;
+}
+
 export default function MonicaChat() {
   const { data: session } = useSession();
+  const router = useRouter();
+  const pathname = usePathname();
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "model",
@@ -31,7 +40,7 @@ export default function MonicaChat() {
   ]);
   const [isTyping, setIsTyping] = useState(false);
   const [sessionId, setSessionId] = useState<string | null>(null);
-  const [history, setHistory] = useState<any[]>([]);
+  const [history, setHistory] = useState<ChatSession[]>([]);
   const [view, setView] = useState<"chat" | "history">("chat");
   const [isLoadingHistory, setIsLoadingHistory] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -125,6 +134,11 @@ export default function MonicaChat() {
   const handleSendMessage = async (val: string) => {
     if (!val.trim()) return;
 
+    if (!session?.user) {
+      router.push(`/?callbackUrl=${encodeURIComponent(pathname)}`);
+      return;
+    }
+
     const userMessage: Message = { role: "user", content: val };
     const updatedMessages = [...messages, userMessage];
     setMessages(updatedMessages);
@@ -175,7 +189,7 @@ export default function MonicaChat() {
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <div className="cursor-pointer fixed -right-14 -bottom-14 w-40 h-40 bg-gradient-primary rounded-full z-50 transition-all duration-300 hover:scale-110 active:scale-95 group shadow-xl">
+        <div className="cursor-pointer fixed -right-14 -bottom-10 w-40 h-40 bg-gradient-primary rounded-full z-50 transition-all duration-300 hover:scale-110 active:scale-95 group shadow-xl">
           <div className="flex flex-col items-center absolute top-6 left-6 right-16 bottom-16 gap-1 animate-collapsible-down transition-transform duration-300 group-hover:-translate-y-1">
             <div className="relative">
                 <Lottie
