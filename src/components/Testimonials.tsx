@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
 import { BackgroundRippleEffect } from "@/components/ui/background-ripple-effect";
+import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 
 interface Testimonial {
   id: number;
@@ -19,7 +20,7 @@ const testimonials: Testimonial[] = [
     name: "Sarah Chen",
     role: "Band 8.5 Achiever",
     image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=400&h=400&auto=format&fit=crop",
-    quote: "SkillUp has completely changed how I approach learning. The lessons are clear, easy to follow, and I actually enjoy every step of the process.",
+    quote: "IELTSWallet has completely changed how I approach learning. The lessons are clear, easy to follow, and I actually enjoy every step of the process.",
   },
   {
     id: 2,
@@ -74,7 +75,7 @@ const testimonials: Testimonial[] = [
     id: 9,
     name: "Aisha Khan",
     role: "Band 8.0 Scorer",
-    image: "https://plus.unsplash.com/premium_photo-1673792686302-7555a74de717?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    image: "https://plus.unsplash.com/premium_photo-1673792686302-7555a74de717?q=80&w=987&auto=format&fit=crop",
     quote: "The speaking practice feature is incredibly helpful. It feels like talking to a real examiner, which helped me overcome my nervousness.",
   },
   {
@@ -102,8 +103,17 @@ const testimonials: Testimonial[] = [
 
 const Testimonials = () => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
-  // Expanded positions to accommodate more avatars without perfect overlap
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 1024);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  // Positions for original desktop orbit
   const positions = [
     { x: -440, y: -70, size: 45 },  
     { x: -300, y: -10, size: 65 },  
@@ -171,92 +181,148 @@ const Testimonials = () => {
             What Our Learners Say
           </h2>
           <p className="text-lg text-muted-foreground font-medium">
-            Our clients send smiles with our services — and we love it!
+            Our clients send smiles with our services &mdash; and we love it!
           </p>
         </div>
 
-        {/* Orbit Area */}
-        <div className="relative h-[600px] flex items-center justify-center">
-          
-          {/* Orbital Circle Line matching image style */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <svg className="w-[1000px] h-[600px] opacity-20" viewBox="0 0 1000 600">
-               <circle cx="500" cy="800" r="750" fill="none" stroke="#2563eb" strokeWidth="1.5" strokeDasharray="4 4" className="animate-[spin_60s_linear_infinite]" style={{ transformOrigin: '500px 800px' }} />
-               <circle cx="500" cy="800" r="600" fill="none" stroke="#2563eb" strokeWidth="1" className="animate-[spin_40s_linear_infinite_reverse]" style={{ transformOrigin: '500px 800px' }} />
-            </svg>
-            <div className="absolute bottom-[-100px] w-full h-[600px] bg-gradient-to-t from-blue-500/5 to-transparent blur-3xl pointer-events-none" />
-          </div>
-
-          {/* Profile Avatars Layout */}
-          <div className="relative w-full h-full flex items-center justify-center">
-            {testimonials.map((t, i) => {
-              const pos = getPosition(i);
-              const isActive = i === activeIndex;
-
-              return (
-                <div
+        {isMobile ? (
+          /* Mobile Carousel View */
+          <div className="relative pb-12">
+            <div 
+              className="flex overflow-x-auto snap-x snap-mandatory gap-6 no-scrollbar px-4"
+              ref={scrollRef}
+            >
+              {testimonials.map((t) => (
+                <div 
                   key={t.id}
-                  onClick={() => setActiveIndex(i)}
-                  style={{
-                    transform: `translate(${pos.x}px, ${pos.y}px)`,
-                    zIndex: pos.z,
-                    opacity: pos.opacity,
-                    transition: "all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)"
-                  }}
-                  className="absolute cursor-pointer group"
+                  className="min-w-[85vw] md:min-w-[400px] snap-center"
                 >
-                  <div
-                    style={{
-                      width: `${pos.size}px`,
-                      height: `${pos.size}px`,
-                    }}
-                    className={`relative rounded-full bg-card shadow-xl overflow-hidden border-2 border-background transition-all duration-500 will-change-transform transform-gpu ${
-                      isActive 
-                        ? "ring-8 ring-blue-500/20 shadow-[0_0_40px_rgba(37,99,235,0.2)] scale-100" 
-                        : "grayscale group-hover:grayscale-0 group-hover:scale-110 group-active:scale-95"
-                    }`}
-                  >
-                    <div className="relative w-full h-full">
-                      <Image
-                        src={t.image}
-                        alt={t.name}
-                        fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  <div className="bg-card/50 backdrop-blur-xl border border-border/50 rounded-3xl p-8 h-full flex flex-col items-center text-center shadow-2xl transition-all duration-300 hover:border-primary/30">
+                    <div className="relative w-24 h-24 mb-6 rounded-full ring-4 ring-primary/20 overflow-hidden shadow-xl">
+                      <Image 
+                        src={t.image} 
+                        alt={t.name} 
+                        fill 
                         className="object-cover"
                       />
                     </div>
+                    <Quote className="w-10 h-10 text-primary/20 mb-4" />
+                    <p className="text-lg text-foreground mb-8 italic flex-grow">
+                      &ldquo;{t.quote}&rdquo;
+                    </p>
+                    <div>
+                      <h4 className="font-bold text-xl text-foreground">{t.name}</h4>
+                      <p className="text-primary font-semibold">{t.role}</p>
+                    </div>
                   </div>
                 </div>
-              );
-            })}
+              ))}
+            </div>
+            
+            {/* Mobile Controls */}
+            <div className="flex justify-center gap-4 mt-8">
+              <button 
+                onClick={() => {
+                  scrollRef.current?.scrollBy({ left: -300, behavior: 'smooth' });
+                }}
+                className="p-3 rounded-full bg-card border border-border hover:bg-primary hover:text-white transition-all shadow-lg active:scale-90"
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </button>
+              <button 
+                onClick={() => {
+                  scrollRef.current?.scrollBy({ left: 300, behavior: 'smooth' });
+                }}
+                className="p-3 rounded-full bg-card border border-border hover:bg-primary hover:text-white transition-all shadow-lg active:scale-90"
+              >
+                <ChevronRight className="w-6 h-6" />
+              </button>
+            </div>
           </div>
+        ) : (
+          /* Original Desktop Orbit View */
+          <div className="relative h-[600px] flex items-center justify-center">
+            
+            {/* Orbital Circle Line matching image style */}
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <svg className="w-[1000px] h-[600px] opacity-20" viewBox="0 0 1000 600">
+                 <circle cx="500" cy="800" r="750" fill="none" stroke="#2563eb" strokeWidth="1.5" strokeDasharray="4 4" className="animate-[spin_60s_linear_infinite]" style={{ transformOrigin: '500px 800px' }} />
+                 <circle cx="500" cy="800" r="600" fill="none" stroke="#2563eb" strokeWidth="1" className="animate-[spin_40s_linear_infinite_reverse]" style={{ transformOrigin: '500px 800px' }} />
+              </svg>
+              <div className="absolute bottom-[-100px] w-full h-[600px] bg-gradient-to-t from-blue-500/5 to-transparent blur-3xl pointer-events-none" />
+            </div>
 
-          {/* Quotes Section at the Bottom */}
-          <div className="absolute bottom-[20px] left-1/2 -translate-x-1/2 w-full max-w-4xl px-8 text-center bg-transparent">
-            <div className="flex flex-col items-center">
-              <div className="flex justify-center items-center gap-6 group">
-                {/* Quotation mark left */}
-                <span className="text-primary text-7xl font-serif opacity-20 leading-none h-10 select-none transition-transform group-hover:-translate-x-2">“</span>
-                
-                <AnimatePresence mode="wait">
-                  <motion.p 
-                    key={activeIndex}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.5 }}
-                    className="text-xl md:text-xl text-foreground leading-relaxed max-w-2xl"
+            {/* Profile Avatars Layout */}
+            <div className="relative w-full h-full flex items-center justify-center">
+              {testimonials.map((t, i) => {
+                const pos = getPosition(i);
+                const isActive = i === activeIndex;
+
+                return (
+                  <div
+                    key={t.id}
+                    onClick={() => setActiveIndex(i)}
+                    style={{
+                      transform: `translate(${pos.x}px, ${pos.y}px)`,
+                      zIndex: pos.z,
+                      opacity: pos.opacity,
+                      transition: "all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)"
+                    }}
+                    className="absolute cursor-pointer group"
                   >
-                    {testimonials[activeIndex].quote}
-                  </motion.p>
-                </AnimatePresence>
+                    <div
+                      style={{
+                        width: `${pos.size}px`,
+                        height: `${pos.size}px`,
+                      }}
+                      className={`relative rounded-full bg-card shadow-xl overflow-hidden border-2 border-background transition-all duration-500 will-change-transform transform-gpu ${
+                        isActive 
+                          ? "ring-8 ring-blue-500/20 shadow-[0_0_40px_rgba(37,99,235,0.2)] scale-100" 
+                          : "grayscale group-hover:grayscale-0 group-hover:scale-110 group-active:scale-95"
+                      }`}
+                    >
+                      <div className="relative w-full h-full">
+                        <Image
+                          src={t.image}
+                          alt={t.name}
+                          fill
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                          className="object-cover"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
 
-                {/* Quotation mark right */}
-                <span className="text-primary text-7xl font-serif opacity-20 leading-none h-10 select-none translate-y-4 transition-transform group-hover:translate-x-2">”</span>
+            {/* Quotes Section at the Bottom */}
+            <div className="absolute bottom-[20px] left-1/2 -translate-x-1/2 w-full max-w-4xl px-8 text-center bg-transparent">
+              <div className="flex flex-col items-center">
+                <div className="flex justify-center items-center gap-6 group">
+                  {/* Quotation mark left */}
+                  <span className="text-primary text-7xl font-serif opacity-20 leading-none h-10 select-none transition-transform group-hover:-translate-x-2">&ldquo;</span>
+                  
+                  <AnimatePresence mode="wait">
+                    <motion.p 
+                      key={activeIndex}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.5 }}
+                      className="text-xl md:text-xl text-foreground leading-relaxed max-w-2xl"
+                    >
+                      {testimonials[activeIndex].quote}
+                    </motion.p>
+                  </AnimatePresence>
+
+                  {/* Quotation mark right */}
+                  <span className="text-primary text-7xl font-serif opacity-20 leading-none h-10 select-none translate-y-4 transition-transform group-hover:translate-x-2">&rdquo;</span>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );
