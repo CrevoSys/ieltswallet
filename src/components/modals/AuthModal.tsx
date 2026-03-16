@@ -189,19 +189,19 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
 
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-[95vw] md:max-w-[1000px] p-0 border-none bg-transparent shadow-none overflow-visible [&>button]:hidden">
-        <div className="relative bg-card rounded-[48px] shadow-2xl overflow-hidden flex flex-col md:flex-row min-h-[600px] w-full border border-border/50">
-          <FlowerShape className="absolute top-1/2 -translate-y-1/2 -left-32 w-64 h-64 opacity-20" />
-          <SemiCircle className="absolute top-0 right-0 w-64 h-64 -mr-24 -mt-24 opacity-20" />
+      <DialogContent className="sm:max-w-[calc(100vw-32px)] md:max-w-[1000px] p-0 border-none bg-transparent shadow-none overflow-y-auto max-h-[95vh] sm:overflow-visible [&>button]:hidden">
+        <div className="relative bg-card rounded-[24px] sm:rounded-[48px] shadow-2xl overflow-hidden flex flex-col md:flex-row min-h-[500px] md:min-h-[600px] w-full border border-border/50">
+          <FlowerShape className="absolute top-1/2 -translate-y-1/2 -left-32 w-64 h-64 opacity-20 hidden md:block" />
+          <SemiCircle className="absolute top-0 right-0 w-64 h-64 -mr-24 -mt-24 opacity-20 hidden md:block" />
           <button 
             onClick={handleClose}
-            className="absolute top-6 right-6 z-50 w-10 h-10 rounded-full bg-muted/50 hover:bg-muted flex items-center justify-center transition-colors text-muted-foreground"
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 z-50 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-muted/50 hover:bg-muted flex items-center justify-center transition-colors text-muted-foreground"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
 
           {/* Left Side: Branding */}
-          <div className="w-full md:w-[42%] bg-gradient-to-br from-blue-600 to-indigo-700 p-12 text-white flex flex-col justify-between relative overflow-hidden">
+          <div className="hidden md:flex w-full md:w-[42%] bg-gradient-to-br from-blue-600 to-indigo-700 p-12 text-white flex-col justify-between relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -mr-32 -mt-32" />
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-black/5 rounded-full blur-3xl -ml-32 -mb-32" />
             
@@ -262,7 +262,7 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
           </div>
 
           {/* Right Side: Forms */}
-          <div className="flex-1 p-12 bg-background relative overflow-hidden flex flex-col justify-center">
+          <div className="flex-1 p-6 sm:p-12 bg-background relative overflow-hidden flex flex-col justify-center">
             <FlowerShape className="absolute top-0 right-0 w-80 h-80 -mr-32 -mt-32 opacity-[0.03] text-foreground rotate-12" />
             
             <AnimatePresence mode="wait">
