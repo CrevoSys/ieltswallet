@@ -68,7 +68,7 @@ export const LoginForm = ({
         </div>
       )}
 
-      <div className="grid grid-cols-1 xs:grid-cols-2 gap-3 mb-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
         <button
           onClick={() => handleSocialLogin("google")}
           className="flex items-center justify-center gap-2 h-12 sm:h-14 rounded-2xl border-2 border-border hover:bg-muted/50 transition-all font-bold text-sm"
