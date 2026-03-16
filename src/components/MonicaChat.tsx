@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFooter, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFooter, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 import Lottie from "lottie-react";
 import chatBotLottie from "../../public/chatbot.json";
 import { Badge } from "@/components/ui/badge";
@@ -12,7 +12,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
-import { History, Trash2, Plus, ArrowLeft, Loader2 } from "lucide-react";
+import { History, Trash2, Plus, ArrowLeft, Loader2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSession } from "next-auth/react";
 import { useRouter, usePathname } from "next/navigation";
@@ -189,17 +189,17 @@ export default function MonicaChat() {
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <div className="cursor-pointer fixed -right-14 -bottom-10 w-40 h-40 bg-gradient-primary rounded-full z-50 transition-all duration-300 hover:scale-110 active:scale-95 group shadow-xl">
-          <div className="flex flex-col items-center absolute top-6 left-6 right-16 bottom-16 gap-1 animate-collapsible-down transition-transform duration-300 group-hover:-translate-y-1">
+        <div className="cursor-pointer fixed -right-10 -bottom-8 md:-right-14 md:-bottom-10 w-32 h-32 md:w-40 md:h-40 bg-gradient-primary rounded-full z-50 transition-all duration-300 hover:scale-110 active:scale-95 group shadow-xl">
+          <div className="flex flex-col items-center absolute top-4 left-4 right-10 bottom-10 md:top-6 md:left-6 md:right-16 md:bottom-16 gap-1 animate-collapsible-down transition-transform duration-300 group-hover:-translate-y-1">
             <div className="relative">
                 <Lottie
                     animationData={chatBotLottie}
                     loop={true}
-                    className="h-16 w-16"
+                    className="h-12 w-12 md:h-16 md:w-16"
                 />
-                <div className="absolute top-2 right-2 w-3.5 h-3.5 bg-green-500 rounded-full border-2 border-white animate-pulse shadow-sm" />
+                <div className="absolute top-1 right-1 md:top-2 md:right-2 w-2.5 h-2.5 md:w-3.5 md:h-3.5 bg-green-500 rounded-full border-2 border-white animate-pulse shadow-sm" />
             </div>
-            <Badge className="text-xs bg-white/20 backdrop-blur-md text-white border-white/30 group-hover:bg-white/40 px-2 py-0">
+            <Badge className="text-[10px] md:text-xs bg-white/20 backdrop-blur-md text-white border-white/30 group-hover:bg-white/40 px-1.5 md:px-2 py-0">
               Monica Ai
             </Badge>
           </div>
@@ -230,6 +230,11 @@ export default function MonicaChat() {
             </div>
 
             <div className="flex items-center gap-1 sm:gap-2">
+              <SheetClose asChild className="md:hidden">
+                <Button variant="ghost" size="icon" className="h-9 w-9 text-muted-foreground hover:text-foreground">
+                  <X className="h-4 w-4" />
+                </Button>
+              </SheetClose>
               {view === "chat" ? (
                 <>
                   <Button
