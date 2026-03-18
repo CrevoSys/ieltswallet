@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -18,7 +18,13 @@ import {
   ShieldCheck,
   Calendar,
   Zap,
-  Coins
+  Coins,
+  ChevronDown,
+  Keyboard,
+  Gamepad2,
+  Users2,
+  MessageSquare,
+  Sparkles
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -35,6 +41,8 @@ import {
 
 import { useSession, signOut } from "next-auth/react";
 import { ThemeToggle } from "./ThemeToggle";
+import { motion, AnimatePresence } from "framer-motion";
+import { gsap } from "gsap";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -94,12 +102,21 @@ const Navbar = () => {
     { icon: Clock, label: "Mock Tests", href: "/mock-tests" },
     { icon: BookOpen, label: "Materials", href: "/materials" },
     { icon: NotebookPen, label: "Practice", href: "/practice" },
-    { icon: BookOpen, label: "Vocabulary", href: "/vocabulary" },
+    {
+      label: "More",
+      icon: "",
+      children: [
+        { label: "Vocabulary", href: "/vocabulary", icon: BookOpen, description: "Essential IELTS words" },
+        { label: "Typing Practice", href: "/typing-practice", icon: Keyboard, description: "Improve your typing speed" },
+        { label: "Typing Game", href: "/typing-game", icon: Gamepad2, description: "Play and learn typing" },
+        { label: "Community Forum", href: "/community", icon: Users2, description: "Join the IELTS discussion" },
+        { label: "IELTS Blog", href: "/blog", icon: MessageSquare, description: "Tips, tricks and updates" },
+        { label: "Success Stories", href: "/stories", icon: Sparkles, description: "Inspiring student journeys" },
+      ]
+    },
   ];
 
   const pathname = usePathname();
-
-
 
   return (
     <>
@@ -124,11 +141,14 @@ const Navbar = () => {
             {/* Navigation Links */}
             <div className="flex items-center gap-1">
               {navItems.map((item) => {
+                if (item.children) {
+                  return <NavDropdown key={item.label} item={item} pathname={pathname} />;
+                }
                 const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href + "/"));
                 return (
                   <Link
                     key={item.label}
-                    href={item.href}
+                    href={item.href || "#"}
                     aria-current={isActive ? "page" : undefined}>
                     <Button
                       variant="ghost"
@@ -139,7 +159,7 @@ const Navbar = () => {
                           ? "text-primary font-bold bg-primary/10"
                           : "text-muted-foreground hover:text-foreground hover:bg-accent/40"
                       )}>
-                      <item.icon className="h-4 w-4" />
+                      {item.icon && <item.icon className="h-4 w-4" />}
                       {item.label}
                     </Button>
                   </Link>
@@ -217,7 +237,7 @@ const Navbar = () => {
         </div>
       </nav>
 
-      {/* Tablet & Mobile Navigation Simplified for readability */}
+      {/* Tablet & Mobile Navigation */}
       <nav className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-lg border-b border-border h-16">
         <div className="flex items-center justify-between h-full px-4">
           <Link href="/" className="flex items-center gap-2">
@@ -249,64 +269,106 @@ const Navbar = () => {
         </div>
 
         {/* Mobile Menu */}
-        {isOpen && (
-          <div className="absolute top-16 left-0 right-0 bg-background backdrop-blur-xl border-b border-border shadow-2xl h-[calc(100vh-4rem)] overflow-y-auto animae-in fade-in slide-in-from-top-4 duration-300">
-            <div className="p-4 space-y-2">
-              <div className="pb-4 mb-4 border-b">
-                <UserMenu 
-                  isMobile 
-                  user={user} 
-                  openAuth={openAuth} 
-                  setIsProfileModalOpen={setIsProfileModalOpen} 
-                  setIsSettingsModalOpen={setIsSettingsModalOpen} 
-                  handleLogout={handleLogout}
-                />
-                {user && (
-                  <div className="mt-4 px-2">
-                    <div className="flex items-center justify-between p-3 bg-primary/5 rounded-2xl border border-primary/10">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-primary/10 shadow-sm flex items-center justify-center border border-primary/20">
-                          <Package className="h-5 w-5 text-primary stroke-[2.5px]" />
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "calc(100vh - 4rem)" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              className="absolute top-16 left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border shadow-2xl overflow-y-auto"
+            >
+              <div className="p-4 space-y-2 pb-20">
+                <div className="pb-4 mb-4 border-b">
+                  <UserMenu 
+                    isMobile 
+                    user={user} 
+                    openAuth={openAuth} 
+                    setIsProfileModalOpen={setIsProfileModalOpen} 
+                    setIsSettingsModalOpen={setIsSettingsModalOpen} 
+                    handleLogout={handleLogout}
+                  />
+                  {user && (
+                    <div className="mt-4 px-2">
+                      <div className="flex items-center justify-between p-3 bg-primary/5 rounded-2xl border border-primary/10">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-xl bg-primary/10 shadow-sm flex items-center justify-center border border-primary/20">
+                            <Package className="h-5 w-5 text-primary stroke-[2.5px]" />
+                          </div>
+                          <div>
+                            <p className="text-xs font-black text-primary/60 dark:text-primary/70 uppercase tracking-tighter">{user.plan?.toLowerCase() === "premium" ? "Pro" : "Free"}</p>
+                            <p className="text-base font-black text-primary">{user.credits ?? (user.plan?.toLowerCase() === "premium" ? 50 : 5)} Credits</p>
+                          </div>
                         </div>
-                        <div>
-                          <p className="text-xs font-black text-primary/60 dark:text-primary/70 uppercase tracking-tighter">{user.plan?.toLowerCase() === "premium" ? "Pro" : "Free"}</p>
-                          <p className="text-base font-black text-primary">{user.credits ?? (user.plan?.toLowerCase() === "premium" ? 50 : 5)} Credits</p>
-                        </div>
+                        <Link 
+                          href="/pricing" 
+                          onClick={() => setIsOpen(false)}
+                        >
+                          <Button size="sm" className="bg-gradient-primary text-white border-none rounded-xl h-8 text-[10px] font-bold">
+                            Upgrade
+                          </Button>
+                        </Link>
                       </div>
-                      <Link 
-                        href="/pricing" 
-                        onClick={() => {
-                          setIsOpen(false);
-                        }}
-                      >
-                        <Button size="sm" className="bg-gradient-primary text-white border-none rounded-xl h-8 text-[10px] font-bold">
-                          Upgrade
-                        </Button>
-                      </Link>
                     </div>
-                  </div>
-                )}
-              </div>
-              {navItems.map((item) => {
-                const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href + "/"));
-                return (
-                  <Link key={item.label} href={item.href} onClick={() => setIsOpen(false)}>
-                    <Button
-                      variant="ghost"
-                      className={cn(
-                        "w-full justify-start gap-4 transition py-4 h-auto rounded-2xl text-base mb-1",
-                        isActive ? "text-primary font-bold bg-primary/10" : "text-muted-foreground"
-                      )}
+                  )}
+                </div>
+                {navItems.map((item, idx) => {
+                  const isActive = item.href ? (pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href + "/"))) : false;
+                  
+                  return (
+                    <motion.div
+                      key={item.label}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.1 + idx * 0.05 }}
                     >
-                      <item.icon className="h-5 w-5" />
-                      {item.label}
-                    </Button>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        )}
+                      {item.children ? (
+                        <div className="space-y-1">
+                          <div className="px-4 py-2 text-xs font-bold text-muted-foreground uppercase tracking-widest mt-4 first:mt-0">
+                            {item.label}
+                          </div>
+                          {item.children.map((child) => {
+                            const isChildActive = pathname === child.href;
+                            return (
+                              <Link key={child.label} href={child.href} onClick={() => setIsOpen(false)}>
+                                <Button
+                                  variant="ghost"
+                                  className={cn(
+                                    "w-full justify-start gap-4 transition py-3 h-auto rounded-2xl text-base mb-1",
+                                    isChildActive ? "text-primary font-bold bg-primary/10" : "text-muted-foreground"
+                                  )}
+                                >
+                                  <child.icon className="h-5 w-5" />
+                                  <div className="flex flex-col items-start">
+                                    <span>{child.label}</span>
+                                    <span className="text-[10px] opacity-70 font-normal leading-none">{child.description}</span>
+                                  </div>
+                                </Button>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <Link href={item.href || "#"} onClick={() => setIsOpen(false)}>
+                          <Button
+                            variant="ghost"
+                            className={cn(
+                              "w-full justify-start gap-4 transition py-4 h-auto rounded-2xl text-base mb-1",
+                              isActive ? "text-primary font-bold bg-primary/10" : "text-muted-foreground"
+                            )}
+                          >
+                            {item.icon && <item.icon className="h-5 w-5" />}
+                            {item.label}
+                          </Button>
+                        </Link>
+                      )}
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </nav>
 
       <AuthModal 
@@ -414,5 +476,106 @@ const UserMenu = ({
     )}
   </div>
 );
+
+const NavDropdown = ({ item, pathname }: { item: any, pathname: string }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const itemsRef = useRef<(HTMLAnchorElement | null)[]>([]);
+
+  useEffect(() => {
+    if (isOpen && containerRef.current) {
+      gsap.fromTo(
+        itemsRef.current.filter(Boolean),
+        { opacity: 0, y: 10, scale: 0.95 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.3,
+          stagger: 0.05,
+          ease: "power2.out",
+          overwrite: true,
+          delay: 0.1
+        }
+      );
+    }
+  }, [isOpen]);
+
+  const isActive = item.children.some((child: any) => pathname === child.href);
+
+  return (
+    <div 
+      className="relative group"
+      onMouseEnter={() => setIsOpen(true)}
+      onMouseLeave={() => setIsOpen(false)}
+    >
+      <Button
+        variant="ghost"
+        size="sm"
+        className={cn(
+          "gap-1 transition relative h-10 px-4 rounded-xl",
+          isActive
+            ? "text-primary font-bold bg-primary/10"
+            : "text-muted-foreground hover:text-foreground hover:bg-accent/40",
+          isOpen && "bg-accent/40 text-foreground"
+        )}
+      >
+        {item.icon && <item.icon className="h-4 w-4" />}
+        {item.label}
+        <ChevronDown className={cn("h-3 w-3 transition-transform duration-200", isOpen && "rotate-180")} />
+      </Button>
+
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            ref={containerRef}
+            initial={{ opacity: 0, y: 10, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.98, transition: { duration: 0.15 } }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="absolute top-full left-0 w-80 pt-2 z-[60]"
+          >
+            <div className="bg-card/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-border/50 p-2 overflow-hidden">
+              <div className="grid gap-1">
+                {item.children.map((child: any, index: number) => {
+                  const isChildActive = pathname === child.href;
+                  return (
+                    <Link
+                      key={child.label}
+                      href={child.href}
+                      ref={(el) => { itemsRef.current[index] = el; }}
+                      className={cn(
+                        "flex items-start gap-4 p-3 rounded-xl transition-all duration-200 hover:bg-primary/5 group/link",
+                        isChildActive ? "bg-primary/[0.03]" : ""
+                      )}
+                    >
+                      <div className={cn(
+                        "w-10 h-10 rounded-lg flex items-center justify-center transition-colors duration-200",
+                        isChildActive ? "bg-primary/20 text-primary" : "bg-muted text-muted-foreground group-hover/link:bg-primary/10 group-hover/link:text-primary"
+                      )}>
+                        <child.icon className="h-5 w-5" />
+                      </div>
+                      <div className="flex-1 space-y-0.5">
+                        <p className={cn(
+                          "text-sm font-bold leading-none",
+                          isChildActive ? "text-primary" : "text-foreground"
+                        )}>
+                          {child.label}
+                        </p>
+                        <p className="text-xs text-muted-foreground line-clamp-1">
+                          {child.description}
+                        </p>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
 
 export default Navbar;
