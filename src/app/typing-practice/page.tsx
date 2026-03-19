@@ -21,12 +21,14 @@ import {
   Target,
   AlertCircle,
   Timer,
+  HelpCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { SemiCircle, FlowerShape } from "@/components/ui/DecorativeShapes";
+import TypingOnboarding from "@/components/TypingOnboarding";
 
 // Enriched passages for better filtering
 const passages = [
@@ -76,6 +78,19 @@ export default function TypingPracticePage() {
   const [selectedWordCount, setSelectedWordCount] = useState(75);
   const [selectedTime, setSelectedTime] = useState(60);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isOnboardingOpen, setIsOnboardingOpen] = useState(false);
+
+  useEffect(() => {
+    const hasCompletedOnboarding = localStorage.getItem("typing-onboarding-completed");
+    if (!hasCompletedOnboarding) {
+      setIsOnboardingOpen(true);
+    }
+  }, []);
+
+  const completeOnboarding = () => {
+    localStorage.setItem("typing-onboarding-completed", "true");
+    setIsOnboardingOpen(false);
+  };
 
   const filteredPassages = useMemo(() => {
     return passages.filter(p => p.difficulty === selectedDifficulty);
@@ -439,7 +454,16 @@ export default function TypingPracticePage() {
                 </div>
               </div>
 
-              <div className="flex items-center pr-2 relative z-10">
+              <div className="flex items-center gap-2 pr-2 relative z-10">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={() => setIsOnboardingOpen(true)}
+                  className="rounded-full w-12 h-12 border-2 border-border bg-background hover:bg-accent text-muted-foreground hover:text-primary transition-all"
+                  title="Show Tutorial"
+                >
+                  <HelpCircle className="w-6 h-6" />
+                </Button>
                 <Button
                   onClick={() => resetPractice()}
                   className="rounded-full px-8 h-12 font-bold bg-gradient-primary text-white hover:opacity-90 transition-all flex items-center gap-2 shadow-lg shadow-primary/20"
@@ -697,6 +721,21 @@ export default function TypingPracticePage() {
         )}
       </AnimatePresence>
 
+      <TypingOnboarding 
+        isOpen={isOnboardingOpen}
+        onClose={completeOnboarding}
+        onSelectLevel={(level) => {
+          setSelectedDifficulty(level);
+        }}
+        onSelectWordCount={(count) => {
+          setSelectedWordCount(count);
+          resetPractice();
+        }}
+        onSelectTime={(time) => {
+          setSelectedTime(time);
+          resetPractice();
+        }}
+      />
       <Footer />
     </div>
   );
