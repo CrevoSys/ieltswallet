@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Star, Users, Award, MoveRight } from "lucide-react";
+import { Star, Headphones, BookOpen, PenTool, Mic, Sparkles, ArrowRight, Play, Flame } from "lucide-react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { SemiCircle, FlowerShape } from "@/components/ui/DecorativeShapes";
@@ -13,208 +13,336 @@ import { DevelopmentModal } from "./modals/DevelopmentModal";
 const FloatingCircle = ({ className, delay = 0 }: { className?: string; delay?: number }) => (
   <motion.div
     initial={{ y: 0 }}
-    animate={{ y: [-10, 10, -10] }}
+    animate={{ y: [-8, 8, -8] }}
     transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay }}
     className={className}
   />
 );
 
+interface ModuleCard {
+  id: string;
+  title: string;
+  subtitle: string;
+  rating: string;
+  tag: string;
+  icon: any;
+  image: string;
+  gradientOverlay: string;
+  cardBg: string;
+  glowColor: string;
+  badgeBg: string;
+  buttonClass: string;
+  href?: string;
+  requiresDevModal?: boolean;
+  featureName?: string;
+}
+
+const MODULES: ModuleCard[] = [
+  {
+    id: "speaking",
+    title: "Speaking",
+    subtitle: "AI Examiner Mock Test",
+    rating: "4.9",
+    tag: "Live Audio",
+    icon: Mic,
+    image: "/assets/images/speakingg.png",
+    gradientOverlay: "from-purple-950/80 via-purple-900/30 to-transparent",
+    cardBg: "bg-[#F5F0FF] dark:bg-purple-950/30",
+    glowColor: "rgba(147, 51, 234, 0.3)",
+    badgeBg: "bg-purple-600/90 text-white border-purple-400/40",
+    buttonClass: "bg-purple-600 hover:bg-purple-700 text-white shadow-purple-500/25",
+    href: "/mock-tests",
+  },
+  {
+    id: "listening",
+    title: "Listening",
+    subtitle: "Cambridge Audios & Dictation",
+    rating: "4.8",
+    tag: "500+ Audios",
+    icon: Headphones,
+    image: "/assets/images/listening.png",
+    gradientOverlay: "from-cyan-950/80 via-cyan-900/30 to-transparent",
+    cardBg: "bg-[#EBF9FF] dark:bg-blue-950/30",
+    glowColor: "rgba(6, 182, 212, 0.3)",
+    badgeBg: "bg-cyan-600/90 text-white border-cyan-400/40",
+    buttonClass: "bg-cyan-600 hover:bg-cyan-700 text-white shadow-cyan-500/25",
+    href: "/practice/cambridge",
+  },
+  {
+    id: "reading",
+    title: "Reading",
+    subtitle: "Speed Practice & Timer",
+    rating: "4.9",
+    tag: "Real Tests",
+    icon: BookOpen,
+    image: "/assets/images/reading.png",
+    gradientOverlay: "from-emerald-950/80 via-emerald-900/30 to-transparent",
+    cardBg: "bg-[#EEFAF3] dark:bg-emerald-950/30",
+    glowColor: "rgba(16, 185, 129, 0.3)",
+    badgeBg: "bg-emerald-600/90 text-white border-emerald-400/40",
+    buttonClass: "bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-500/25",
+    href: "/practice/cambridge",
+  },
+  {
+    id: "writing",
+    title: "Writing",
+    subtitle: "Task 1 & 2 AI Evaluation",
+    rating: "4.9",
+    tag: "Instant Score",
+    icon: PenTool,
+    image: "/assets/images/writing.png",
+    gradientOverlay: "from-rose-950/80 via-rose-900/30 to-transparent",
+    cardBg: "bg-[#FFF0F3] dark:bg-rose-950/30",
+    glowColor: "rgba(244, 63, 94, 0.3)",
+    badgeBg: "bg-rose-600/90 text-white border-rose-400/40",
+    buttonClass: "bg-rose-600 hover:bg-rose-700 text-white shadow-rose-500/25",
+    requiresDevModal: true,
+    featureName: "Writing Evaluation AI",
+  },
+];
 
 const HeroSection = () => {
   const router = useRouter();
   const [isDevModalOpen, setIsDevModalOpen] = useState(false);
   const [activeFeature, setActiveFeature] = useState("");
+  const [hoveredCardIndex, setHoveredCardIndex] = useState<number | null>(1); // Default active card
 
-  const handleFeatureClick = (label: string) => {
-    switch (label) {
-      case "WRITING REVIEW":
-        setActiveFeature("Writing Evaluation AI");
-        setIsDevModalOpen(true);
-        break;
-      case "SPEAKING MOCK":
-        router.push("/mock-tests");
-        break;
-      case "READING PRACTICE":
-      case "LISTENING TEST":
-        router.push("/practice/cambridge");
-        break;
-      default:
-        break;
+  const handleCardClick = (module: ModuleCard) => {
+    if (module.requiresDevModal) {
+      setActiveFeature(module.featureName || module.title);
+      setIsDevModalOpen(true);
+    } else if (module.href) {
+      router.push(module.href);
     }
   };
 
   return (
-    <section className="relative overflow-hidden bg-background pt-10 md:pt-14">
-      {/* Decorative Background Elements */}
-      <SemiCircle className="absolute -top-24 -right-24 w-96 h-96 opacity-[0.08] text-primary" />
-      <FlowerShape className="absolute -bottom-32 -left-32 w-[30rem] h-[30rem] opacity-[0.08] text-primary" />
-      
-      <div className="absolute top-40 left-[8%] z-0 hidden lg:block">
-        <FloatingCircle className="w-12 h-12 rounded-full bg-black flex items-center justify-center opacity-5" />
-        <div className="w-10 h-10 rounded-full border-2 border-primary absolute -bottom-4 -right-4 opacity-10" />
+    <section className="relative overflow-hidden bg-background text-foreground pt-8 pb-16 md:pt-12 md:pb-24">
+      {/* Sleek Grid Background Effect with Vignette Fade */}
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        {/* Fine Linear Grid Lines */}
+        <div 
+          className="absolute inset-0 opacity-[0.07] dark:opacity-[0.14] text-foreground [mask-image:radial-gradient(ellipse_80%_70%_at_50%_45%,#000_50%,transparent_100%)]" 
+          style={{
+            backgroundImage: `
+              linear-gradient(to right, currentColor 1px, transparent 1px),
+              linear-gradient(to bottom, currentColor 1px, transparent 1px)
+            `,
+            backgroundSize: '44px 44px'
+          }}
+        />
+
+        {/* Ambient Center Glow Beam */}
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[420px] bg-gradient-to-b from-primary/15 via-indigo-500/10 to-purple-500/5 blur-[120px] rounded-full pointer-events-none" />
       </div>
 
-      <div className="container mx-auto px-4 relative">
-        {/* Top Centered Heading Section - Absolute on all screens */}
-        <div className="absolute inset-x-0 top-0 z-0 text-center pointer-events-none">
-          <div className="max-w-5xl mx-auto pt-4 md:pt-0">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <Badge className="mb-4 md:mb-6 bg-background/80 backdrop-blur-sm text-primary hover:bg-background border-none px-4 md:px-6 py-1.5 md:py-2 text-[10px] md:text-sm font-bold rounded-full shadow-sm">
-                🚀 Ultimate IELTS Preparation Platform
-              </Badge>
-            </motion.div>
-            
-            <motion.h1 
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8 }}
-              className="text-5xl sm:text-6xl md:text-7xl lg:text-[8rem] font-black text-foreground/10 dark:text-foreground/20 leading-none tracking-tighter uppercase select-none"
-            >
-              IELTS WALLET
-            </motion.h1>
-            
-            <motion.h2 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-4xl sm:text-5xl md:text-5xl lg:text-7xl font-black text-foreground leading-[1.1] tracking-tight uppercase"
-            >
-              Master IELTS with <br />
-              <span className="text-gradient-primary text-transparent bg-clip-text">
-                AI Learning
-              </span>
-            </motion.h2>
+      <SemiCircle className="absolute -top-24 -right-24 w-96 h-96 opacity-[0.08] text-primary pointer-events-none" />
+      <FlowerShape className="absolute -bottom-32 -left-32 w-[30rem] h-[30rem] opacity-[0.08] text-primary pointer-events-none" />
+
+      {/* Floating Decorative Elements */}
+      <div className="absolute top-24 left-[8%] z-0 hidden lg:block pointer-events-none">
+        <FloatingCircle className="w-12 h-12 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center backdrop-blur-sm" />
+      </div>
+      <div className="absolute top-36 right-[8%] z-0 hidden lg:block pointer-events-none">
+        <FloatingCircle delay={2} className="w-14 h-14 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center backdrop-blur-sm" />
+      </div>
+
+      <div className="container mx-auto px-4 relative z-10">
+        
+        {/* Header Section */}
+        <div className="max-w-4xl mx-auto text-center pt-2 md:pt-4 mb-8 md:mb-12">
+          <motion.div
+            initial={{ opacity: 0, y: -15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <Badge className="mb-4 md:mb-5 bg-primary/10 hover:bg-primary/15 text-primary border border-primary/20 px-4 md:px-5 py-1.5 text-xs md:text-sm font-bold rounded-full shadow-sm inline-flex items-center gap-2">
+              <Flame className="w-4 h-4 text-primary fill-primary animate-pulse" />
+              <span>4 Modules — Free Access</span>
+            </Badge>
+          </motion.div>
+          
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight uppercase leading-[1.1] text-foreground"
+          >
+            Build your higher study path with <br className="hidden sm:inline" />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-indigo-600 to-purple-600">
+              IELTS Wallet
+            </span>
+          </motion.h1>
+          
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="mt-4 md:mt-5 text-sm sm:text-base md:text-lg text-muted-foreground max-w-2xl mx-auto font-medium px-4"
+          >
+            Be sure to try our selection of IELTS modules, carefully crafted to elevate your band score with AI evaluations and authentic exam practice.
+          </motion.p>
+        </div>
+
+        {/* Nintendo Switch Style Animated Module Cards Deck */}
+        <div className="relative mt-6 md:mt-10 max-w-6xl mx-auto">
+          {/* Cards Deck Grid Container */}
+          <div className="flex flex-col sm:flex-row flex-wrap md:flex-nowrap items-center justify-center gap-4 sm:gap-5 md:gap-5 lg:gap-6 py-6 px-2">
+            {MODULES.map((module, index) => {
+              const Icon = module.icon;
+              const isHovered = hoveredCardIndex === index;
+              
+              // 3D fan-out tilt angles matching Nintendo Switch game selector demo screenshot
+              const rotationDeg = index === 0 ? -5 : index === 1 ? -2 : index === 2 ? 2 : 5;
+              const translateYOffset = index === 1 || index === 2 ? -6 : 4;
+
+              return (
+                <motion.div
+                  key={module.id}
+                  initial={{ opacity: 0, y: 30, rotateZ: rotationDeg }}
+                  animate={{ 
+                    opacity: 1, 
+                    y: isHovered ? -20 : translateYOffset,
+                    rotateZ: isHovered ? 0 : rotationDeg,
+                    scale: isHovered ? 1.06 : 1,
+                  }}
+                  transition={{ 
+                    type: "spring", 
+                    stiffness: 260, 
+                    damping: 20,
+                    delay: index * 0.1
+                  }}
+                  onMouseEnter={() => setHoveredCardIndex(index)}
+                  onClick={() => handleCardClick(module)}
+                  style={{
+                    boxShadow: isHovered 
+                      ? `0 20px 40px -10px ${module.glowColor}, 0 0 25px ${module.glowColor}` 
+                      : '0 10px 25px -10px rgba(0,0,0,0.08)',
+                  }}
+                  className={`relative w-full sm:w-[260px] md:w-[220px] lg:w-[260px] h-[360px] sm:h-[390px] md:h-[410px] rounded-[28px] overflow-hidden cursor-pointer border transition-all duration-300 z-10 flex flex-col justify-between p-4 md:p-5 select-none ${
+                    isHovered 
+                      ? "border-primary/50 bg-card ring-2 ring-primary/20 z-30" 
+                      : "border-border/80 bg-card hover:border-primary/30 z-10"
+                  }`}
+                >
+                  {/* Card Artwork Image Container */}
+                  <div className="absolute inset-0 z-0 overflow-hidden">
+                    <Image
+                      src={module.image}
+                      alt={module.title}
+                      fill
+                      className={`object-cover transition-transform duration-700 ${
+                        isHovered ? "scale-110" : "scale-100"
+                      }`}
+                      priority={index < 2}
+                    />
+                    {/* Soft gradient overlay for high contrast text readability */}
+                    <div className={`absolute inset-0 bg-gradient-to-t ${module.gradientOverlay} transition-opacity duration-300`} />
+                    <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/75" />
+                  </div>
+
+                  {/* Top Card Info Bar */}
+                  <div className="relative z-10 flex items-center justify-between w-full">
+                    {/* Category Tag */}
+                    <span className={`text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full border backdrop-blur-md shadow-sm ${module.badgeBg}`}>
+                      {module.tag}
+                    </span>
+
+                    {/* Rating Badge */}
+                    <div className="flex items-center gap-1 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
+                      <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                      <span className="text-xs font-bold text-white">{module.rating}</span>
+                    </div>
+                  </div>
+
+                  {/* Center Icon Decorative Float */}
+                  <div className="relative z-10 my-auto flex justify-center opacity-85 group-hover:opacity-100 transition-opacity">
+                    <div className={`w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center shadow-xl border border-white/40 transform transition-transform duration-300 ${isHovered ? 'scale-110 rotate-6' : ''}`}>
+                      <Icon className="w-7 h-7 text-white drop-shadow-md" />
+                    </div>
+                  </div>
+
+                  {/* Bottom Card Details */}
+                  <div className="relative z-10 space-y-2">
+                    <div>
+                      <h3 className="text-2xl font-black text-white tracking-tight uppercase leading-tight drop-shadow-md">
+                        {module.title}
+                      </h3>
+                      <p className="text-xs font-medium text-slate-200 line-clamp-1 mt-0.5">
+                        {module.subtitle}
+                      </p>
+                    </div>
+
+                    {/* Action Button */}
+                    <div className="pt-2">
+                      <Button
+                        size="sm"
+                        className={`w-full rounded-xl font-extrabold text-xs uppercase tracking-wider py-2.5 h-auto transition-all flex items-center justify-center gap-1.5 shadow-md ${
+                          isHovered 
+                            ? `${module.buttonClass} scale-[1.02]` 
+                            : "bg-white/20 hover:bg-white/30 text-white backdrop-blur-sm border border-white/20"
+                        }`}
+                      >
+                        <span>Start Practice</span>
+                        <Play className="w-3.5 h-3.5 fill-current" />
+                      </Button>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+
+          {/* Quick Module Switcher Tabs / Bottom Navigation */}
+          <div className="flex items-center justify-center gap-2 mt-6 flex-wrap px-4">
+            {MODULES.map((mod, idx) => {
+              const Icon = mod.icon;
+              const isActive = hoveredCardIndex === idx;
+
+              return (
+                <button
+                  key={mod.id}
+                  onClick={() => setHoveredCardIndex(idx)}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all duration-300 border ${
+                    isActive 
+                      ? "bg-primary text-primary-foreground border-primary shadow-md scale-105" 
+                      : "bg-card text-muted-foreground border-border hover:bg-muted hover:text-foreground"
+                  }`}
+                >
+                  <Icon className={`w-3.5 h-3.5 ${isActive ? "text-primary-foreground" : "text-primary"}`} />
+                  <span>{mod.title}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* 3-Column Content Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10 pt-32 sm:pt-48 md:pt-60 lg:pt-40">
-          
-          {/* Left Column: Categories & Action */}
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="md:col-span-3 space-y-6 lg:space-y-8 text-center md:text-left order-2 md:order-1"
+        {/* Global Action & Bottom Branding */}
+        <div className="mt-12 text-center flex flex-col items-center gap-6">
+          <Button
+            onClick={() => router.push("/materials")}
+            size="lg"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base md:text-lg px-8 py-6 rounded-full shadow-xl shadow-primary/20 group hover:scale-105 transition-all"
           >
-            <div className="flex flex-col items-center md:items-start space-y-3 sm:space-y-4 md:space-y-5">
-              {[
-                { label: "WRITING REVIEW", active: true },
-                { label: "SPEAKING MOCK", active: false },
-                { label: "READING PRACTICE", active: false },
-                { label: "LISTENING TEST", active: false }
-              ].map((item) => (
-                <div 
-                  key={item.label} 
-                  onClick={() => handleFeatureClick(item.label)}
-                  className={`text-sm sm:text-base md:text-sm lg:text-lg font-black tracking-widest transition-all duration-300 cursor-pointer ${
-                    item.active 
-                      ? "text-foreground md:translate-x-2" 
-                      : "text-muted-foreground/60 dark:text-muted-foreground hover:text-foreground hover:md:translate-x-1"
-                  }`}
-                >
-                  {item.label}
-                  {item.active && <div className="h-1 w-12 bg-primary mt-1 hidden md:block" />}
-                  {item.active && <div className="h-0.5 w-8 bg-primary mt-0.5 mx-auto md:hidden" />}
-                </div>
-              ))}
-            </div>
-            
-            <div className="pt-2 md:pt-4">
-              <Button
-                onClick={() => router.push("/materials")}
-                size="sm"
-                className="bg-primary hover:bg-primary/90 text-white py-3 md:py-3 lg:py-4 !px-6 lg:!px-8 h-auto rounded-full shadow-xl shadow-primary/20 transition-all font-bold text-base lg:text-lg group w-full sm:w-auto">
-                Explore More
-                <MoveRight className="ml-2 h-4 lg:h-5 w-4 lg:w-5 transition-transform group-hover:translate-x-1" />
-              </Button>
-            </div>
-          </motion.div>
+            <span>Explore All Preparation Materials</span>
+            <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
+          </Button>
 
-          {/* Center Column: Global Content / Image */}
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="md:col-span-6 relative order-1 md:order-2"
-          >
-            <div className="relative mx-auto max-w-[320px] sm:max-w-[450px] md:max-w-[500px] lg:max-w-[700px] -mt-16 sm:-mt-24 md:-mt-32 lg:-mt-20">
-              {/* Soft Glow Background */}
-              <div className="absolute inset-x-0 bottom-0 top-1/4 bg-gradient-to-b from-primary/30 via-primary/5 to-transparent blur-[80px] md:blur-[100px] lg:blur-[120px] rounded-full scale-125" />
-              
-              <Image
-                className="relative w-full h-auto drop-shadow-[0_20px_20px_rgba(0,0,0,0.15)] md:drop-shadow-[0_25px_25px_rgba(0,0,0,0.20)] lg:drop-shadow-[0_35px_35px_rgba(0,0,0,0.25)] z-10 hover:scale-[1.05] transition-transform duration-700 ease-out"
-                src="/assets/airobothero.png"
-                alt="IELTS AI Assistant"
-                width={1200}
-                height={1200}
-                priority
-              />
-            </div>
-          </motion.div>
-
-          {/* Right Column: Stats (Hidden on small mobile, adjusted for tablet) */}
-          <motion.div 
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="hidden md:block md:col-span-3 space-y-8 lg:space-y-12 order-3"
-          >
-            <div className="flex flex-col gap-6 lg:gap-10 md:items-start items-center">
-              {/* Stat Item 1 */}
-              <div className="flex items-center gap-4 lg:gap-5 group w-full justify-center md:justify-start">
-                <div className="w-10 h-10 lg:w-14 lg:h-14 rounded-full bg-orange-500/10 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform flex-shrink-0">
-                  <Star className="h-5 lg:h-7 w-5 lg:w-7 text-orange-500 fill-current" />
-                </div>
-                <div>
-                  <div className="font-black text-xl lg:text-2xl text-foreground leading-none">4.9/5</div>
-                  <div className="text-[10px] lg:text-sm font-bold text-muted-foreground uppercase tracking-wider mt-1">Overall Rating</div>
-                </div>
-              </div>
-
-              {/* Stat Item 2 */}
-              <div className="flex items-center gap-4 lg:gap-5 group w-full justify-center md:justify-start">
-                <div className="w-10 h-10 lg:w-14 lg:h-14 rounded-full bg-primary/10 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform flex-shrink-0">
-                  <Users className="h-5 lg:h-7 w-5 lg:w-7 text-primary" />
-                </div>
-                <div>
-                  <div className="font-black text-xl lg:text-2xl text-foreground leading-none">25,000+</div>
-                  <div className="text-[10px] lg:text-sm font-bold text-muted-foreground uppercase tracking-wider mt-1">Students</div>
-                </div>
-              </div>
-
-              {/* Stat Item 3 */}
-              <div className="flex items-center gap-4 lg:gap-5 group w-full justify-center md:justify-start">
-                <div className="w-10 h-10 lg:w-14 lg:h-14 rounded-full bg-pink-500/10 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform flex-shrink-0">
-                  <Award className="h-5 lg:h-7 w-5 lg:w-7 text-pink-500" />
-                </div>
-                <div>
-                  <div className="font-black text-xl lg:text-2xl text-foreground leading-none">94%</div>
-                  <div className="text-[10px] lg:text-sm font-bold text-muted-foreground uppercase tracking-wider mt-1">Success Rate</div>
-                </div>
-              </div>
-            </div>
-
-            {/* Bottom mini branding */}
-            <div className="pt-6 lg:pt-8 border-t border-border flex justify-center md:justify-start items-center gap-4 lg:gap-6 opacity-40 dark:opacity-60 group">
-              <div className="flex items-center gap-2 font-black text-[10px] lg:text-sm tracking-tighter group-hover:opacity-100 transition-opacity">
-                <div className="w-3 h-3 lg:w-4 lg:h-4 bg-foreground rounded-[2px]" /> 
-                <span>ACADEMY</span>
-              </div>
-              <div className="w-px h-4 bg-border" />
-              <div className="flex items-center gap-2 font-black text-[10px] lg:text-sm tracking-tighter group-hover:opacity-100 transition-opacity">
-                <div className="w-3 h-3 lg:w-4 lg:h-4 bg-primary rounded-[2px]" /> 
-                <span>WALLET</span>
-              </div>
-            </div>
-          </motion.div>
+          <div className="flex items-center justify-center gap-4 sm:gap-6 text-muted-foreground text-xs font-bold tracking-wider uppercase pt-4 border-t border-border/60 w-full max-w-md mx-auto">
+            <span className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block" />
+              Real Exam Format
+            </span>
+            <span>•</span>
+            <span>AI Band Scoring</span>
+            <span>•</span>
+            <span>Cambridge 1-19</span>
+          </div>
         </div>
+
       </div>
-      
+
+      {/* Modal for feature under development */}
       <DevelopmentModal 
         isOpen={isDevModalOpen}
         onClose={() => setIsDevModalOpen(false)}
@@ -223,6 +351,5 @@ const HeroSection = () => {
     </section>
   );
 };
-
 
 export default HeroSection;
