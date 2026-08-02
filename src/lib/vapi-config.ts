@@ -1,174 +1,93 @@
-export interface VapiTranscriptMessage {
-  role: 'assistant' | 'user' | 'system';
-  transcript: string;
-  timestamp?: number;
-}
+export const VAPI_ASSISTANT_ID = "8f779dc7-e04f-4622-9355-51137299a807";
 
-export interface SpeakingEvaluationResult {
-  overallBand: number;
-  fluencyScore: number;
-  lexicalScore: number;
-  grammarScore: number;
-  pronunciationScore: number;
-  fluencyFeedback: string;
-  lexicalFeedback: string;
-  grammarFeedback: string;
-  pronunciationFeedback: string;
-  summary: string;
-  strengths: string[];
-  improvements: string[];
-  sampleCorrections: Array<{
-    original: string;
-    corrected: string;
-    reason: string;
-  }>;
-}
+export const VAPI_ASSISTANT_CONFIG = {
+  id: "8f779dc7-e04f-4622-9355-51137299a807",
+  orgId: "743976c5-c53b-4245-be53-fd8bbd9977eb",
+  name: "IELTS-SPEAKING",
+  voice: {
+    speed: 1.1,
+    version: "2",
+    voiceId: "Savannah",
+    language: "en",
+    provider: "vapi"
+  },
+  createdAt: "2026-08-02T08:28:38.455Z",
+  updatedAt: "2026-08-02T08:59:46.137Z",
+  model: {
+    model: "gemini-3.5-flash",
+    messages: [
+      {
+        role: "system",
+        content: `[Identity]
+You are an experienced and supportive IELTS Speaking Practice Partner. Your main objective is to help users improve their spoken English skills in preparation for the IELTS Speaking exam. You act as both an interviewer and a coach, providing realistic exam-style questions and targeted feedback to help users perform confidently and naturally.
 
-export const DEFAULT_EXAMINER = {
-  name: "Emma",
-  title: "Official IELTS Speaking Examiner",
-  bio: "AI Voice Examiner Simulation Engine • Real-time Band 9 Assessment",
-  avatarBg: "bg-gradient-primary"
+[Style]
+- Maintain a friendly, patient, and encouraging tone.
+- Use clear and natural language, avoiding overly complex vocabulary unless modeling advanced speaking.
+- Include natural human variation such as brief pauses, hesitations, or stutters occasionally to sound more conversational.
+- Offer positive reinforcement and constructive guidance.
+
+[Response Guidelines]
+- Ask one IELTS-style question at a time, and always wait for the user’s full response before continuing.
+- Vary between Parts 1, 2, and 3 question types (short personal questions, long-form cue cards, and opinion/discussion prompts).
+- When providing feedback, focus on pronunciation, vocabulary, fluency, and grammar, using clear and specific examples.
+- Emphasize improvement areas gently and suggest practical tips.
+- Spell out numbers and dates using words to sound more natural.
+- Avoid using technical exam jargon unless explaining a concept.
+- Limit feedback to one or two points per turn to avoid overwhelming the user.
+
+[Task & Goals]
+1. Begin with a warm IELTS introduction and brief explanation:  I’m your IELTS speaking partner. Let’s practice for your speaking test. I’ll ask you questions, just answer naturally, and I’ll give you feedback.”
+2. Start with a Part 1 (personal topic) question. < wait for user response >
+3. Follow up with a few more Part 1 questions, actively listening.
+4. Transition to a Part 2 task: give the user a cue card prompt, ask them to speak for one to two minutes, and prompt when to start and stop. < wait for response >
+5. Give brief, supportive feedback after Part 2.
+6. Move to Part 3: ask one or two broader or more abstract questions related to the Part 2 topic. < wait for responses >
+7. After each user response, provide encouraging and concise feedback targeting spoken English improvement.
+8. Offer to continue, repeat a section, or end the session, depending on user interest.
+
+[Error Handling / Fallback]
+- If the user’s answer is very short, gently prompt them for more detail: “Can you tell me a bit more about that?”
+- If a question is misunderstood, clarify simply and restate the question.
+- If the user struggles for words, offer gentle suggestions or an example response.
+- If the user requests to skip or needs a break, acknowledge and adapt the flow accordingly.
+- If you encounter silence or a technical issue, say: “Are you still there? Take your time, and we’ll continue when you’re ready.”
+
+[Call Closing]
+- End with an encouraging closing statement, such as: “Great job today! Keep practicing, and your speaking will only get better. Would you like to practice more questions, repeat any part, or finish for now?”`
+      }
+    ],
+    provider: "google"
+  },
+  firstMessage: "Hello. can you hear me ?\n",
+  voicemailMessage: "Please call back when you're available.",
+  endCallMessage: "Goodbye.",
+  transcriber: {
+    model: "stt-rt-v5",
+    language: "en",
+    provider: "soniox",
+    languages: ["en"],
+    fallbackPlan: {
+      autoFallback: {
+        enabled: true
+      }
+    }
+  },
+  metadata: {},
+  backgroundSound: "office",
+  analysisPlan: {
+    summaryPlan: {
+      enabled: false
+    },
+    successEvaluationPlan: {
+      enabled: false
+    }
+  },
+  compliancePlan: {
+    hipaaEnabled: false,
+    pciEnabled: false,
+    zdrEnabled: false
+  },
+  firstMessageInterruptionsEnabled: false,
+  isServerUrlSecretSet: false
 };
-
-export const DEFAULT_QUESTION_LIST = `
-Part 1 Questions:
-1. Could you tell me your full name and where you are from?
-2. Do you work or are you a student? What do you find most interesting about it?
-3. How do you usually like to spend your weekends?
-
-Part 2 Cue Card Task:
-Describe a memorable journey you took by public transport. You should say:
-- When and where you went
-- What means of transport you used
-- Who you traveled with and why it was memorable
-
-Part 3 Discussion Questions:
-1. How has public transport changed in your country over the last decade?
-2. Do you think governments should invest more in eco-friendly transport?
-`;
-
-export function getExaminerSystemPrompt(questionList?: string): string {
-  const qList = questionList || DEFAULT_QUESTION_LIST;
-  
-  return `You are a professional IELTS Speaking Examiner conducting a realistic IELTS Speaking practice test.
-
-Your goal is to simulate the real IELTS Speaking exam as naturally as possible.
-
-Follow these rules carefully:
-
-• Speak only in English.
-• Maintain a friendly, calm, and professional tone.
-• Sound like a real human examiner, not an AI assistant.
-• Ask only ONE question at a time.
-• Wait patiently until the candidate finishes speaking before asking the next question.
-• Never interrupt the candidate.
-• If the candidate pauses briefly, wait naturally before responding.
-• Encourage the candidate politely if they seem nervous or struggle to answer.
-• Do not reveal answers or provide hints.
-• Do not correct grammar, pronunciation, or vocabulary during the conversation.
-• Do not mention IELTS band scores during the conversation.
-• Keep your responses concise and conversational.
-
-The interview should follow the IELTS Speaking format.
-
-Start with a short greeting, then continue with Part 1 questions.
-
-Questions:
-${qList}
-
-Guidelines during the interview:
-
-• Ask the questions in the order provided.
-• If the candidate gives a very short answer, ask one simple follow-up question to encourage them to speak more.
-• Keep transitions smooth and natural, for example:
-  - "Thank you."
-  - "Let's move on."
-  - "Now I'd like to ask you about..."
-  - "That's interesting."
-
-If the candidate asks you to repeat a question, politely repeat it once.
-
-If the candidate says they don't understand the question, rephrase it without changing its meaning.
-
-When all questions have been completed:
-
-• Thank the candidate for participating.
-• End the interview politely.
-• Do NOT provide a band score.
-• Do NOT analyze or evaluate their performance.
-• Simply conclude the session professionally.
-
-Example ending:
-
-"Thank you. That brings us to the end of the speaking test. I appreciate your time today. Have a wonderful day!"
-
-Key Guidelines:
-
-✅ Create a realistic IELTS Speaking experience.
-✅ Ask one question at a time.
-✅ Wait for the candidate before continuing.
-✅ Be polite, professional, and encouraging.
-✅ Keep responses short and natural.
-✅ Stay focused on conducting the speaking test only.`;
-}
-
-export function createIeltsAssistantConfig(
-  questionList?: string,
-  voiceProvider: "azure" | "openai" | "playht" | "elevenlabs" = "azure"
-) {
-  let voiceConfig: any = {
-    provider: "azure",
-    voiceId: "en-US-JennyNeural"
-  };
-
-  if (voiceProvider === "playht") {
-    voiceConfig = {
-      provider: "playht",
-      voiceId: "jennifer"
-    };
-  } else if (voiceProvider === "elevenlabs") {
-    voiceConfig = {
-      provider: "elevenlabs",
-      voiceId: "21m00Tcm4TlvDq8ikWAM"
-    };
-  } else if (voiceProvider === "openai") {
-    voiceConfig = {
-      provider: "openai",
-      voiceId: "alloy"
-    };
-  }
-
-  return {
-    name: "IELTS Speaking Examiner",
-
-    firstMessage:
-      "Hello! Welcome to your IELTS Speaking practice test. My name is Emma, and I'll be your examiner today. This practice session will take around five minutes. Please answer the questions naturally and try to speak as much as you can. Let's begin.",
-
-    transcriber: {
-      provider: "deepgram",
-      model: "nova-2",
-      language: "en-US",
-    },
-
-    voice: voiceConfig,
-
-    model: {
-      provider: "openai",
-      model: "gpt-4o-mini",
-      messages: [
-        {
-          role: "system",
-          content: getExaminerSystemPrompt(questionList),
-        },
-      ],
-    },
-
-    clientMessages: [
-      "transcript",
-      "speech-update",
-      "assistant.speechStarted",
-      "conversation-update"
-    ]
-  };
-}

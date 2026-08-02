@@ -65,31 +65,31 @@ export default function SpeakingPracticeHubPage() {
                     <Bot className="w-7 h-7 text-white" />
                   </div>
                   <Badge className="bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 px-3 py-1 font-bold text-xs rounded-full">
-                    Powered by Vapi Web SDK
+                    AI Band Score Evaluation
                   </Badge>
                 </div>
 
                 <div>
                   <h3 className="text-2xl sm:text-3xl font-black uppercase tracking-tight">
-                    Start with AI Examiner
+                    Start with AI Agent
                   </h3>
                   <p className="text-muted-foreground text-xs sm:text-sm font-medium mt-2 leading-relaxed">
-                    Experience a full official IELTS speaking exam with Dr. Elizabeth Vance, powered by Vapi Web SDK. Speak naturally in real-time and get comprehensive Band 9 scoring feedback.
+                    Practice all 3 parts of the official IELTS speaking exam with our virtual AI Examiner. Get real-time prompts and comprehensive band scoring feedback.
                   </p>
                 </div>
 
                 <div className="space-y-2 pt-2 text-xs font-semibold text-muted-foreground">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                    <span>Real-time Voice Conversation with Vapi AI Examiner</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                    <span>Complete Official Part 1, Part 2 & Part 3 Exam Progression</span>
+                    <span>Full Part 1, 2 & 3 IELTS Exam Questions</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                     <span>Instant Fluency, Grammar & Vocab Band Breakdown</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500" />
+                    <span>Unlimited 24/7 Practice Sessions</span>
                   </div>
                 </div>
               </div>
