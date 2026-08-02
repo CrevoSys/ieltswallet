@@ -44,6 +44,21 @@ import { ThemeToggle } from "./ThemeToggle";
 import { motion, AnimatePresence } from "framer-motion";
 import { gsap } from "gsap";
 
+import { Suspense, useCallback } from "react";
+
+const CallbackUrlListener = ({ onCallbackUrl }: { onCallbackUrl: (url: string) => void }) => {
+  const searchParams = useSearchParams();
+  const callbackUrl = searchParams.get("callbackUrl");
+
+  useEffect(() => {
+    if (callbackUrl) {
+      onCallbackUrl(callbackUrl);
+    }
+  }, [callbackUrl, onCallbackUrl]);
+
+  return null;
+};
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
@@ -52,8 +67,11 @@ const Navbar = () => {
   const [authMode, setAuthMode] = useState<"login" | "signup">("login");
   const { data: session } = useSession();
   const [dbUser, setDbUser] = useState<{ plan?: string; credits?: number; renewalDate?: string } | null>(null);
-  const searchParams = useSearchParams();
-  const callbackUrl = searchParams.get("callbackUrl");
+  const [callbackUrl, setCallbackUrl] = useState<string | null>(null);
+
+  const handleCallbackUrl = useCallback((url: string) => {
+    setCallbackUrl(url);
+  }, []);
 
   useEffect(() => {
     const fetchUserData = async () => {
@@ -78,13 +96,6 @@ const Navbar = () => {
     setAuthMode(mode);
     setIsAuthModalOpen(true);
   };
-
-  useEffect(() => {
-    if (session?.user && !session.user.role) {
-      setAuthMode("signup");
-      setIsAuthModalOpen(true);
-    }
-  }, [session]);
 
   useEffect(() => {
     if (callbackUrl && !session) {
@@ -120,6 +131,9 @@ const Navbar = () => {
 
   return (
     <>
+      <Suspense fallback={null}>
+        <CallbackUrlListener onCallbackUrl={handleCallbackUrl} />
+      </Suspense>
       {/* Desktop Navigation */}
       <nav className="hidden lg:block fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b ">
         <div className="container mx-auto w-full px-6">
@@ -392,6 +406,29 @@ const Navbar = () => {
   );
 };
 
+interface NavChildItem {
+  label: string;
+  href: string;
+  icon: React.ComponentType<{ className?: string }>;
+  description: string;
+}
+
+interface NavItemType {
+  label: string;
+  icon?: React.ComponentType<{ className?: string }> | string;
+  href?: string;
+  children?: NavChildItem[];
+}
+
+interface UserType {
+  name?: string | null;
+  email?: string | null;
+  image?: string | null;
+  plan?: string;
+  credits?: number;
+  renewalDate?: string | Date;
+}
+
 const UserMenu = ({ 
   isMobile = false, 
   user, 
@@ -401,8 +438,7 @@ const UserMenu = ({
   handleLogout 
 }: { 
   isMobile?: boolean; 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  user: any;
+  user: UserType | null | undefined;
   openAuth: (mode: "login" | "signup") => void;
   setIsProfileModalOpen: (open: boolean) => void;
   setIsSettingsModalOpen: (open: boolean) => void;
@@ -477,7 +513,7 @@ const UserMenu = ({
   </div>
 );
 
-const NavDropdown = ({ item, pathname }: { item: any, pathname: string }) => {
+const NavDropdown = ({ item, pathname }: { item: NavItemType; pathname: string }) => {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const itemsRef = useRef<(HTMLAnchorElement | null)[]>([]);
@@ -501,7 +537,7 @@ const NavDropdown = ({ item, pathname }: { item: any, pathname: string }) => {
     }
   }, [isOpen]);
 
-  const isActive = item.children.some((child: any) => pathname === child.href);
+  const isActive = item.children?.some((child) => pathname === child.href) ?? false;
 
   return (
     <div 
@@ -520,7 +556,7 @@ const NavDropdown = ({ item, pathname }: { item: any, pathname: string }) => {
           isOpen && "bg-accent/40 text-foreground"
         )}
       >
-        {item.icon && <item.icon className="h-4 w-4" />}
+        {typeof item.icon === "function" && <item.icon className="h-4 w-4" />}
         {item.label}
         <ChevronDown className={cn("h-3 w-3 transition-transform duration-200", isOpen && "rotate-180")} />
       </Button>
@@ -537,7 +573,7 @@ const NavDropdown = ({ item, pathname }: { item: any, pathname: string }) => {
           >
             <div className="bg-card/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-border/50 p-2 overflow-hidden">
               <div className="grid gap-1">
-                {item.children.map((child: any, index: number) => {
+                {item.children?.map((child: NavChildItem, index: number) => {
                   const isChildActive = pathname === child.href;
                   return (
                     <Link

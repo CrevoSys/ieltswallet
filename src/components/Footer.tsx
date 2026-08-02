@@ -19,10 +19,10 @@ import { cn } from "@/lib/utils";
 import { SemiCircle, FlowerShape } from "./ui/DecorativeShapes";
 
 const WavyArrow = () => (
-  <svg width="140" height="30" viewBox="0 0 140 30" fill="none" className="mb-4 opacity-90">
+  <svg width="140" height="30" viewBox="0 0 140 30" fill="none" className="mb-4 opacity-90 text-primary">
     <path 
       d="M5 25C20 25 25 5 45 5C65 5 70 25 90 25C110 25 115 5 130 5C135 5 137 10 138 15M138 15L132 12M138 15L134 22" 
-      stroke="#8964CF" 
+      stroke="currentColor" 
       strokeWidth="3.5" 
       strokeLinecap="round" 
       strokeLinejoin="round" 
@@ -138,7 +138,7 @@ const Footer = () => {
                     alt="Logo"
                     width={36}
                     height={36}
-                    className="relative z-10 brightness-0 dark:brightness-200"
+                    className="relative z-10"
                     style={{ width: 'auto', height: 'auto' }}
                   />
                 </div>

@@ -156,7 +156,7 @@ const Testimonials = () => {
             repeat: Infinity,
             ease: "linear"
           }}
-          className="absolute top-[-10%] left-[-5%] w-[40rem] h-[40rem] bg-blue-500/10 rounded-full blur-[120px]" 
+          className="absolute top-[-10%] left-[-5%] w-[40rem] h-[40rem] bg-blue-500/10 rounded-full blur-[60px] transform-gpu" 
         />
         <motion.div 
           animate={{
@@ -169,7 +169,7 @@ const Testimonials = () => {
             repeat: Infinity,
             ease: "linear"
           }}
-          className="absolute bottom-[-10%] right-[-5%] w-[45rem] h-[45rem] bg-purple-500/10 rounded-full blur-[150px]" 
+          className="absolute bottom-[-10%] right-[-5%] w-[45rem] h-[45rem] bg-purple-500/10 rounded-full blur-[60px] transform-gpu" 
         />
         <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 via-transparent to-purple-500/10 animate-gradient-xy opacity-70" />
       </div>
@@ -191,6 +191,7 @@ const Testimonials = () => {
             <div 
               className="flex overflow-x-auto snap-x snap-mandatory gap-6 no-scrollbar px-4"
               ref={scrollRef}
+              data-lenis-prevent
             >
               {testimonials.map((t) => (
                 <div 
@@ -268,7 +269,7 @@ const Testimonials = () => {
                       opacity: pos.opacity,
                       transition: "all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)"
                     }}
-                    className="absolute cursor-pointer group"
+                    className="absolute cursor-pointer group transform-gpu"
                   >
                     <div
                       style={{

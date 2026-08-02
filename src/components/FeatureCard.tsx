@@ -13,10 +13,10 @@ import { motion } from "framer-motion";
 import { SemiCircle, FlowerShape } from "./ui/DecorativeShapes";
 
 const WavyArrow = () => (
-  <svg width="140" height="30" viewBox="0 0 140 30" fill="none" className="mb-8 opacity-90">
+  <svg width="140" height="30" viewBox="0 0 140 30" fill="none" className="mb-8 opacity-90 text-primary">
     <path 
       d="M5 25C20 25 25 5 45 5C65 5 70 25 90 25C110 25 115 5 130 5C135 5 137 10 138 15M138 15L132 12M138 15L134 22" 
-      stroke="#8964CF" 
+      stroke="currentColor" 
       strokeWidth="3.5" 
       strokeLinecap="round" 
       strokeLinejoin="round" 
@@ -62,17 +62,22 @@ const features = [
 
 export default function FeatureCard() {
   const [activeTab, setActiveTab] = useState(0);
+  const activeTabRef = useRef(0);
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  // Automatic Carousel Logic
+  // Keep ref in sync
+  useEffect(() => {
+    activeTabRef.current = activeTab;
+  }, [activeTab]);
+
+  // Automatic Carousel Logic - decoupled from activeTab state re-subscriptions
   useEffect(() => {
     const interval = setInterval(() => {
       if (scrollRef.current) {
         const width = scrollRef.current.children[0]?.clientWidth || 350;
         const gap = 24;
-        let nextIndex = activeTab + 1;
+        let nextIndex = activeTabRef.current + 1;
         
-        // Loop back to start if we exceed the last index
         if (nextIndex >= features.length) {
           nextIndex = 0;
         }
@@ -82,10 +87,10 @@ export default function FeatureCard() {
           behavior: 'smooth'
         });
       }
-    }, 3000);
+    }, 4000);
 
     return () => clearInterval(interval);
-  }, [activeTab]);
+  }, []);
 
   const handleScroll = () => {
     if (scrollRef.current) {
@@ -93,15 +98,13 @@ export default function FeatureCard() {
       const width = scrollRef.current.children[0]?.clientWidth || 350;
       const gap = 24;
       
-      // Calculate index based on scroll position
       let index = Math.round(scrollLeft / (width + gap));
       
-      // Ensure we hit the last index if we're near the end of scroll
       if (scrollLeft + clientWidth >= scrollWidth - 10) {
         index = features.length - 1;
       }
       
-      if (index !== activeTab) {
+      if (index !== activeTabRef.current) {
         setActiveTab(index);
       }
     }
@@ -145,6 +148,7 @@ export default function FeatureCard() {
           <div 
             ref={scrollRef}
             onScroll={handleScroll}
+            data-lenis-prevent
             className="flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory scrollbar-hide no-scrollbar"
             style={{ 
                 scrollbarWidth: 'none', 

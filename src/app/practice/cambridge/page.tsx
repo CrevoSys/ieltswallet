@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { Suspense } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { motion } from "framer-motion";
@@ -54,7 +54,9 @@ const cambridgeBooks = Array.from({ length: 19 }, (_, i) => {
 export default function CambridgeBooksPage() {
   return (
     <div className="min-h-screen relative overflow-hidden bg-background selection:bg-primary/20">
-      <Navbar />
+      <Suspense fallback={<div className="h-16 bg-background border-b border-border" />}>
+        <Navbar />
+      </Suspense>
       <SemiCircle className="absolute top-0 right-0 w-96 h-96 opacity-[0.05] -mr-24 -mt-24 text-primary" />
       <FlowerShape className="absolute bottom-0 left-0 w-[45rem] h-[45rem] opacity-[0.05] -ml-40 -mb-40 text-primary" />
 

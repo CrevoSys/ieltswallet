@@ -52,10 +52,10 @@ const faqData: FAQItem[] = [
 ];
 
 const WavyArrow = () => (
-  <svg width="140" height="30" viewBox="0 0 140 30" fill="none" className="mb-8 opacity-90 mx-auto">
+  <svg width="140" height="30" viewBox="0 0 140 30" fill="none" className="mb-8 opacity-90 mx-auto text-primary">
     <path 
       d="M5 25C20 25 25 5 45 5C65 5 70 25 90 25C110 25 115 5 130 5C135 5 137 10 138 15M138 15L132 12M138 15L134 22" 
-      stroke="#FF6B6B" 
+      stroke="currentColor" 
       strokeWidth="3.5" 
       strokeLinecap="round" 
       strokeLinejoin="round" 

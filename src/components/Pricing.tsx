@@ -18,10 +18,10 @@ import { PaymentModal } from "./modals/PaymentModal";
 import { useSession } from "next-auth/react";
 
 const WavyArrow = () => (
-  <svg width="140" height="30" viewBox="0 0 140 30" fill="none" className="mb-8 opacity-90 mx-auto">
+  <svg width="140" height="30" viewBox="0 0 140 30" fill="none" className="mb-8 opacity-90 mx-auto text-primary">
     <path 
       d="M5 25C20 25 25 5 45 5C65 5 70 25 90 25C110 25 115 5 130 5C135 5 137 10 138 15M138 15L132 12M138 15L134 22" 
-      stroke="#FF6B6B" 
+      stroke="currentColor" 
       strokeWidth="3.5" 
       strokeLinecap="round" 
       strokeLinejoin="round" 
@@ -171,10 +171,10 @@ const Pricing = () => {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
               >
                 <Card className={cn(
-                  "relative h-full rounded-[48px] border-none shadow-none p-8 flex flex-col justify-between overflow-hidden transition-all duration-300 hover:scale-[1.02]",
+                  "relative h-full rounded-[48px] border-none shadow-none p-8 flex flex-col justify-between overflow-hidden transition-all duration-300 hover:scale-[1.02] transform-gpu",
                   plan.bg,
                   plan.variant === "premium" && "shadow-glow ring-1 ring-primary/20",
-                  isCurrent && "ring-2 ring-sky-400"
+                  isCurrent && "ring-2 ring-primary"
                 )}>
                   {/* Decorative Background Shape */}
                   <div className={plan.textColor}>
@@ -198,7 +198,7 @@ const Pricing = () => {
                         "font-bold px-4 py-1.5 rounded-full border-2 bg-background/50",
                         plan.variant === "premium" 
                           ? "border-primary/50 text-primary" 
-                          : "border-gray-400 text-gray-700"
+                          : "border-border text-foreground/80"
                       )}>
                       {plan.badge}
                     </Badge>
@@ -228,7 +228,7 @@ const Pricing = () => {
 
                   <div className="mt-8 relative z-10">
                     {isCurrent ? (
-                      <Button variant="outline" className="w-full rounded-2xl h-14 text-lg font-bold border-2 bg-background border-sky-400 text-sky-600 cursor-default hover:bg-background">
+                      <Button variant="outline" className="w-full rounded-2xl h-14 text-lg font-bold border-2 bg-background border-primary text-primary cursor-default hover:bg-background">
                         Current Package
                       </Button>
                     ) : (plan.planType === "Free" && currentPlan.toLowerCase() !== "free") ? (

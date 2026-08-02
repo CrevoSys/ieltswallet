@@ -1,4 +1,5 @@
 "use client";
+import { Suspense } from "react";
 import FeatureCard from "@/components/FeatureCard";
 import HeroSection from "@/components/HeroSection";
 import Navbar from "@/components/Navbar";
@@ -22,7 +23,9 @@ export default function Home() {
 
   return (
     <div className=" min-h-screen relative bg-background">
-      <Navbar />
+      <Suspense fallback={<div className="h-16 bg-background border-b border-border" />}>
+        <Navbar />
+      </Suspense>
 
       <HeroSection />
       <MonicaChat />

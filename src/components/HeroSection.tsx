@@ -1,10 +1,9 @@
 "use client";
-
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Star, Headphones, BookOpen, PenTool, Mic, Sparkles, ArrowRight, Play, Flame } from "lucide-react";
+import { Star, Headphones, BookOpen, PenTool, Mic, ArrowRight, Play, Flame, LucideIcon } from "lucide-react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { SemiCircle, FlowerShape } from "@/components/ui/DecorativeShapes";
@@ -15,7 +14,7 @@ const FloatingCircle = ({ className, delay = 0 }: { className?: string; delay?: 
     initial={{ y: 0 }}
     animate={{ y: [-8, 8, -8] }}
     transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay }}
-    className={className}
+    className={`${className || ""} transform-gpu`}
   />
 );
 
@@ -25,7 +24,7 @@ interface ModuleCard {
   subtitle: string;
   rating: string;
   tag: string;
-  icon: any;
+  icon: LucideIcon;
   image: string;
   gradientOverlay: string;
   cardBg: string;
@@ -41,17 +40,17 @@ const MODULES: ModuleCard[] = [
   {
     id: "speaking",
     title: "Speaking",
-    subtitle: "AI Examiner Mock Test",
+    subtitle: "AI Examiner & Live Matching",
     rating: "4.9",
     tag: "Live Audio",
     icon: Mic,
     image: "/assets/images/speakingg.png",
     gradientOverlay: "from-purple-950/80 via-purple-900/30 to-transparent",
     cardBg: "bg-[#F5F0FF] dark:bg-purple-950/30",
-    glowColor: "rgba(147, 51, 234, 0.3)",
-    badgeBg: "bg-purple-600/90 text-white border-purple-400/40",
-    buttonClass: "bg-purple-600 hover:bg-purple-700 text-white shadow-purple-500/25",
-    href: "/mock-tests",
+    glowColor: "rgba(23, 89, 241, 0.35)",
+    badgeBg: "bg-primary/90 text-white border-primary/40",
+    buttonClass: "bg-gradient-primary hover:bg-gradient-primary-hover text-white shadow-primary/30",
+    href: "/speaking-practice",
   },
   {
     id: "listening",
@@ -61,11 +60,11 @@ const MODULES: ModuleCard[] = [
     tag: "500+ Audios",
     icon: Headphones,
     image: "/assets/images/listening.png",
-    gradientOverlay: "from-cyan-950/80 via-cyan-900/30 to-transparent",
+    gradientOverlay: "from-indigo-950/80 via-indigo-900/30 to-transparent",
     cardBg: "bg-[#EBF9FF] dark:bg-blue-950/30",
-    glowColor: "rgba(6, 182, 212, 0.3)",
-    badgeBg: "bg-cyan-600/90 text-white border-cyan-400/40",
-    buttonClass: "bg-cyan-600 hover:bg-cyan-700 text-white shadow-cyan-500/25",
+    glowColor: "rgba(23, 89, 241, 0.35)",
+    badgeBg: "bg-primary/90 text-white border-primary/40",
+    buttonClass: "bg-gradient-primary hover:bg-gradient-primary-hover text-white shadow-primary/30",
     href: "/practice/cambridge",
   },
   {
@@ -76,11 +75,11 @@ const MODULES: ModuleCard[] = [
     tag: "Real Tests",
     icon: BookOpen,
     image: "/assets/images/reading.png",
-    gradientOverlay: "from-emerald-950/80 via-emerald-900/30 to-transparent",
+    gradientOverlay: "from-blue-950/80 via-blue-900/30 to-transparent",
     cardBg: "bg-[#EEFAF3] dark:bg-emerald-950/30",
-    glowColor: "rgba(16, 185, 129, 0.3)",
-    badgeBg: "bg-emerald-600/90 text-white border-emerald-400/40",
-    buttonClass: "bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-500/25",
+    glowColor: "rgba(137, 100, 207, 0.35)",
+    badgeBg: "bg-primary/90 text-white border-primary/40",
+    buttonClass: "bg-gradient-primary hover:bg-gradient-primary-hover text-white shadow-primary/30",
     href: "/practice/cambridge",
   },
   {
@@ -91,11 +90,11 @@ const MODULES: ModuleCard[] = [
     tag: "Instant Score",
     icon: PenTool,
     image: "/assets/images/writing.png",
-    gradientOverlay: "from-rose-950/80 via-rose-900/30 to-transparent",
+    gradientOverlay: "from-violet-950/80 via-violet-900/30 to-transparent",
     cardBg: "bg-[#FFF0F3] dark:bg-rose-950/30",
-    glowColor: "rgba(244, 63, 94, 0.3)",
-    badgeBg: "bg-rose-600/90 text-white border-rose-400/40",
-    buttonClass: "bg-rose-600 hover:bg-rose-700 text-white shadow-rose-500/25",
+    glowColor: "rgba(137, 100, 207, 0.35)",
+    badgeBg: "bg-primary/90 text-white border-primary/40",
+    buttonClass: "bg-gradient-primary hover:bg-gradient-primary-hover text-white shadow-primary/30",
     requiresDevModal: true,
     featureName: "Writing Evaluation AI",
   },
@@ -151,8 +150,7 @@ const HeroSection = () => {
         
         {/* Header Section */}
         <div className="max-w-4xl mx-auto text-center pt-2 md:pt-4 mb-8 md:mb-12">
-          <motion.div
-            initial={{ opacity: 0, y: -15 }}
+          <motion.div initial={{ opacity: 0, y: -15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
@@ -219,7 +217,7 @@ const HeroSection = () => {
                       ? `0 20px 40px -10px ${module.glowColor}, 0 0 25px ${module.glowColor}` 
                       : '0 10px 25px -10px rgba(0,0,0,0.08)',
                   }}
-                  className={`relative w-full sm:w-[260px] md:w-[220px] lg:w-[260px] h-[360px] sm:h-[390px] md:h-[410px] rounded-[28px] overflow-hidden cursor-pointer border transition-all duration-300 z-10 flex flex-col justify-between p-4 md:p-5 select-none ${
+                  className={`relative w-full sm:w-[260px] md:w-[220px] lg:w-[260px] h-[360px] sm:h-[390px] md:h-[410px] rounded-[28px] overflow-hidden cursor-pointer border transition-all duration-300 z-10 flex flex-col justify-between p-4 md:p-5 select-none transform-gpu ${
                     isHovered 
                       ? "border-primary/50 bg-card ring-2 ring-primary/20 z-30" 
                       : "border-border/80 bg-card hover:border-primary/30 z-10"
@@ -277,10 +275,10 @@ const HeroSection = () => {
                     <div className="pt-2">
                       <Button
                         size="sm"
-                        className={`w-full rounded-xl font-extrabold text-xs uppercase tracking-wider py-2.5 h-auto transition-all flex items-center justify-center gap-1.5 shadow-md ${
+                        className={`w-full rounded-xl font-extrabold text-xs uppercase tracking-wider py-2.5 h-auto transition-all duration-300 flex items-center justify-center gap-1.5 border-none ${
                           isHovered 
-                            ? `${module.buttonClass} scale-[1.02]` 
-                            : "bg-white/20 hover:bg-white/30 text-white backdrop-blur-sm border border-white/20"
+                            ? "bg-gradient-primary hover:bg-gradient-primary-hover text-white shadow-lg shadow-primary/30 scale-[1.03]" 
+                            : "bg-gradient-primary/90 hover:bg-gradient-primary text-white shadow-md shadow-primary/20"
                         }`}
                       >
                         <span>Start Practice</span>
@@ -294,7 +292,7 @@ const HeroSection = () => {
           </div>
 
           {/* Quick Module Switcher Tabs / Bottom Navigation */}
-          <div className="flex items-center justify-center gap-2 mt-6 flex-wrap px-4">
+          <div className="flex items-center justify-center gap-2.5 mt-6 flex-wrap px-4">
             {MODULES.map((mod, idx) => {
               const Icon = mod.icon;
               const isActive = hoveredCardIndex === idx;
@@ -305,11 +303,11 @@ const HeroSection = () => {
                   onClick={() => setHoveredCardIndex(idx)}
                   className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all duration-300 border ${
                     isActive 
-                      ? "bg-primary text-primary-foreground border-primary shadow-md scale-105" 
-                      : "bg-card text-muted-foreground border-border hover:bg-muted hover:text-foreground"
+                      ? "bg-gradient-primary text-white border-transparent shadow-lg shadow-primary/25 scale-105" 
+                      : "bg-card text-muted-foreground border-border hover:border-primary/40 hover:text-foreground"
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 ${isActive ? "text-primary-foreground" : "text-primary"}`} />
+                  <Icon className={`w-3.5 h-3.5 ${isActive ? "text-white" : "text-primary"}`} />
                   <span>{mod.title}</span>
                 </button>
               );
@@ -322,7 +320,7 @@ const HeroSection = () => {
           <Button
             onClick={() => router.push("/materials")}
             size="lg"
-            className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-base md:text-lg px-8 py-6 rounded-full shadow-xl shadow-primary/20 group hover:scale-105 transition-all"
+            className="bg-gradient-primary hover:bg-gradient-primary-hover text-white font-extrabold text-base md:text-lg px-8 py-6 rounded-full shadow-xl shadow-primary/30 group hover:scale-105 active:scale-95 transition-all border-none"
           >
             <span>Explore All Preparation Materials</span>
             <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />

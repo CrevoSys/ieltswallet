@@ -5,7 +5,7 @@ import { getSessionMessages } from "@/lib/chat-service";
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { sessionId: string } }
+  { params }: { params: Promise<{ sessionId: string }> }
 ) {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) {
@@ -13,7 +13,8 @@ export async function GET(
   }
 
   try {
-    const messages = await getSessionMessages(params.sessionId, session.user.id);
+    const { sessionId } = await params;
+    const messages = await getSessionMessages(sessionId, session.user.id);
     return NextResponse.json(messages);
   } catch (err) {
     console.error("Fetch Session Error:", err);
@@ -23,7 +24,7 @@ export async function GET(
 
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { sessionId: string } }
+  { params }: { params: Promise<{ sessionId: string }> }
 ) {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) {
@@ -31,8 +32,9 @@ export async function DELETE(
   }
 
   try {
+    const { sessionId } = await params;
     const { deleteChatSession } = await import("@/lib/chat-service");
-    await deleteChatSession(params.sessionId, session.user.id);
+    await deleteChatSession(sessionId, session.user.id);
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error("Delete Session Error:", err);

@@ -65,10 +65,23 @@ export const authOptions: NextAuthOptions = {
     async jwt({ token, user, trigger, session }) {
       if (user) {
         token.id = user.id;
-        token.role = user.role;
-        token.credits = user.credits ?? 5;
-        token.plan = user.plan ?? 'Free';
-        token.renewalDate = user.renewalDate ?? new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+        token.role = (user as { role?: string }).role || "Individual";
+        token.credits = (user as { credits?: number }).credits ?? 5;
+        token.plan = (user as { plan?: string }).plan ?? 'Free';
+        token.renewalDate = (user as { renewalDate?: Date }).renewalDate ?? new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+      }
+      if (token.email) {
+        try {
+          const syncedUser = await syncUserData(token.email);
+          if (syncedUser) {
+            token.role = syncedUser.role || token.role || "Individual";
+            token.credits = syncedUser.credits ?? (token.credits as number) ?? 5;
+            token.plan = syncedUser.plan || (token.plan as string) || "Free";
+            token.renewalDate = syncedUser.renewalDate || (token.renewalDate as Date);
+          }
+        } catch (err) {
+          console.error("JWT syncUserData error:", err);
+        }
       }
       if (trigger === "update" && session) {
         if (session.role) token.role = session.role;
@@ -82,9 +95,9 @@ export const authOptions: NextAuthOptions = {
     async session({ session, token }) {
       if (session.user) {
         session.user.id = token.id as string;
-        session.user.role = token.role as string;
-        session.user.credits = token.credits as number;
-        session.user.plan = token.plan as string;
+        session.user.role = (token.role as string) || "Individual";
+        session.user.credits = (token.credits as number) ?? 5;
+        session.user.plan = (token.plan as string) || "Free";
         session.user.renewalDate = token.renewalDate as Date;
         if (token.name) session.user.name = token.name as string;
         if (token.picture) session.user.image = token.picture as string;

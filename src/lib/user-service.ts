@@ -49,6 +49,9 @@ export async function syncUserData(email: string, partialData: UserUpdateData = 
   };
 
   // Ensure default fields exist if they are missing
+  if (!user.role && !updateData.role) {
+    updateData.role = "Individual";
+  }
   if (user.credits === undefined && updateData.credits === undefined) {
     updateData.credits = DEFAULT_USER_DATA.credits;
   }

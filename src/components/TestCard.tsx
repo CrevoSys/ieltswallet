@@ -16,10 +16,10 @@ import { motion } from "framer-motion";
 import { SemiCircle, FlowerShape } from "./ui/DecorativeShapes";
 
 const WavyArrow = () => (
-  <svg width="140" height="30" viewBox="0 0 140 30" fill="none" className="mb-8 opacity-90 mx-auto">
+  <svg width="140" height="30" viewBox="0 0 140 30" fill="none" className="mb-8 opacity-90 mx-auto text-primary">
     <path 
       d="M5 25C20 25 25 5 45 5C65 5 70 25 90 25C110 25 115 5 130 5C135 5 137 10 138 15M138 15L132 12M138 15L134 22" 
-      stroke="#FF6B6B" 
+      stroke="currentColor" 
       strokeWidth="3.5" 
       strokeLinecap="round" 
       strokeLinejoin="round" 
@@ -129,7 +129,7 @@ export default function TestCard() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
               <Card className={cn(
-                "relative rounded-[48px] border-none shadow-none p-7 flex flex-col justify-between overflow-hidden transition-all duration-300 hover:scale-[1.02]",
+                "relative rounded-[48px] border-none shadow-none p-7 flex flex-col justify-between overflow-hidden transition-all duration-300 hover:scale-[1.02] transform-gpu",
                 test.bg,
                 !test.available && "opacity-80"
               )}>
@@ -168,11 +168,11 @@ export default function TestCard() {
                     {test.title}
                   </h3>
                   <div className="space-y-2">
-                     <div className="flex items-center gap-2 text-gray-700 font-semibold">
+                     <div className="flex items-center gap-2 text-muted-foreground font-semibold">
                         <div className="w-1.5 h-1.5 rounded-full bg-current opacity-50" />
                         <span>{test.duration}</span>
                      </div>
-                     <div className="flex items-center gap-2 text-gray-700 font-semibold">
+                     <div className="flex items-center gap-2 text-muted-foreground font-semibold">
                         <div className="w-1.5 h-1.5 rounded-full bg-current opacity-50" />
                         <span>{test.sections} sections • {test.questions} questions</span>
                      </div>

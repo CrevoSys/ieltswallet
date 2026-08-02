@@ -49,7 +49,7 @@ export async function POST(req: Request) {
         });
 
         const payment = await createBkashPayment({
-            amount: plan.price.toString(),
+            amount: Number(plan.price),
             callbackURL,
             orderID: tran_id,
             reference: planId
