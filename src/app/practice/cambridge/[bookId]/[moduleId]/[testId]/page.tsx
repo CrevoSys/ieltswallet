@@ -113,9 +113,36 @@ export default function TestPage({
     }
   };
 
-  const handleSubmit = () => {
-    setSubmitted(true);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [bandResult, setBandResult] = useState<{ bandScore: number; score: number } | null>(null);
+
+  const handleSubmit = async () => {
+    setIsSubmitting(true);
+    try {
+      const response = await fetch("/api/practice/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          bookId,
+          moduleId,
+          testId,
+          answers,
+          totalQuestions,
+          score: answeredCount,
+          timeSpentSeconds: 0,
+        }),
+      });
+      const data = await response.json();
+      if (data.bandScore !== undefined) {
+        setBandResult({ bandScore: data.bandScore, score: data.score });
+      }
+    } catch (err) {
+      console.error("Submission failed", err);
+    } finally {
+      setIsSubmitting(false);
+      setSubmitted(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   const isLastPart = currentPartIndex === totalParts - 1;
@@ -187,6 +214,12 @@ export default function TestPage({
                 <h2 className="text-4xl font-black text-foreground mb-4">
                   Test Submitted!
                 </h2>
+                {bandResult && (
+                  <div className="inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-primary/10 border border-primary/20 text-primary font-black text-2xl mb-6">
+                    <Sparkles className="w-6 h-6 text-primary" />
+                    <span>Estimated Band Score: {bandResult.bandScore}</span>
+                  </div>
+                )}
                 <p className="text-muted-foreground text-lg font-medium mb-2">
                   You answered{" "}
                   <span className="text-primary font-black">

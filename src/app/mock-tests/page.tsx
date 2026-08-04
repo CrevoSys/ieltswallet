@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { motion } from "framer-motion";
@@ -398,20 +399,22 @@ export default function MockTestRouterPage() {
                             </div>
                           </div>
 
-                          <Button 
-                            className={cn(
-                              "w-full h-14 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 active:scale-95 shadow-sm",
-                             module.status === 'attempted' 
-                               ? "bg-card border-2 border-primary/20 text-primary hover:bg-primary/5" 
-                               : module.status === 'upcoming'
-                               ? "bg-muted text-muted-foreground cursor-not-allowed border border-border shadow-none"
-                               : "bg-gradient-primary hover:bg-gradient-primary-hover text-white shadow-primary/20 hover:shadow-primary/40"
-                            )}
-                            disabled={module.status === 'upcoming'}
-                          >
-                            {module.status === 'attempted' ? 'Retake Module' : 
-                             module.status === 'upcoming' ? 'Coming Soon' : 'Start Module'}
-                          </Button>
+                          <Link href={`/practice/cambridge/book1/${module.id}/test1`}>
+                            <Button 
+                              className={cn(
+                                "w-full h-14 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 active:scale-95 shadow-sm",
+                               module.status === 'attempted' 
+                                 ? "bg-card border-2 border-primary/20 text-primary hover:bg-primary/5" 
+                                 : module.status === 'upcoming'
+                                 ? "bg-muted text-muted-foreground cursor-not-allowed border border-border shadow-none"
+                                 : "bg-gradient-primary hover:bg-gradient-primary-hover text-white shadow-primary/20 hover:shadow-primary/40"
+                              )}
+                              disabled={module.status === 'upcoming'}
+                            >
+                              {module.status === 'attempted' ? 'Retake Module' : 
+                               module.status === 'upcoming' ? 'Coming Soon' : 'Start Module'}
+                            </Button>
+                          </Link>
                         </div>
                       </Card>
                     </motion.div>

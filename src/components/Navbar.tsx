@@ -24,7 +24,8 @@ import {
   Gamepad2,
   Users2,
   MessageSquare,
-  Sparkles
+  Sparkles,
+  LayoutDashboard
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -110,6 +111,7 @@ const Navbar = () => {
 
   const navItems = [
     { icon: Home, label: "Home", href: "/" },
+    { icon: LayoutDashboard, label: "Dashboard", href: "/dashboard" },
     { icon: Clock, label: "Mock Tests", href: "/mock-tests" },
     { icon: BookOpen, label: "Materials", href: "/materials" },
     { icon: NotebookPen, label: "Practice", href: "/practice" },
