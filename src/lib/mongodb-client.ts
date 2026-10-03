@@ -14,7 +14,18 @@ const options = {
   },
 }
 
-let client: MongoClient
+async function connectToMongo(): Promise<MongoClient> {
+  try {
+    const mongoClient = new MongoClient(uri, options)
+    const connectedClient = await mongoClient.connect()
+    console.log("\x1b[32m%s\x1b[0m", "✓ MongoDB Client: Connected successfully to MongoDB Atlas!");
+    return connectedClient
+  } catch (error) {
+    console.error("\x1b[31m%s\x1b[0m", "✗ MongoDB Client Connection Error:", error)
+    throw error
+  }
+}
+
 let clientPromise: Promise<MongoClient>
 
 if (process.env.NODE_ENV === "development") {
@@ -25,14 +36,12 @@ if (process.env.NODE_ENV === "development") {
   }
 
   if (!globalWithMongo._mongoClientPromise) {
-    client = new MongoClient(uri, options)
-    globalWithMongo._mongoClientPromise = client.connect()
+    globalWithMongo._mongoClientPromise = connectToMongo()
   }
   clientPromise = globalWithMongo._mongoClientPromise
 } else {
   // In production mode, it's best to not use a global variable.
-  client = new MongoClient(uri, options)
-  clientPromise = client.connect()
+  clientPromise = connectToMongo()
 }
 
 // Export a module-scoped MongoClient promise. By doing this in a

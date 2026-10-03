@@ -340,7 +340,7 @@ export default function BubbleTypingGamePage() {
 
       setBubbles((prevBubbles) => {
         let matchedIndex = -1;
-        let targetId = activeInputWordIdRef.current;
+        const targetId = activeInputWordIdRef.current;
 
         if (!targetId) {
           let lowestY = -1;

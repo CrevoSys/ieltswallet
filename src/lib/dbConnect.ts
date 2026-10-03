@@ -36,9 +36,16 @@ async function dbConnect() {
       bufferCommands: true,
     };
 
-    cached.promise = mongoose.connect(MONGODB_URI, opts).then((mongoose) => {
-      return mongoose;
-    });
+    cached.promise = mongoose
+      .connect(MONGODB_URI, opts)
+      .then((mongoose) => {
+        console.log("\x1b[32m%s\x1b[0m", "✓ Mongoose: Connected successfully to MongoDB Atlas!");
+        return mongoose;
+      })
+      .catch((err) => {
+        console.error("\x1b[31m%s\x1b[0m", "✗ Mongoose Connection Error:", err);
+        throw err;
+      });
   }
 
   try {

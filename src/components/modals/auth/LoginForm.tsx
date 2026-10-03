@@ -1,11 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, Lock, Github } from "lucide-react";
+import { Mail, Lock } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { signIn } from "next-auth/react";
-import Image from "next/image";
 
 interface LoginFormProps {
   onSuccess: () => void;
@@ -50,11 +49,6 @@ export const LoginForm = ({
       setIsLoading(false);
     }
   };
-
-  const handleSocialLogin = (provider: string) => {
-    signIn(provider, { callbackUrl: "/" });
-  };
-
   return (
     <div className="w-full">
       <div className="mb-6 sm:mb-10">
@@ -67,32 +61,6 @@ export const LoginForm = ({
           * {error}
         </div>
       )}
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
-        <button
-          onClick={() => handleSocialLogin("google")}
-          className="flex items-center justify-center gap-2 h-12 sm:h-14 rounded-2xl border-2 border-border hover:bg-muted/50 transition-all font-bold text-sm"
-        >
-          <Image src="https://authjs.dev/img/providers/google.svg" width={20} height={20} alt="Google" />
-          Google
-        </button>
-        <button
-          onClick={() => handleSocialLogin("github")}
-          className="flex items-center justify-center gap-2 h-12 sm:h-14 rounded-2xl border-2 border-border bg-zinc-950/80 hover:bg-zinc-900 text-white transition-all font-bold text-sm"
-        >
-          <Github className="w-5 h-5" />
-          GitHub
-        </button>
-      </div>
-
-      <div className="relative mb-6">
-        <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-border"></div>
-        </div>
-        <div className="relative flex justify-center text-[10px] uppercase font-bold tracking-widest text-muted-foreground/40">
-          <span className="bg-background px-4">OR USE EMAIL</span>
-        </div>
-      </div>
 
       <form onSubmit={handleLogin} className="space-y-3 sm:space-y-4">
         <div className="space-y-1.5 sm:space-y-2">
