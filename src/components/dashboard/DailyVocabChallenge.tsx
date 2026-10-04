@@ -71,7 +71,7 @@ interface DailyVocabProps {
   initialVocab?: {
     id?: string;
     word?: string;
-    [key: string]: any;
+    [key: string]: unknown;
   };
   initialWordId?: string;
 }

@@ -35,6 +35,19 @@ const nextConfig: NextConfig = {
     ];
   },
   outputFileTracingRoot: __dirname,
+  compress: true,
+  poweredByHeader: false,
+  experimental: {
+    optimizePackageImports: [
+      "lucide-react",
+      "framer-motion",
+      "motion",
+      "@radix-ui/react-dialog",
+      "@radix-ui/react-dropdown-menu",
+      "@radix-ui/react-slot",
+      "@radix-ui/react-label",
+    ],
+  },
 };
 
 export default nextConfig;

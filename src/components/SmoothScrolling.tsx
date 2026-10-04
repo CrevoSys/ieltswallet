@@ -3,7 +3,7 @@ import { ReactLenis } from "lenis/react";
 
 function SmoothScrolling({ children }: { children: React.ReactNode }) {
   return (
-    <ReactLenis root options={{ lerp: 0.1, duration: 1.5, smoothWheel: true }}>
+    <ReactLenis root options={{ lerp: 0.12, duration: 0.8, smoothWheel: true }}>
       {children}
     </ReactLenis>
   );

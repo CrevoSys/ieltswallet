@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Star, Headphones, BookOpen, PenTool, Mic, ArrowRight, Play, Flame, LucideIcon } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { SemiCircle, FlowerShape } from "@/components/ui/DecorativeShapes";
 import { DevelopmentModal } from "./modals/DevelopmentModal";
@@ -210,7 +211,12 @@ const HeroSection = () => {
                     damping: 20,
                     delay: index * 0.1
                   }}
-                  onMouseEnter={() => setHoveredCardIndex(index)}
+                  onMouseEnter={() => {
+                    setHoveredCardIndex(index);
+                    if (module.href) {
+                      router.prefetch(module.href);
+                    }
+                  }}
                   onClick={() => handleCardClick(module)}
                   style={{
                     boxShadow: isHovered 
@@ -318,12 +324,14 @@ const HeroSection = () => {
         {/* Global Action & Bottom Branding */}
         <div className="mt-12 text-center flex flex-col items-center gap-6">
           <Button
-            onClick={() => router.push("/materials")}
+            asChild
             size="lg"
             className="bg-gradient-primary hover:bg-gradient-primary-hover text-white font-extrabold text-base md:text-lg px-8 py-6 rounded-full shadow-xl shadow-primary/30 group hover:scale-105 active:scale-95 transition-all border-none"
           >
-            <span>Explore All Preparation Materials</span>
-            <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
+            <Link href="/materials" prefetch={true}>
+              <span>Explore All Preparation Materials</span>
+              <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
+            </Link>
           </Button>
 
           <div className="flex items-center justify-center gap-4 sm:gap-6 text-muted-foreground text-xs font-bold tracking-wider uppercase pt-4 border-t border-border/60 w-full max-w-md mx-auto">

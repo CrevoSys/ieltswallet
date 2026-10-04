@@ -74,7 +74,7 @@ You are an experienced and supportive IELTS Speaking Practice Partner. Your main
     }
   },
   metadata: {},
-  backgroundSound: "office",
+  backgroundSound: "off",
   analysisPlan: {
     summaryPlan: {
       enabled: false

@@ -60,6 +60,8 @@ const CallbackUrlListener = ({ onCallbackUrl }: { onCallbackUrl: (url: string) =
   return null;
 };
 
+let cachedProfileData: { email: string; data: { plan?: string; credits?: number; renewalDate?: string }; timestamp: number } | null = null;
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
@@ -67,7 +69,12 @@ const Navbar = () => {
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "signup">("login");
   const { data: session } = useSession();
-  const [dbUser, setDbUser] = useState<{ plan?: string; credits?: number; renewalDate?: string } | null>(null);
+  const [dbUser, setDbUser] = useState<{ plan?: string; credits?: number; renewalDate?: string } | null>(() => {
+    if (session?.user?.email && cachedProfileData?.email === session.user.email) {
+      return cachedProfileData.data;
+    }
+    return null;
+  });
   const [callbackUrl, setCallbackUrl] = useState<string | null>(null);
 
   const handleCallbackUrl = useCallback((url: string) => {
@@ -77,10 +84,24 @@ const Navbar = () => {
   useEffect(() => {
     const fetchUserData = async () => {
       if (session?.user?.email) {
+        if (
+          cachedProfileData &&
+          cachedProfileData.email === session.user.email &&
+          Date.now() - cachedProfileData.timestamp < 60000
+        ) {
+          setDbUser(cachedProfileData.data);
+          return;
+        }
+
         try {
           const response = await fetch('/api/user/profile');
           if (response.ok) {
             const data = await response.json();
+            cachedProfileData = {
+              email: session.user.email,
+              data,
+              timestamp: Date.now(),
+            };
             setDbUser(data);
           }
         } catch (error) {
@@ -165,6 +186,7 @@ const Navbar = () => {
                   <Link
                     key={item.label}
                     href={item.href || "#"}
+                    prefetch={true}
                     aria-current={isActive ? "page" : undefined}>
                     <Button
                       variant="ghost"
@@ -346,7 +368,7 @@ const Navbar = () => {
                           {item.children.map((child) => {
                             const isChildActive = pathname === child.href;
                             return (
-                              <Link key={child.label} href={child.href} onClick={() => setIsOpen(false)}>
+                              <Link key={child.label} href={child.href} prefetch={true} onClick={() => setIsOpen(false)}>
                                 <Button
                                   variant="ghost"
                                   className={cn(
@@ -365,7 +387,7 @@ const Navbar = () => {
                           })}
                         </div>
                       ) : (
-                        <Link href={item.href || "#"} onClick={() => setIsOpen(false)}>
+                        <Link href={item.href || "#"} prefetch={true} onClick={() => setIsOpen(false)}>
                           <Button
                             variant="ghost"
                             className={cn(
@@ -581,6 +603,7 @@ const NavDropdown = ({ item, pathname }: { item: NavItemType; pathname: string }
                     <Link
                       key={child.label}
                       href={child.href}
+                      prefetch={true}
                       ref={(el) => { itemsRef.current[index] = el; }}
                       className={cn(
                         "flex items-start gap-4 p-3 rounded-xl transition-all duration-200 hover:bg-primary/5 group/link",
