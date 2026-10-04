@@ -161,17 +161,14 @@ const HeroSection = () => {
             </Badge>
           </motion.div>
           
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight uppercase leading-[1.1] text-foreground"
+          <h1 
+            className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight uppercase leading-[1.1] text-foreground animate-in fade-in slide-in-from-bottom-2 duration-500"
           >
             Build your higher study path with <br className="hidden sm:inline" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-indigo-600 to-purple-600">
               IELTS Wallet
             </span>
-          </motion.h1>
+          </h1>
           
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -235,10 +232,11 @@ const HeroSection = () => {
                       src={module.image}
                       alt={module.title}
                       fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 260px, 280px"
                       className={`object-cover transition-transform duration-700 ${
                         isHovered ? "scale-110" : "scale-100"
                       }`}
-                      priority={index < 2}
+                      priority={index === 0}
                     />
                     {/* Soft gradient overlay for high contrast text readability */}
                     <div className={`absolute inset-0 bg-gradient-to-t ${module.gradientOverlay} transition-opacity duration-300`} />
@@ -269,9 +267,9 @@ const HeroSection = () => {
                   {/* Bottom Card Details */}
                   <div className="relative z-10 space-y-2">
                     <div>
-                      <h3 className="text-2xl font-black text-white tracking-tight uppercase leading-tight drop-shadow-md">
+                      <h2 className="text-2xl font-black text-white tracking-tight uppercase leading-tight drop-shadow-md">
                         {module.title}
-                      </h3>
+                      </h2>
                       <p className="text-xs font-medium text-slate-200 line-clamp-1 mt-0.5">
                         {module.subtitle}
                       </p>
@@ -281,6 +279,7 @@ const HeroSection = () => {
                     <div className="pt-2">
                       <Button
                         size="sm"
+                        aria-label={`Start Practice - ${module.title}`}
                         className={`w-full rounded-xl font-extrabold text-xs uppercase tracking-wider py-2.5 h-auto transition-all duration-300 flex items-center justify-center gap-1.5 border-none ${
                           isHovered 
                             ? "bg-gradient-primary hover:bg-gradient-primary-hover text-white shadow-lg shadow-primary/30 scale-[1.03]" 

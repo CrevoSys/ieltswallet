@@ -189,13 +189,19 @@ export default function MonicaChat() {
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <div className="cursor-pointer fixed -right-10 -bottom-8 md:-right-14 md:-bottom-10 w-32 h-32 md:w-40 md:h-40 bg-gradient-primary rounded-full z-50 transition-all duration-300 hover:scale-110 active:scale-95 group shadow-xl">
+        <button 
+          type="button" 
+          aria-label="Open Monica AI Assistant" 
+          className="cursor-pointer fixed -right-10 -bottom-8 md:-right-14 md:-bottom-10 w-32 h-32 md:w-40 md:h-40 bg-gradient-primary rounded-full z-50 transition-all duration-300 hover:scale-110 active:scale-95 group shadow-xl border-none p-0 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+        >
           <div className="flex flex-col items-center absolute top-4 left-4 right-10 bottom-10 md:top-6 md:left-6 md:right-16 md:bottom-16 gap-1 animate-collapsible-down transition-transform duration-300 group-hover:-translate-y-1">
-            <div className="relative">
+            <div className="relative" aria-hidden="true">
                 <Lottie
                     animationData={chatBotLottie}
                     loop={true}
-                    className="h-12 w-12 md:h-16 md:w-16"
+                    aria-hidden="true"
+                    role="presentation"
+                    className="h-12 w-12 md:h-16 md:w-16 pointer-events-none"
                 />
                 <div className="absolute top-1 right-1 md:top-2 md:right-2 w-2.5 h-2.5 md:w-3.5 md:h-3.5 bg-green-500 rounded-full border-2 border-white animate-pulse shadow-sm" />
             </div>
@@ -203,7 +209,7 @@ export default function MonicaChat() {
               Monica Ai
             </Badge>
           </div>
-        </div>
+        </button>
       </SheetTrigger>
       <SheetContent className="w-full sm:max-w-md md:max-w-lg lg:max-w-xl flex flex-col h-full p-0 gap-0">
         <SheetHeader className="p-4 sm:p-6 border-b border-border bg-background/50 backdrop-blur-sm sticky top-0 z-10">

@@ -14,9 +14,12 @@ export const config = {
      * - _next/static (static files)
      * - _next/image (image optimization files)
      * - favicon.ico (favicon file)
+     * - robots.txt, sitemap.xml, llms.txt
+     * - .well-known (AI catalog and discovery)
      * - assets (public assets)
+     * - static files with extensions
      * - / (landing page)
      */
-    "/((?!api|_next/static|_next/image|favicon.ico|assets|$).*)",
+    "/((?!api|_next/static|_next/image|favicon\\.ico|robots\\.txt|sitemap\\.xml|llms\\.txt|\\.well-known|assets|.*\\.(?:png|jpg|jpeg|gif|svg|ico|webp|json|txt|xml)$|$).*)",
   ],
 };

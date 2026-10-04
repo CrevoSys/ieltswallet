@@ -1,0 +1,29 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:ieltswallet:practice:mock-test",
+      "displayName": "IELTS Practice Tests",
+      "type": "application/agent-card+json",
+      "url": "https://ieltswallet.com/practice",
+      "description": "Authentic IELTS practice tests for listening, reading, writing, and speaking.",
+      "representativeQueries": [
+        "IELTS practice tests",
+        "Cambridge IELTS mock test online",
+        "IELTS reading and listening tests"
+      ]
+    },
+    {
+      "identifier": "urn:air:ieltswallet:speaking:ai-examiner",
+      "displayName": "IELTS Speaking Practice",
+      "type": "application/agent-card+json",
+      "url": "https://ieltswallet.com/speaking-practice",
+      "description": "Interactive AI IELTS speaking practice and band scoring.",
+      "representativeQueries": [
+        "IELTS speaking practice AI",
+        "AI IELTS examiner",
+        "IELTS speaking test band score"
+      ]
+    }
+  ]
+}

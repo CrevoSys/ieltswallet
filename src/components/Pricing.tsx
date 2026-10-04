@@ -13,9 +13,13 @@ import { Button } from "./ui/button";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { SemiCircle, FlowerShape } from "./ui/DecorativeShapes";
-import { PaymentModal } from "./modals/PaymentModal";
-
+import dynamic from "next/dynamic";
 import { useSession } from "next-auth/react";
+
+const PaymentModal = dynamic(
+  () => import("./modals/PaymentModal").then((mod) => mod.PaymentModal),
+  { ssr: false }
+);
 
 const WavyArrow = () => (
   <svg width="140" height="30" viewBox="0 0 140 30" fill="none" className="mb-8 opacity-90 mx-auto text-primary">
@@ -243,6 +247,7 @@ const Pricing = () => {
                       <Button 
                         onClick={() => handleUpgrade(plan)}
                         disabled={isLoadingSession}
+                        aria-label={`${plan.buttonText} - ${plan.title} plan`}
                         className="w-full rounded-2xl h-14 text-lg font-bold bg-gradient-primary hover:opacity-90 text-white transition-all transform active:scale-[0.98] shadow-lg shadow-primary/20 disabled:opacity-50"
                       >
                         {isLoadingSession ? "Loading..." : plan.buttonText}
@@ -251,6 +256,7 @@ const Pricing = () => {
                       <Button 
                         onClick={() => handleUpgrade(plan)}
                         disabled={isPremium && isFreePlan}
+                        aria-label={`${plan.buttonText} - ${plan.title} plan`}
                         variant="outline" className={cn(
                           "w-full rounded-2xl h-14 text-lg font-bold border-2 bg-background/20 border-foreground/5 text-foreground transition-all",
                           isPremium && isFreePlan ? "opacity-50 cursor-not-allowed" : "hover:bg-background/40"
@@ -266,11 +272,13 @@ const Pricing = () => {
         </div>
       </div>
 
-      <PaymentModal 
-        isOpen={isPaymentModalOpen} 
-        onClose={() => setIsPaymentModalOpen(false)}
-        plan={selectedPlan}
-      />
+      {isPaymentModalOpen && (
+        <PaymentModal 
+          isOpen={isPaymentModalOpen} 
+          onClose={() => setIsPaymentModalOpen(false)}
+          plan={selectedPlan}
+        />
+      )}
     </section>
   );
 };

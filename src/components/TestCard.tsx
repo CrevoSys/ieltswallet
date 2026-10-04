@@ -181,11 +181,11 @@ export default function TestCard() {
 
                 <div className="mt-6 relative z-10">
                   {test.available ? (
-                    <Link href={test.href}>
-                      <Button className="w-full rounded-2xl h-14 text-lg font-bold bg-gradient-primary hover:opacity-90 text-white transition-all transform active:scale-[0.98]">
+                    <Button asChild className="w-full rounded-2xl h-14 text-lg font-bold bg-gradient-primary hover:opacity-90 text-white transition-all transform active:scale-[0.98]">
+                      <Link href={test.href} aria-label={`Start ${test.title} now`}>
                         Start Now
-                      </Button>
-                    </Link>
+                      </Link>
+                    </Button>
                   ) : (
                     <Button variant="outline" disabled className="w-full rounded-2xl h-14 text-lg font-bold border-2 bg-transparent border-gray-400 text-gray-500">
                       Coming Soon

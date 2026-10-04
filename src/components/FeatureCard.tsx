@@ -185,7 +185,7 @@ export default function FeatureCard() {
                     <h3 className="text-2xl font-extrabold mb-3 text-foreground tracking-tight">
                       {feature.title}
                     </h3>
-                    <p className="text-muted-foreground font-semibold leading-relaxed">
+                    <p className="text-zinc-600 dark:text-zinc-300 font-semibold leading-relaxed">
                       {feature.description}
                     </p>
                   </div>
@@ -211,7 +211,7 @@ export default function FeatureCard() {
                       }
                   }}
                   className={cn(
-                    "h-3 rounded-full transition-all duration-500",
+                    "h-3 rounded-full transition-colors duration-300",
                     activeTab === i ? "w-14 bg-primary" : "w-8 bg-muted hover:bg-muted/80"
                   )}
                   aria-label={`Go to slide ${i + 1}`}

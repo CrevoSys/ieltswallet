@@ -27,24 +27,26 @@ export default function Home() {
         <Navbar />
       </Suspense>
 
-      <HeroSection />
-      <MonicaChat />
-      {/* Stats Section */}
-      <section className="py-16 px-4 bg-muted/30">
-        <div className="container mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {stats.map((stat, index) => (
-              <StatsCard key={index} {...stat} delay={index * 0.1} index={index} />
-            ))}
+      <main id="main-content">
+        <HeroSection />
+        <MonicaChat />
+        {/* Stats Section */}
+        <section className="py-16 px-4 bg-muted/30">
+          <div className="container mx-auto">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              {stats.map((stat, index) => (
+                <StatsCard key={index} {...stat} delay={index * 0.1} index={index} />
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <FeatureCard />
-      <TestCard />
-      <Pricing />
-      <Testimonials />
-      <FAQSection />
+        <FeatureCard />
+        <TestCard />
+        <Pricing />
+        <Testimonials />
+        <FAQSection />
+      </main>
       <Footer />
     </div>
   );

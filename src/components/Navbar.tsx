@@ -166,11 +166,11 @@ const Navbar = () => {
               <Link href="/" className="flex items-center gap-2">
                 <Image 
                   src="/assets/logo.png" 
-                  alt="Logo" 
+                  alt="IELTS Wallet Logo" 
                   width={40} 
-                  height={40} 
+                  height={44} 
                   priority 
-                  style={{ width: 'auto', height: 'auto' }}
+                  className="w-10 h-auto"
                 />
               </Link>
             </div>
@@ -281,11 +281,11 @@ const Navbar = () => {
           <Link href="/" className="flex items-center gap-2">
             <Image 
               src="/assets/logo.png" 
-              alt="Logo" 
+              alt="IELTS Wallet Logo" 
               width={32} 
-              height={32} 
+              height={35} 
               priority
-              style={{ width: 'auto', height: 'auto' }}
+              className="w-8 h-auto"
             />
             <div className="font-bold text-sm tracking-tight">IELTS Wallet</div>
           </Link>

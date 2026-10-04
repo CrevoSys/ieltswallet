@@ -201,19 +201,21 @@
     scrollbar-width: none;
   }
 
-  /* Animated Gradient Background */
+  /* Animated Gradient Background - Composited on GPU */
   @keyframes gradient-xy {
     0%, 100% {
-      background-position: 0% 50%;
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 0.6;
     }
     50% {
-      background-position: 100% 50%;
+      transform: translate3d(1%, -1%, 0) scale(1.03);
+      opacity: 0.85;
     }
   }
 
   .animate-gradient-xy {
-    background-size: 400% 400%;
-    animation: gradient-xy 15s ease infinite;
+    will-change: transform, opacity;
+    animation: gradient-xy 12s ease-in-out infinite;
   }
 
   @keyframes cell-ripple {

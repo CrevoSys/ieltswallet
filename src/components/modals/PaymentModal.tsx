@@ -15,9 +15,13 @@ import {
   useElements,
 } from "@stripe/react-stripe-js";
 
-const stripePromise = loadStripe(
-  process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!
-);
+let stripePromise: ReturnType<typeof loadStripe> | null = null;
+const getStripe = () => {
+  if (!stripePromise && typeof window !== "undefined" && process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY) {
+    stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY);
+  }
+  return stripePromise;
+};
 
 interface PaymentModalProps {
   isOpen: boolean;
@@ -441,7 +445,7 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
               {/* Stripe Elements Form */}
               {clientSecret && tranId && (
                 <Elements
-                  stripe={stripePromise}
+                  stripe={getStripe()}
                   options={{
                     clientSecret,
                     appearance: {

@@ -1,0 +1,10 @@
+# IELTS Wallet
+
+> AI-Powered IELTS Preparation Platform with Cambridge practice materials and instant AI evaluation.
+
+## Features and Resources
+- [Full-Length Practice Tests](https://ieltswallet.com/practice): Timed mock tests matching authentic IELTS conditions for Listening, Reading, and Writing.
+- [AI Speaking Examiner](https://ieltswallet.com/speaking-practice): Real-time interactive speaking practice with instant scoring and pronunciation feedback.
+- [Cambridge IELTS Library](https://ieltswallet.com/practice/cambridge): Official Cambridge practice books 1 through 19 with audio dictation and transcripts.
+- [Study Materials](https://ieltswallet.com/materials): Curated preparation materials, vocabulary builders, and writing templates.
+- [Pricing Plans](https://ieltswallet.com/pricing): Free tier and premium subscriptions for comprehensive IELTS exam preparation.
