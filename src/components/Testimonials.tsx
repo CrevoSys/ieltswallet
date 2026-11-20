@@ -140,7 +140,8 @@ const Testimonials = () => {
     <section className="py-24 px-4 relative overflow-hidden bg-background">
       {/* Background Ripple Effect */}
       <div className="absolute inset-0 z-0">
-        <BackgroundRippleEffect rows={20} cols={40} />
+        {/* 14x34 covers the section; 20x40 rendered 800 cells and stuttered on scroll */}
+        <BackgroundRippleEffect rows={14} cols={34} />
       </div>
 
       {/* Animated Gradient Layer */}
@@ -191,7 +192,7 @@ const Testimonials = () => {
             <div 
               className="flex overflow-x-auto snap-x snap-mandatory gap-6 no-scrollbar px-4"
               ref={scrollRef}
-              data-lenis-prevent
+
             >
               {testimonials.map((t) => (
                 <div 

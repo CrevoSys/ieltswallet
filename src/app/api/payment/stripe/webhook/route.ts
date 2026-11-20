@@ -1,27 +1,25 @@
 import { NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
-import clientPromise from "@/lib/mongodb-client";
+import { activateOrder } from "@/lib/payments";
 import Stripe from "stripe";
 
-// Disable body parsing — Stripe needs the raw body to verify the signature
+// Stripe needs the raw body to verify the signature
 export const runtime = "nodejs";
 
 export async function POST(req: Request) {
   const body = await req.text();
   const signature = req.headers.get("stripe-signature");
-
-  // If you have a webhook secret configured, verify the signature
   const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
 
-  let event: Stripe.Event;
+  // Never trust an unsigned event: anyone could POST a fake "payment succeeded".
+  if (!webhookSecret || !signature) {
+    console.error("Stripe webhook rejected: missing STRIPE_WEBHOOK_SECRET or signature");
+    return NextResponse.json({ message: "Webhook not configured" }, { status: 400 });
+  }
 
+  let event: Stripe.Event;
   try {
-    if (webhookSecret && signature) {
-      event = stripe.webhooks.constructEvent(body, signature, webhookSecret);
-    } else {
-      // For development without webhook secret, parse the event directly
-      event = JSON.parse(body) as Stripe.Event;
-    }
+    event = stripe.webhooks.constructEvent(body, signature, webhookSecret);
   } catch (err) {
     console.error("Webhook signature verification failed:", err);
     return NextResponse.json(
@@ -30,60 +28,29 @@ export async function POST(req: Request) {
     );
   }
 
-  if (event.type === "checkout.session.completed") {
-    const session = event.data.object as Stripe.Checkout.Session;
+  // The app uses PaymentIntents (create-intent route), not Checkout Sessions.
+  if (event.type === "payment_intent.succeeded") {
+    const intent = event.data.object as Stripe.PaymentIntent;
+    const tran_id = intent.metadata?.tran_id;
 
-    const tran_id = session.metadata?.tran_id;
-    const planId = session.metadata?.planId;
-    const email = session.metadata?.email;
-
-    if (!tran_id || !planId || !email) {
-      console.error("Missing metadata in Stripe session:", session.id);
+    if (!tran_id) {
+      console.error("Missing tran_id in PaymentIntent metadata:", intent.id);
       return NextResponse.json({ received: true });
     }
 
     try {
-      const client = await clientPromise;
-      const db = client.db();
-
-      // Update the order status
-      await db.collection("orders").updateOne(
-        { tran_id, status: "PENDING" },
-        {
-          $set: {
-            status: "COMPLETED",
-            stripeSessionId: session.id,
-            stripePaymentIntentId: session.payment_intent,
-            completedAt: new Date(),
-          },
-        }
+      const order = await activateOrder(
+        tran_id,
+        { paymentGateway: "stripe", amount: intent.amount_received / 100 },
+        { stripePaymentIntentId: intent.id }
       );
-
-      // Update user plan and credits
-      const planData =
-        {
-          premium: { plan: "Premium", credits: 50 },
-          institute: { plan: "Institute", credits: 999999 },
-        }[planId as "premium" | "institute"] || { plan: "Premium", credits: 50 };
-
-      await db.collection("users").updateOne(
-        { email },
-        {
-          $set: {
-            plan: planData.plan,
-            credits: planData.credits,
-            renewalDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days
-          },
-        }
-      );
-
-      console.log(`Payment completed for ${email}, plan: ${planId}`);
+      if (order) {
+        console.log(`Payment completed for order ${tran_id}, plan: ${order.planId}`);
+      }
+      // null = already processed by /confirm, or amount/order mismatch.
     } catch (dbError) {
       console.error("Database update error:", dbError);
-      return NextResponse.json(
-        { message: "Database error" },
-        { status: 500 }
-      );
+      return NextResponse.json({ message: "Database error" }, { status: 500 });
     }
   }
 

@@ -31,8 +31,11 @@ export async function saveMessage(userId: string, message: ChatMessage, sessionI
 
 export async function getUserChatHistory(userId: string) {
   await dbConnect();
+  // The sidebar only needs titles; messages are loaded per session via getSessionMessages.
   return await ChatSession.find({ userId })
+    .select("-messages")
     .sort({ updatedAt: -1 })
+    .limit(50)
     .lean();
 }
 

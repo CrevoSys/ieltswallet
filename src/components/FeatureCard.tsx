@@ -118,6 +118,7 @@ export default function FeatureCard() {
           <motion.h2 
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.7, ease: "easeOut" }}
             className="text-4xl md:text-5xl font-black mb-4 text-foreground leading-tight tracking-tight"
           >
@@ -127,6 +128,7 @@ export default function FeatureCard() {
           <motion.div
             initial={{ opacity: 0, scaleX: 0 }}
             whileInView={{ opacity: 1, scaleX: 1 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.3, ease: "circOut" }}
             style={{ originX: 0 }}
           >
@@ -136,6 +138,7 @@ export default function FeatureCard() {
           <motion.p 
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.5 }}
             className="text-lg text-muted-foreground leading-relaxed max-w-md font-medium"
           >
@@ -148,7 +151,7 @@ export default function FeatureCard() {
           <div 
             ref={scrollRef}
             onScroll={handleScroll}
-            data-lenis-prevent
+
             className="flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory scrollbar-hide no-scrollbar"
             style={{ 
                 scrollbarWidth: 'none', 

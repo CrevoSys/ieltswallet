@@ -7,7 +7,6 @@ import chatBotLottie from "../../public/chatbot.json";
 import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
 import AI_Prompt from "./kokonutui/ai-prompt";
-import { getGeminiResponse } from "@/lib/gemini";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { cn } from "@/lib/utils";
@@ -152,8 +151,15 @@ export default function MonicaChat() {
           parts: [{ text: m.content }],
         }));
 
-      const response = await getGeminiResponse(val, apiHistory);
-      
+      const askRes = await fetch("/api/chat/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt: val, history: apiHistory }),
+      });
+      const askData = await askRes.json();
+      if (!askRes.ok) throw new Error(askData.error || "Chat request failed");
+      const response: string = askData.text;
+
       const botMessage: Message = { role: "model", content: response };
       const finalMessages = [...updatedMessages, botMessage];
       setMessages(finalMessages);
@@ -282,7 +288,7 @@ export default function MonicaChat() {
 
         <div 
             ref={scrollRef}
-            data-lenis-prevent
+
             className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 scroll-smooth scrollbar-thin scrollbar-thumb-gray-300 dark:scrollbar-thumb-gray-700 h-[calc(100vh-180px)]"
         >
           {view === "history" ? (

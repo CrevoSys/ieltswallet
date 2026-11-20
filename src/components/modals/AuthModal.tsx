@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { useLenis } from "lenis/react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Star, Users, X } from "lucide-react";
 import gsap from "gsap";
@@ -51,7 +50,6 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
   });
 
   const { data: session, update: updateSession } = useSession();
-  const lenis = useLenis();
   const onboardingRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -78,13 +76,15 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
     }
   }, [session, isOpen]);
 
+  // Stop the page behind the modal from scrolling while it is open.
   useEffect(() => {
-    if (isOpen) {
-      lenis?.stop();
-    } else {
-      lenis?.start();
-    }
-  }, [isOpen, lenis]);
+    if (!isOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [isOpen]);
 
   const resetForm = () => {
     setEmail("");

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import clientPromise from "@/lib/mongodb-client";
 import { NagadPayment } from "@/lib/nagad";
+import { activateOrder } from "@/lib/payments";
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
@@ -8,43 +8,19 @@ export async function GET(req: Request) {
   const orderId = searchParams.get("order_id");
   const paymentRefId = searchParams.get("payment_ref_id");
 
-  if (status === "Success" && paymentRefId) {
+  if (status === "Success" && paymentRefId && orderId) {
     try {
-      const nagad = new NagadPayment();
-      const verification = await nagad.verifyPayment(paymentRefId);
+      // Trust only Nagad's server-side verification, never the query string.
+      const verification = await new NagadPayment().verifyPayment(paymentRefId);
 
       if (verification.status === "Success" && verification.orderId === orderId) {
-        // Update order in DB
-        const client = await clientPromise;
-        const db = client.db();
-        
-        const order = await db.collection("orders").findOneAndUpdate(
-          { tran_id: orderId, status: "PENDING" },
-          { 
-            $set: { 
-              status: "PAID", 
-              paymentRefId: paymentRefId,
-              verifiedAt: new Date()
-            } 
-          },
-          { returnDocument: "after" }
+        const order = await activateOrder(
+          orderId,
+          { paymentGateway: "nagad", amount: Number(verification.amount) },
+          { paymentRefId }
         );
-
         if (order) {
-            // Update user plan/credits if needed
-            // This logic depends on how plans are activated (webhook or direct update)
-            await db.collection("users").updateOne(
-                { email: order.email },
-                { 
-                    $set: { 
-                        plan: order.planId,
-                        credits: order.planId === "premium" ? 50 : 999999
-                    } 
-                }
-            );
-            
-            // Redirect to success page
-            return NextResponse.redirect(new URL("/dashboard?payment=success", req.url));
+          return NextResponse.redirect(new URL("/dashboard?payment=success", req.url));
         }
       }
     } catch (error) {
@@ -52,6 +28,5 @@ export async function GET(req: Request) {
     }
   }
 
-  // If failed or verification failed
   return NextResponse.redirect(new URL("/dashboard?payment=failed", req.url));
 }

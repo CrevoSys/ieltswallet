@@ -26,6 +26,7 @@ import {
   ChevronUp
 } from "lucide-react";
 import { getVapiClient } from "@/lib/vapi.sdk";
+import type Vapi from "@vapi-ai/web";
 import { VAPI_ASSISTANT_ID, VAPI_ASSISTANT_CONFIG } from "@/lib/vapi-config";
 import { IELTS_CUE_CARDS } from "../data";
 
@@ -116,8 +117,9 @@ export default function SpeakingAgentPage() {
 
   // Setup Vapi Listeners
   useEffect(() => {
-    const vapi = getVapiClient();
-    if (!vapi || typeof window === "undefined") return;
+    // Load the SDK in the background after the page renders, then attach listeners.
+    let vapi: Vapi | null = null;
+    let cancelled = false;
 
     const onCallStart = () => {
       setCallStatus("connected");
@@ -240,15 +242,26 @@ export default function SpeakingAgentPage() {
       setCallStatus("idle");
     };
 
-    vapi.on("call-start", onCallStart);
-    vapi.on("call-end", onCallEnd);
-    vapi.on("speech-start", onSpeechStart);
-    vapi.on("speech-end", onSpeechEnd);
-    vapi.on("volume-level", onVolumeLevel);
-    vapi.on("message", onMessage as (msg: unknown) => void);
-    vapi.on("error", onError as (err: unknown) => void);
+    getVapiClient()
+      .then((client) => {
+        if (cancelled) return;
+        vapi = client;
+        client.on("call-start", onCallStart);
+        client.on("call-end", onCallEnd);
+        client.on("speech-start", onSpeechStart);
+        client.on("speech-end", onSpeechEnd);
+        client.on("volume-level", onVolumeLevel);
+        client.on("message", onMessage as (msg: unknown) => void);
+        client.on("error", onError as (err: unknown) => void);
+      })
+      .catch((err) => {
+        console.error("Failed to load voice SDK:", err);
+        setErrorMessage("Could not load the voice agent. Please check your connection and reload.");
+      });
 
     return () => {
+      cancelled = true;
+      if (!vapi) return;
       vapi.off("call-start", onCallStart);
       vapi.off("call-end", onCallEnd);
       vapi.off("speech-start", onSpeechStart);
@@ -264,7 +277,14 @@ export default function SpeakingAgentPage() {
     setErrorMessage(null);
     setCallStatus("connecting");
 
-    const vapi = getVapiClient();
+    let vapi: Vapi;
+    try {
+      vapi = await getVapiClient();
+    } catch {
+      setErrorMessage("Could not load the voice agent. Please check your connection and try again.");
+      setCallStatus("idle");
+      return;
+    }
 
     try {
       if (VAPI_ASSISTANT_ID) {
@@ -290,8 +310,8 @@ export default function SpeakingAgentPage() {
 
   // Handle End Call
   const stopCall = async () => {
-    const vapi = getVapiClient();
     try {
+      const vapi = await getVapiClient();
       await vapi.stop();
     } catch (err) {
       console.error("Error stopping call:", err);
@@ -302,14 +322,11 @@ export default function SpeakingAgentPage() {
 
   // Toggle Mute
   const toggleMute = () => {
-    const vapi = getVapiClient();
     const newMuteState = !isMuted;
     setIsMuted(newMuteState);
-    try {
-      vapi.setMuted(newMuteState);
-    } catch (err) {
-      console.error("Failed to set mute:", err);
-    }
+    getVapiClient()
+      .then((vapi) => vapi.setMuted(newMuteState))
+      .catch((err) => console.error("Failed to set mute:", err));
   };
 
   // Copy transcript

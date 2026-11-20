@@ -114,7 +114,8 @@ export default function TestPage({
   };
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [bandResult, setBandResult] = useState<{ bandScore: number; score: number } | null>(null);
+  const [bandResult, setBandResult] = useState<{ graded: boolean; bandScore: number; score: number } | null>(null);
+  const [startedAt] = useState(() => Date.now());
 
   const handleSubmit = async () => {
     setIsSubmitting(true);
@@ -127,14 +128,12 @@ export default function TestPage({
           moduleId,
           testId,
           answers,
-          totalQuestions,
-          score: answeredCount,
-          timeSpentSeconds: 0,
+          timeSpentSeconds: Math.round((Date.now() - startedAt) / 1000),
         }),
       });
       const data = await response.json();
-      if (data.bandScore !== undefined) {
-        setBandResult({ bandScore: data.bandScore, score: data.score });
+      if (response.ok) {
+        setBandResult({ graded: data.graded, bandScore: data.bandScore, score: data.score });
       }
     } catch (err) {
       console.error("Submission failed", err);
@@ -214,10 +213,15 @@ export default function TestPage({
                 <h2 className="text-4xl font-black text-foreground mb-4">
                   Test Submitted!
                 </h2>
-                {bandResult && (
+                {bandResult && !bandResult.graded && (
+                  <p className="text-muted-foreground text-sm mb-6">
+                    Answers saved. This test has no answer key yet, so it was not scored.
+                  </p>
+                )}
+                {bandResult?.graded && (
                   <div className="inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-primary/10 border border-primary/20 text-primary font-black text-2xl mb-6">
                     <Sparkles className="w-6 h-6 text-primary" />
-                    <span>Estimated Band Score: {bandResult.bandScore}</span>
+                    <span>Estimated Band Score: {bandResult.bandScore} ({bandResult.score}/{totalQuestions} correct)</span>
                   </div>
                 )}
                 <p className="text-muted-foreground text-lg font-medium mb-2">

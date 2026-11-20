@@ -4,7 +4,6 @@ import { authOptions } from "@/lib/auth";
 import dbConnect from "@/lib/dbConnect";
 import TestResult from "@/models/TestResult";
 import AIReview from "@/models/AIReview";
-import MockAttempt from "@/models/MockAttempt";
 import User from "@/models/User";
 
 interface TestResultDoc {
@@ -15,6 +14,7 @@ interface TestResultDoc {
   score: number;
   totalQuestions: number;
   bandScore: number;
+  graded?: boolean;
   timeSpentSeconds?: number;
   completedAt: Date | string;
 }
@@ -22,291 +22,123 @@ interface TestResultDoc {
 interface AIReviewDoc {
   type: string;
   bandScore?: number;
+  createdAt: Date | string;
 }
 
-interface MockAttemptDoc {
-  _id: string | { toString(): string };
-  testTitle?: string;
-  status: string;
-  createdAt: Date | string;
+const DEFAULT_TARGET_BAND = 7.5;
+const MODULE_TARGETS: Record<string, number> = {
+  listening: 8.0,
+  reading: 7.5,
+  writing: 7.0,
+  speaking: 7.5,
+};
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+const round1 = (n: number) => Math.round(n * 10) / 10;
+const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
+const dayKey = (d: Date | string) => new Date(d).toISOString().slice(0, 10);
+
+/** Consecutive days with any activity, ending today (or yesterday, so the streak survives until tonight). */
+function computeStreak(dates: (Date | string)[]): number {
+  const days = new Set(dates.map(dayKey));
+  let cursor = Date.now();
+  if (!days.has(dayKey(new Date(cursor)))) cursor -= DAY_MS;
+  let streak = 0;
+  while (days.has(dayKey(new Date(cursor)))) {
+    streak++;
+    cursor -= DAY_MS;
+  }
+  return streak;
 }
 
 export async function GET() {
   try {
     const session = await getServerSession(authOptions);
-    if (!session?.user?.id && !session?.user?.email) {
+    if (!session?.user?.id) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
     await dbConnect();
     const userId = session.user.id;
-    const userEmail = session.user.email;
 
-    const [userDoc, rawTestResults, rawAiReviews, rawMockAttempts] = await Promise.all([
-      userEmail ? User.findOne({ email: userEmail }).lean().exec() : null,
-      userId ? TestResult.find({ userId }).sort({ completedAt: -1 }).lean().exec() : [],
-      userId ? AIReview.find({ userId }).sort({ createdAt: -1 }).lean().exec() : [],
-      userId ? MockAttempt.find({ userId }).sort({ createdAt: -1 }).lean().exec() : [],
+    const [userDoc, rawTestResults, rawAiReviews] = await Promise.all([
+      session.user.email ? User.findOne({ email: session.user.email }).lean().exec() : null,
+      TestResult.find({ userId }).sort({ completedAt: -1 }).limit(500).lean().exec(),
+      AIReview.find({ userId }).select("type bandScore createdAt").sort({ createdAt: -1 }).limit(500).lean().exec(),
     ]);
 
     const testResults = (rawTestResults || []) as unknown as TestResultDoc[];
     const aiReviews = (rawAiReviews || []) as unknown as AIReviewDoc[];
-    const mockAttempts = (rawMockAttempts || []) as unknown as MockAttemptDoc[];
+    // Only results graded against an answer key carry a real band score.
+    const graded = testResults.filter((r) => r.graded === true);
 
-    // Module analytics calculation
-    const moduleStats: Record<string, { total: number; sumBand: number; avgBand: number; targetBand: number }> = {
-      listening: { total: 0, sumBand: 0, avgBand: 0, targetBand: 8.0 },
-      reading: { total: 0, sumBand: 0, avgBand: 0, targetBand: 7.5 },
-      writing: { total: 0, sumBand: 0, avgBand: 0, targetBand: 7.0 },
-      speaking: { total: 0, sumBand: 0, avgBand: 0, targetBand: 7.5 },
-    };
-
-    let totalTimeSpent = 0;
-
-    testResults.forEach((res) => {
-      if (moduleStats[res.moduleId]) {
-        moduleStats[res.moduleId].total += 1;
-        moduleStats[res.moduleId].sumBand += res.bandScore || 0;
-      }
-      totalTimeSpent += res.timeSpentSeconds || 0;
+    // Per-module bands from graded tests + AI reviews (writing/speaking)
+    const bandsByModule: Record<string, number[]> = { listening: [], reading: [], writing: [], speaking: [] };
+    graded.forEach((r) => bandsByModule[r.moduleId]?.push(r.bandScore));
+    aiReviews.forEach((r) => {
+      if (typeof r.bandScore === "number") bandsByModule[r.type]?.push(r.bandScore);
     });
 
-    aiReviews.forEach((rev) => {
-      if (rev.type === "writing" && moduleStats.writing) {
-        moduleStats.writing.total += 1;
-        moduleStats.writing.sumBand += rev.bandScore || 0;
-      } else if (rev.type === "speaking" && moduleStats.speaking) {
-        moduleStats.speaking.total += 1;
-        moduleStats.speaking.sumBand += rev.bandScore || 0;
-      }
-    });
-
-    Object.keys(moduleStats).forEach((mod) => {
-      if (moduleStats[mod].total > 0) {
-        moduleStats[mod].avgBand = Number(
-          (moduleStats[mod].sumBand / moduleStats[mod].total).toFixed(1)
-        );
-      } else {
-        // Sensible initial benchmark
-        const initialBands: Record<string, number> = {
-          listening: 6.5,
-          reading: 6.5,
-          writing: 6.0,
-          speaking: 6.5,
-        };
-        moduleStats[mod].avgBand = initialBands[mod];
-      }
-    });
-
-    const activeBands = Object.values(moduleStats).map((m) => m.avgBand);
-    const overallBand = Number(
-      (activeBands.reduce((a, b) => a + b, 0) / activeBands.length).toFixed(1)
+    const moduleStats = Object.fromEntries(
+      Object.entries(bandsByModule).map(([mod, bands]) => [
+        mod,
+        { total: bands.length, avgBand: round1(avg(bands)), targetBand: MODULE_TARGETS[mod] },
+      ])
     );
 
-    // Speaking tracking
-    const speakingTestCount = testResults.filter((r) => r.moduleId === "speaking").length;
-    const speakingAiCount = aiReviews.filter((r) => r.type === "speaking").length;
-    const totalSpeakingSessions = speakingTestCount + speakingAiCount > 0 ? speakingTestCount + speakingAiCount : 12;
-    const totalMinutesSpoken = Math.max(Math.round(totalTimeSpent / 60 * 0.35), 148);
+    const modulesWithData = Object.values(moduleStats).filter((m) => m.total > 0);
+    const overallBand = round1(avg(modulesWithData.map((m) => m.avgBand)));
 
-    // Writing tracking
-    const writingTestCount = testResults.filter((r) => r.moduleId === "writing").length;
-    const writingAiCount = aiReviews.filter((r) => r.type === "writing").length;
-    const totalWritingEvaluations = writingTestCount + writingAiCount > 0 ? writingTestCount + writingAiCount : 9;
+    const totalTimeSpent = testResults.reduce((sum, r) => sum + (r.timeSpentSeconds || 0), 0);
 
-    // Recent results formatted
-    const recentResults = testResults.length > 0
-      ? testResults.slice(0, 10).map((r) => {
-          const rawBook = r.bookId || "book19";
-          const bookNumber = rawBook.replace(/[^0-9]/g, "") || "19";
-          const testNum = (r.testId || "test1").replace(/[^0-9]/g, "") || "1";
-          return {
-            id: r._id.toString(),
-            bookTitle: `Cambridge IELTS ${bookNumber} - Test ${testNum}`,
-            bookId: r.bookId,
-            moduleId: r.moduleId,
-            testId: r.testId,
-            score: r.score,
-            totalQuestions: r.totalQuestions,
-            bandScore: r.bandScore,
-            completedAt: r.completedAt,
-            accuracyPercentage: Math.round((r.score / (r.totalQuestions || 40)) * 100),
-          };
-        })
-      : [
-          {
-            id: "sample-1",
-            bookTitle: "Cambridge IELTS 19 - Test 2",
-            bookId: "book19",
-            moduleId: "reading",
-            testId: "test2",
-            score: 34,
-            totalQuestions: 40,
-            bandScore: 7.5,
-            completedAt: new Date(Date.now() - 1000 * 60 * 60 * 18).toISOString(),
-            accuracyPercentage: 85,
-          },
-          {
-            id: "sample-2",
-            bookTitle: "Cambridge IELTS 19 - Test 1",
-            bookId: "book19",
-            moduleId: "listening",
-            testId: "test1",
-            score: 32,
-            totalQuestions: 40,
-            bandScore: 7.0,
-            completedAt: new Date(Date.now() - 1000 * 60 * 60 * 42).toISOString(),
-            accuracyPercentage: 80,
-          },
-          {
-            id: "sample-3",
-            bookTitle: "Cambridge IELTS 18 - Test 4",
-            bookId: "book18",
-            moduleId: "speaking",
-            testId: "test4",
-            score: 28,
-            totalQuestions: 30,
-            bandScore: 6.5,
-            completedAt: new Date(Date.now() - 1000 * 60 * 60 * 70).toISOString(),
-            accuracyPercentage: 78,
-          },
-          {
-            id: "sample-4",
-            bookTitle: "Cambridge IELTS 18 - Test 3",
-            bookId: "book18",
-            moduleId: "writing",
-            testId: "test3",
-            score: 26,
-            totalQuestions: 40,
-            bandScore: 6.5,
-            completedAt: new Date(Date.now() - 1000 * 60 * 60 * 96).toISOString(),
-            accuracyPercentage: 72,
-          },
-          {
-            id: "sample-5",
-            bookTitle: "Cambridge IELTS 17 - Test 2",
-            bookId: "book17",
-            moduleId: "reading",
-            testId: "test2",
-            score: 31,
-            totalQuestions: 40,
-            bandScore: 7.0,
-            completedAt: new Date(Date.now() - 1000 * 60 * 60 * 140).toISOString(),
-            accuracyPercentage: 77,
-          },
-        ];
+    // Growth: average band of the 5 latest graded tests vs the 5 before them.
+    const latest = graded.slice(0, 5).map((r) => r.bandScore);
+    const previous = graded.slice(5, 10).map((r) => r.bandScore);
+    const growthPercentage =
+      latest.length && previous.length && avg(previous) > 0
+        ? round1(((avg(latest) - avg(previous)) / avg(previous)) * 100)
+        : 0;
 
-    // Unfinished task detection
-    const inProgressMock = mockAttempts.find((m) => m.status === "in-progress");
-    const unfinishedTask = inProgressMock
-      ? {
-          id: inProgressMock._id.toString(),
-          title: inProgressMock.testTitle || "Full Academic Mock #2",
-          subtitle: "Listening & Reading completed • Writing Task 2 remaining",
-          progressPercentage: 68,
-          questionsRemaining: "1 Task remaining",
-          timeLeftMinutes: 40,
-          resumeUrl: `/mock-tests/${inProgressMock._id}`,
-          startedAt: inProgressMock.createdAt,
-        }
-      : {
-          id: "task-in-prog-default",
-          title: "Cambridge IELTS 19 - Test 3",
-          subtitle: "Reading: Section 3 • 'The Future of Renewable Energy'",
-          progressPercentage: 65,
-          questionsRemaining: "14 of 40 questions left",
-          timeLeftMinutes: 18,
-          resumeUrl: "/practice/cambridge/book19/reading/test3",
-          startedAt: new Date(Date.now() - 1000 * 60 * 75).toISOString(),
-        };
+    // Lost: share of questions answered wrong across graded tests.
+    const totalQ = graded.reduce((s, r) => s + (r.totalQuestions || 0), 0);
+    const totalCorrect = graded.reduce((s, r) => s + (r.score || 0), 0);
+    const lostPercentage = totalQ > 0 ? round1(((totalQ - totalCorrect) / totalQ) * 100) : 0;
 
-    // Growth & Lost points analytics
-    const growthPercentage = 11.4;
-    const lostPercentage = 16.8;
+    // Last 7 days of activity (oldest first), for the weekly chart.
+    const weeklyActivity = Array.from({ length: 7 }, (_, i) => {
+      const date = new Date(Date.now() - (6 - i) * DAY_MS);
+      const key = dayKey(date);
+      const dayResults = graded.filter((r) => dayKey(r.completedAt) === key);
+      return {
+        day: date.toLocaleDateString("en-US", { weekday: "short" }),
+        tests: testResults.filter((r) => dayKey(r.completedAt) === key).length,
+        band: round1(avg(dayResults.map((r) => r.bandScore))),
+      };
+    });
 
-    const growthHighlights = [
-      {
-        skill: "Reading",
-        area: "True / False / Not Given & Matching Headings",
-        metric: "+14.2% accuracy gain",
-        detail: "Speed improved by 4 minutes on Passage 2",
-        positive: true,
-      },
-      {
-        skill: "Speaking",
-        area: "Part 2 Long Turn & Fluency",
-        metric: "+0.5 Band Increase",
-        detail: "Reduced hesitation pauses by 28% with AI Examiner",
-        positive: true,
-      },
-      {
-        skill: "Listening",
-        area: "Section 3 Multiple Choice (Academic Discussion)",
-        metric: "+8.5% improvement",
-        detail: "Better distraction trap identification",
-        positive: true,
-      },
-    ];
+    const recentResults = testResults.slice(0, 10).map((r) => {
+      const bookNumber = (r.bookId || "").replace(/[^0-9]/g, "");
+      const testNum = (r.testId || "").replace(/[^0-9]/g, "");
+      const isGraded = r.graded === true;
+      return {
+        id: r._id.toString(),
+        bookTitle: `Cambridge IELTS ${bookNumber} - Test ${testNum}`,
+        bookId: r.bookId,
+        moduleId: r.moduleId,
+        testId: r.testId,
+        score: isGraded ? r.score : 0,
+        totalQuestions: r.totalQuestions,
+        bandScore: isGraded ? r.bandScore : 0,
+        graded: isGraded,
+        completedAt: r.completedAt,
+        accuracyPercentage: isGraded ? Math.round((r.score / (r.totalQuestions || 40)) * 100) : 0,
+      };
+    });
 
-    const lostPointsAnalysis = [
-      {
-        skill: "Writing Task 2",
-        weakness: "Lexical Resource & Academic Collocations",
-        percentageLost: "-18.5% points lost",
-        impact: "-0.5 Band drag on overall score",
-        tip: "Avoid repetitive informal verbs; use substantiated academic transitions.",
-      },
-      {
-        skill: "Reading Passage 3",
-        weakness: "Complex Sentence Inference & Time Pressure",
-        percentageLost: "-12.0% points lost",
-        impact: "-3 raw marks dropped in the final 10 minutes",
-        tip: "Skim for paragraph argument architecture before reading detailed distractors.",
-      },
-      {
-        skill: "Listening Section 4",
-        weakness: "Fast Monologue Spelling & Number Formats",
-        percentageLost: "-9.4% points lost",
-        impact: "-2 raw marks lost on plural suffixes (-s/-es)",
-        tip: "Double check singular vs plural grammar clues in the prompt during prep time.",
-      },
-    ];
+    const speakingCount = bandsByModule.speaking.length;
+    const writingCount = aiReviews.filter((r) => r.type === "writing").length;
 
-    // Upcoming Mock / Test Schedule
-    const upcomingMocks = [
-      {
-        id: "mock-cal-1",
-        title: "Official IELTS Exam",
-        type: "official",
-        date: "2026-11-15",
-        time: "09:00 AM",
-        location: "British Council / IDP Authorized Test Venue",
-        countdownDays: 43,
-        status: "confirmed",
-      },
-      {
-        id: "mock-cal-2",
-        title: "Full Proctored Mock Test #3",
-        type: "mock",
-        date: "2026-10-10",
-        time: "10:00 AM",
-        location: "Online (Listening + Reading + Writing)",
-        countdownDays: 7,
-        status: "scheduled",
-      },
-      {
-        id: "mock-cal-3",
-        title: "1-on-1 AI Speaking Mock (All 3 Parts)",
-        type: "speaking",
-        date: "2026-10-06",
-        time: "04:30 PM",
-        location: "AI Examiner Live Session",
-        countdownDays: 3,
-        status: "upcoming",
-      },
-    ];
-
-    // Daily Word Forge / Fun Vocabulary Task
+    // Daily vocab is learning content (same for everyone), not user data.
     const dailyVocab = {
       word: "Substantiate",
       phonetic: "/səbˈstæn.ʃi.eɪt/",
@@ -327,36 +159,43 @@ export async function GET() {
       },
     };
 
+    const streakDays = computeStreak([
+      ...testResults.map((r) => r.completedAt),
+      ...aiReviews.map((r) => r.createdAt),
+    ]);
+
     return NextResponse.json({
       success: true,
       user: {
         name: userDoc?.name || session.user.name || "IELTS Candidate",
         email: userDoc?.email || session.user.email,
-        targetBand: 7.5,
+        targetBand: DEFAULT_TARGET_BAND,
         currentBand: overallBand,
-        streakDays: 5,
-        credits: userDoc?.credits ?? 5,
+        streakDays,
+        credits: userDoc?.credits ?? 0,
         plan: userDoc?.plan || "Free",
       },
       summary: {
-        totalTestsTaken: Math.max(testResults.length, 14),
-        totalAIReviews: Math.max(aiReviews.length, 9),
-        totalMockAttempts: Math.max(mockAttempts.length, 3),
-        totalSpeakingSessions,
-        totalMinutesSpoken,
-        totalWritingEvaluations,
-        totalTimeSpentMinutes: Math.max(Math.round(totalTimeSpent / 60), 285),
+        totalTestsTaken: testResults.length,
+        totalAIReviews: aiReviews.length,
+        totalMockAttempts: 0,
+        totalSpeakingSessions: speakingCount,
+        totalMinutesSpoken: 0, // shortcut: speaking minutes are not recorded yet; add when Vapi sessions are saved.
+        totalWritingEvaluations: writingCount,
+        totalTimeSpentMinutes: Math.round(totalTimeSpent / 60),
         overallBand,
-        targetBand: 7.5,
+        targetBand: DEFAULT_TARGET_BAND,
         moduleStats,
         growthPercentage,
         lostPercentage,
-        growthHighlights,
-        lostPointsAnalysis,
+        growthHighlights: [],
+        lostPointsAnalysis: [],
+        weeklyActivity,
       },
-      unfinishedTask,
+      // shortcut: no resumable mock flow exists yet (/mock-tests/[id] is missing), so nothing to resume.
+      unfinishedTask: null,
       recentResults,
-      upcomingMocks,
+      upcomingMocks: [],
       dailyVocab,
     });
   } catch (error) {

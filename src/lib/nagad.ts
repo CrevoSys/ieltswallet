@@ -1,10 +1,15 @@
 import crypto from "crypto";
-import axios from "axios";
+import { fetchJson, errorDetail } from "@/lib/http";
+
+const NAGAD_HEADERS = {
+  "X-KM-Api-Version": "v2.0",
+  "X-KM-IP-V4": "127.0.0.1",
+  "X-KM-Client-Type": "PC_WEB",
+};
 
 export interface NagadOrderData {
   orderId: string;
   amount: string;
-  phone: string;
   callbackUrl: string;
 }
 
@@ -72,30 +77,23 @@ export class NagadPayment {
       };
 
       // Step 1: Initialize
-      const initializeResponse = await axios.post(
-        `${this.baseUrl}/check-out/initialize/${this.merchantId}/${order.orderId}`,
-        {
+      const initializeResponse = await fetchJson(`${this.baseUrl}/check-out/initialize/${this.merchantId}/${order.orderId}`, {
+        method: "POST",
+        json: {
           accountNumber: this.merchantPhone,
           dateTime: sensitiveData.datetime,
           sensitiveData: this.encrypt(JSON.stringify(sensitiveData)),
           signature: this.sign(JSON.stringify(sensitiveData)),
         },
-        {
-          headers: {
-            "Content-Type": "application/json",
-            "X-KM-Api-Version": "v2.0",
-            "X-KM-IP-V4": "127.0.0.1",
-            "X-KM-Client-Type": "PC_WEB",
-          },
-        }
-      );
+        headers: NAGAD_HEADERS,
+      });
 
-      if (initializeResponse.data.reason) {
-        throw new Error(initializeResponse.data.message || "Nagad initialization failed");
+      if (initializeResponse.reason) {
+        throw new Error(initializeResponse.message || "Nagad initialization failed");
       }
 
-      const decryptedResponse = JSON.parse(this.decrypt(initializeResponse.data.sensitiveData));
-      const paymentReference = initializeResponse.data.paymentReferenceId;
+      const decryptedResponse = JSON.parse(this.decrypt(initializeResponse.sensitiveData));
+      const paymentReference = initializeResponse.paymentReferenceId;
 
       // Step 2: Complete Initiation
       const sensitiveDataComplete = {
@@ -106,52 +104,28 @@ export class NagadPayment {
         challenge: decryptedResponse.challenge,
       };
 
-      const completeResponse = await axios.post(
-        `${this.baseUrl}/check-out/complete/${paymentReference}`,
-        {
+      const completeResponse = await fetchJson(`${this.baseUrl}/check-out/complete/${paymentReference}`, {
+        method: "POST",
+        json: {
           sensitiveData: this.encrypt(JSON.stringify(sensitiveDataComplete)),
           signature: this.sign(JSON.stringify(sensitiveDataComplete)),
           merchantCallbackURL: order.callbackUrl,
         },
-        {
-          headers: {
-            "Content-Type": "application/json",
-            "X-KM-Api-Version": "v2.0",
-            "X-KM-IP-V4": "127.0.0.1",
-            "X-KM-Client-Type": "PC_WEB",
-          },
-        }
-      );
+        headers: NAGAD_HEADERS,
+      });
 
-      return completeResponse.data;
+      return completeResponse;
     } catch (error: unknown) {
-      if (axios.isAxiosError(error)) {
-        console.error("Nagad createPayment error:", error.response?.data || error.message);
-      } else {
-        console.error("Nagad createPayment error:", error);
-      }
+      console.error("Nagad createPayment error:", errorDetail(error));
       throw error;
     }
   }
 
   public async verifyPayment(paymentReferenceId: string) {
     try {
-      const response = await axios.get(`${this.baseUrl}/check-out/verify/${paymentReferenceId}`, {
-        headers: {
-          "Content-Type": "application/json",
-          "X-KM-Api-Version": "v2.0",
-          "X-KM-IP-V4": "127.0.0.1",
-          "X-KM-Client-Type": "PC_WEB",
-        },
-      });
-
-      return response.data;
+      return await fetchJson(`${this.baseUrl}/check-out/verify/${paymentReferenceId}`, { headers: NAGAD_HEADERS });
     } catch (error: unknown) {
-      if (axios.isAxiosError(error)) {
-        console.error("Nagad verifyPayment error:", error.response?.data || error.message);
-      } else {
-        console.error("Nagad verifyPayment error:", error);
-      }
+      console.error("Nagad verifyPayment error:", errorDetail(error));
       throw error;
     }
   }

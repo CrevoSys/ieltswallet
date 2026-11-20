@@ -95,6 +95,7 @@ export default function TestCard() {
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.7, ease: "easeOut" }}
             className="text-4xl md:text-5xl font-black mb-4 text-foreground leading-tight tracking-tight"
           >
@@ -104,6 +105,7 @@ export default function TestCard() {
           <motion.div
             initial={{ opacity: 0, scaleX: 0 }}
             whileInView={{ opacity: 1, scaleX: 1 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.3, ease: "circOut" }}
           >
             <WavyArrow />
@@ -112,6 +114,7 @@ export default function TestCard() {
           <motion.p 
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.5 }}
             className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto font-medium"
           >
@@ -126,6 +129,7 @@ export default function TestCard() {
               key={index}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
               <Card className={cn(

@@ -7,6 +7,9 @@ if (!process.env.MONGODB_URI) {
 
 const uri = process.env.MONGODB_URI
 const options = {
+  // Two drivers (this + mongoose in dbConnect.ts) each keep a pool per server instance;
+  // cap both so serverless instances don't exhaust the Atlas connection limit.
+  maxPoolSize: 10,
   serverApi: {
     version: ServerApiVersion.v1,
     strict: true,

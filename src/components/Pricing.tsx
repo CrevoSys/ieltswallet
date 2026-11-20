@@ -15,6 +15,7 @@ import { motion } from "framer-motion";
 import { SemiCircle, FlowerShape } from "./ui/DecorativeShapes";
 import dynamic from "next/dynamic";
 import { useSession } from "next-auth/react";
+import { getProfile } from "@/lib/profile-client";
 
 const PaymentModal = dynamic(
   () => import("./modals/PaymentModal").then((mod) => mod.PaymentModal),
@@ -104,22 +105,17 @@ const Pricing = () => {
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<typeof pricingPlans[0] | null>(null);
   
+  const email = session?.user?.email;
   useEffect(() => {
-    const fetchUserData = async () => {
-      if (session?.user?.email) {
-        try {
-          const response = await fetch('/api/user/profile');
-          if (response.ok) {
-            const data = await response.json();
-            setDbUser(data);
-          }
-        } catch (error) {
-          console.error("Error fetching user data:", error);
-        }
-      }
+    if (!email) return;
+    let active = true;
+    getProfile(email).then((data) => {
+      if (active && data) setDbUser(data);
+    });
+    return () => {
+      active = false;
     };
-    fetchUserData();
-  }, [session]);
+  }, [email]);
 
   const currentPlan = dbUser?.plan || session?.user?.plan || "Free";
 
@@ -137,6 +133,7 @@ const Pricing = () => {
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.7, ease: "easeOut" }}
             className="text-4xl md:text-5xl font-black mb-4 text-foreground leading-tight tracking-tight"
           >
@@ -146,6 +143,7 @@ const Pricing = () => {
           <motion.div
             initial={{ opacity: 0, scaleX: 0 }}
             whileInView={{ opacity: 1, scaleX: 1 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.3, ease: "circOut" }}
           >
             <WavyArrow />
@@ -154,6 +152,7 @@ const Pricing = () => {
           <motion.p 
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.5 }}
             className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto font-medium"
           >
@@ -172,6 +171,7 @@ const Pricing = () => {
                 key={index}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
               >
                 <Card className={cn(

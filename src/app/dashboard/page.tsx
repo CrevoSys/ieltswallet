@@ -49,6 +49,7 @@ interface DashboardData {
       impact: string;
       tip: string;
     }>;
+    weeklyActivity: Array<{ day: string; tests: number; band: number }>;
   };
   unfinishedTask: {
     id: string;
@@ -69,6 +70,7 @@ interface DashboardData {
     score: number;
     totalQuestions: number;
     bandScore: number;
+    graded?: boolean;
     completedAt: string;
     accuracyPercentage: number;
   }>;
@@ -123,66 +125,20 @@ export default function DashboardPage() {
   const userName = data?.user?.name || session?.user?.name || "IELTS Candidate";
   const userEmail = data?.user?.email || session?.user?.email || "";
   const targetBand = data?.summary?.targetBand || 7.5;
-  const currentBand = data?.summary?.overallBand || 6.5;
-  const streakDays = data?.user?.streakDays || 5;
-  const totalHours = data?.summary?.totalTimeSpentMinutes
-    ? Number((data.summary.totalTimeSpentMinutes / 60).toFixed(1))
-    : 18.5;
+  const currentBand = data?.summary?.overallBand ?? 0;
+  const streakDays = data?.user?.streakDays ?? 0;
+  const totalHours = Number(((data?.summary?.totalTimeSpentMinutes ?? 0) / 60).toFixed(1));
 
+  const emptyModule = (targetBand: number) => ({ total: 0, avgBand: 0, targetBand });
   const moduleStats = data?.summary?.moduleStats || {
-    listening: { total: 16, avgBand: 7.0, targetBand: 8.0 },
-    reading: { total: 18, avgBand: 6.5, targetBand: 7.5 },
-    writing: { total: 9, avgBand: 6.0, targetBand: 7.0 },
-    speaking: { total: 12, avgBand: 6.5, targetBand: 7.5 },
+    listening: emptyModule(8.0),
+    reading: emptyModule(7.5),
+    writing: emptyModule(7.0),
+    speaking: emptyModule(7.5),
   };
-
-  const growthHighlights = data?.summary?.growthHighlights || [
-    {
-      skill: "Reading",
-      area: "True / False / Not Given & Matching Headings",
-      metric: "+14.2% accuracy gain",
-      detail: "Speed improved by 4 minutes on Passage 2",
-      positive: true,
-    },
-    {
-      skill: "Speaking",
-      area: "Part 2 Long Turn & Fluency",
-      metric: "+0.5 Band Increase",
-      detail: "Reduced hesitation pauses by 28% with AI Examiner",
-      positive: true,
-    },
-    {
-      skill: "Listening",
-      area: "Section 3 Multiple Choice (Academic Discussion)",
-      metric: "+8.5% improvement",
-      detail: "Better distraction trap identification",
-      positive: true,
-    },
-  ];
-
-  const lostPointsAnalysis = data?.summary?.lostPointsAnalysis || [
-    {
-      skill: "Writing Task 2",
-      weakness: "Lexical Resource & Academic Collocations",
-      percentageLost: "-18.5% points lost",
-      impact: "-0.5 Band drag on overall score",
-      tip: "Avoid repetitive informal verbs; use substantiated academic transitions.",
-    },
-    {
-      skill: "Reading Passage 3",
-      weakness: "Complex Sentence Inference & Time Pressure",
-      percentageLost: "-12.0% points lost",
-      impact: "-3 raw marks dropped in the final 10 minutes",
-      tip: "Skim for paragraph argument architecture before reading detailed distractors.",
-    },
-    {
-      skill: "Listening Section 4",
-      weakness: "Fast Monologue Spelling & Number Formats",
-      percentageLost: "-9.4% points lost",
-      impact: "-2 raw marks lost on plural suffixes (-s/-es)",
-      tip: "Double check singular vs plural grammar clues in the prompt during prep time.",
-    },
-  ];
+  const growthHighlights = data?.summary?.growthHighlights || [];
+  const lostPointsAnalysis = data?.summary?.lostPointsAnalysis || [];
+  const weeklyActivity = data?.summary?.weeklyActivity || [];
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B0F19] text-slate-900 dark:text-slate-100 flex antialiased">
@@ -225,9 +181,10 @@ export default function DashboardPage() {
                 moduleStats={moduleStats} 
                 overallBand={currentBand}
                 targetBand={targetBand}
-                totalTests={data?.summary?.totalTestsTaken ?? 14}
-                growthPercentage={data?.summary?.growthPercentage ?? 11.4}
-                lostPercentage={data?.summary?.lostPercentage ?? 16.8}
+                totalTests={data?.summary?.totalTestsTaken ?? 0}
+                totalHours={totalHours}
+                growthPercentage={data?.summary?.growthPercentage ?? 0}
+                lostPercentage={data?.summary?.lostPercentage ?? 0}
               />
 
               {/* 3. Highlighted Incomplete Task Card */}
@@ -240,10 +197,11 @@ export default function DashboardPage() {
                 overallBand={currentBand}
                 targetBand={targetBand}
                 moduleStats={moduleStats}
-                growthPercentage={data?.summary?.growthPercentage ?? 11.4}
-                lostPercentage={data?.summary?.lostPercentage ?? 16.8}
+                growthPercentage={data?.summary?.growthPercentage ?? 0}
+                lostPercentage={data?.summary?.lostPercentage ?? 0}
                 growthHighlights={growthHighlights}
                 lostPointsAnalysis={lostPointsAnalysis}
+                weeklyActivity={weeklyActivity}
               />
             </div>
 
@@ -253,35 +211,10 @@ export default function DashboardPage() {
               targetBand={targetBand}
               currentBand={currentBand}
               streakDays={streakDays}
-              totalSpeakingSessions={data?.summary?.totalSpeakingSessions ?? 12}
-              totalMinutesSpoken={data?.summary?.totalMinutesSpoken ?? 148}
-              totalTestsTaken={data?.summary?.totalTestsTaken ?? 14}
-              upcomingMocks={data?.upcomingMocks || [
-                {
-                  id: "mock-1",
-                  title: "Official IELTS Exam",
-                  type: "official",
-                  date: "2026-11-15",
-                  time: "09:00 AM",
-                  countdownDays: 43,
-                },
-                {
-                  id: "mock-2",
-                  title: "Full Proctored Mock Test #3",
-                  type: "mock",
-                  date: "2026-10-10",
-                  time: "10:00 AM",
-                  countdownDays: 7,
-                },
-                {
-                  id: "mock-3",
-                  title: "1-on-1 AI Speaking Mock",
-                  type: "speaking",
-                  date: "2026-10-06",
-                  time: "04:30 PM",
-                  countdownDays: 3,
-                },
-              ]}
+              totalSpeakingSessions={data?.summary?.totalSpeakingSessions ?? 0}
+              totalMinutesSpoken={data?.summary?.totalMinutesSpoken ?? 0}
+              totalTestsTaken={data?.summary?.totalTestsTaken ?? 0}
+              upcomingMocks={data?.upcomingMocks || []}
             />
           </div>
 

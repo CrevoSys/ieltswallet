@@ -2,20 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { stripe } from "@/lib/stripe";
-import clientPromise from "@/lib/mongodb-client";
-
-const plans = {
-  premium: {
-    title: "Premium Access",
-    price: 200, // BDT
-    credits: 50,
-  },
-  institute: {
-    title: "Institute Plan",
-    price: 500, // BDT
-    credits: 999999,
-  },
-};
+import { createPendingOrder, getPlan, newTranId, PlanId } from "@/lib/payments";
 
 export async function POST(req: Request) {
   try {
@@ -29,31 +16,15 @@ export async function POST(req: Request) {
     }
 
     const { planId } = await req.json();
-
-    const plan = plans[planId as keyof typeof plans];
+    const plan = getPlan(planId);
     if (!plan) {
-      return NextResponse.json(
-        { message: "Invalid plan selected" },
-        { status: 400 }
-      );
+      return NextResponse.json({ message: "Invalid plan selected" }, { status: 400 });
     }
 
-    // Create an order in the DB
-    const tran_id = `STRIPE_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+    const tran_id = newTranId("stripe");
+    await createPendingOrder(tran_id, session.user.email, planId as PlanId, "stripe");
 
-    const client = await clientPromise;
-    const db = client.db();
-    await db.collection("orders").insertOne({
-      tran_id,
-      email: session.user.email,
-      planId,
-      amount: plan.price,
-      status: "PENDING",
-      paymentGateway: "stripe",
-      createdAt: new Date(),
-    });
-
-    // Create a PaymentIntent (amount in smallest unit — paisa for BDT)
+    // Amount in smallest unit (paisa for BDT)
     const paymentIntent = await stripe.paymentIntents.create({
       amount: plan.price * 100,
       currency: "bdt",

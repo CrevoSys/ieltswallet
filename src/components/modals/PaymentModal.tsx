@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
+import { clearProfileCache } from "@/lib/profile-client";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { X, CreditCard, ShieldCheck, Loader2, CheckCircle2, Smartphone } from "lucide-react";
@@ -231,6 +232,7 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
   }, [isOpen]);
 
   const handlePaymentSuccess = () => {
+    clearProfileCache(); // plan and credits just changed
     setPaymentSuccess(true);
   };
 
@@ -559,7 +561,7 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
                   >
                     <div className="w-20 h-20 bg-white rounded-3xl flex items-center justify-center mb-4 shadow-xl shadow-[#E2136E]/10 group-hover:scale-110 transition-transform duration-500 rotate-3 group-hover:rotate-0 overflow-hidden p-3 relative">
                       <Image 
-                        src="https://freelogopng.com/images/all_img/1656227518bkash-logo-png.png" 
+                        src="/assets/payments/bkash.svg" 
                         alt="bKash" 
                         fill
                         className="object-contain p-2"
@@ -576,7 +578,7 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
                   >
                     <div className="w-20 h-20 bg-white rounded-3xl flex items-center justify-center mb-4 shadow-xl shadow-[#F7941E]/10 group-hover:scale-110 transition-transform duration-500 -rotate-3 group-hover:rotate-0 overflow-hidden p-3 relative">
                       <Image 
-                        src="https://freelogopng.com/images/all_img/1656227655nagad-logo-png.png" 
+                        src="/assets/payments/nagad.svg" 
                         alt="Nagad" 
                         fill
                         className="object-contain p-2"

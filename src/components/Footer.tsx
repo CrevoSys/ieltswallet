@@ -87,6 +87,7 @@ const Footer = () => {
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.8 }}
           className="relative mb-24 overflow-hidden rounded-[48px] bg-[#F7E0FF] dark:bg-purple-950/30 p-10 md:p-16"
         >

@@ -214,6 +214,7 @@ const FAQSection: React.FC = () => {
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.7, ease: "easeOut" }}
             className="text-4xl md:text-5xl font-black mb-4 text-foreground leading-tight tracking-tight"
           >
@@ -223,6 +224,7 @@ const FAQSection: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, scaleX: 0 }}
             whileInView={{ opacity: 1, scaleX: 1 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.3, ease: "circOut" }}
           >
             <WavyArrow />
@@ -231,6 +233,7 @@ const FAQSection: React.FC = () => {
           <motion.p 
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.5 }}
             className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto font-medium"
           >

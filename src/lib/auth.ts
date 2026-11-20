@@ -5,6 +5,10 @@ import clientPromise from "@/lib/mongodb-client";
 import bcrypt from "bcryptjs";
 import { Adapter } from "next-auth/adapters";
 import { syncUserData } from "@/lib/user-service";
+import { rateLimit, clientIp } from "@/lib/rate-limit";
+
+// Same message for unknown email and wrong password, so attackers cannot tell which emails exist.
+const INVALID_LOGIN = "Invalid email or password";
 
 export const authOptions: NextAuthOptions = {
   adapter: MongoDBAdapter(clientPromise) as Adapter,
@@ -15,17 +19,26 @@ export const authOptions: NextAuthOptions = {
         email: { label: "Email", type: "email" },
         password: { label: "Password", type: "password" },
       },
-      async authorize(credentials) {
+      async authorize(credentials, req) {
         if (!credentials?.email || !credentials?.password) {
           throw new Error("Please enter your email and password");
         }
 
+        const email = credentials.email.trim();
+        // 10 attempts per 15 min per IP+email slows down password guessing.
+        if (!rateLimit(`login:${clientIp(req?.headers)}:${email.toLowerCase()}`, 10, 15 * 60 * 1000)) {
+          throw new Error("Too many login attempts. Please try again in 15 minutes.");
+        }
+
         const client = await clientPromise;
         const db = client.db();
-        const user = await db.collection("users").findOne({ email: credentials.email });
+        // New accounts are stored lowercase; older ones may keep their original casing.
+        const user = await db.collection("users").findOne({
+          email: { $in: [email, email.toLowerCase()] },
+        });
 
         if (!user || !user.password) {
-          throw new Error("No user found with this email");
+          throw new Error(INVALID_LOGIN);
         }
 
         const isPasswordCorrect = await bcrypt.compare(
@@ -34,7 +47,7 @@ export const authOptions: NextAuthOptions = {
         );
 
         if (!isPasswordCorrect) {
-          throw new Error("Invalid password");
+          throw new Error(INVALID_LOGIN);
         }
 
         const syncedUser = await syncUserData(user.email);
@@ -60,7 +73,8 @@ export const authOptions: NextAuthOptions = {
         token.plan = (user as { plan?: string }).plan ?? 'Free';
         token.renewalDate = (user as { renewalDate?: Date }).renewalDate ?? new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
       }
-      if (token.email) {
+      // Re-read the DB only when the client asks (update()); authorize() already synced on sign-in.
+      if (token.email && trigger === "update") {
         try {
           const syncedUser = await syncUserData(token.email);
           if (syncedUser) {

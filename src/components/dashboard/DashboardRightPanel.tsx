@@ -44,10 +44,16 @@ export function DashboardRightPanel({
 }: RightPanelProps) {
   const readinessPercentage = Math.min(Math.round((currentBand / targetBand) * 100), 100);
 
-  // October 2026 mini calendar calculation
-  const daysInMonth = 31;
-  const startDayOffset = 4; // Oct 2026 starts Thursday
-  const activeEventDays = [6, 10, 15, 24];
+  // Mini calendar for the current month
+  const now = new Date();
+  const monthLabel = now.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+  const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  const startDayOffset = new Date(now.getFullYear(), now.getMonth(), 1).getDay(); // 0 = Sunday
+  const today = now.getDate();
+  const activeEventDays = upcomingMocks
+    .map((m) => new Date(m.date))
+    .filter((d) => d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth())
+    .map((d) => d.getDate());
 
   return (
     <aside className="w-full xl:w-80 shrink-0">
@@ -155,16 +161,6 @@ export function DashboardRightPanel({
           </Badge>
         </div>
 
-        <div className="space-y-1.5 text-xs">
-          <div className="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-900/60">
-            <span className="text-slate-500">Fluency & Coherence:</span>
-            <span className="font-bold text-slate-900 dark:text-white">Band 7.0</span>
-          </div>
-          <div className="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-900/60">
-            <span className="text-slate-500">Pronunciation & Rhythm:</span>
-            <span className="font-bold text-slate-900 dark:text-white">Band 6.5</span>
-          </div>
-        </div>
 
         <Link href="/speaking-practice" className="block pt-0.5">
           <Button variant="outline" size="sm" className="w-full text-xs font-bold rounded-xl h-9 hover:bg-slate-100 dark:hover:bg-slate-800 justify-between">
@@ -182,7 +178,7 @@ export function DashboardRightPanel({
             Test Schedule
           </h4>
           <span className="text-[11px] text-slate-500 font-semibold">
-            Oct 2026
+            {monthLabel}
           </span>
         </div>
 
@@ -204,7 +200,7 @@ export function DashboardRightPanel({
             {Array.from({ length: daysInMonth }).map((_, i) => {
               const day = i + 1;
               const hasEvent = activeEventDays.includes(day);
-              const isToday = day === 3;
+              const isToday = day === today;
               return (
                 <div
                   key={day}
@@ -225,6 +221,9 @@ export function DashboardRightPanel({
 
         {/* Milestone Cards */}
         <div className="space-y-2">
+          {upcomingMocks.length === 0 && (
+            <p className="text-xs text-slate-500 dark:text-slate-400 text-center py-1">No tests scheduled yet.</p>
+          )}
           {upcomingMocks.slice(0, 2).map((item) => {
             const isOfficial = item.type === "official";
             return (

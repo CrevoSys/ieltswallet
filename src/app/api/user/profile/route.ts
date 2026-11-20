@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
-import { updateUserProfile, syncUserData, UserUpdateData } from "@/lib/user-service";
+import { updateUserProfile, getUserProfile, UserUpdateData } from "@/lib/user-service";
 
 export async function GET() {
   try {
@@ -11,8 +11,8 @@ export async function GET() {
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
 
-    // Sync user data on GET to ensure defaults are set
-    const user = await syncUserData(session.user.email);
+    // Read-only: defaults are already set at sign-up and sign-in.
+    const user = await getUserProfile(session.user.email);
 
     if (!user) {
       return NextResponse.json({ message: "User not found" }, { status: 404 });

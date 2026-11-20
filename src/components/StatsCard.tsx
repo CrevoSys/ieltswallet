@@ -1,6 +1,6 @@
 "use client";
 
-import { LucideIcon } from "lucide-react";
+import { Award, BookOpen, LucideIcon, Target, Users } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -49,6 +49,7 @@ const StatsCard = ({ label, value, icon: Icon, delay = 0, index = 0 }: StatsCard
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
       transition={{ duration: 0.5, delay }}
       className="h-full"
     >
@@ -93,4 +94,26 @@ const StatsCard = ({ label, value, icon: Icon, delay = 0, index = 0 }: StatsCard
 };
 
 export default StatsCard;
+
+// Lives here (client side) because icon components can't be passed as props from a server page.
+const stats = [
+  { label: "Practice Tests", value: "500+", icon: BookOpen },
+  { label: "Success Rate", value: "94%", icon: Target },
+  { label: "Band Improvement", value: "1.5", icon: Award },
+  { label: "Active Students", value: "25k+", icon: Users },
+];
+
+export function StatsSection() {
+  return (
+    <section className="py-16 px-4 bg-muted/30">
+      <div className="container mx-auto">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          {stats.map((stat, index) => (
+            <StatsCard key={index} {...stat} delay={index * 0.1} index={index} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 

@@ -37,6 +37,7 @@ interface TargetScoreAnalyticsProps {
     impact: string;
     tip: string;
   }>;
+  weeklyActivity: Array<{ day: string; tests: number; band: number }>;
 }
 
 export function TargetScoreAnalytics({
@@ -46,19 +47,24 @@ export function TargetScoreAnalytics({
   lostPercentage,
   growthHighlights,
   lostPointsAnalysis,
+  weeklyActivity,
 }: TargetScoreAnalyticsProps) {
   const [activeTab, setActiveTab] = useState<"activity" | "growth" | "lost">("activity");
 
-  // Days for the activity curve (Encan.io style)
-  const weekDays = [
-    { day: "Mon", band: 6.0, tests: 2 },
-    { day: "Tue", band: 6.5, tests: 3 },
-    { day: "Wed", band: 6.5, tests: 1 },
-    { day: "Thu", band: 7.0, tests: 2 },
-    { day: "Fri", band: 7.5, tests: 4, active: true },
-    { day: "Sat", band: 7.0, tests: 2 },
-    { day: "Sun", band: 7.5, tests: 3 },
-  ];
+  // Last 7 days from the API (oldest first). Chart height = tests that day.
+  const weekDays = weeklyActivity.map((d, i) => ({ ...d, active: i === weeklyActivity.length - 1 }));
+  const maxTests = Math.max(1, ...weekDays.map((d) => d.tests));
+  const points = weekDays.map((d, i) => ({
+    x: weekDays.length > 1 ? (i / (weekDays.length - 1)) * 700 : 350,
+    y: 80 - (d.tests / maxTests) * 70,
+  }));
+  const linePath = points.map((p, i) => `${i ? "L" : "M"}${p.x},${p.y}`).join(" ");
+  const areaPath = points.length ? `${linePath} L700,90 L0,90 Z` : "";
+  const peak = weekDays.reduce<(typeof weekDays)[number] | null>(
+    (best, d) => (d.tests > (best?.tests ?? 0) ? d : best),
+    null
+  );
+  const lastPoint = points[points.length - 1];
 
   return (
     <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#131927] border border-slate-200/80 dark:border-slate-800/80 shadow-[0_2px_10px_-2px_rgba(0,0,0,0.03)] space-y-5">
@@ -104,7 +110,7 @@ export function TargetScoreAnalytics({
             }`}
           >
             <TrendingUp className="w-3.5 h-3.5 shrink-0" />
-            <span>Growth (+{growthPercentage}%)</span>
+            <span>Growth ({growthPercentage > 0 ? "+" : ""}{growthPercentage}%)</span>
           </button>
           <button
             onClick={() => setActiveTab("lost")}
@@ -115,7 +121,7 @@ export function TargetScoreAnalytics({
             }`}
           >
             <TrendingDown className="w-3.5 h-3.5 shrink-0" />
-            <span>Lost (-{lostPercentage}%)</span>
+            <span>Lost ({lostPercentage}%)</span>
           </button>
         </div>
       </div>
@@ -130,7 +136,7 @@ export function TargetScoreAnalytics({
                 Current Predicted
               </span>
               <div className="text-base sm:text-xl font-black text-slate-900 dark:text-white mt-0.5">
-                Band {overallBand}
+                {overallBand > 0 ? `Band ${overallBand}` : "—"}
               </div>
             </div>
 
@@ -148,7 +154,7 @@ export function TargetScoreAnalytics({
                 Gap to Target
               </span>
               <div className="text-base sm:text-xl font-black text-slate-900 dark:text-white mt-0.5">
-                {(targetBand - overallBand).toFixed(1)} Band
+                {overallBand > 0 ? `${Math.max(targetBand - overallBand, 0).toFixed(1)} Band` : "—"}
               </div>
             </div>
           </div>
@@ -160,7 +166,7 @@ export function TargetScoreAnalytics({
                 Weekly Practice Volume & Band Score
               </span>
               <span className="text-[11px] font-semibold text-primary bg-primary/10 px-2.5 py-0.5 rounded-full border border-primary/20">
-                Fri Peak: 4 tests (Band 7.5)
+                {peak ? `${peak.day} Peak: ${peak.tests} tests` : "No tests this week"}
               </span>
             </div>
 
@@ -179,22 +185,19 @@ export function TargetScoreAnalytics({
                 <line x1="0" y1="80" x2="700" y2="80" stroke="currentColor" strokeDasharray="4 4" className="text-slate-200 dark:text-slate-800" />
 
                 {/* Gradient Area */}
-                <path
-                  d="M0,65 C60,70 90,45 150,50 C210,55 240,25 300,30 C360,35 400,60 460,55 C520,48 550,15 600,10 C650,5 680,25 700,20 L700,90 L0,90 Z"
-                  fill="url(#dashboardActivityGrad)"
-                />
+                {areaPath && <path d={areaPath} fill="url(#dashboardActivityGrad)" />}
 
                 {/* Wave Stroke */}
                 <path
-                  d="M0,65 C60,70 90,45 150,50 C210,55 240,25 300,30 C360,35 400,60 460,55 C520,48 550,15 600,10 C650,5 680,25 700,20"
+                  d={linePath}
                   fill="none"
                   stroke="#1759F1"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                 />
 
-                {/* Active Point on Friday */}
-                <circle cx="600" cy="10" r="5" fill="#1759F1" stroke="#ffffff" strokeWidth="2.5" />
+                {/* Today */}
+                {lastPoint && <circle cx={lastPoint.x} cy={lastPoint.y} r="5" fill="#1759F1" stroke="#ffffff" strokeWidth="2.5" />}
               </svg>
             </div>
 
@@ -203,7 +206,7 @@ export function TargetScoreAnalytics({
               {weekDays.map((item, idx) => (
                 <div key={idx} className={item.active ? "text-primary font-bold" : ""}>
                   <div>{item.day}</div>
-                  <div className="text-[10px] opacity-75 tabular-nums">Band {item.band}</div>
+                  <div className="text-[10px] opacity-75 tabular-nums">{item.band > 0 ? `Band ${item.band}` : `${item.tests} tests`}</div>
                 </div>
               ))}
             </div>
@@ -216,14 +219,16 @@ export function TargetScoreAnalytics({
         <div className="space-y-3">
           <div className="p-3 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900/40 flex items-center justify-between text-xs">
             <span className="font-bold text-emerald-800 dark:text-emerald-300">
-              Overall Acceleration: +{growthPercentage}% Score Velocity
-            </span>
-            <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
-              Pacing Top 15%
+              Band change (last 5 tests vs 5 before): {growthPercentage > 0 ? "+" : ""}{growthPercentage}%
             </span>
           </div>
 
           <div className="space-y-2.5">
+            {growthHighlights.length === 0 && (
+              <p className="text-xs text-slate-500 dark:text-slate-400 p-3">
+                Complete at least 6 graded tests to see your growth trend.
+              </p>
+            )}
             {growthHighlights.map((item, idx) => (
               <div
                 key={idx}
@@ -256,7 +261,7 @@ export function TargetScoreAnalytics({
         <div className="space-y-3">
           <div className="p-3 rounded-xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/40 flex items-center justify-between text-xs">
             <span className="font-bold text-rose-800 dark:text-rose-300">
-              Critical Mark Leakage: -{lostPercentage}% Points Lost Across Test Sections
+              {lostPercentage}% of answers wrong across graded tests
             </span>
             <span className="text-[11px] font-semibold text-rose-700 dark:text-rose-400">
               Actionable Fixes
@@ -264,6 +269,11 @@ export function TargetScoreAnalytics({
           </div>
 
           <div className="space-y-2.5">
+            {lostPointsAnalysis.length === 0 && (
+              <p className="text-xs text-slate-500 dark:text-slate-400 p-3">
+                Detailed weak-area analysis is coming soon.
+              </p>
+            )}
             {lostPointsAnalysis.map((item, idx) => (
               <div
                 key={idx}

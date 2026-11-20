@@ -4,9 +4,11 @@ import { authOptions } from "@/lib/auth";
 import dbConnect from "@/lib/dbConnect";
 import AIReview from "@/models/AIReview";
 import { GoogleGenerativeAI } from "@google/generative-ai";
+import clientPromise from "@/lib/mongodb-client";
+import { rateLimit } from "@/lib/rate-limit";
 
 const getGenAI = () => {
-  const apiKey = process.env.GEMINI_API_KEY || process.env.NEXT_PUBLIC_GEMINI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error("Gemini API Key is missing.");
   }
@@ -14,18 +16,42 @@ const getGenAI = () => {
 };
 
 export async function POST(req: NextRequest) {
+  let creditTaken = false;
+  let email: string | undefined;
   try {
     const session = await getServerSession(authOptions);
-    const userId = session?.user?.id || "guest_user";
+    if (!session?.user?.id || !session.user.email) {
+      return NextResponse.json({ error: "Please log in to use AI evaluation." }, { status: 401 });
+    }
+    const userId = session.user.id;
+    email = session.user.email;
+
+    if (!rateLimit(`writing-eval:${userId}`, 10, 60 * 60 * 1000)) {
+      return NextResponse.json({ error: "Too many requests. Please wait a while." }, { status: 429 });
+    }
 
     const { essayText, taskType = "Task 2", promptText = "General IELTS Writing Task" } = await req.json();
 
-    if (!essayText || essayText.trim().length < 20) {
+    if (typeof essayText !== "string" || essayText.trim().length < 20 || essayText.length > 10000) {
       return NextResponse.json(
-        { error: "Essay text must be at least 20 characters long." },
+        { error: "Essay text must be between 20 and 10,000 characters." },
         { status: 400 }
       );
     }
+
+    // Atomic: take one credit only if the user has one (no check-then-write race).
+    const db = (await clientPromise).db();
+    const charged = await db.collection("users").findOneAndUpdate(
+      { email, credits: { $gt: 0 } },
+      { $inc: { credits: -1 } }
+    );
+    if (!charged) {
+      return NextResponse.json(
+        { error: "You have no credits left. Please upgrade your plan." },
+        { status: 402 }
+      );
+    }
+    creditTaken = true;
 
     const genAI = getGenAI();
     const model = genAI.getGenerativeModel({
@@ -60,21 +86,19 @@ Return ONLY a JSON object matching this schema:
     const parsedData = JSON.parse(responseText);
 
     await dbConnect();
-    if (userId !== "guest_user") {
-      await AIReview.create({
-        userId,
-        type: "writing",
-        title: `${taskType}: ${promptText.slice(0, 40)}...`,
-        inputContent: essayText,
-        bandScore: parsedData.overallBand,
-        taskResponseScore: parsedData.taskResponseScore,
-        coherenceScore: parsedData.coherenceScore,
-        lexicalScore: parsedData.lexicalScore,
-        grammarScore: parsedData.grammarScore,
-        feedback: parsedData.feedback,
-        suggestions: parsedData.suggestions,
-      });
-    }
+    await AIReview.create({
+      userId,
+      type: "writing",
+      title: `${taskType}: ${promptText.slice(0, 40)}...`,
+      inputContent: essayText,
+      bandScore: parsedData.overallBand,
+      taskResponseScore: parsedData.taskResponseScore,
+      coherenceScore: parsedData.coherenceScore,
+      lexicalScore: parsedData.lexicalScore,
+      grammarScore: parsedData.grammarScore,
+      feedback: parsedData.feedback,
+      suggestions: parsedData.suggestions,
+    });
 
     return NextResponse.json({
       success: true,
@@ -82,6 +106,15 @@ Return ONLY a JSON object matching this schema:
     });
   } catch (error) {
     console.error("AI Writing Evaluation error:", error);
+    // Give the credit back if we took it but could not deliver an evaluation.
+    if (creditTaken && email) {
+      try {
+        const db = (await clientPromise).db();
+        await db.collection("users").updateOne({ email }, { $inc: { credits: 1 } });
+      } catch (refundError) {
+        console.error("Credit refund failed:", refundError);
+      }
+    }
     return NextResponse.json({ error: "Failed to evaluate essay" }, { status: 500 });
   }
 }

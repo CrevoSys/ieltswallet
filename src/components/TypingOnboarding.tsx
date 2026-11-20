@@ -216,7 +216,7 @@ export default function TypingOnboarding({ isOpen, onClose, onSelectLevel, onSel
           </div>
 
           {/* Content */}
-          <div className="relative z-10 flex-1 flex flex-col overflow-y-auto pr-2 custom-scrollbar" data-lenis-prevent>
+          <div className="relative z-10 flex-1 flex flex-col overflow-y-auto pr-2 custom-scrollbar">
             <AnimatePresence initial={false} custom={direction} mode="popLayout">
               <motion.div
                 key={currentStep}

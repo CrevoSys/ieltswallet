@@ -30,7 +30,7 @@ export function DashboardHeader({
   targetBand,
   currentBand,
   streakDays,
-  examDate = "Nov 15, 2026",
+  examDate,
   totalHours,
   hasUnfinishedTask = true,
 }: DashboardHeaderProps) {
@@ -62,10 +62,12 @@ export function DashboardHeader({
                 <Sparkles className="w-3 h-3 text-primary" />
                 IELTS Academic Candidate
               </Badge>
-              <span className="text-xs text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1">
-                <Calendar className="w-3.5 h-3.5 text-primary" />
-                Target Exam: <strong className="text-slate-900 dark:text-slate-200">{examDate}</strong> (43d left)
-              </span>
+              {examDate && (
+                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1">
+                  <Calendar className="w-3.5 h-3.5 text-primary" />
+                  Target Exam: <strong className="text-slate-900 dark:text-slate-200">{examDate}</strong>
+                </span>
+              )}
             </div>
 
             <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white">
@@ -104,7 +106,7 @@ export function DashboardHeader({
                     <span
                       key={idx}
                       className={`w-3.5 h-3.5 rounded-full text-[8px] flex items-center justify-center font-bold ${
-                        idx <= currentDayIndex
+                        idx <= currentDayIndex && idx > currentDayIndex - streakDays
                           ? "bg-amber-500 text-white"
                           : "bg-slate-200 dark:bg-slate-800 text-slate-400"
                       }`}

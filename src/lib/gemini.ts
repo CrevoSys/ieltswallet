@@ -1,7 +1,8 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
 const getGenAI = () => {
-  const apiKey = process.env.GEMINI_API_KEY || process.env.NEXT_PUBLIC_GEMINI_API_KEY;
+  // Server-only key: never use a NEXT_PUBLIC_ variable, it ships to the browser.
+  const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error("Gemini API Key is missing. Please set GEMINI_API_KEY in your environment variables.");
   }

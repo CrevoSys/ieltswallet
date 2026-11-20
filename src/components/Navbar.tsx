@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -29,9 +29,8 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import { AuthModal } from "./modals/AuthModal";
-import { ProfileModal } from "./modals/ProfileModal";
-import { SettingsModal } from "./modals/SettingsModal";
+import dynamic from "next/dynamic";
+import { getProfile, ClientProfile } from "@/lib/profile-client";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -43,9 +42,13 @@ import {
 import { useSession, signOut } from "next-auth/react";
 import { ThemeToggle } from "./ThemeToggle";
 import { motion, AnimatePresence } from "framer-motion";
-import { gsap } from "gsap";
 
 import { Suspense, useCallback } from "react";
+
+// Modals are only needed after a click; keep them (and gsap) out of the first page load.
+const AuthModal = dynamic(() => import("./modals/AuthModal").then((m) => m.AuthModal), { ssr: false });
+const ProfileModal = dynamic(() => import("./modals/ProfileModal").then((m) => m.ProfileModal), { ssr: false });
+const SettingsModal = dynamic(() => import("./modals/SettingsModal").then((m) => m.SettingsModal), { ssr: false });
 
 const CallbackUrlListener = ({ onCallbackUrl }: { onCallbackUrl: (url: string) => void }) => {
   const searchParams = useSearchParams();
@@ -60,8 +63,6 @@ const CallbackUrlListener = ({ onCallbackUrl }: { onCallbackUrl: (url: string) =
   return null;
 };
 
-let cachedProfileData: { email: string; data: { plan?: string; credits?: number; renewalDate?: string }; timestamp: number } | null = null;
-
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
@@ -69,48 +70,24 @@ const Navbar = () => {
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "signup">("login");
   const { data: session } = useSession();
-  const [dbUser, setDbUser] = useState<{ plan?: string; credits?: number; renewalDate?: string } | null>(() => {
-    if (session?.user?.email && cachedProfileData?.email === session.user.email) {
-      return cachedProfileData.data;
-    }
-    return null;
-  });
+  const [dbUser, setDbUser] = useState<ClientProfile | null>(null);
   const [callbackUrl, setCallbackUrl] = useState<string | null>(null);
 
   const handleCallbackUrl = useCallback((url: string) => {
     setCallbackUrl(url);
   }, []);
 
+  const email = session?.user?.email;
   useEffect(() => {
-    const fetchUserData = async () => {
-      if (session?.user?.email) {
-        if (
-          cachedProfileData &&
-          cachedProfileData.email === session.user.email &&
-          Date.now() - cachedProfileData.timestamp < 60000
-        ) {
-          setDbUser(cachedProfileData.data);
-          return;
-        }
-
-        try {
-          const response = await fetch('/api/user/profile');
-          if (response.ok) {
-            const data = await response.json();
-            cachedProfileData = {
-              email: session.user.email,
-              data,
-              timestamp: Date.now(),
-            };
-            setDbUser(data);
-          }
-        } catch (error) {
-          console.error("Error fetching user data:", error);
-        }
-      }
+    if (!email) return;
+    let active = true;
+    getProfile(email).then((data) => {
+      if (active && data) setDbUser(data);
+    });
+    return () => {
+      active = false;
     };
-    fetchUserData();
-  }, [session]);
+  }, [email]);
 
   const user = dbUser || session?.user;
 
@@ -539,27 +516,6 @@ const UserMenu = ({
 
 const NavDropdown = ({ item, pathname }: { item: NavItemType; pathname: string }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const itemsRef = useRef<(HTMLAnchorElement | null)[]>([]);
-
-  useEffect(() => {
-    if (isOpen && containerRef.current) {
-      gsap.fromTo(
-        itemsRef.current.filter(Boolean),
-        { opacity: 0, y: 10, scale: 0.95 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.3,
-          stagger: 0.05,
-          ease: "power2.out",
-          overwrite: true,
-          delay: 0.1
-        }
-      );
-    }
-  }, [isOpen]);
 
   const isActive = item.children?.some((child) => pathname === child.href) ?? false;
 
@@ -588,7 +544,6 @@ const NavDropdown = ({ item, pathname }: { item: NavItemType; pathname: string }
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            ref={containerRef}
             initial={{ opacity: 0, y: 10, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98, transition: { duration: 0.15 } }}
@@ -597,14 +552,13 @@ const NavDropdown = ({ item, pathname }: { item: NavItemType; pathname: string }
           >
             <div className="bg-card/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-border/50 p-2 overflow-hidden">
               <div className="grid gap-1">
-                {item.children?.map((child: NavChildItem, index: number) => {
+                {item.children?.map((child: NavChildItem) => {
                   const isChildActive = pathname === child.href;
                   return (
                     <Link
                       key={child.label}
                       href={child.href}
                       prefetch={true}
-                      ref={(el) => { itemsRef.current[index] = el; }}
                       className={cn(
                         "flex items-start gap-4 p-3 rounded-xl transition-all duration-200 hover:bg-primary/5 group/link",
                         isChildActive ? "bg-primary/[0.03]" : ""

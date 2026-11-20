@@ -34,6 +34,7 @@ async function dbConnect() {
   if (!cached.promise) {
     const opts = {
       bufferCommands: true,
+      maxPoolSize: 10, // see mongodb-client.ts
     };
 
     cached.promise = mongoose

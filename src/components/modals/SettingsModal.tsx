@@ -146,7 +146,7 @@ export const SettingsModal = ({ isOpen, onClose }: SettingsModalProps) => {
 
       <div 
         ref={contentRef}
-        data-lenis-prevent
+
         className="relative w-full max-w-5xl bg-card border border-border/50 rounded-[2.5rem] shadow-[0_0_50px_-12px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col md:flex-row h-full max-h-[90vh] bg-gradient-card pointer-events-auto"
       >
         <SemiCircle className="absolute top-0 right-0 w-64 h-64 -mr-24 -mt-24 opacity-20" />

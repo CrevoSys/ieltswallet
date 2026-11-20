@@ -15,21 +15,23 @@ interface ModuleStatProps {
   totalTests?: number;
   growthPercentage?: number;
   lostPercentage?: number;
+  totalHours?: number;
 }
 
 export function ModuleQuickStats({
-  overallBand = 6.5,
+  overallBand = 0,
   targetBand = 7.5,
-  totalTests = 14,
-  growthPercentage = 11.4,
-  lostPercentage = 16.8,
+  totalTests = 0,
+  growthPercentage = 0,
+  lostPercentage = 0,
+  totalHours = 0,
 }: ModuleStatProps) {
   
   const kpiCards = [
     {
       title: "Target Band Score",
       value: `Band ${targetBand}`,
-      badge: "43d left",
+      badge: "Goal",
       icon: Target,
       iconBoxBg: "bg-[#E0F7FF] dark:bg-sky-950/40",
       iconColor: "text-[#00A3E0] dark:text-sky-400",
@@ -37,8 +39,8 @@ export function ModuleQuickStats({
     },
     {
       title: "Predicted Band Score",
-      value: `Band ${overallBand}`,
-      badge: "+0.5 Band",
+      value: overallBand > 0 ? `Band ${overallBand}` : "No data",
+      badge: overallBand > 0 ? `${Math.max(targetBand - overallBand, 0).toFixed(1)} to goal` : "Take a test",
       icon: Award,
       iconBoxBg: "bg-[#FFF4D2] dark:bg-amber-950/40",
       iconColor: "text-[#D97706] dark:text-amber-400",
@@ -47,7 +49,7 @@ export function ModuleQuickStats({
     {
       title: "Practice Completed",
       value: `${totalTests} Tests`,
-      badge: "18.5 hrs",
+      badge: `${totalHours} hrs`,
       icon: BookOpen,
       iconBoxBg: "bg-[#F7E0FF] dark:bg-purple-950/40",
       iconColor: "text-[#9333EA] dark:text-purple-400",
@@ -55,8 +57,8 @@ export function ModuleQuickStats({
     },
     {
       title: "Learning Growth Rate",
-      value: `+${growthPercentage}%`,
-      badge: `-${lostPercentage}% loss`,
+      value: `${growthPercentage > 0 ? "+" : ""}${growthPercentage}%`,
+      badge: `${lostPercentage}% wrong`,
       icon: TrendingUp,
       iconBoxBg: "bg-[#E8F5E9] dark:bg-emerald-950/40",
       iconColor: "text-[#2E7D32] dark:text-emerald-400",

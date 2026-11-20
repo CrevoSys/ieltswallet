@@ -23,6 +23,7 @@ interface TestResultItem {
   score: number;
   totalQuestions: number;
   bandScore: number;
+  graded?: boolean;
   completedAt: string;
   accuracyPercentage: number;
 }
@@ -90,12 +91,13 @@ export function RecentPracticeList({ results, isLoading = false }: RecentPractic
   };
 
   const totalCompleted = results.length;
-  const avgAccuracy = results.length > 0 
-    ? Math.round(results.reduce((acc, curr) => acc + curr.accuracyPercentage, 0) / results.length)
-    : 85;
-  const highestBand = results.length > 0
-    ? Math.max(...results.map(r => r.bandScore))
-    : 7.5;
+  const gradedResults = results.filter((r) => r.graded);
+  const avgAccuracy = gradedResults.length > 0
+    ? Math.round(gradedResults.reduce((acc, curr) => acc + curr.accuracyPercentage, 0) / gradedResults.length)
+    : 0;
+  const highestBand = gradedResults.length > 0
+    ? Math.max(...gradedResults.map(r => r.bandScore))
+    : 0;
 
   return (
     <div className="w-full bg-white dark:bg-[#131927] border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 sm:p-6 lg:p-7 shadow-[0_2px_10px_-2px_rgba(0,0,0,0.03)] space-y-6">
@@ -236,10 +238,10 @@ export function RecentPracticeList({ results, isLoading = false }: RecentPractic
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between text-xs">
                           <span className="font-bold text-slate-900 dark:text-white tabular-nums">
-                            {item.accuracyPercentage}%
+                            {item.graded ? `${item.accuracyPercentage}%` : "—"}
                           </span>
                           <span className="text-[10px] text-slate-400 font-medium">
-                            {item.accuracyPercentage >= 80 ? "High Mastery" : item.accuracyPercentage >= 60 ? "Moderate" : "Needs Review"}
+                            {!item.graded ? "Not graded" : item.accuracyPercentage >= 80 ? "High Mastery" : item.accuracyPercentage >= 60 ? "Moderate" : "Needs Review"}
                           </span>
                         </div>
                         <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
@@ -253,14 +255,14 @@ export function RecentPracticeList({ results, isLoading = false }: RecentPractic
 
                     {/* Raw Score */}
                     <td className="py-4 px-4 text-xs font-semibold tabular-nums text-slate-600 dark:text-slate-300">
-                      <strong className="text-sm font-bold text-slate-900 dark:text-white">{item.score}</strong>
+                      <strong className="text-sm font-bold text-slate-900 dark:text-white">{item.graded ? item.score : "—"}</strong>
                       <span className="text-slate-400 ml-1">/ {item.totalQuestions}</span>
                     </td>
 
                     {/* Band Score Pill */}
                     <td className="py-4 px-4">
                       <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-black bg-primary/10 text-primary border border-primary/20 tabular-nums shadow-2xs">
-                        Band {item.bandScore}
+                        {item.graded ? `Band ${item.bandScore}` : "Not graded"}
                       </span>
                     </td>
 

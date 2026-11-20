@@ -1,21 +1,20 @@
-import Vapi from "@vapi-ai/web";
+import type Vapi from "@vapi-ai/web";
 
-let vapiInstance: Vapi | null = null;
+let vapiPromise: Promise<Vapi> | null = null;
 
-export const getVapiClient = (): Vapi => {
-  if (typeof window === "undefined") {
-    // Return dummy or null during SSR
-    return {} as Vapi;
+/**
+ * Loads the Vapi SDK (and its Daily.co WebRTC dependency) on first use, so pages that
+ * import this file don't ship or compile it up front. Browser-only.
+ */
+export function getVapiClient(): Promise<Vapi> {
+  if (!vapiPromise) {
+    vapiPromise = import("@vapi-ai/web").then(
+      ({ default: VapiClient }) => new VapiClient(process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY || "")
+    );
+    // Allow a retry if the chunk failed to load (e.g. flaky network).
+    vapiPromise.catch(() => {
+      vapiPromise = null;
+    });
   }
-  
-  if (!vapiInstance) {
-    const apiKey = process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY || "";
-    vapiInstance = new Vapi(apiKey);
-  }
-  
-  return vapiInstance;
-};
-
-export const vapi = typeof window !== "undefined" 
-  ? (vapiInstance || (vapiInstance = new Vapi(process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY || "")))
-  : ({} as Vapi);
+  return vapiPromise;
+}

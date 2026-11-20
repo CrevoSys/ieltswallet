@@ -9,6 +9,7 @@ export interface ITestResult extends Document {
   score: number;
   totalQuestions: number;
   bandScore: number;
+  graded: boolean;
   timeSpentSeconds?: number;
   completedAt: Date;
 }
@@ -27,6 +28,8 @@ const testResultSchema = new Schema<ITestResult>(
     score: { type: Number, required: true, default: 0 },
     totalQuestions: { type: Number, required: true, default: 0 },
     bandScore: { type: Number, required: true, default: 0 },
+    // false when the test has no answer key yet; score/bandScore are then meaningless
+    graded: { type: Boolean, default: false },
     timeSpentSeconds: { type: Number, default: 0 },
     completedAt: { type: Date, default: Date.now },
   },
