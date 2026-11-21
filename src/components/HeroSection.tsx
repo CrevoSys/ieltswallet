@@ -1,23 +1,23 @@
 "use client";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { SplitText } from "gsap/SplitText";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Star, Headphones, BookOpen, PenTool, Mic, ArrowRight, Play, Flame, LucideIcon } from "lucide-react";
+import { Star, Headphones, BookOpen, PenTool, Mic, ArrowRight, Play, LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { SemiCircle, FlowerShape } from "@/components/ui/DecorativeShapes";
 import { DevelopmentModal } from "./modals/DevelopmentModal";
 
-const FloatingCircle = ({ className, delay = 0 }: { className?: string; delay?: number }) => (
-  <motion.div
-    initial={{ y: 0 }}
-    animate={{ y: [-8, 8, -8] }}
-    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay }}
-    className={`${className || ""} transform-gpu`}
-  />
-);
+gsap.registerPlugin(SplitText);
+
+// Resting fan-out tilt per card (Nintendo Switch game-selector look); the intro cancels it to stack cards flush.
+const cardTilt = (index: number) => ({
+  rotation: index === 0 ? -5 : index === 1 ? -2 : index === 2 ? 2 : 5,
+  y: index === 1 || index === 2 ? -6 : 4,
+});
 
 interface ModuleCard {
   id: string;
@@ -105,7 +105,53 @@ const HeroSection = () => {
   const router = useRouter();
   const [isDevModalOpen, setIsDevModalOpen] = useState(false);
   const [activeFeature, setActiveFeature] = useState("");
-  const [hoveredCardIndex, setHoveredCardIndex] = useState<number | null>(1); // Default active card
+  const [hoveredCardIndex, setHoveredCardIndex] = useState<number | null>(null); // set to 1 (default active card) once the intro finishes
+
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const rowRef = useRef<HTMLDivElement>(null);
+
+  // Intro: title words rise out of a mask; cards start piled in the centre, then fan out left and right.
+  // Layout effect so the stack is set before first paint (title and cards are hidden in markup until then).
+  useLayoutEffect(() => {
+    const title = titleRef.current;
+    const row = rowRef.current;
+    if (!title || !row) return;
+    const cards = Array.from(row.children) as HTMLElement[];
+    const ctx = gsap.context(() => {
+      gsap.set(title, { visibility: "visible" });
+      gsap.set(cards, { opacity: 1 }); // cards stay opaque; the row fades instead, so lower cards never show through
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setHoveredCardIndex(1);
+        return;
+      }
+      const split = SplitText.create(title, { type: "words", mask: "words" });
+      const rb = row.getBoundingClientRect();
+      const boxes = cards.map((card) => card.getBoundingClientRect()); // read all before writing to avoid layout thrash
+      cards.forEach((card, i) => {
+        const b = boxes[i];
+        const tilt = cardTilt(i);
+        gsap.set(card, {
+          scale: 0.92,
+          force3D: true,
+          // Cancel each card's own tilt so the pile is perfectly flush and hides the cards beneath.
+          x: rb.left + rb.width / 2 - (b.left + b.width / 2),
+          y: rb.top + rb.height / 2 - (b.top + b.height / 2) - tilt.y,
+          rotation: -tilt.rotation,
+          zIndex: i,
+        });
+      });
+      gsap
+        .timeline({ onComplete: () => setHoveredCardIndex(1) })
+        .from(split.words, { yPercent: 110, duration: 0.9, ease: "power4.out", stagger: 0.07 }, 0)
+        .from(row, { opacity: 0, duration: 0.4, ease: "power1.out" }, 0)
+        .to(
+          cards,
+          { x: 0, y: 0, rotation: 0, scale: 1, duration: 1.1, ease: "expo.out", stagger: { each: 0.05, from: "center" }, clearProps: "transform,zIndex" },
+          0.1
+        );
+    });
+    return () => ctx.revert();
+  }, []);
 
   const handleCardClick = (module: ModuleCard) => {
     if (module.requiresDevModal) {
@@ -122,7 +168,7 @@ const HeroSection = () => {
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         {/* Fine Linear Grid Lines */}
         <div 
-          className="absolute inset-0 opacity-[0.07] dark:opacity-[0.14] text-foreground [mask-image:radial-gradient(ellipse_80%_70%_at_50%_45%,#000_50%,transparent_100%)]" 
+          className="absolute inset-0 opacity-[0.035] dark:opacity-[0.07] text-foreground [mask-image:radial-gradient(ellipse_80%_70%_at_50%_45%,#000_50%,transparent_100%)]" 
           style={{
             backgroundImage: `
               linear-gradient(to right, currentColor 1px, transparent 1px),
@@ -139,46 +185,31 @@ const HeroSection = () => {
       <SemiCircle className="absolute -top-24 -right-24 w-96 h-96 opacity-[0.08] text-primary pointer-events-none" />
       <FlowerShape className="absolute -bottom-32 -left-32 w-[30rem] h-[30rem] opacity-[0.08] text-primary pointer-events-none" />
 
-      {/* Floating Decorative Elements */}
-      <div className="absolute top-24 left-[8%] z-0 hidden lg:block pointer-events-none">
-        <FloatingCircle className="w-12 h-12 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center backdrop-blur-sm" />
-      </div>
-      <div className="absolute top-36 right-[8%] z-0 hidden lg:block pointer-events-none">
-        <FloatingCircle delay={2} className="w-14 h-14 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center backdrop-blur-sm" />
-      </div>
-
       <div className="container mx-auto px-4 relative z-10">
         
-        {/* Header Section */}
-        <div className="max-w-4xl mx-auto text-center pt-2 md:pt-4 mb-8 md:mb-12">
-          <motion.div initial={{ opacity: 0, y: -15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <Badge className="mb-4 md:mb-5 bg-primary/10 hover:bg-primary/15 text-primary border border-primary/20 px-4 md:px-5 py-1.5 text-xs md:text-sm font-bold rounded-full shadow-sm inline-flex items-center gap-2">
-              <Flame className="w-4 h-4 text-primary fill-primary animate-pulse" />
-              <span>4 Modules — Free Access</span>
-            </Badge>
-          </motion.div>
-          
-        </div>
+        <h1
+          ref={titleRef}
+          className="invisible max-w-4xl mx-auto text-center pt-2 md:pt-6 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tight leading-[1.05] text-foreground"
+        >
+          Build your higher study path <br className="hidden sm:inline" />
+          with <span className="text-primary">IELTS Wallet</span>
+        </h1>
 
         {/* Nintendo Switch Style Animated Module Cards Deck */}
         <div className="relative mt-6 md:mt-10 max-w-6xl mx-auto">
           {/* Cards Deck Grid Container */}
-          <div className="flex flex-col sm:flex-row flex-wrap md:flex-nowrap items-center justify-center gap-4 sm:gap-5 md:gap-5 lg:gap-6 py-6 px-2">
+          <div ref={rowRef} className="flex flex-col sm:flex-row flex-wrap md:flex-nowrap items-center justify-center gap-4 sm:gap-5 md:gap-5 lg:gap-6 py-6 px-2">
             {MODULES.map((module, index) => {
               const Icon = module.icon;
               const isHovered = hoveredCardIndex === index;
               
-              // 3D fan-out tilt angles matching Nintendo Switch game selector demo screenshot
-              const rotationDeg = index === 0 ? -5 : index === 1 ? -2 : index === 2 ? 2 : 5;
-              const translateYOffset = index === 1 || index === 2 ? -6 : 4;
+              const { rotation: rotationDeg, y: translateYOffset } = cardTilt(index);
 
               return (
+                // Wrapper owns the GSAP intro transform; the motion.div inside owns hover.
+                <div key={module.id} className="w-full sm:w-auto opacity-0">
                 <motion.div
-                  key={module.id}
-                  initial={{ opacity: 0, y: 30, rotateZ: rotationDeg }}
+                  initial={false}
                   animate={{ 
                     opacity: 1, 
                     y: isHovered ? -20 : translateYOffset,
@@ -187,9 +218,8 @@ const HeroSection = () => {
                   }}
                   transition={{ 
                     type: "spring", 
-                    stiffness: 260, 
-                    damping: 20,
-                    delay: index * 0.1
+                    stiffness: 500,
+                    damping: 30
                   }}
                   onMouseEnter={() => {
                     setHoveredCardIndex(index);
@@ -203,7 +233,7 @@ const HeroSection = () => {
                       ? `0 20px 40px -10px ${module.glowColor}, 0 0 25px ${module.glowColor}` 
                       : '0 10px 25px -10px rgba(0,0,0,0.08)',
                   }}
-                  className={`relative w-full sm:w-[260px] md:w-[220px] lg:w-[260px] h-[360px] sm:h-[390px] md:h-[410px] rounded-[28px] overflow-hidden cursor-pointer border transition-all duration-300 z-10 flex flex-col justify-between p-4 md:p-5 select-none transform-gpu ${
+                  className={`relative w-full sm:w-[260px] md:w-[220px] lg:w-[260px] h-[360px] sm:h-[390px] md:h-[410px] rounded-[28px] overflow-hidden cursor-pointer border transition-[border-color,box-shadow] duration-200 z-10 flex flex-col justify-between p-4 md:p-5 select-none transform-gpu ${
                     isHovered 
                       ? "border-primary/50 bg-card ring-2 ring-primary/20 z-30" 
                       : "border-border/80 bg-card hover:border-primary/30 z-10"
@@ -219,7 +249,7 @@ const HeroSection = () => {
                       className={`object-cover transition-transform duration-700 ${
                         isHovered ? "scale-110" : "scale-100"
                       }`}
-                      priority={index === 0}
+                      priority
                     />
                     {/* Soft gradient overlay for high contrast text readability */}
                     <div className={`absolute inset-0 bg-gradient-to-t ${module.gradientOverlay} transition-opacity duration-300`} />
@@ -275,6 +305,7 @@ const HeroSection = () => {
                     </div>
                   </div>
                 </motion.div>
+                </div>
               );
             })}
           </div>
@@ -318,7 +349,7 @@ const HeroSection = () => {
 
           <div className="flex items-center justify-center gap-4 sm:gap-6 text-muted-foreground text-xs font-bold tracking-wider uppercase pt-4 border-t border-border/60 w-full max-w-md mx-auto">
             <span className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block" />
+              <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
               Real Exam Format
             </span>
             <span>•</span>

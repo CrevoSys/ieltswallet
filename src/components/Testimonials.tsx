@@ -187,7 +187,16 @@ const Testimonials = () => {
   };
 
   return (
-    <section aria-label="Testimonials" className="py-20 md:py-28 bg-background overflow-hidden">
+    <section aria-labelledby="testimonials-title" className="py-20 md:py-28 bg-background overflow-hidden">
+      <div className="container mx-auto max-w-5xl px-4 text-center mb-6 md:mb-10">
+        <h2
+          id="testimonials-title"
+          className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight leading-[0.95] text-foreground"
+        >
+          What our beloved <br className="hidden sm:inline" />
+          learners say
+        </h2>
+      </div>
       <div
         ref={trackRef}
         className="relative h-[360px] md:h-[400px] touch-pan-y select-none cursor-grab active:cursor-grabbing"
