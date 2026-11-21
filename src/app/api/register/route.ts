@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { createUser } from "@/lib/user-service";
 import clientPromise from "@/lib/mongodb-client";
-import { sendVerificationCode } from "@/lib/email-verification";
+import { sendVerificationCode, EmailSendError } from "@/lib/email-verification";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -78,6 +78,13 @@ export async function POST(req: Request) {
     );
   } catch (error: unknown) {
     console.error("Registration error:", error);
+    if (error instanceof EmailSendError) {
+      // The account exists but is unverified; signing up again replaces it, so the user can just retry.
+      return NextResponse.json(
+        { message: "We couldn't send your verification email. Please try again in a few minutes." },
+        { status: 502 }
+      );
+    }
     return NextResponse.json(
       { message: "Error registering user" },
       { status: 500 }

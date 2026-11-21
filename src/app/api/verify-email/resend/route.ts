@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import clientPromise from "@/lib/mongodb-client";
-import { sendVerificationCode } from "@/lib/email-verification";
+import { sendVerificationCode, EmailSendError } from "@/lib/email-verification";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
 
 // Same answer whether or not the email exists, so this can't be used to find accounts.
@@ -29,6 +29,9 @@ export async function POST(req: Request) {
     return NextResponse.json(SENT);
   } catch (error) {
     console.error("Resend verification error:", error);
-    return NextResponse.json({ message: "Could not send the email. Please try again." }, { status: 500 });
+    return NextResponse.json(
+      { message: "Could not send the email. Please try again in a few minutes." },
+      { status: error instanceof EmailSendError ? 502 : 500 }
+    );
   }
 }

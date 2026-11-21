@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Star, Users, X } from "lucide-react";
-import gsap from "gsap";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { useSession, signIn } from "next-auth/react";
 import Image from "next/image";
@@ -58,26 +57,8 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login", needsOnboard
   });
 
   const { data: session, update: updateSession } = useSession();
-  const onboardingRef = useRef<HTMLDivElement>(null);
   // Set once onboarding is saved, so a late profile fetch can't reopen the form.
   const onboardedRef = useRef(false);
-
-  useEffect(() => {
-    if (signupStep === "onboarding" && onboardingRef.current) {
-      gsap.fromTo(
-        onboardingRef.current.querySelectorAll(".onboarding-item"),
-        { opacity: 0, y: 30, scale: 0.95 },
-        { 
-          opacity: 1, 
-          y: 0, 
-          scale: 1, 
-          duration: 0.6, 
-          stagger: 0.1, 
-          ease: "back.out(1.7)" 
-        }
-      );
-    }
-  }, [signupStep]);
 
   useEffect(() => {
     if (!isOpen || !session?.user || onboardedRef.current) return;
@@ -354,7 +335,7 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login", needsOnboard
                     />
                   )}
                   {signupStep === "onboarding" && (
-                    <div ref={onboardingRef}>
+                    <div>
                       <OnboardingForm
                         role={role}
                         onboardingData={onboardingData}

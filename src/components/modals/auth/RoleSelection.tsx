@@ -96,7 +96,7 @@ export const RoleSelection = ({
         className="w-full h-12 sm:h-14 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-700 hover:opacity-90 text-white font-bold text-base sm:text-lg mt-8 sm:mt-10 shadow-xl transition-all"
         disabled={isLoading}
       >
-        {isLoading ? "Processing..." : "Continue to Onboarding"}
+        {isLoading ? "Creating your account..." : "Create account"}
       </Button>
     </div>
   );

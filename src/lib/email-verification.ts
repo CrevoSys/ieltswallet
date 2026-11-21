@@ -15,6 +15,9 @@ export const otpSecret = () => {
 const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
+/** Thrown when the email could not be sent; routes turn it into a clear message for the user. */
+export class EmailSendError extends Error {}
+
 /** Issues a fresh 6-digit code (replacing any older one, resetting attempts) and emails it. */
 export async function sendVerificationCode(email: string) {
   const code = generateOtp();
@@ -54,7 +57,17 @@ export async function sendVerificationCode(email: string) {
     }
     // Retry only what can succeed later: network errors (no status), rate limits and server errors.
     const retryable = error.statusCode === null || error.statusCode === 429 || error.statusCode >= 500;
-    if (!retryable || attempt >= 3) throw new Error(`Resend error (${error.statusCode}): ${error.message}`);
+    if (!retryable || attempt >= 3) {
+      // Most common cause: EMAIL_FROM is not on a domain verified in Resend, so Resend (403) only
+      // delivers to the account owner's own address.
+      console.error(`Resend refused the verification email to ${email} (${error.statusCode} ${error.name}): ${error.message}`);
+      if (process.env.NODE_ENV !== "production") {
+        // Don't block local sign-ups on email setup: the code is in the terminal instead.
+        console.log(`[dev] Email verification code for ${email}: ${code}`);
+        return;
+      }
+      throw new EmailSendError(error.message);
+    }
     await new Promise((r) => setTimeout(r, 500 * 2 ** attempt));
   }
 }
