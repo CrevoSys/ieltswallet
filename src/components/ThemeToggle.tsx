@@ -4,6 +4,7 @@ import * as React from "react";
 import { Moon, Sun, Monitor, Check } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
+import { switchThemeAnimated } from "@/lib/theme-transition";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -50,7 +51,7 @@ export function ThemeToggle() {
         {themeOptions.map((option) => (
           <DropdownMenuItem
             key={option.value}
-            onClick={() => setTheme(option.value)}
+            onClick={(e) => switchThemeAnimated(setTheme, option.value, { x: e.clientX, y: e.clientY })}
             className="rounded-xl py-2.5 px-3 cursor-pointer font-medium focus:bg-primary/10 focus:text-primary flex items-center justify-between gap-3"
           >
             <div className="flex items-center gap-2.5">

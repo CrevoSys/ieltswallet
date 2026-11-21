@@ -1,23 +1,22 @@
 "use client";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { SplitText } from "gsap/SplitText";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Star, Headphones, BookOpen, PenTool, Mic, ArrowRight, Play, Flame, LucideIcon } from "lucide-react";
+import { Star, Headphones, BookOpen, PenTool, Mic, ArrowRight, Play, LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { SemiCircle, FlowerShape } from "@/components/ui/DecorativeShapes";
 import { DevelopmentModal } from "./modals/DevelopmentModal";
 
-const FloatingCircle = ({ className, delay = 0 }: { className?: string; delay?: number }) => (
-  <motion.div
-    initial={{ y: 0 }}
-    animate={{ y: [-8, 8, -8] }}
-    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay }}
-    className={`${className || ""} transform-gpu`}
-  />
-);
+gsap.registerPlugin(SplitText);
+
+// Resting fan-out tilt per card (Nintendo Switch game-selector look); the intro cancels it to stack cards flush.
+const cardTilt = (index: number) => ({
+  rotation: index === 0 ? -5 : index === 1 ? -2 : index === 2 ? 2 : 5,
+  y: index === 1 || index === 2 ? -6 : 4,
+});
 
 interface ModuleCard {
   id: string;
@@ -48,7 +47,7 @@ const MODULES: ModuleCard[] = [
     image: "/assets/images/speakingg.webp",
     gradientOverlay: "from-purple-950/80 via-purple-900/30 to-transparent",
     cardBg: "bg-[#F5F0FF] dark:bg-purple-950/30",
-    glowColor: "rgba(23, 89, 241, 0.35)",
+    glowColor: "rgba(53,114,198, 0.35)",
     badgeBg: "bg-primary/90 text-white border-primary/40",
     buttonClass: "bg-gradient-primary hover:bg-gradient-primary-hover text-white shadow-primary/30",
     href: "/speaking-practice",
@@ -63,7 +62,7 @@ const MODULES: ModuleCard[] = [
     image: "/assets/images/listening.webp",
     gradientOverlay: "from-indigo-950/80 via-indigo-900/30 to-transparent",
     cardBg: "bg-[#EBF9FF] dark:bg-blue-950/30",
-    glowColor: "rgba(23, 89, 241, 0.35)",
+    glowColor: "rgba(53,114,198, 0.35)",
     badgeBg: "bg-primary/90 text-white border-primary/40",
     buttonClass: "bg-gradient-primary hover:bg-gradient-primary-hover text-white shadow-primary/30",
     href: "/practice/cambridge",
@@ -105,7 +104,59 @@ const HeroSection = () => {
   const router = useRouter();
   const [isDevModalOpen, setIsDevModalOpen] = useState(false);
   const [activeFeature, setActiveFeature] = useState("");
-  const [hoveredCardIndex, setHoveredCardIndex] = useState<number | null>(1); // Default active card
+  const [hoveredCardIndex, setHoveredCardIndex] = useState<number | null>(null); // set to 1 (default active card) once the intro finishes
+
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const rowRef = useRef<HTMLDivElement>(null);
+  const planeRef = useRef<SVGSVGElement>(null);
+
+  // Intro: title words rise out of a mask; cards start piled in the centre, then fan out left and right.
+  // Layout effect so the stack is set before first paint (title and cards are hidden in markup until then).
+  useLayoutEffect(() => {
+    const title = titleRef.current;
+    const row = rowRef.current;
+    if (!title || !row) return;
+    const cards = Array.from(row.children) as HTMLElement[];
+    const ctx = gsap.context(() => {
+      gsap.set(title, { visibility: "visible" });
+      gsap.set(cards, { opacity: 1 }); // cards stay opaque; the row fades instead, so lower cards never show through
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setHoveredCardIndex(1);
+        return;
+      }
+      const split = SplitText.create(title, { type: "words", mask: "words" });
+      const rb = row.getBoundingClientRect();
+      const boxes = cards.map((card) => card.getBoundingClientRect()); // read all before writing to avoid layout thrash
+      cards.forEach((card, i) => {
+        const b = boxes[i];
+        const tilt = cardTilt(i);
+        gsap.set(card, {
+          scale: 0.92,
+          force3D: true,
+          // Cancel each card's own tilt so the pile is perfectly flush and hides the cards beneath.
+          x: rb.left + rb.width / 2 - (b.left + b.width / 2),
+          y: rb.top + rb.height / 2 - (b.top + b.height / 2) - tilt.y,
+          rotation: -tilt.rotation,
+          zIndex: i,
+        });
+      });
+      gsap
+        .timeline({ onComplete: () => setHoveredCardIndex(1) })
+        .from(split.words, { yPercent: 110, duration: 0.9, ease: "power4.out", stagger: 0.07 }, 0)
+        .from(row, { opacity: 0, duration: 0.4, ease: "power1.out" }, 0)
+        .to(
+          cards,
+          { x: 0, y: 0, rotation: 0, scale: 1, duration: 1.1, ease: "expo.out", stagger: { each: 0.05, from: "center" }, clearProps: "transform,zIndex" },
+          0.1
+        );
+      const plane = planeRef.current;
+      if (plane) {
+        gsap.from(plane, { x: -240, y: 80, rotation: -12, opacity: 0, duration: 1.6, ease: "power3.out", delay: 0.2 });
+        gsap.to(plane, { y: "-=10", rotation: 3, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 1.8 });
+      }
+    });
+    return () => ctx.revert();
+  }, []);
 
   const handleCardClick = (module: ModuleCard) => {
     if (module.requiresDevModal) {
@@ -117,85 +168,57 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="relative overflow-hidden bg-background text-foreground pt-8 pb-16 md:pt-12 md:pb-24">
-      {/* Sleek Grid Background Effect with Vignette Fade */}
+    // -mt-20 pulls the hero up behind the fixed navbar (cancels Navbar's h-20 spacer) so the glass nav sits over the image
+    <section className="relative -mt-20 overflow-hidden bg-white dark:bg-background text-foreground pt-28 pb-16 md:pt-32 md:pb-24">
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        {/* Fine Linear Grid Lines */}
-        <div 
-          className="absolute inset-0 opacity-[0.07] dark:opacity-[0.14] text-foreground [mask-image:radial-gradient(ellipse_80%_70%_at_50%_45%,#000_50%,transparent_100%)]" 
-          style={{
-            backgroundImage: `
-              linear-gradient(to right, currentColor 1px, transparent 1px),
-              linear-gradient(to bottom, currentColor 1px, transparent 1px)
-            `,
-            backgroundSize: '44px 44px'
-          }}
-        />
-
-        {/* Ambient Center Glow Beam */}
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[420px] bg-gradient-to-b from-primary/15 via-indigo-500/10 to-purple-500/5 blur-[120px] rounded-full pointer-events-none" />
+        <Image src="/assets/images/ielts-wallet-bg.webp" alt="" fill priority sizes="100vw" className="object-cover blur-[1.5px] scale-105 dark:hidden" />
+        <Image src="/assets/images/ielts-wallet-bg-night.webp" alt="" fill priority sizes="100vw" className="object-cover blur-[1.5px] scale-105 hidden dark:block dark:opacity-20" />
+        {/* Fade the image into the page background at the bottom so the next section joins cleanly */}
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
       </div>
 
-      <SemiCircle className="absolute -top-24 -right-24 w-96 h-96 opacity-[0.08] text-primary pointer-events-none" />
-      <FlowerShape className="absolute -bottom-32 -left-32 w-[30rem] h-[30rem] opacity-[0.08] text-primary pointer-events-none" />
-
-      {/* Floating Decorative Elements */}
-      <div className="absolute top-24 left-[8%] z-0 hidden lg:block pointer-events-none">
-        <FloatingCircle className="w-12 h-12 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center backdrop-blur-sm" />
-      </div>
-      <div className="absolute top-36 right-[8%] z-0 hidden lg:block pointer-events-none">
-        <FloatingCircle delay={2} className="w-14 h-14 rounded-full bg-purple-500/10 border border-purple-500/20 flex items-center justify-center backdrop-blur-sm" />
-      </div>
+      {/* Decorative paper plane over the sky; sits behind content, hidden on phones where it would cover the title */}
+      <svg
+        ref={planeRef}
+        aria-hidden="true"
+        viewBox="0 0 220 90"
+        className="hidden sm:block absolute z-[5] pointer-events-none top-24 md:top-28 right-[6%] w-36 md:w-52 lg:w-60 drop-shadow-[0_6px_10px_rgba(15,41,74,0.25)]"
+      >
+        <path d="M2 84 C 50 84, 70 40, 120 52 S 150 60, 158 46" fill="none" stroke="white" strokeOpacity="0.7" strokeWidth="2" strokeDasharray="6 7" strokeLinecap="round" />
+        <g transform="translate(150 6)">
+          <polygon points="2,28 62,6 24,38" fill="#FFFFFF" />
+          <polygon points="24,38 62,6 34,58" fill="#C6DAF2" />
+          <polygon points="24,38 34,58 26,50" fill="#9DBFE8" />
+        </g>
+      </svg>
 
       <div className="container mx-auto px-4 relative z-10">
         
-        {/* Header Section */}
-        <div className="max-w-4xl mx-auto text-center pt-2 md:pt-4 mb-8 md:mb-12">
-          <motion.div initial={{ opacity: 0, y: -15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <Badge className="mb-4 md:mb-5 bg-primary/10 hover:bg-primary/15 text-primary border border-primary/20 px-4 md:px-5 py-1.5 text-xs md:text-sm font-bold rounded-full shadow-sm inline-flex items-center gap-2">
-              <Flame className="w-4 h-4 text-primary fill-primary animate-pulse" />
-              <span>4 Modules — Free Access</span>
-            </Badge>
-          </motion.div>
-          
-          <h1 
-            className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight uppercase leading-[1.1] text-foreground animate-in fade-in slide-in-from-bottom-2 duration-500"
-          >
-            Build your higher study path with <br className="hidden sm:inline" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-indigo-600 to-purple-600">
-              IELTS Wallet
-            </span>
-          </h1>
-          
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-4 md:mt-5 text-sm sm:text-base md:text-lg text-muted-foreground max-w-2xl mx-auto font-medium px-4"
-          >
-            Be sure to try our selection of IELTS modules, carefully crafted to elevate your band score with AI evaluations and authentic exam practice.
-          </motion.p>
-        </div>
+        <h1
+          ref={titleRef}
+          className="font-coolvetica invisible max-w-4xl mx-auto text-center text-balance pt-2 md:pt-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-wide text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]"
+        >
+          Make Your Dream <br /> With <span className="text-[#e68409]">IELTS WALLET</span>
+        </h1>
+        <p className="max-w-xl mx-auto mt-4 text-center text-balance text-base md:text-lg text-white/85 drop-shadow-[0_1px_8px_rgba(0,0,0,0.35)]">
+          Cambridge-style mock tests, instant AI feedback on your writing and speaking, and a study plan built around your target score.
+        </p>
 
         {/* Nintendo Switch Style Animated Module Cards Deck */}
         <div className="relative mt-6 md:mt-10 max-w-6xl mx-auto">
           {/* Cards Deck Grid Container */}
-          <div className="flex flex-col sm:flex-row flex-wrap md:flex-nowrap items-center justify-center gap-4 sm:gap-5 md:gap-5 lg:gap-6 py-6 px-2">
+          <div ref={rowRef} className="flex flex-col sm:flex-row flex-wrap md:flex-nowrap items-center justify-center gap-4 sm:gap-5 md:gap-5 lg:gap-6 py-6 px-2">
             {MODULES.map((module, index) => {
               const Icon = module.icon;
               const isHovered = hoveredCardIndex === index;
               
-              // 3D fan-out tilt angles matching Nintendo Switch game selector demo screenshot
-              const rotationDeg = index === 0 ? -5 : index === 1 ? -2 : index === 2 ? 2 : 5;
-              const translateYOffset = index === 1 || index === 2 ? -6 : 4;
+              const { rotation: rotationDeg, y: translateYOffset } = cardTilt(index);
 
               return (
+                // Wrapper owns the GSAP intro transform; the motion.div inside owns hover.
+                <div key={module.id} className="w-full sm:w-auto opacity-0">
                 <motion.div
-                  key={module.id}
-                  initial={{ opacity: 0, y: 30, rotateZ: rotationDeg }}
+                  initial={false}
                   animate={{ 
                     opacity: 1, 
                     y: isHovered ? -20 : translateYOffset,
@@ -204,9 +227,8 @@ const HeroSection = () => {
                   }}
                   transition={{ 
                     type: "spring", 
-                    stiffness: 260, 
-                    damping: 20,
-                    delay: index * 0.1
+                    stiffness: 500,
+                    damping: 30
                   }}
                   onMouseEnter={() => {
                     setHoveredCardIndex(index);
@@ -220,7 +242,7 @@ const HeroSection = () => {
                       ? `0 20px 40px -10px ${module.glowColor}, 0 0 25px ${module.glowColor}` 
                       : '0 10px 25px -10px rgba(0,0,0,0.08)',
                   }}
-                  className={`relative w-full sm:w-[260px] md:w-[220px] lg:w-[260px] h-[360px] sm:h-[390px] md:h-[410px] rounded-[28px] overflow-hidden cursor-pointer border transition-all duration-300 z-10 flex flex-col justify-between p-4 md:p-5 select-none transform-gpu ${
+                  className={`relative w-full sm:w-[260px] md:w-[220px] lg:w-[260px] h-[360px] sm:h-[390px] md:h-[410px] rounded-[28px] overflow-hidden cursor-pointer border transition-[border-color,box-shadow] duration-200 z-10 flex flex-col justify-between p-4 md:p-5 select-none transform-gpu ${
                     isHovered 
                       ? "border-primary/50 bg-card ring-2 ring-primary/20 z-30" 
                       : "border-border/80 bg-card hover:border-primary/30 z-10"
@@ -236,7 +258,7 @@ const HeroSection = () => {
                       className={`object-cover transition-transform duration-700 ${
                         isHovered ? "scale-110" : "scale-100"
                       }`}
-                      priority={index === 0}
+                      priority
                     />
                     {/* Soft gradient overlay for high contrast text readability */}
                     <div className={`absolute inset-0 bg-gradient-to-t ${module.gradientOverlay} transition-opacity duration-300`} />
@@ -282,8 +304,8 @@ const HeroSection = () => {
                         aria-label={`Start Practice - ${module.title}`}
                         className={`w-full rounded-xl font-extrabold text-xs uppercase tracking-wider py-2.5 h-auto transition-all duration-300 flex items-center justify-center gap-1.5 border-none ${
                           isHovered 
-                            ? "bg-gradient-primary hover:bg-gradient-primary-hover text-white shadow-lg shadow-primary/30 scale-[1.03]" 
-                            : "bg-gradient-primary/90 hover:bg-gradient-primary text-white shadow-md shadow-primary/20"
+                            ? "bg-cta hover:bg-cta-hover text-white shadow-lg shadow-cta/30 scale-[1.03]" 
+                            : "bg-cta hover:bg-cta-hover text-white shadow-md shadow-cta/20"
                         }`}
                       >
                         <span>Start Practice</span>
@@ -292,6 +314,7 @@ const HeroSection = () => {
                     </div>
                   </div>
                 </motion.div>
+                </div>
               );
             })}
           </div>
@@ -325,7 +348,7 @@ const HeroSection = () => {
           <Button
             asChild
             size="lg"
-            className="bg-gradient-primary hover:bg-gradient-primary-hover text-white font-extrabold text-base md:text-lg px-8 py-6 rounded-full shadow-xl shadow-primary/30 group hover:scale-105 active:scale-95 transition-all border-none"
+            className="bg-cta hover:bg-cta-hover text-white font-extrabold text-base md:text-lg px-8 py-6 rounded-full shadow-xl shadow-cta/30 group hover:scale-105 active:scale-95 transition-all border-none"
           >
             <Link href="/materials" prefetch={true}>
               <span>Explore All Preparation Materials</span>
@@ -335,7 +358,7 @@ const HeroSection = () => {
 
           <div className="flex items-center justify-center gap-4 sm:gap-6 text-muted-foreground text-xs font-bold tracking-wider uppercase pt-4 border-t border-border/60 w-full max-w-md mx-auto">
             <span className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block" />
+              <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
               Real Exam Format
             </span>
             <span>•</span>

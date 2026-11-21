@@ -97,8 +97,8 @@ export function DashboardRightPanel({
               />
               <defs>
                 <linearGradient id="readinessGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#1759F1" />
-                  <stop offset="100%" stopColor="#8964CF" />
+                  <stop offset="0%" stopColor="#3572C6" />
+                  <stop offset="100%" stopColor="#0F294A" />
                 </linearGradient>
               </defs>
             </svg>

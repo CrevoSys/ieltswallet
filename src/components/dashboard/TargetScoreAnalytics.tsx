@@ -174,8 +174,8 @@ export function TargetScoreAnalytics({
               <svg className="w-full h-full overflow-visible" viewBox="0 0 700 90" preserveAspectRatio="none">
                 <defs>
                   <linearGradient id="dashboardActivityGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#1759F1" stopOpacity="0.25" />
-                    <stop offset="100%" stopColor="#1759F1" stopOpacity="0.0" />
+                    <stop offset="0%" stopColor="#3572C6" stopOpacity="0.25" />
+                    <stop offset="100%" stopColor="#3572C6" stopOpacity="0.0" />
                   </linearGradient>
                 </defs>
 
@@ -191,13 +191,13 @@ export function TargetScoreAnalytics({
                 <path
                   d={linePath}
                   fill="none"
-                  stroke="#1759F1"
+                  stroke="#3572C6"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                 />
 
                 {/* Today */}
-                {lastPoint && <circle cx={lastPoint.x} cy={lastPoint.y} r="5" fill="#1759F1" stroke="#ffffff" strokeWidth="2.5" />}
+                {lastPoint && <circle cx={lastPoint.x} cy={lastPoint.y} r="5" fill="#3572C6" stroke="#ffffff" strokeWidth="2.5" />}
               </svg>
             </div>
 

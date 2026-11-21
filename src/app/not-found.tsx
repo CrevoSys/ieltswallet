@@ -77,8 +77,8 @@ const PlugIllustration = () => (
 
     <defs>
       <linearGradient id="plugGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#8B5CF6" />
-        <stop offset="100%" stopColor="#6366F1" />
+        <stop offset="0%" stopColor="#3572C6" />
+        <stop offset="100%" stopColor="#3572C6" />
       </linearGradient>
     </defs>
   </svg>

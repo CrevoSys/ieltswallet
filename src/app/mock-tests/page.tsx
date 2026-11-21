@@ -53,9 +53,9 @@ const modules: TestModule[] = [
     duration: "30 mins",
     questions: 40,
     status: 'available',
-    accent: "#3B82F6",
-    bg: "bg-[#E0F7FF] dark:bg-blue-950/30",
-    iconBg: "bg-[#7BDDFF] dark:bg-blue-400"
+    accent: "#3572C6",
+    bg: "bg-[#F1F6FC] dark:bg-blue-950/30",
+    iconBg: "bg-[#9DBFE8] dark:bg-blue-400"
   },
   {
     id: "reading",
@@ -64,9 +64,9 @@ const modules: TestModule[] = [
     duration: "60 mins",
     questions: 40,
     status: 'attempted',
-    accent: "#8B5CF6",
-    bg: "bg-[#F7E0FF] dark:bg-purple-950/30",
-    iconBg: "bg-[#D8B4FE] dark:bg-purple-400"
+    accent: "#3572C6",
+    bg: "bg-[#F1F6FC] dark:bg-purple-950/30",
+    iconBg: "bg-[#9DBFE8] dark:bg-purple-400"
   },
   {
     id: "writing",
@@ -205,7 +205,7 @@ export default function MockTestRouterPage() {
             transition={{ delay: 0.2 }}
             className="mb-16"
           >
-            <div className="relative p-1.5 rounded-[48px] bg-card border border-border shadow-[0_32px_64px_-16px_rgba(23,89,241,0.08)] overflow-hidden">
+            <div className="relative p-1.5 rounded-[48px] bg-card border border-border shadow-[0_32px_64px_-16px_rgba(53,114,198,0.08)] overflow-hidden">
               <div className="relative p-8 md:p-12 rounded-[40px] bg-card flex flex-col lg:flex-row items-center justify-between gap-10">
                 <div className="flex-1 space-y-4">
                   <div className="flex items-center gap-3">
@@ -265,7 +265,7 @@ export default function MockTestRouterPage() {
               className="lg:col-span-12 xl:col-span-5"
             >
             <Card className="h-full rounded-[48px] bg-blue-50 dark:bg-blue-950/20 p-10 md:p-12 border-none shadow-none relative overflow-hidden group transition-all duration-300 hover:scale-[1.02]">
-                <div className="text-[#3B82F6]">
+                <div className="text-[#3572C6]">
                   <FlowerShape className="absolute top-0 right-0 w-36 h-36 opacity-20 -mr-8 -mt-8" />
                 </div>
                 
@@ -315,7 +315,7 @@ export default function MockTestRouterPage() {
                       <span>Unlock AI Feedback & Band Score</span>
                     </div>
                     <div className="grid grid-cols-2 gap-4">
-                      <Button className="h-16 rounded-2xl bg-gradient-primary hover:bg-gradient-primary-hover text-white font-black text-xs uppercase tracking-widest transition-all active:scale-95 shadow-lg shadow-primary/20">
+                      <Button className="h-16 rounded-2xl bg-cta hover:bg-cta-hover text-white font-black text-xs uppercase tracking-widest transition-all active:scale-95 shadow-lg shadow-primary/20">
                         Start New
                       </Button>
                       <Button variant="outline" className="h-16 rounded-2xl border-border bg-background/50 text-foreground hover:bg-background font-black text-xs uppercase tracking-widest transition-all active:scale-95">

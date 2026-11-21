@@ -50,10 +50,10 @@ export function RecentPracticeList({ results, isLoading = false }: RecentPractic
       case "listening":
         return {
           icon: Headphones,
-          color: "text-[#00A3E0] dark:text-sky-400",
-          bgColor: "bg-[#E0F7FF] dark:bg-sky-950/40",
+          color: "text-[#3572C6] dark:text-sky-400",
+          bgColor: "bg-[#F1F6FC] dark:bg-sky-950/40",
           badgeColor: "bg-sky-50 text-sky-700 dark:bg-sky-950/40 dark:text-sky-400 border-sky-200 dark:border-sky-800",
-          progressColor: "bg-[#00A3E0]",
+          progressColor: "bg-[#3572C6]",
         };
       case "reading":
         return {
@@ -66,10 +66,10 @@ export function RecentPracticeList({ results, isLoading = false }: RecentPractic
       case "writing":
         return {
           icon: PenTool,
-          color: "text-[#9333EA] dark:text-purple-400",
-          bgColor: "bg-[#F7E0FF] dark:bg-purple-950/40",
+          color: "text-[#234C88] dark:text-purple-400",
+          bgColor: "bg-[#F1F6FC] dark:bg-purple-950/40",
           badgeColor: "bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-400 border-purple-200 dark:border-purple-800",
-          progressColor: "bg-[#9333EA]",
+          progressColor: "bg-[#234C88]",
         };
       case "speaking":
         return {

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import ThemeLogo from "@/components/ThemeLogo";
 import Link from "next/link";
 import React from "react";
 import { motion } from "framer-motion";
@@ -12,24 +13,9 @@ import {
   Mail,
   ArrowRight,
   Globe,
-  MapPin,
-  CheckCircle2
+  MapPin
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { SemiCircle, FlowerShape } from "./ui/DecorativeShapes";
-
-const WavyArrow = () => (
-  <svg width="140" height="30" viewBox="0 0 140 30" fill="none" className="mb-4 opacity-90 text-primary">
-    <path 
-      d="M5 25C20 25 25 5 45 5C65 5 70 25 90 25C110 25 115 5 130 5C135 5 137 10 138 15M138 15L132 12M138 15L134 22" 
-      stroke="currentColor" 
-      strokeWidth="3.5" 
-      strokeLinecap="round" 
-      strokeLinejoin="round" 
-    />
-  </svg>
-);
-
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -68,63 +54,40 @@ const Footer = () => {
   ];
 
   const socialLinks = [
-    { icon: Twitter, href: "#", label: "Twitter", color: "text-[#1DA1F2]", bg: "bg-[#1DA1F2]/10" },
-    { icon: Github, href: "#", label: "Github", color: "text-foreground", bg: "bg-muted" },
-    { icon: Linkedin, href: "#", label: "LinkedIn", color: "text-[#0077B5]", bg: "bg-[#0077B5]/10" },
-    { icon: Instagram, href: "#", label: "Instagram", color: "text-[#E4405F]", bg: "bg-[#E4405F]/10" },
+    { icon: Twitter, href: "#", label: "Twitter", color: "text-white", bg: "bg-cta" },
+    { icon: Github, href: "#", label: "Github", color: "text-white", bg: "bg-cta" },
+    { icon: Linkedin, href: "#", label: "LinkedIn", color: "text-white", bg: "bg-cta" },
+    { icon: Instagram, href: "#", label: "Instagram", color: "text-white", bg: "bg-cta" },
   ];
 
   return (
-    <footer className="relative bg-background pt-24 pb-12 overflow-hidden border-t border-border">
-      {/* Background Decorative Elements */}
-      <div className="absolute inset-0 bg-gradient-card opacity-40" />
-      <SemiCircle className="absolute -top-24 -right-24 w-96 h-96 opacity-[0.05] text-primary" />
-      <FlowerShape className="absolute -bottom-32 -left-32 w-[30rem] h-[30rem] opacity-[0.05] text-primary" />
-      <div className="absolute bottom-[-100px] w-full h-[600px] bg-gradient-to-t from-blue-500/5 to-transparent blur-3xl pointer-events-none" />
-      
+    <footer className="relative bg-background pt-20 pb-12 overflow-hidden">
+      {/* Day sky in light theme, night sky in dark; top fades into the page so the footer joins the FAQ */}
+      <div aria-hidden className="absolute inset-0 pointer-events-none">
+        <Image src="/assets/images/iw-footer-day.webp" alt="" fill sizes="100vw" className="object-cover object-bottom opacity-70 dark:hidden" />
+        <Image src="/assets/images/iw-footer-night.webp" alt="" fill sizes="100vw" className="object-cover object-bottom hidden dark:block dark:opacity-20" />
+        <div className="absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-background via-background/70 to-transparent" />
+      </div>
+
       <div className="container mx-auto px-6 relative z-10">
-        {/* Newsletter Section */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="relative mb-24 overflow-hidden rounded-[48px] bg-[#F7E0FF] dark:bg-purple-950/30 p-10 md:p-16"
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="mb-20 flex flex-col md:flex-row md:items-center md:justify-between gap-6"
         >
-          {/* Decorative Shape within Newsletter Card */}
-          <div className="absolute top-[-10%] left-[-5%] w-[40rem] h-[40rem] bg-primary/20 rounded-full blur-[120px]" />
-          
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
-            <div>
-              <WavyArrow />
-              <h2 className="text-3xl md:text-5xl font-black text-foreground mb-4 tracking-tight leading-tight">
-                Ready to ace <br /> your IELTS?
-              </h2>
-              <p className="text-lg text-muted-foreground max-w-md font-medium">
-                Join 50,000+ learners getting weekly tips, practice tests, and AI insights delivered to their inbox.
-              </p>
-            </div>
-            
-            <div className="space-y-4">
-              <div className="flex flex-col sm:flex-row gap-3 p-2 bg-background/80 dark:bg-card/80 border-4 border-background dark:border-card rounded-[32px] shadow-sm backdrop-blur-sm">
-                <input
-                  type="email"
-                  placeholder="Enter your email"
-                  className="flex-1 bg-transparent border-none focus:ring-0 px-6 py-4 text-foreground placeholder-muted-foreground font-semibold"
-                />
-                <button className="px-8 py-4 bg-gradient-primary hover:opacity-90 text-white font-bold rounded-[24px] shadow-lg shadow-primary/20 transition-all duration-300 flex items-center justify-center gap-2 group">
-                  Subscribe
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </button>
-              </div>
-              <div className="flex items-center gap-2 ml-4">
-                <CheckCircle2 className="w-4 h-4 text-[#8964CF]" />
-                <p className="text-sm text-muted-foreground font-semibold">
-                  No spam, ever. Unsubscribe at any time.
-                </p>
-              </div>
-            </div>
+          <div>
+            <h2 className="text-2xl md:text-3xl font-black text-foreground tracking-tight">Ready to ace your IELTS?</h2>
+            <p className="mt-1 text-muted-foreground font-medium">Start practicing free with real tests and instant AI feedback.</p>
           </div>
+          <Link
+            href="/practice"
+            className="self-start md:self-auto inline-flex items-center gap-2 rounded-2xl bg-cta hover:bg-cta-hover text-white font-bold px-6 h-12 shadow-lg shadow-cta/25 transition-colors group"
+          >
+            Start practicing
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </Link>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-20">
@@ -132,14 +95,7 @@ const Footer = () => {
           <div className="lg:col-span-2 space-y-8">
             <div className="space-y-6">
               <Link href="/" className="inline-flex transition-transform hover:scale-[1.03]">
-                <Image
-                  src="/assets/ielts-wallet-logo.webp"
-                  alt="IELTS Wallet"
-                  width={1497}
-                  height={687}
-                  sizes="160px"
-                  className="h-16 w-auto"
-                />
+                <ThemeLogo sizes="160px" className="h-16 w-auto" />
               </Link>
               <p className="text-muted-foreground font-medium leading-relaxed max-w-sm text-lg">
                 The ultimate AI-powered preparation platform for IELTS aspirants. Master speaking, writing, and more with personalized feedback.
@@ -148,13 +104,13 @@ const Footer = () => {
 
             <div className="space-y-4">
               <a href="mailto:ieltswalletofficial@gmail.com" className="flex items-center gap-4 text-muted-foreground font-bold group cursor-pointer hover:text-primary transition-colors">
-                <div className="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform shadow-sm">
+                <div className="w-10 h-10 rounded-full bg-cta flex items-center justify-center text-white group-hover:scale-110 transition-transform shadow-sm">
                   <Mail className="w-5 h-5" />
                 </div>
                 <span>ieltswalletofficial@gmail.com</span>
               </a>
               <a href="https://maps.google.com/?q=Sylhet,Bangladesh" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 text-muted-foreground font-bold group cursor-pointer hover:text-primary transition-colors">
-                <div className="w-10 h-10 rounded-full bg-purple-500/10 flex items-center justify-center text-purple-400 group-hover:scale-110 transition-transform shadow-sm">
+                <div className="w-10 h-10 rounded-full bg-cta flex items-center justify-center text-white group-hover:scale-110 transition-transform shadow-sm">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <span>Sylhet, Bangladesh</span>
@@ -211,11 +167,11 @@ const Footer = () => {
           
           <div className="flex items-center gap-10">
             <div className="flex items-center gap-3 text-xs font-black text-muted-foreground uppercase tracking-widest cursor-pointer hover:text-foreground transition-colors">
-              <Globe className="w-4 h-4 text-primary" />
+              <Globe className="w-4 h-4 text-cta" />
               <span>English (US)</span>
             </div>
             <div className="flex items-center gap-3 text-xs font-black text-muted-foreground uppercase tracking-widest cursor-pointer hover:text-foreground transition-colors">
-              <MapPin className="w-4 h-4 text-primary" />
+              <MapPin className="w-4 h-4 text-cta" />
               <span>Sylhet, Bangladesh</span>
             </div>
           </div>

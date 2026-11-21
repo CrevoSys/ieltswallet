@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useSession } from "next-auth/react";
 import { useTheme } from "next-themes";
+import { switchThemeAnimated } from "@/lib/theme-transition";
 import { 
   X, 
   Settings, 
@@ -122,7 +123,7 @@ export const SettingsModal = ({ isOpen, onClose }: SettingsModalProps) => {
   };
 
   const handleThemeChange = (newTheme: string) => {
-    setTheme(newTheme);
+    switchThemeAnimated(setTheme, newTheme);
     setStatus({ type: 'success', message: `Theme changed to ${newTheme}` });
     setTimeout(() => setStatus(null), 2000);
   };

@@ -39,11 +39,11 @@ const materialTypes = [
     ],
     buttonText: "Start Free Practice",
     variant: "outline",
-    bg: "bg-[#E0F7FF]",
-    iconBg: "bg-[#7BDDFF]",
+    bg: "bg-[#F1F6FC]",
+    iconBg: "bg-[#9DBFE8]",
     icon: BookOpen,
     shape: "flower",
-    textColor: "text-[#00A3E0]"
+    textColor: "text-[#3572C6]"
   },
   {
     title: "Premium Access",
@@ -57,11 +57,11 @@ const materialTypes = [
     ],
     buttonText: "Upgrade to Premium",
     variant: "premium",
-    bg: "bg-[#F7E0FF]",
-    iconBg: "bg-[#D8B4FE]",
+    bg: "bg-[#F1F6FC]",
+    iconBg: "bg-[#9DBFE8]",
     icon: Library,
     shape: "semi-circle",
-    textColor: "text-[#9333EA]"
+    textColor: "text-[#234C88]"
   },
   {
     title: "Study Materials",

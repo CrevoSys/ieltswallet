@@ -5,7 +5,8 @@ import {
   BookOpen, 
   Library, 
   Star,
-  CheckCircle2
+  CheckCircle2,
+  Sparkles
 } from "lucide-react";
 import { Card } from "./ui/card";
 import { Badge } from "./ui/badge";
@@ -35,6 +36,15 @@ const WavyArrow = () => (
 );
 
 
+// Soft blurred puffs along the card bottom; pointer-events-none so buttons stay clickable.
+const Clouds = () => (
+  <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40">
+    <div className="absolute -bottom-10 -left-10 w-48 h-32 rounded-full bg-white/80 dark:bg-white/5 blur-2xl" />
+    <div className="absolute -bottom-14 left-1/3 w-56 h-36 rounded-full bg-white/70 dark:bg-white/5 blur-2xl" />
+    <div className="absolute -bottom-10 -right-10 w-48 h-32 rounded-full bg-white/80 dark:bg-white/5 blur-2xl" />
+  </div>
+);
+
 const pricingPlans = [
   {
     title: "Free Access",
@@ -48,11 +58,11 @@ const pricingPlans = [
     ],
     buttonText: "Upgrade",
     variant: "free",
-    bg: "bg-[#E0F7FF] dark:bg-blue-950/30",
-    iconBg: "bg-[#7BDDFF] dark:bg-blue-400",
+    bg: "bg-[#F1F6FC] dark:bg-blue-950/30",
+    iconBg: "bg-cta",
     icon: BookOpen,
     shape: "flower",
-    textColor: "text-[#00A3E0] dark:text-blue-400",
+    textColor: "text-[#3572C6] dark:text-blue-400",
     planType: "Free"
   },
   {
@@ -69,11 +79,11 @@ const pricingPlans = [
     ],
     buttonText: "Upgrade to Premium",
     variant: "premium",
-    bg: "bg-[#F7E0FF] dark:bg-purple-950/30",
-    iconBg: "bg-[#D8B4FE] dark:bg-purple-400",
+    bg: "bg-[#F1F6FC] dark:bg-blue-950/30",
+    iconBg: "bg-cta",
     icon: Library,
     shape: "semi-circle",
-    textColor: "text-[#9333EA] dark:text-purple-400",
+    textColor: "text-[#234C88] dark:text-blue-400",
     planType: "Premium"
   },
   {
@@ -89,11 +99,11 @@ const pricingPlans = [
     ],
     buttonText: "Get Started",
     variant: "institute",
-    bg: "bg-[#E8F5E9] dark:bg-emerald-950/30",
-    iconBg: "bg-[#81C784] dark:bg-emerald-400",
+    bg: "bg-[#F1F6FC] dark:bg-blue-950/30",
+    iconBg: "bg-cta",
     icon: Star,
     shape: "flower",
-    textColor: "text-[#2E7D32] dark:text-emerald-400",
+    textColor: "text-[#3572C6] dark:text-blue-400",
     planType: "Institute"
   }
 ];
@@ -169,6 +179,7 @@ const Pricing = () => {
             return (
               <motion.div
                 key={index}
+                className={cn(plan.variant === "premium" ? "relative z-10 md:scale-105" : "md:scale-95")}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -180,6 +191,7 @@ const Pricing = () => {
                   plan.variant === "premium" && "shadow-glow ring-1 ring-primary/20",
                   isCurrent && "ring-2 ring-primary"
                 )}>
+                  <Clouds />
                   {/* Decorative Background Shape */}
                   <div className={plan.textColor}>
                     {plan.shape === "semi-circle" ? (
@@ -209,6 +221,12 @@ const Pricing = () => {
                   </div>
 
                   <div className="relative z-10 flex-grow">
+                    {plan.variant === "premium" && (
+                      <span className="inline-flex items-center gap-1 mb-2 px-2.5 py-0.5 rounded-full bg-cta/10 text-cta text-xs font-bold">
+                        <Sparkles className="w-3 h-3" />
+                        Most popular
+                      </span>
+                    )}
                     <h3 className="text-2xl font-extrabold mb-1 text-foreground tracking-tight">
                       {plan.title}
                     </h3>
@@ -248,7 +266,7 @@ const Pricing = () => {
                         onClick={() => handleUpgrade(plan)}
                         disabled={isLoadingSession}
                         aria-label={`${plan.buttonText} - ${plan.title} plan`}
-                        className="w-full rounded-2xl h-14 text-lg font-bold bg-gradient-primary hover:opacity-90 text-white transition-all transform active:scale-[0.98] shadow-lg shadow-primary/20 disabled:opacity-50"
+                        className="w-full rounded-2xl h-14 text-lg font-bold bg-cta hover:bg-cta-hover text-white transition-all transform active:scale-[0.98] shadow-lg shadow-cta/20 disabled:opacity-50"
                       >
                         {isLoadingSession ? "Loading..." : plan.buttonText}
                       </Button>
