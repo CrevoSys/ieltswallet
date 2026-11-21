@@ -14,7 +14,7 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <div className=" min-h-screen relative bg-background">
-      <Suspense fallback={<div className="h-16 bg-background border-b border-border" />}>
+      <Suspense fallback={<div className="h-20" />}>
         <Navbar />
       </Suspense>
 

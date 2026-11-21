@@ -17,9 +17,9 @@ export const resources = [
     description: "Official practice materials from Cambridge (Books 1–19). The gold standard for IELTS preparation.",
     badge: "Official Books",
     icon: BookOpen,
-    bg: "bg-[#E0F7FF] dark:bg-blue-950/30",
-    iconBg: "bg-[#7BDDFF] dark:bg-blue-400",
-    accent: "#3B82F6",
+    bg: "bg-[#F1F6FC] dark:bg-blue-950/30",
+    iconBg: "bg-[#9DBFE8] dark:bg-blue-400",
+    accent: "#3572C6",
     features: ["Books 1-19 Available", "Authentic Test Format", "Full Answer Keys"]
   },
   {
@@ -28,9 +28,9 @@ export const resources = [
     description: "Handpicked resources for specific test types and general IELTS preparation needs.",
     badge: "Expert Prep",
     icon: Library,
-    bg: "bg-[#F7E0FF] dark:bg-purple-950/30",
-    iconBg: "bg-[#D8B4FE] dark:bg-purple-400",
-    accent: "#8B5CF6",
+    bg: "bg-[#F1F6FC] dark:bg-purple-950/30",
+    iconBg: "bg-[#9DBFE8] dark:bg-purple-400",
+    accent: "#3572C6",
     features: ["Topic Specific Vocab", "Grammar Masterclass", "Band 8+ Strategies"]
   },
   {
@@ -62,9 +62,9 @@ export const modules = [
     name: "Listening",
     description: "Master listening with real test recordings and interactive question types.",
     icon: Headphones,
-    bg: "bg-[#E0F7FF] dark:bg-blue-950/30",
-    iconBg: "bg-[#7BDDFF] dark:bg-blue-400",
-    accent: "#3B82F6"
+    bg: "bg-[#F1F6FC] dark:bg-blue-950/30",
+    iconBg: "bg-[#9DBFE8] dark:bg-blue-400",
+    accent: "#3572C6"
   },
   {
     id: "reading",
@@ -80,9 +80,9 @@ export const modules = [
     name: "Writing",
     description: "Task 1 & 2 practice with AI band score prediction and vocabulary suggestions.",
     icon: PenTool,
-    bg: "bg-[#F7E0FF] dark:bg-purple-950/30",
-    iconBg: "bg-[#D8B4FE] dark:bg-purple-400",
-    accent: "#8B5CF6"
+    bg: "bg-[#F1F6FC] dark:bg-purple-950/30",
+    iconBg: "bg-[#9DBFE8] dark:bg-purple-400",
+    accent: "#3572C6"
   },
 ];
 

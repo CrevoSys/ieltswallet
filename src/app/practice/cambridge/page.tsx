@@ -17,17 +17,17 @@ const cambridgeBooks = Array.from({ length: 19 }, (_, i) => {
   
   if (id <= 5) {
     theme = {
-      bg: "bg-[#E0F7FF] dark:bg-blue-950/30",
-      iconBg: "bg-[#7BDDFF] dark:bg-blue-400",
-      accent: "#00A3E0",
+      bg: "bg-[#F1F6FC] dark:bg-blue-950/30",
+      iconBg: "bg-[#9DBFE8] dark:bg-blue-400",
+      accent: "#3572C6",
       difficulty: "Classic",
       shape: "semi-circle"
     };
   } else if (id <= 15) {
     theme = {
-      bg: "bg-[#F7E0FF] dark:bg-purple-950/30",
-      iconBg: "bg-[#D8B4FE] dark:bg-purple-400",
-      accent: "#9333EA",
+      bg: "bg-[#F1F6FC] dark:bg-purple-950/30",
+      iconBg: "bg-[#9DBFE8] dark:bg-purple-400",
+      accent: "#234C88",
       difficulty: "Standard",
       shape: "flower"
     };
@@ -54,7 +54,7 @@ const cambridgeBooks = Array.from({ length: 19 }, (_, i) => {
 export default function CambridgeBooksPage() {
   return (
     <div className="min-h-screen relative overflow-hidden bg-background selection:bg-primary/20">
-      <Suspense fallback={<div className="h-16 bg-background border-b border-border" />}>
+      <Suspense fallback={<div className="h-20" />}>
         <Navbar />
       </Suspense>
       <SemiCircle className="absolute top-0 right-0 w-96 h-96 opacity-[0.05] -mr-24 -mt-24 text-primary" />

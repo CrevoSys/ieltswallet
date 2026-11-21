@@ -54,10 +54,10 @@ export default function FeatureCard() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.08, ease: "easeOut" }}
-              className="group rounded-3xl border border-border bg-card p-6 md:p-7 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-[#1759F1]/30 hover:shadow-xl hover:shadow-[#1759F1]/10"
+              className="group rounded-3xl border border-border bg-card p-6 md:p-7 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-[#3572C6]/30 hover:shadow-xl hover:shadow-[#3572C6]/10"
             >
               <div className="flex items-center justify-between">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-primary flex items-center justify-center shadow-md shadow-[#1759F1]/20">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-primary flex items-center justify-center shadow-md shadow-[#3572C6]/20">
                   <feature.icon className="w-6 h-6 text-white" />
                 </div>
                 <span className="text-sm font-bold text-muted-foreground/60 tabular-nums">0{index + 1}</span>

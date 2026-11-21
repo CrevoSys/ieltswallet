@@ -33,8 +33,8 @@ export function ModuleQuickStats({
       value: `Band ${targetBand}`,
       badge: "Goal",
       icon: Target,
-      iconBoxBg: "bg-[#E0F7FF] dark:bg-sky-950/40",
-      iconColor: "text-[#00A3E0] dark:text-sky-400",
+      iconBoxBg: "bg-[#F1F6FC] dark:bg-sky-950/40",
+      iconColor: "text-[#3572C6] dark:text-sky-400",
       badgeBg: "bg-sky-50 text-sky-700 dark:bg-sky-950/40 dark:text-sky-400 border-sky-200 dark:border-sky-800",
     },
     {
@@ -51,8 +51,8 @@ export function ModuleQuickStats({
       value: `${totalTests} Tests`,
       badge: `${totalHours} hrs`,
       icon: BookOpen,
-      iconBoxBg: "bg-[#F7E0FF] dark:bg-purple-950/40",
-      iconColor: "text-[#9333EA] dark:text-purple-400",
+      iconBoxBg: "bg-[#F1F6FC] dark:bg-purple-950/40",
+      iconColor: "text-[#234C88] dark:text-purple-400",
       badgeBg: "bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-400 border-purple-200 dark:border-purple-800",
     },
     {

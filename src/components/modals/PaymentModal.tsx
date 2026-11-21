@@ -450,14 +450,16 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
                   stripe={getStripe()}
                   options={{
                     clientSecret,
+                    // Stripe renders in an iframe, so it loads the font itself
+                    fonts: [{ cssSrc: "https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" }],
                     appearance: {
                       theme: "stripe",
                       variables: {
-                        colorPrimary: isDark ? "#a78bfa" : "#7c3aed",
+                        colorPrimary: isDark ? "#6A9BD9" : "#234C88",
                         colorBackground: isDark ? "#1e293b" : "#ffffff",
                         colorText: isDark ? "#f8fafc" : "#1a1a2e",
                         colorDanger: "#ef4444",
-                        fontFamily: "system-ui, sans-serif",
+                        fontFamily: "'Google Sans', sans-serif",
                         borderRadius: "12px",
                         spacingUnit: "4px",
                       },
@@ -470,7 +472,7 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
                           fontSize: "15px",
                         },
                         ".Input:focus": {
-                          border: isDark ? "1.5px solid #a78bfa" : "1.5px solid #7c3aed",
+                          border: isDark ? "1.5px solid #6A9BD9" : "1.5px solid #234C88",
                           boxShadow: isDark 
                             ? "0 0 0 3px rgba(167, 139, 250, 0.1)" 
                             : "0 0 0 3px rgba(124, 58, 237, 0.1)",
@@ -490,7 +492,7 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
                           padding: "12px 16px",
                         },
                         ".Tab--selected": {
-                          border: isDark ? "1.5px solid #a78bfa" : "1.5px solid #7c3aed",
+                          border: isDark ? "1.5px solid #6A9BD9" : "1.5px solid #234C88",
                           backgroundColor: isDark 
                             ? "rgba(167, 139, 250, 0.1)" 
                             : "rgba(124, 58, 237, 0.05)",
@@ -499,7 +501,7 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
                           color: isDark ? "#f8fafc" : "#1a1a2e",
                         },
                         ".TabIcon": {
-                          fill: isDark ? "#a78bfa" : "#7c3aed",
+                          fill: isDark ? "#6A9BD9" : "#234C88",
                         },
                       },
                     },

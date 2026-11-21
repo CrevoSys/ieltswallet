@@ -111,7 +111,7 @@ const Navbar = () => {
   return (
     <>
       {/* Desktop Navigation */}
-      <nav className="hidden lg:block fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b ">
+      <nav className="hidden lg:block fixed top-3 inset-x-3 md:inset-x-6 mx-auto max-w-7xl z-50 rounded-2xl bg-sky-100/60 dark:bg-sky-950/50 backdrop-blur-[2px] backdrop-saturate-150 border border-sky-200/70 dark:border-sky-400/20 shadow-lg shadow-black/5 dark:shadow-black/30">
         <div className="container mx-auto w-full px-6">
           <div className="flex justify-between py-3 items-center">
             {/* Logo */}
@@ -230,7 +230,7 @@ const Navbar = () => {
       </nav>
 
       {/* Tablet & Mobile Navigation */}
-      <nav className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-lg border-b border-border h-16">
+      <nav className="lg:hidden fixed top-3 inset-x-3 md:inset-x-6 mx-auto max-w-7xl z-50 rounded-2xl bg-sky-100/60 dark:bg-sky-950/50 backdrop-blur-[2px] backdrop-saturate-150 border border-sky-200/70 dark:border-sky-400/20 shadow-lg shadow-black/5 dark:shadow-black/30 h-16">
         <div className="flex items-center justify-between h-full px-4">
           <Link href="/" className="flex items-center gap-2">
             <Image
@@ -248,7 +248,7 @@ const Navbar = () => {
               <Button 
                 size="sm" 
                 onClick={() => openAuth("login")}
-                className="bg-gradient-primary text-white border-none rounded-xl"
+                className="bg-cta hover:bg-cta-hover text-white border-none rounded-xl"
               >
                 Sign In
               </Button>
@@ -265,10 +265,10 @@ const Navbar = () => {
           {isOpen && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "calc(100vh - 4rem)" }}
+              animate={{ opacity: 1, height: "calc(100vh - 6rem)" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="absolute top-16 left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border shadow-2xl overflow-y-auto"
+              className="absolute top-full mt-2 left-0 right-0 rounded-2xl bg-background/95 backdrop-blur-xl border border-border shadow-2xl overflow-y-auto"
             >
               <div className="p-4 space-y-2 pb-20">
                 <div className="pb-4 mb-4 border-b">
@@ -373,7 +373,7 @@ const Navbar = () => {
         onClose={() => setIsSettingsModalOpen(false)}
       />
 
-      <div className="h-16"></div>
+      <div className="h-20"></div>
     </>
   );
 };
@@ -422,7 +422,7 @@ const UserMenu = ({
         onClick={() => openAuth("login")}
         variant="outline"
         className={cn(
-          "bg-gradient-primary hover:opacity-90 text-white cursor-pointer transition-all duration-300 ease-in-out border-none",
+          "bg-cta hover:bg-cta-hover text-white cursor-pointer transition-all duration-300 ease-in-out border-none",
           isMobile ? "w-full py-6 h-auto text-base" : ""
         )}>
         <User className="h-4 w-4" />

@@ -528,7 +528,7 @@ export default function TypingPracticePage() {
                 {/* Animated Typing Area */}
                 <div 
                   className="relative text-2xl md:text-3xl leading-[1.6] font-medium transition-all duration-300 relative z-10 scrollbar-hide"
-                  style={{ fontFamily: "'Inter', sans-serif", letterSpacing: "-0.01em" }}
+                  style={{ letterSpacing: "-0.01em" }}
                   onClick={() => inputRef.current?.focus()}
                 >
                   {/* The display layer with robust alignment */}

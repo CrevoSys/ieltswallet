@@ -48,11 +48,11 @@ const pricingPlans = [
     ],
     buttonText: "Upgrade",
     variant: "free",
-    bg: "bg-[#E0F7FF] dark:bg-blue-950/30",
-    iconBg: "bg-[#7BDDFF] dark:bg-blue-400",
+    bg: "bg-[#F1F6FC] dark:bg-blue-950/30",
+    iconBg: "bg-[#9DBFE8] dark:bg-blue-400",
     icon: BookOpen,
     shape: "flower",
-    textColor: "text-[#00A3E0] dark:text-blue-400",
+    textColor: "text-[#3572C6] dark:text-blue-400",
     planType: "Free"
   },
   {
@@ -69,11 +69,11 @@ const pricingPlans = [
     ],
     buttonText: "Upgrade to Premium",
     variant: "premium",
-    bg: "bg-[#F7E0FF] dark:bg-purple-950/30",
-    iconBg: "bg-[#D8B4FE] dark:bg-purple-400",
+    bg: "bg-[#F1F6FC] dark:bg-purple-950/30",
+    iconBg: "bg-[#9DBFE8] dark:bg-purple-400",
     icon: Library,
     shape: "semi-circle",
-    textColor: "text-[#9333EA] dark:text-purple-400",
+    textColor: "text-[#234C88] dark:text-purple-400",
     planType: "Premium"
   },
   {
@@ -248,7 +248,7 @@ const Pricing = () => {
                         onClick={() => handleUpgrade(plan)}
                         disabled={isLoadingSession}
                         aria-label={`${plan.buttonText} - ${plan.title} plan`}
-                        className="w-full rounded-2xl h-14 text-lg font-bold bg-gradient-primary hover:opacity-90 text-white transition-all transform active:scale-[0.98] shadow-lg shadow-primary/20 disabled:opacity-50"
+                        className="w-full rounded-2xl h-14 text-lg font-bold bg-cta hover:bg-cta-hover text-white transition-all transform active:scale-[0.98] shadow-lg shadow-cta/20 disabled:opacity-50"
                       >
                         {isLoadingSession ? "Loading..." : plan.buttonText}
                       </Button>

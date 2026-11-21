@@ -89,7 +89,7 @@ const Footer = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="relative mb-24 overflow-hidden rounded-[48px] bg-[#F7E0FF] dark:bg-purple-950/30 p-10 md:p-16"
+          className="relative mb-24 overflow-hidden rounded-[48px] bg-[#F1F6FC] dark:bg-purple-950/30 p-10 md:p-16"
         >
           {/* Decorative Shape within Newsletter Card */}
           <div className="absolute top-[-10%] left-[-5%] w-[40rem] h-[40rem] bg-primary/20 rounded-full blur-[120px]" />
@@ -112,13 +112,13 @@ const Footer = () => {
                   placeholder="Enter your email"
                   className="flex-1 bg-transparent border-none focus:ring-0 px-6 py-4 text-foreground placeholder-muted-foreground font-semibold"
                 />
-                <button className="px-8 py-4 bg-gradient-primary hover:opacity-90 text-white font-bold rounded-[24px] shadow-lg shadow-primary/20 transition-all duration-300 flex items-center justify-center gap-2 group">
+                <button className="px-8 py-4 bg-cta hover:bg-cta-hover text-white font-bold rounded-[24px] shadow-lg shadow-cta/20 transition-all duration-300 flex items-center justify-center gap-2 group">
                   Subscribe
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </button>
               </div>
               <div className="flex items-center gap-2 ml-4">
-                <CheckCircle2 className="w-4 h-4 text-[#8964CF]" />
+                <CheckCircle2 className="w-4 h-4 text-[#0F294A]" />
                 <p className="text-sm text-muted-foreground font-semibold">
                   No spam, ever. Unsubscribe at any time.
                 </p>

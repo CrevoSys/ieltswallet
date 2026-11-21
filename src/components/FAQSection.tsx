@@ -66,16 +66,16 @@ const WavyArrow = () => (
 
 const cardStyles = [
   {
-    bg: "bg-[#E0F7FF] dark:bg-blue-950/30",
-    iconBg: "bg-[#7BDDFF] dark:bg-blue-400",
-    textColor: "text-[#00A3E0] dark:text-blue-400",
+    bg: "bg-[#F1F6FC] dark:bg-blue-950/30",
+    iconBg: "bg-[#9DBFE8] dark:bg-blue-400",
+    textColor: "text-[#3572C6] dark:text-blue-400",
     icon: QuestionIcon,
     shape: "flower"
   },
   {
-    bg: "bg-[#F7E0FF] dark:bg-purple-950/30",
-    iconBg: "bg-[#D8B4FE] dark:bg-purple-400",
-    textColor: "text-[#9333EA] dark:text-purple-400",
+    bg: "bg-[#F1F6FC] dark:bg-purple-950/30",
+    iconBg: "bg-[#9DBFE8] dark:bg-purple-400",
+    textColor: "text-[#234C88] dark:text-purple-400",
     icon: HelpCircle,
     shape: "semi-circle"
   },

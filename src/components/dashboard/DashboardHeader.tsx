@@ -45,7 +45,7 @@ export function DashboardHeader({
   const currentDayIndex = (new Date().getDay() + 6) % 7;
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-blue-100/80 dark:border-blue-900/40 bg-gradient-to-r from-blue-50/70 via-indigo-50/40 to-purple-50/60 dark:from-[#131b2e] dark:via-[#16172e] dark:to-[#1a152e] p-5 sm:p-6 shadow-[0_2px_12px_-4px_rgba(23,89,241,0.06)]">
+    <div className="relative overflow-hidden rounded-2xl border border-blue-100/80 dark:border-blue-900/40 bg-gradient-to-r from-blue-50/70 via-indigo-50/40 to-purple-50/60 dark:from-[#131b2e] dark:via-[#16172e] dark:to-[#1a152e] p-5 sm:p-6 shadow-[0_2px_12px_-4px_rgba(53,114,198,0.06)]">
       {/* Decorative subtle ambient circles */}
       <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-br from-primary/10 via-purple-500/10 to-transparent rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
 

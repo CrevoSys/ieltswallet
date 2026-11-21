@@ -38,9 +38,9 @@ const moduleColors: Record<
   { bg: string; iconBg: string; accent: string }
 > = {
   listening: {
-    bg: "bg-[#E0F7FF] dark:bg-blue-950/30",
-    iconBg: "bg-[#7BDDFF] dark:bg-blue-400",
-    accent: "#3B82F6",
+    bg: "bg-[#F1F6FC] dark:bg-blue-950/30",
+    iconBg: "bg-[#9DBFE8] dark:bg-blue-400",
+    accent: "#3572C6",
   },
   reading: {
     bg: "bg-[#E8F5E9] dark:bg-emerald-950/30",
@@ -48,9 +48,9 @@ const moduleColors: Record<
     accent: "#10B981",
   },
   writing: {
-    bg: "bg-[#F7E0FF] dark:bg-purple-950/30",
-    iconBg: "bg-[#D8B4FE] dark:bg-purple-400",
-    accent: "#8B5CF6",
+    bg: "bg-[#F1F6FC] dark:bg-purple-950/30",
+    iconBg: "bg-[#9DBFE8] dark:bg-purple-400",
+    accent: "#3572C6",
   },
   speaking: {
     bg: "bg-[#FFF4D2] dark:bg-amber-950/30",

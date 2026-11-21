@@ -26,11 +26,11 @@ const StatsCard = ({ label, value, icon: Icon, delay = 0, index = 0 }: StatsCard
     >
       <Card
         className={cn(
-          "relative h-full rounded-[40px] border border-[#1759F1]/10 bg-[#1759F1]/[0.05] dark:bg-[#1759F1]/10 shadow-none p-6 flex flex-col items-center text-center overflow-hidden transition-all duration-300 hover:scale-[1.05] hover:shadow-xl hover:shadow-[#1759F1]/10 group"
+          "relative h-full rounded-[40px] border border-[#3572C6]/10 bg-[#3572C6]/[0.05] dark:bg-[#3572C6]/10 shadow-none p-6 flex flex-col items-center text-center overflow-hidden transition-all duration-300 hover:scale-[1.05] hover:shadow-xl hover:shadow-[#3572C6]/10 group"
         )}
       >
         {/* Decorative Background Shape */}
-        <div className="text-[#1759F1] dark:text-[#8964CF]">
+        <div className="text-[#3572C6] dark:text-[#0F294A]">
           {index % 2 ? (
             <SemiCircle className="absolute top-0 right-0 w-32 h-32 opacity-20 -mr-12 -mt-12" />
           ) : (

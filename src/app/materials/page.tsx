@@ -41,9 +41,9 @@ const materials = [
     rating: 4.9,
     downloads: "12k+",
     premium: true,
-    accent: "#3B82F6",
-    bg: "bg-[#E0F7FF] dark:bg-blue-950/30",
-    iconBg: "bg-[#7BDDFF] dark:bg-blue-400",
+    accent: "#3572C6",
+    bg: "bg-[#F1F6FC] dark:bg-blue-950/30",
+    iconBg: "bg-[#9DBFE8] dark:bg-blue-400",
     icon: BookOpen,
     shape: "flower"
   },
@@ -55,9 +55,9 @@ const materials = [
     rating: 4.8,
     downloads: "8k+",
     premium: false,
-    accent: "#8B5CF6",
-    bg: "bg-[#F7E0FF] dark:bg-purple-950/30",
-    iconBg: "bg-[#D8B4FE] dark:bg-purple-400",
+    accent: "#3572C6",
+    bg: "bg-[#F1F6FC] dark:bg-purple-950/30",
+    iconBg: "bg-[#9DBFE8] dark:bg-purple-400",
     icon: GraduationCap,
     shape: "semi-circle"
   },
@@ -97,9 +97,9 @@ const materials = [
     rating: 4.9,
     downloads: "10k+",
     premium: true,
-    accent: "#3B82F6",
-    bg: "bg-[#E0F7FF] dark:bg-blue-950/30",
-    iconBg: "bg-[#7BDDFF] dark:bg-blue-400",
+    accent: "#3572C6",
+    bg: "bg-[#F1F6FC] dark:bg-blue-950/30",
+    iconBg: "bg-[#9DBFE8] dark:bg-blue-400",
     icon: BookOpen,
     shape: "semi-circle"
   },
@@ -201,7 +201,7 @@ export default function MaterialsPage() {
               {/* Vibrant Accent Glow */}
               <div className="absolute inset-x-0 -bottom-10 h-2/3 bg-primary/20 blur-[120px] rounded-full group-hover:bg-primary/30 transition-all duration-1000 opacity-60" />
               
-              <div className="relative p-1.5 rounded-[56px] bg-card border-2 border-primary/10 shadow-[0_40px_100px_-20px_rgba(23,89,241,0.15)] overflow-hidden transition-all duration-500 group-hover:border-primary/20 group-hover:shadow-[0_40px_100px_-20px_rgba(23,89,241,0.25)]">
+              <div className="relative p-1.5 rounded-[56px] bg-card border-2 border-primary/10 shadow-[0_40px_100px_-20px_rgba(53,114,198,0.15)] overflow-hidden transition-all duration-500 group-hover:border-primary/20 group-hover:shadow-[0_40px_100px_-20px_rgba(53,114,198,0.25)]">
                 <div className="p-10 rounded-[50px] bg-card/50 backdrop-blur-xl space-y-8">
                   <div className="flex items-center justify-between border-b border-border pb-6">
                     <div className="flex items-center gap-4">

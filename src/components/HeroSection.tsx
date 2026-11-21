@@ -8,7 +8,6 @@ import { Star, Headphones, BookOpen, PenTool, Mic, ArrowRight, Play, LucideIcon 
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { SemiCircle, FlowerShape } from "@/components/ui/DecorativeShapes";
 import { DevelopmentModal } from "./modals/DevelopmentModal";
 
 gsap.registerPlugin(SplitText);
@@ -48,7 +47,7 @@ const MODULES: ModuleCard[] = [
     image: "/assets/images/speakingg.webp",
     gradientOverlay: "from-purple-950/80 via-purple-900/30 to-transparent",
     cardBg: "bg-[#F5F0FF] dark:bg-purple-950/30",
-    glowColor: "rgba(23, 89, 241, 0.35)",
+    glowColor: "rgba(53,114,198, 0.35)",
     badgeBg: "bg-primary/90 text-white border-primary/40",
     buttonClass: "bg-gradient-primary hover:bg-gradient-primary-hover text-white shadow-primary/30",
     href: "/speaking-practice",
@@ -63,7 +62,7 @@ const MODULES: ModuleCard[] = [
     image: "/assets/images/listening.webp",
     gradientOverlay: "from-indigo-950/80 via-indigo-900/30 to-transparent",
     cardBg: "bg-[#EBF9FF] dark:bg-blue-950/30",
-    glowColor: "rgba(23, 89, 241, 0.35)",
+    glowColor: "rgba(53,114,198, 0.35)",
     badgeBg: "bg-primary/90 text-white border-primary/40",
     buttonClass: "bg-gradient-primary hover:bg-gradient-primary-hover text-white shadow-primary/30",
     href: "/practice/cambridge",
@@ -109,6 +108,7 @@ const HeroSection = () => {
 
   const titleRef = useRef<HTMLHeadingElement>(null);
   const rowRef = useRef<HTMLDivElement>(null);
+  const planeRef = useRef<SVGSVGElement>(null);
 
   // Intro: title words rise out of a mask; cards start piled in the centre, then fan out left and right.
   // Layout effect so the stack is set before first paint (title and cards are hidden in markup until then).
@@ -149,6 +149,11 @@ const HeroSection = () => {
           { x: 0, y: 0, rotation: 0, scale: 1, duration: 1.1, ease: "expo.out", stagger: { each: 0.05, from: "center" }, clearProps: "transform,zIndex" },
           0.1
         );
+      const plane = planeRef.current;
+      if (plane) {
+        gsap.from(plane, { x: -240, y: 80, rotation: -12, opacity: 0, duration: 1.6, ease: "power3.out", delay: 0.2 });
+        gsap.to(plane, { y: "-=10", rotation: 3, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 1.8 });
+      }
     });
     return () => ctx.revert();
   }, []);
@@ -163,37 +168,40 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="relative overflow-hidden bg-background text-foreground pt-8 pb-16 md:pt-12 md:pb-24">
-      {/* Sleek Grid Background Effect with Vignette Fade */}
+    // -mt-20 pulls the hero up behind the fixed navbar (cancels Navbar's h-20 spacer) so the glass nav sits over the image
+    <section className="relative -mt-20 overflow-hidden bg-white dark:bg-background text-foreground pt-28 pb-16 md:pt-32 md:pb-24">
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        {/* Fine Linear Grid Lines */}
-        <div 
-          className="absolute inset-0 opacity-[0.035] dark:opacity-[0.07] text-foreground [mask-image:radial-gradient(ellipse_80%_70%_at_50%_45%,#000_50%,transparent_100%)]" 
-          style={{
-            backgroundImage: `
-              linear-gradient(to right, currentColor 1px, transparent 1px),
-              linear-gradient(to bottom, currentColor 1px, transparent 1px)
-            `,
-            backgroundSize: '44px 44px'
-          }}
-        />
-
-        {/* Ambient Center Glow Beam */}
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[420px] bg-gradient-to-b from-primary/15 via-indigo-500/10 to-purple-500/5 blur-[120px] rounded-full pointer-events-none" />
+        <Image src="/assets/images/ielts-wallet-bg.webp" alt="" fill priority sizes="100vw" className="object-cover blur-[1.5px] scale-105" />
+        {/* Fade the image into the page background at the bottom so the next section joins cleanly */}
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
       </div>
 
-      <SemiCircle className="absolute -top-24 -right-24 w-96 h-96 opacity-[0.08] text-primary pointer-events-none" />
-      <FlowerShape className="absolute -bottom-32 -left-32 w-[30rem] h-[30rem] opacity-[0.08] text-primary pointer-events-none" />
+      {/* Decorative paper plane over the sky; sits behind content, hidden on phones where it would cover the title */}
+      <svg
+        ref={planeRef}
+        aria-hidden="true"
+        viewBox="0 0 220 90"
+        className="hidden sm:block absolute z-[5] pointer-events-none top-24 md:top-28 right-[6%] w-36 md:w-52 lg:w-60 drop-shadow-[0_6px_10px_rgba(15,41,74,0.25)]"
+      >
+        <path d="M2 84 C 50 84, 70 40, 120 52 S 150 60, 158 46" fill="none" stroke="white" strokeOpacity="0.7" strokeWidth="2" strokeDasharray="6 7" strokeLinecap="round" />
+        <g transform="translate(150 6)">
+          <polygon points="2,28 62,6 24,38" fill="#FFFFFF" />
+          <polygon points="24,38 62,6 34,58" fill="#C6DAF2" />
+          <polygon points="24,38 34,58 26,50" fill="#9DBFE8" />
+        </g>
+      </svg>
 
       <div className="container mx-auto px-4 relative z-10">
         
         <h1
           ref={titleRef}
-          className="invisible max-w-4xl mx-auto text-center pt-2 md:pt-6 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tight leading-[1.05] text-foreground"
+          className="font-coolvetica invisible max-w-4xl mx-auto text-center text-balance pt-2 md:pt-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-wide text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]"
         >
-          Build your higher study path <br className="hidden sm:inline" />
-          with <span className="text-primary">IELTS Wallet</span>
+          Make Your Dream <br /> With <span className="text-[#e68409]">IELTS WALLET</span>
         </h1>
+        <p className="max-w-xl mx-auto mt-4 text-center text-balance text-base md:text-lg text-white/85 drop-shadow-[0_1px_8px_rgba(0,0,0,0.35)]">
+          Cambridge-style mock tests, instant AI feedback on your writing and speaking, and a study plan built around your target score.
+        </p>
 
         {/* Nintendo Switch Style Animated Module Cards Deck */}
         <div className="relative mt-6 md:mt-10 max-w-6xl mx-auto">
@@ -295,8 +303,8 @@ const HeroSection = () => {
                         aria-label={`Start Practice - ${module.title}`}
                         className={`w-full rounded-xl font-extrabold text-xs uppercase tracking-wider py-2.5 h-auto transition-all duration-300 flex items-center justify-center gap-1.5 border-none ${
                           isHovered 
-                            ? "bg-gradient-primary hover:bg-gradient-primary-hover text-white shadow-lg shadow-primary/30 scale-[1.03]" 
-                            : "bg-gradient-primary/90 hover:bg-gradient-primary text-white shadow-md shadow-primary/20"
+                            ? "bg-cta hover:bg-cta-hover text-white shadow-lg shadow-cta/30 scale-[1.03]" 
+                            : "bg-cta hover:bg-cta-hover text-white shadow-md shadow-cta/20"
                         }`}
                       >
                         <span>Start Practice</span>
@@ -339,7 +347,7 @@ const HeroSection = () => {
           <Button
             asChild
             size="lg"
-            className="bg-gradient-primary hover:bg-gradient-primary-hover text-white font-extrabold text-base md:text-lg px-8 py-6 rounded-full shadow-xl shadow-primary/30 group hover:scale-105 active:scale-95 transition-all border-none"
+            className="bg-cta hover:bg-cta-hover text-white font-extrabold text-base md:text-lg px-8 py-6 rounded-full shadow-xl shadow-cta/30 group hover:scale-105 active:scale-95 transition-all border-none"
           >
             <Link href="/materials" prefetch={true}>
               <span>Explore All Preparation Materials</span>

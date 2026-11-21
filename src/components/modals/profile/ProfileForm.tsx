@@ -178,7 +178,7 @@ export const ProfileForm = ({
       <Button
         type="submit"
         disabled={saving || uploading}
-        className="w-full h-16 rounded-[1.5rem] bg-gradient-primary text-white shadow-[0_10px_30px_-10px_rgba(23,89,241,0.5)] hover:scale-[1.02] active:scale-[0.98] hover:shadow-[0_15px_40px_-10px_rgba(23,89,241,0.6)] transition-all duration-300 gap-3 font-black text-lg tracking-tight disabled:opacity-70 disabled:hover:scale-100"
+        className="w-full h-16 rounded-[1.5rem] bg-gradient-primary text-white shadow-[0_10px_30px_-10px_rgba(53,114,198,0.5)] hover:scale-[1.02] active:scale-[0.98] hover:shadow-[0_15px_40px_-10px_rgba(53,114,198,0.6)] transition-all duration-300 gap-3 font-black text-lg tracking-tight disabled:opacity-70 disabled:hover:scale-100"
       >
         {saving ? (
           <div className="flex items-center gap-2">
