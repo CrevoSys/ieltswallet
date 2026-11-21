@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Mail } from "lucide-react";
+import { Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const faqData = [
@@ -58,20 +58,6 @@ export default function FAQSection() {
           <p className="mt-5 text-base md:text-lg text-muted-foreground leading-relaxed max-w-md">
             Everything you need to know about IELTS Wallet, from plans and formats to how we help you hit your target band.
           </p>
-
-          <div className="mt-8 rounded-3xl bg-accent p-6 max-w-md">
-            <h3 className="text-lg font-extrabold tracking-tight text-foreground">Still have questions?</h3>
-            <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
-              Can&apos;t find what you&apos;re looking for? Our team usually replies within a day.
-            </p>
-            <a
-              href="mailto:ieltswalletofficial@gmail.com"
-              className="mt-5 inline-flex items-center gap-2 rounded-2xl bg-cta hover:bg-cta-hover text-white font-bold px-5 h-11 transition-colors shadow-md shadow-cta/20"
-            >
-              <Mail className="w-4 h-4" />
-              Contact us
-            </a>
-          </div>
         </motion.div>
 
         <div className="space-y-3">
