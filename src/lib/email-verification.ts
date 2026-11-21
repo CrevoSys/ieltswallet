@@ -2,7 +2,8 @@ import clientPromise from "@/lib/mongodb-client";
 import { generateOtp, hashOtp, OTP_TTL_MS, OTP_FIELDS, type OtpPurpose } from "@/lib/otp";
 
 // Sent through EmailJS's REST API from the server: the code must never reach the browser.
-// Templates live in the EmailJS dashboard: "To Email" must be {{email}} (the user's address), content uses {{USER_NAME}} and {{OTP_CODE}}.
+// Templates live in the EmailJS dashboard: "To Email" must be {{email}} (the user's address), content uses {{USER_NAME}} and {{OTP_CODE}};
+// the reset template also gets {{RESET_URL}} for its button.
 const EMAILJS_URL = "https://api.emailjs.com/api/v1.0/email/send";
 
 const EMAILS: Record<OtpPurpose, { templateEnv: string; label: string }> = {
@@ -54,7 +55,15 @@ export async function sendCode(email: string, purpose: OtpPurpose) {
     user_id: publicKey,
     // Private key: required for server calls ("Use Private Key" + "Allow EmailJS API for non-browser applications").
     accessToken: privateKey,
-    template_params: { email, USER_NAME: userName, OTP_CODE: code },
+    template_params: {
+      email,
+      USER_NAME: userName,
+      OTP_CODE: code,
+      // Reset emails get a button that opens the reset screen with the code filled in (the page strips it from the URL).
+      ...(purpose === "reset" && {
+        RESET_URL: `${process.env.NEXTAUTH_URL || "http://localhost:3000"}/login?${new URLSearchParams({ reset: "1", email, code })}`,
+      }),
+    },
   });
 
   for (let attempt = 1; ; attempt++) {

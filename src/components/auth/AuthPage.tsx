@@ -49,7 +49,19 @@ export const AuthPage = () => {
   // Email that was just registered and must be verified before logging in.
   const [verifyEmail, setVerifyEmail] = useState("");
   // Set (possibly to "") while the forgot-password flow is open; holds the email to pre-fill.
-  const [forgotEmail, setForgotEmail] = useState<string | null>(null);
+  // The reset email's button links here with ?reset=1&email=…&code=…, which opens that flow pre-filled.
+  const [forgotEmail, setForgotEmail] = useState<string | null>(() =>
+    searchParams.get("reset") ? searchParams.get("email") ?? "" : null
+  );
+  const [resetCode] = useState(() => (searchParams.get("reset") ? searchParams.get("code") ?? "" : ""));
+
+  // Don't leave the reset code in the address bar, history or anything copied from it.
+  useEffect(() => {
+    if (!searchParams.get("reset")) return;
+    const url = new URL(window.location.href);
+    ["reset", "email", "code"].forEach((k) => url.searchParams.delete(k));
+    window.history.replaceState(null, "", url.pathname + url.search);
+  }, [searchParams]);
 
   // Form States
   const [email, setEmail] = useState("");
@@ -303,6 +315,7 @@ export const AuthPage = () => {
                   <motion.div key="forgot" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
                     <ForgotPasswordView
                       initialEmail={forgotEmail}
+                      initialCode={resetCode}
                       onReset={handlePasswordReset}
                       onBackToLogin={() => {
                         setForgotEmail(null);
