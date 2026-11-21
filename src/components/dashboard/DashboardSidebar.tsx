@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import ThemeLogo from "@/components/ThemeLogo";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
@@ -98,14 +98,7 @@ export function DashboardSidebar({
           {/* Logo Header */}
           <div className="flex items-center justify-between pb-1">
             <Link href="/" className="flex flex-col items-start group">
-              <Image
-                src="/assets/ielts-wallet-logo.webp"
-                width={1497}
-                height={687}
-                sizes="96px"
-                alt="IELTS Wallet"
-                className="h-10 w-auto transition-transform group-hover:scale-[1.03]"
-              />
+              <ThemeLogo sizes="96px" className="h-10 w-auto transition-transform group-hover:scale-[1.03]" />
               <div>
                 <span className="text-[9px] uppercase font-bold tracking-widest text-muted-foreground block mt-0.5 ml-1">
                   Student Portal

@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import ThemeLogo from "@/components/ThemeLogo";
 import dynamic from "next/dynamic";
 import { getProfile, ClientProfile } from "@/lib/profile-client";
 import {
@@ -117,15 +118,7 @@ const Navbar = () => {
             {/* Logo */}
             <div className="flex items-center">
               <Link href="/" className="flex items-center gap-2">
-                <Image
-                  src="/assets/ielts-wallet-logo.webp"
-                  alt="IELTS Wallet"
-                  width={1497}
-                  height={687}
-                  sizes="96px"
-                  priority
-                  className="h-11 w-auto"
-                />
+                <ThemeLogo sizes="96px" priority className="h-11 w-auto" />
               </Link>
             </div>
 
@@ -233,15 +226,7 @@ const Navbar = () => {
       <nav className="lg:hidden fixed top-3 inset-x-3 md:inset-x-6 mx-auto max-w-7xl z-50 rounded-2xl bg-sky-100/60 dark:bg-sky-950/50 backdrop-blur-[2px] backdrop-saturate-150 border border-sky-200/70 dark:border-sky-400/20 shadow-lg shadow-black/5 dark:shadow-black/30 h-16">
         <div className="flex items-center justify-between h-full px-4">
           <Link href="/" className="flex items-center gap-2">
-            <Image
-              src="/assets/ielts-wallet-logo.webp"
-              alt="IELTS Wallet"
-              width={1497}
-              height={687}
-              sizes="80px"
-              priority
-              className="h-9 w-auto"
-            />
+            <ThemeLogo sizes="80px" priority className="h-9 w-auto" />
           </Link>
           <div className="flex items-center gap-2">
             {!user && (

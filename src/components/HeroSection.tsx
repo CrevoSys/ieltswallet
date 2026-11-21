@@ -172,7 +172,7 @@ const HeroSection = () => {
     <section className="relative -mt-20 overflow-hidden bg-white dark:bg-background text-foreground pt-28 pb-16 md:pt-32 md:pb-24">
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <Image src="/assets/images/ielts-wallet-bg.webp" alt="" fill priority sizes="100vw" className="object-cover blur-[1.5px] scale-105 dark:hidden" />
-        <Image src="/assets/images/ielts-wallet-bg-night.webp" alt="" fill priority sizes="100vw" className="object-cover blur-[1.5px] scale-105 hidden dark:block" />
+        <Image src="/assets/images/ielts-wallet-bg-night.webp" alt="" fill priority sizes="100vw" className="object-cover blur-[1.5px] scale-105 hidden dark:block dark:opacity-20" />
         {/* Fade the image into the page background at the bottom so the next section joins cleanly */}
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
       </div>

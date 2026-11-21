@@ -6,6 +6,7 @@ import { Star, Users, ArrowLeft, Loader2 } from "lucide-react";
 import { useSession, signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
+import ThemeLogo from "@/components/ThemeLogo";
 import Link from "next/link";
 
 import { LoginForm } from "@/components/modals/auth/LoginForm";
@@ -244,7 +245,7 @@ export const AuthPage = () => {
         <div className="absolute inset-0 bg-gradient-to-t from-blue-950/95 via-blue-900/60 to-blue-900/30" />
 
         <Link href="/" className="relative z-10 inline-flex w-fit">
-          <Image src="/assets/ielts-wallet-logo.webp" width={1497} height={687} sizes="160px" alt="IELTS Wallet" className="h-16 w-auto drop-shadow-lg" />
+          <Image src="/assets/logo-dark.webp" width={738} height={338} sizes="160px" alt="IELTS Wallet" className="h-16 w-auto drop-shadow-lg" />
         </Link>
 
         <div className="relative z-10 max-w-lg">
@@ -291,7 +292,7 @@ export const AuthPage = () => {
       <main className="min-h-dvh flex flex-col px-4 sm:px-10 py-6 sm:py-8">
         <div className="flex items-center justify-between">
           <Link href="/" className="lg:hidden">
-            <Image src="/assets/ielts-wallet-logo.webp" width={1497} height={687} sizes="96px" alt="IELTS Wallet" priority className="h-10 w-auto" />
+            <ThemeLogo sizes="96px" priority className="h-10 w-auto" />
           </Link>
           <Link
             href="/"

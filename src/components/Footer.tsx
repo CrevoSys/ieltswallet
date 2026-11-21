@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import ThemeLogo from "@/components/ThemeLogo";
 import Link from "next/link";
 import React from "react";
 import { motion } from "framer-motion";
@@ -53,10 +54,10 @@ const Footer = () => {
   ];
 
   const socialLinks = [
-    { icon: Twitter, href: "#", label: "Twitter", color: "text-[#1DA1F2]", bg: "bg-[#1DA1F2]/10" },
-    { icon: Github, href: "#", label: "Github", color: "text-foreground", bg: "bg-muted" },
-    { icon: Linkedin, href: "#", label: "LinkedIn", color: "text-[#0077B5]", bg: "bg-[#0077B5]/10" },
-    { icon: Instagram, href: "#", label: "Instagram", color: "text-[#E4405F]", bg: "bg-[#E4405F]/10" },
+    { icon: Twitter, href: "#", label: "Twitter", color: "text-white", bg: "bg-cta" },
+    { icon: Github, href: "#", label: "Github", color: "text-white", bg: "bg-cta" },
+    { icon: Linkedin, href: "#", label: "LinkedIn", color: "text-white", bg: "bg-cta" },
+    { icon: Instagram, href: "#", label: "Instagram", color: "text-white", bg: "bg-cta" },
   ];
 
   return (
@@ -64,7 +65,7 @@ const Footer = () => {
       {/* Day sky in light theme, night sky in dark; top fades into the page so the footer joins the FAQ */}
       <div aria-hidden className="absolute inset-0 pointer-events-none">
         <Image src="/assets/images/iw-footer-day.webp" alt="" fill sizes="100vw" className="object-cover object-bottom opacity-70 dark:hidden" />
-        <Image src="/assets/images/iw-footer-night.webp" alt="" fill sizes="100vw" className="object-cover object-bottom hidden dark:block" />
+        <Image src="/assets/images/iw-footer-night.webp" alt="" fill sizes="100vw" className="object-cover object-bottom hidden dark:block dark:opacity-20" />
         <div className="absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-background via-background/70 to-transparent" />
       </div>
 
@@ -94,14 +95,7 @@ const Footer = () => {
           <div className="lg:col-span-2 space-y-8">
             <div className="space-y-6">
               <Link href="/" className="inline-flex transition-transform hover:scale-[1.03]">
-                <Image
-                  src="/assets/ielts-wallet-logo.webp"
-                  alt="IELTS Wallet"
-                  width={1497}
-                  height={687}
-                  sizes="160px"
-                  className="h-16 w-auto"
-                />
+                <ThemeLogo sizes="160px" className="h-16 w-auto" />
               </Link>
               <p className="text-muted-foreground font-medium leading-relaxed max-w-sm text-lg">
                 The ultimate AI-powered preparation platform for IELTS aspirants. Master speaking, writing, and more with personalized feedback.
@@ -110,13 +104,13 @@ const Footer = () => {
 
             <div className="space-y-4">
               <a href="mailto:ieltswalletofficial@gmail.com" className="flex items-center gap-4 text-muted-foreground font-bold group cursor-pointer hover:text-primary transition-colors">
-                <div className="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform shadow-sm">
+                <div className="w-10 h-10 rounded-full bg-cta flex items-center justify-center text-white group-hover:scale-110 transition-transform shadow-sm">
                   <Mail className="w-5 h-5" />
                 </div>
                 <span>ieltswalletofficial@gmail.com</span>
               </a>
               <a href="https://maps.google.com/?q=Sylhet,Bangladesh" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 text-muted-foreground font-bold group cursor-pointer hover:text-primary transition-colors">
-                <div className="w-10 h-10 rounded-full bg-purple-500/10 flex items-center justify-center text-purple-400 group-hover:scale-110 transition-transform shadow-sm">
+                <div className="w-10 h-10 rounded-full bg-cta flex items-center justify-center text-white group-hover:scale-110 transition-transform shadow-sm">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <span>Sylhet, Bangladesh</span>
@@ -173,11 +167,11 @@ const Footer = () => {
           
           <div className="flex items-center gap-10">
             <div className="flex items-center gap-3 text-xs font-black text-muted-foreground uppercase tracking-widest cursor-pointer hover:text-foreground transition-colors">
-              <Globe className="w-4 h-4 text-primary" />
+              <Globe className="w-4 h-4 text-cta" />
               <span>English (US)</span>
             </div>
             <div className="flex items-center gap-3 text-xs font-black text-muted-foreground uppercase tracking-widest cursor-pointer hover:text-foreground transition-colors">
-              <MapPin className="w-4 h-4 text-primary" />
+              <MapPin className="w-4 h-4 text-cta" />
               <span>Sylhet, Bangladesh</span>
             </div>
           </div>
