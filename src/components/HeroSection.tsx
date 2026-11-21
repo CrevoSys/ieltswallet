@@ -161,23 +161,6 @@ const HeroSection = () => {
             </Badge>
           </motion.div>
           
-          <h1 
-            className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight uppercase leading-[1.1] text-foreground animate-in fade-in slide-in-from-bottom-2 duration-500"
-          >
-            Build your higher study path with <br className="hidden sm:inline" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-indigo-600 to-purple-600">
-              IELTS Wallet
-            </span>
-          </h1>
-          
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-4 md:mt-5 text-sm sm:text-base md:text-lg text-muted-foreground max-w-2xl mx-auto font-medium px-4"
-          >
-            Be sure to try our selection of IELTS modules, carefully crafted to elevate your band score with AI evaluations and authentic exam practice.
-          </motion.p>
         </div>
 
         {/* Nintendo Switch Style Animated Module Cards Deck */}

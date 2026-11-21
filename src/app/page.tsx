@@ -3,7 +3,6 @@ import FeatureCard from "@/components/FeatureCard";
 import HeroSection from "@/components/HeroSection";
 import Navbar from "@/components/Navbar";
 import { StatsSection } from "@/components/StatsCard";
-import TestCard from "@/components/TestCard";
 
 import Pricing from "@/components/Pricing";
 import Testimonials from "@/components/Testimonials";
@@ -25,7 +24,6 @@ export default function Home() {
         <StatsSection />
 
         <FeatureCard />
-        <TestCard />
         <Pricing />
         <Testimonials />
         <FAQSection />
