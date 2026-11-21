@@ -158,13 +158,14 @@ const Navbar = () => {
             {/* Logo */}
             <div className="flex items-center">
               <Link href="/" className="flex items-center gap-2">
-                <Image 
-                  src="/assets/logo.png" 
-                  alt="IELTS Wallet Logo" 
-                  width={40} 
-                  height={44} 
-                  priority 
-                  className="w-10 h-auto"
+                <Image
+                  src="/assets/ielts-wallet-logo.webp"
+                  alt="IELTS Wallet"
+                  width={1497}
+                  height={687}
+                  sizes="96px"
+                  priority
+                  className="h-11 w-auto"
                 />
               </Link>
             </div>
@@ -273,15 +274,15 @@ const Navbar = () => {
       <nav className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-lg border-b border-border h-16">
         <div className="flex items-center justify-between h-full px-4">
           <Link href="/" className="flex items-center gap-2">
-            <Image 
-              src="/assets/logo.png" 
-              alt="IELTS Wallet Logo" 
-              width={32} 
-              height={35} 
+            <Image
+              src="/assets/ielts-wallet-logo.webp"
+              alt="IELTS Wallet"
+              width={1497}
+              height={687}
+              sizes="80px"
               priority
-              className="w-8 h-auto"
+              className="h-9 w-auto"
             />
-            <div className="font-bold text-sm tracking-tight">IELTS Wallet</div>
           </Link>
           <div className="flex items-center gap-2">
             {!user && (

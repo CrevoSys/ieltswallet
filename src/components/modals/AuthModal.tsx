@@ -223,11 +223,8 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login", needsOnboard
             />
             <div className="absolute inset-0 bg-gradient-to-t from-blue-950/95 via-blue-900/60 to-blue-900/30" />
 
-            <div className="relative z-10 flex items-center gap-2.5">
-              <div className="w-10 h-10 bg-white/15 backdrop-blur rounded-xl flex items-center justify-center">
-                <Image src="/assets/logo.png" width={24} height={24} alt="" style={{ width: "auto", height: "auto" }} />
-              </div>
-              <span className="font-black text-lg tracking-tight">IELTS WALLET</span>
+            <div className="relative z-10">
+              <Image src="/assets/ielts-wallet-logo.webp" width={1497} height={687} sizes="128px" alt="IELTS Wallet" className="h-14 w-auto drop-shadow-lg" />
             </div>
 
             <div className="relative z-10">

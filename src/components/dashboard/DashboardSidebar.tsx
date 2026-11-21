@@ -97,21 +97,17 @@ export function DashboardSidebar({
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
           {/* Logo Header */}
           <div className="flex items-center justify-between pb-1">
-            <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="w-9 h-9 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center p-2 group-hover:bg-primary/15 transition-colors">
-                <Image
-                  src="/assets/logo.png"
-                  width={22}
-                  height={22}
-                  alt="IELTS Wallet"
-                  className="w-auto h-auto"
-                />
-              </div>
+            <Link href="/" className="flex flex-col items-start group">
+              <Image
+                src="/assets/ielts-wallet-logo.webp"
+                width={1497}
+                height={687}
+                sizes="96px"
+                alt="IELTS Wallet"
+                className="h-10 w-auto transition-transform group-hover:scale-[1.03]"
+              />
               <div>
-                <span className="font-extrabold text-sm tracking-tight text-foreground block">
-                  IELTS WALLET
-                </span>
-                <span className="text-[9px] uppercase font-bold tracking-widest text-muted-foreground block -mt-0.5">
+                <span className="text-[9px] uppercase font-bold tracking-widest text-muted-foreground block mt-0.5 ml-1">
                   Student Portal
                 </span>
               </div>

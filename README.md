@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![IELTS Wallet Logo](public/assets/logo.png)
+![IELTS Wallet Logo](public/assets/ielts-wallet-logo.webp)
 
 **Your Complete IELTS Preparation Platform**
 
