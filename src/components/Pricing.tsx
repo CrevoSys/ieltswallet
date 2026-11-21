@@ -59,7 +59,7 @@ const pricingPlans = [
     buttonText: "Upgrade",
     variant: "free",
     bg: "bg-[#F1F6FC] dark:bg-blue-950/30",
-    iconBg: "bg-[#9DBFE8] dark:bg-blue-400",
+    iconBg: "bg-cta",
     icon: BookOpen,
     shape: "flower",
     textColor: "text-[#3572C6] dark:text-blue-400",
@@ -80,7 +80,7 @@ const pricingPlans = [
     buttonText: "Upgrade to Premium",
     variant: "premium",
     bg: "bg-[#F1F6FC] dark:bg-blue-950/30",
-    iconBg: "bg-[#9DBFE8] dark:bg-blue-400",
+    iconBg: "bg-cta",
     icon: Library,
     shape: "semi-circle",
     textColor: "text-[#234C88] dark:text-blue-400",
@@ -100,7 +100,7 @@ const pricingPlans = [
     buttonText: "Get Started",
     variant: "institute",
     bg: "bg-[#F1F6FC] dark:bg-blue-950/30",
-    iconBg: "bg-[#9DBFE8] dark:bg-blue-400",
+    iconBg: "bg-cta",
     icon: Star,
     shape: "flower",
     textColor: "text-[#3572C6] dark:text-blue-400",
@@ -222,7 +222,7 @@ const Pricing = () => {
 
                   <div className="relative z-10 flex-grow">
                     {plan.variant === "premium" && (
-                      <span className="inline-flex items-center gap-1 mb-2 px-2.5 py-0.5 rounded-full bg-primary/10 text-primary text-xs font-bold">
+                      <span className="inline-flex items-center gap-1 mb-2 px-2.5 py-0.5 rounded-full bg-cta/10 text-cta text-xs font-bold">
                         <Sparkles className="w-3 h-3" />
                         Most popular
                       </span>

@@ -113,7 +113,7 @@
 }
 
 :root {
-  /* 60-30-10: 60% sky/navy (primary, text), 30% white/mist (surfaces), 10% orange (CTAs only: bg-cta) */
+  /* 60-30-10: 60% sky/navy (primary, text), 30% white/mist (surfaces), 10% orange (CTAs and accent icons: bg-cta) */
   --radius: 0.625rem;
   --background: #FFFFFF;
   --foreground: #0F294A;
