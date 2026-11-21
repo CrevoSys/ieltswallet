@@ -1,263 +1,139 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Minus, HelpCircle, MessageCircle, Info, HelpCircle as QuestionIcon } from "lucide-react";
+import { Plus, Mail } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { SemiCircle, FlowerShape } from "./ui/DecorativeShapes";
 
-interface FAQItem {
-  id: number;
-  question: string;
-  answer: string;
-}
-
-const faqData: FAQItem[] = [
+const faqData = [
   {
-    id: 1,
-    question: "Is IELTS Wallet provide certificates?",
+    question: "Does IELTS Wallet provide certificates?",
     answer:
-      "No, IELTS Wallet does not provide official certificates. We are an online-based IELTS practice platform, so certification facilities are not included. However, we do provide detailed feedback and personalized learning summaries to help you track your progress and improve effectively.",
+      "No. IELTS Wallet is an online practice platform, so we don't issue official certificates. Instead, you get detailed feedback and personalised learning summaries to track your progress and improve effectively.",
   },
   {
-    id: 2,
     question: "Is IELTS Wallet available offline?",
     answer:
-      "IELTS Wallet is designed as an online-based IELTS practice supporter. Currently, we are not available offline, as our platform focuses on delivering real-time practice and updated content through online access.",
+      "Not at the moment. The platform is online-only so we can deliver real-time practice, AI feedback and always up-to-date content.",
   },
   {
-    id: 3,
     question: "How does IELTS Wallet help improve my band score?",
     answer:
-      "IELTS Wallet uses AI-powered assessment tools to analyze your performance across all four IELTS modules (Listening, Reading, Writing, Speaking). We provide personalized feedback, identify your weak areas, and create custom study plans with targeted practice exercises to help you achieve your desired band score.",
+      "Our AI analyses your performance across Listening, Reading, Writing and Speaking, pinpoints your weak areas, and builds a study plan with targeted practice so you can reach your target band.",
   },
   {
-    id: 4,
-    question: "What IELTS test formats do you support?",
+    question: "Which IELTS test formats do you support?",
     answer:
-      "IELTS Wallet supports both IELTS Academic and IELTS General Training formats. Our platform includes comprehensive preparation materials for all test components, with specialized content tailored to each format's requirements and scoring criteria.",
+      "Both IELTS Academic and General Training. Materials and practice are tailored to each format's requirements and scoring criteria.",
   },
   {
-    id: 5,
-    question: "Can I track my progress and improvement over time?",
+    question: "Can I track my progress over time?",
     answer:
-      "Absolutely! IELTS Wallet features a comprehensive progress tracking system that monitors your performance across all modules. You can view detailed analytics, track your band score improvements, see time spent on different sections, and get insights into your learning patterns with visual charts and reports.",
+      "Yes. Your dashboard tracks band score trends, time spent per module and learning patterns, with clear charts so you always know where you stand.",
   },
   {
-    id: 6,
     question: "Do you offer speaking practice with real examiners?",
     answer:
-      "Yes! IELTS Wallet provides both AI-powered speaking practice for unlimited sessions and scheduled sessions with certified IELTS examiners for authentic practice. You'll receive detailed feedback on pronunciation, fluency, grammar, and vocabulary to improve your speaking skills effectively.",
+      "Yes. You get unlimited AI-powered speaking practice plus scheduled sessions with certified IELTS examiners, with feedback on pronunciation, fluency, grammar and vocabulary.",
   },
 ];
 
-const WavyArrow = () => (
-  <svg width="140" height="30" viewBox="0 0 140 30" fill="none" className="mb-8 opacity-90 mx-auto text-primary">
-    <path 
-      d="M5 25C20 25 25 5 45 5C65 5 70 25 90 25C110 25 115 5 130 5C135 5 137 10 138 15M138 15L132 12M138 15L134 22" 
-      stroke="currentColor" 
-      strokeWidth="3.5" 
-      strokeLinecap="round" 
-      strokeLinejoin="round" 
-    />
-  </svg>
-);
-
-
-const cardStyles = [
-  {
-    bg: "bg-[#F1F6FC] dark:bg-blue-950/30",
-    iconBg: "bg-[#9DBFE8] dark:bg-blue-400",
-    textColor: "text-[#3572C6] dark:text-blue-400",
-    icon: QuestionIcon,
-    shape: "flower"
-  },
-  {
-    bg: "bg-[#F1F6FC] dark:bg-purple-950/30",
-    iconBg: "bg-[#9DBFE8] dark:bg-purple-400",
-    textColor: "text-[#234C88] dark:text-purple-400",
-    icon: HelpCircle,
-    shape: "semi-circle"
-  },
-  {
-    bg: "bg-[#E8F5E9] dark:bg-emerald-950/30",
-    iconBg: "bg-[#81C784] dark:bg-emerald-400",
-    textColor: "text-[#2E7D32] dark:text-emerald-400",
-    icon: Info,
-    shape: "flower"
-  },
-  {
-    bg: "bg-[#FFF4D2] dark:bg-amber-950/30",
-    iconBg: "bg-[#FFCC3D] dark:bg-amber-400",
-    textColor: "text-[#D97706] dark:text-amber-400",
-    icon: MessageCircle,
-    shape: "semi-circle"
-  }
-];
-
-const FAQItemComponent: React.FC<{
-  item: FAQItem;
-  isOpen: boolean;
-  onToggle: () => void;
-  index: number;
-}> = ({ item, isOpen, onToggle, index }) => {
-  const style = cardStyles[index % cardStyles.length];
-  const Icon = style.icon;
+export default function FAQSection() {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <motion.div
-      layout
-      className={cn(
-        "relative rounded-[32px] overflow-hidden border-none transition-all duration-300",
-        style.bg,
-        isOpen ? "shadow-lg scale-[1.01]" : "hover:scale-[1.005]"
-      )}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}>
-      
-      {/* Decorative Background Shape */}
-      <div className={style.textColor}>
-        {style.shape === "semi-circle" ? (
-          <SemiCircle className="absolute top-0 right-0 w-32 h-32 opacity-20 -mr-8 -mt-8" />
-        ) : (
-          <FlowerShape className="absolute top-0 right-0 w-36 h-36 opacity-20 -mr-8 -mt-8" />
-        )}
-      </div>
-
-      <motion.button
-        className="w-full px-8 py-6 text-left flex items-center justify-between group relative z-10"
-        onClick={onToggle}>
-        <div className="flex items-center gap-4">
-          <div className={cn(
-            "w-12 h-12 rounded-full flex items-center justify-center border-4 border-background shadow-sm flex-shrink-0 transition-transform duration-300 group-hover:scale-110",
-            style.iconBg
-          )}>
-            <Icon className="w-6 h-6 text-white stroke-[2.5px]" />
-          </div>
-          <h3 className="text-xl font-extrabold text-foreground tracking-tight leading-tight">
-            {item.question}
-          </h3>
-        </div>
-        
+    <section className="py-20 md:py-24 px-4 bg-background" id="faq">
+      <div className="container mx-auto max-w-6xl grid lg:grid-cols-[2fr_3fr] gap-12 lg:gap-16 items-start">
         <motion.div
-          animate={{ rotate: isOpen ? 180 : 0 }}
-          transition={{ duration: 0.3, ease: "easeInOut" }}
-          className={cn(
-            "flex-shrink-0 w-10 h-10 rounded-full bg-background/50 flex items-center justify-center border-2 border-background transition-colors duration-200",
-            isOpen ? style.textColor : "text-muted-foreground"
-          )}>
-          {isOpen ? (
-            <Minus className="w-5 h-5" />
-          ) : (
-            <Plus className="w-5 h-5" />
-          )}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="lg:sticky lg:top-28"
+        >
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight leading-[1.05] text-foreground">
+            Frequently <br className="hidden sm:inline" />
+            Asked <span className="text-gradient-primary">Questions</span>
+          </h2>
+          <p className="mt-5 text-base md:text-lg text-muted-foreground leading-relaxed max-w-md">
+            Everything you need to know about IELTS Wallet, from plans and formats to how we help you hit your target band.
+          </p>
+
+          <div className="mt-8 rounded-3xl bg-accent p-6 max-w-md">
+            <h3 className="text-lg font-extrabold tracking-tight text-foreground">Still have questions?</h3>
+            <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
+              Can&apos;t find what you&apos;re looking for? Our team usually replies within a day.
+            </p>
+            <a
+              href="mailto:ieltswalletofficial@gmail.com"
+              className="mt-5 inline-flex items-center gap-2 rounded-2xl bg-cta hover:bg-cta-hover text-white font-bold px-5 h-11 transition-colors shadow-md shadow-cta/20"
+            >
+              <Mail className="w-4 h-4" />
+              Contact us
+            </a>
+          </div>
         </motion.div>
-      </motion.button>
 
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            key="content"
-            initial="collapsed"
-            animate="open"
-            exit="collapsed"
-            variants={{
-              open: { opacity: 1, height: "auto" },
-              collapsed: { opacity: 0, height: 0 },
-            }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}>
-            <div className="px-8 pb-8 pt-2 relative z-10">
+        <div className="space-y-3">
+          {faqData.map((item, index) => {
+            const isOpen = openIndex === index;
+            const panelId = `faq-panel-${index}`;
+            return (
               <motion.div
-                className="h-px w-full bg-foreground/5 mb-6"
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.3, delay: 0.1 }}
-              />
-              <motion.p
-                className="text-muted-foreground font-semibold leading-relaxed text-lg"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.2, delay: 0.1 }}>
-                {item.answer}
-              </motion.p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
-  );
-};
+                key={item.question}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.06, ease: "easeOut" }}
+                className={cn(
+                  "rounded-3xl border bg-card transition-[border-color,box-shadow] duration-300",
+                  isOpen
+                    ? "border-[#3572C6]/30 shadow-xl shadow-[#3572C6]/10"
+                    : "border-border hover:border-[#3572C6]/20"
+                )}
+              >
+                <button
+                  type="button"
+                  onClick={() => setOpenIndex(isOpen ? null : index)}
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  className="w-full flex items-center gap-4 md:gap-5 px-5 md:px-7 py-5 md:py-6 text-left"
+                >
+                  <span className="text-sm font-bold text-muted-foreground/60 tabular-nums">0{index + 1}</span>
+                  <span className="flex-1 text-base md:text-lg font-extrabold tracking-tight text-foreground">
+                    {item.question}
+                  </span>
+                  <span
+                    className={cn(
+                      "flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center transition-[background-color,color,transform] duration-300",
+                      isOpen ? "bg-cta text-white rotate-45" : "bg-accent text-primary"
+                    )}
+                  >
+                    <Plus className="w-4 h-4 stroke-[2.5px]" />
+                  </span>
+                </button>
 
-const FAQSection: React.FC = () => {
-  const [openItems, setOpenItems] = useState<Set<number>>(new Set([1]));
-
-  const toggleItem = (id: number) => {
-    setOpenItems((prev) => {
-      const newSet = new Set(prev);
-      if (newSet.has(id)) {
-        newSet.delete(id);
-      } else {
-        newSet.add(id);
-      }
-      return newSet;
-    });
-  };
-
-  return (
-    <section className="py-24 px-6 md:px-12 bg-background overflow-hidden" id="faq">
-      <div className="max-w-4xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            className="text-4xl md:text-5xl font-black mb-4 text-foreground leading-tight tracking-tight"
-          >
-            Frequently Asked Questions
-          </motion.h2>
-
-          <motion.div
-            initial={{ opacity: 0, scaleX: 0 }}
-            whileInView={{ opacity: 1, scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.3, ease: "circOut" }}
-          >
-            <WavyArrow />
-          </motion.div>
-
-          <motion.p 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto font-medium"
-          >
-            Everything you need to know about IELTS Wallet. 
-            Can&apos;t find the answer you&apos;re looking for? Reach out to our team.
-          </motion.p>
-        </div>
-
-        {/* FAQ Items */}
-        <div className="space-y-6">
-          {faqData.map((item, index) => (
-            <FAQItemComponent
-              key={item.id}
-              item={item}
-              index={index}
-              isOpen={openItems.has(item.id)}
-              onToggle={() => toggleItem(item.id)}
-            />
-          ))}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      id={panelId}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: "easeInOut" }}
+                      className="overflow-hidden"
+                    >
+                      <p className="px-5 md:px-7 pb-6 md:pl-[4.25rem] text-sm md:text-[15px] text-muted-foreground leading-relaxed">
+                        {item.answer}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>
   );
-};
-
-export default FAQSection;
-
+}
