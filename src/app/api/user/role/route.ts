@@ -16,7 +16,8 @@ export async function POST(req: Request) {
 
     const { role } = await req.json();
 
-    if (!role || !['Individual', 'Institute'].includes(role)) {
+    // Institute is under development; only Individual can be chosen for now.
+    if (role !== 'Individual') {
       return NextResponse.json(
         { message: "Invalid role" },
         { status: 400 }
@@ -39,7 +40,7 @@ export async function POST(req: Request) {
   } catch (error: unknown) {
     console.error("Role update error:", error);
     return NextResponse.json(
-      { message: "Error updating role", error: error instanceof Error ? error.message : "Unknown error" },
+      { message: "Error updating role" },
       { status: 500 }
     );
   }

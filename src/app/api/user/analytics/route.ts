@@ -159,6 +159,7 @@ export async function GET() {
       },
     };
 
+    const targetBand = Number(userDoc?.onboardingData?.targetBand) || DEFAULT_TARGET_BAND;
     const streakDays = computeStreak([
       ...testResults.map((r) => r.completedAt),
       ...aiReviews.map((r) => r.createdAt),
@@ -169,7 +170,7 @@ export async function GET() {
       user: {
         name: userDoc?.name || session.user.name || "IELTS Candidate",
         email: userDoc?.email || session.user.email,
-        targetBand: DEFAULT_TARGET_BAND,
+        targetBand,
         currentBand: overallBand,
         streakDays,
         credits: userDoc?.credits ?? 0,
@@ -184,7 +185,7 @@ export async function GET() {
         totalWritingEvaluations: writingCount,
         totalTimeSpentMinutes: Math.round(totalTimeSpent / 60),
         overallBand,
-        targetBand: DEFAULT_TARGET_BAND,
+        targetBand,
         moduleStats,
         growthPercentage,
         lostPercentage,

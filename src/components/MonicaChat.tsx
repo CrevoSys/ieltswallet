@@ -134,7 +134,7 @@ export default function MonicaChat() {
     if (!val.trim()) return;
 
     if (!session?.user) {
-      router.push(`/?callbackUrl=${encodeURIComponent(pathname)}`);
+      router.push(`/login?callbackUrl=${encodeURIComponent(pathname)}`);
       return;
     }
 

@@ -131,19 +131,15 @@ const Footer = () => {
           {/* Logo & Info Column */}
           <div className="lg:col-span-2 space-y-8">
             <div className="space-y-6">
-              <Link href="/" className="flex items-center gap-3 transition-opacity hover:opacity-80">
-                <div className="relative w-12 h-12 rounded-2xl bg-gradient-primary flex items-center justify-center overflow-hidden group shadow-lg shadow-primary/20">
-                   <div className="absolute inset-0 bg-primary/20 translate-y-12 group-hover:translate-y-0 transition-transform duration-300" />
-                   <Image
-                    src="/assets/logo.png"
-                    alt="Logo"
-                    width={36}
-                    height={36}
-                    className="relative z-10"
-                    style={{ width: 'auto', height: 'auto' }}
-                  />
-                </div>
-                <span className="font-black text-3xl text-foreground tracking-tighter uppercase">IELTS Wallet</span>
+              <Link href="/" className="inline-flex transition-transform hover:scale-[1.03]">
+                <Image
+                  src="/assets/ielts-wallet-logo.webp"
+                  alt="IELTS Wallet"
+                  width={1497}
+                  height={687}
+                  sizes="160px"
+                  className="h-16 w-auto"
+                />
               </Link>
               <p className="text-muted-foreground font-medium leading-relaxed max-w-sm text-lg">
                 The ultimate AI-powered preparation platform for IELTS aspirants. Master speaking, writing, and more with personalized feedback.

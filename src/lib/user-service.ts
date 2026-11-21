@@ -13,6 +13,8 @@ export interface UserUpdateData {
   bio?: string;
   onboardingData?: Record<string, unknown>;
   password?: string;
+  passwordChangedAt?: Date;
+  emailVerified?: Date | null;
 }
 
 export interface UserDocument extends WithId<Document> {
@@ -28,6 +30,8 @@ export interface UserDocument extends WithId<Document> {
   renewalDate?: Date;
   lastLogin?: Date;
   onboardingData?: Record<string, unknown>;
+  passwordChangedAt?: Date;
+  emailVerified?: Date | null;
 }
 
 export const DEFAULT_USER_DATA = {

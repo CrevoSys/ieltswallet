@@ -3,6 +3,18 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { updateUserProfile } from "@/lib/user-service";
 
+const ONBOARDING_FIELDS = [
+  "testType",
+  "targetBand",
+  "examDate",
+  "learningType",
+  "currentEducation",
+  "targetCountry",
+  "targetLearningLength",
+  "instituteName",
+  "estimatedStudents",
+] as const;
+
 export async function POST(req: Request) {
   try {
     const session = await getServerSession(authOptions);
@@ -16,14 +28,19 @@ export async function POST(req: Request) {
 
     const { onboardingData } = await req.json();
 
-    if (!onboardingData) {
+    if (!onboardingData || typeof onboardingData !== "object") {
       return NextResponse.json(
         { message: "Invalid onboarding data" },
         { status: 400 }
       );
     }
 
-    const completedData = { ...onboardingData, completed: true };
+    // Store only known string fields; the client must not be able to write arbitrary keys.
+    const completedData: Record<string, unknown> = { completed: true };
+    for (const key of ONBOARDING_FIELDS) {
+      const value = onboardingData[key];
+      if (typeof value === "string" && value.trim()) completedData[key] = value.trim().slice(0, 100);
+    }
     const result = await updateUserProfile(session.user.email, { 
       onboardingData: completedData 
     });
@@ -42,7 +59,7 @@ export async function POST(req: Request) {
   } catch (error: unknown) {
     console.error("Onboarding error:", error);
     return NextResponse.json(
-      { message: "Error saving onboarding info", error: error instanceof Error ? error.message : "Unknown error" },
+      { message: "Error saving onboarding info" },
       { status: 500 }
     );
   }

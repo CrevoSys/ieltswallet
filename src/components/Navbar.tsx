@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -43,39 +43,19 @@ import { useSession, signOut } from "next-auth/react";
 import { ThemeToggle } from "./ThemeToggle";
 import { motion, AnimatePresence } from "framer-motion";
 
-import { Suspense, useCallback } from "react";
 
-// Modals are only needed after a click; keep them (and gsap) out of the first page load.
-const AuthModal = dynamic(() => import("./modals/AuthModal").then((m) => m.AuthModal), { ssr: false });
+// Modals are only needed after a click; keep them out of the first page load.
 const ProfileModal = dynamic(() => import("./modals/ProfileModal").then((m) => m.ProfileModal), { ssr: false });
 const SettingsModal = dynamic(() => import("./modals/SettingsModal").then((m) => m.SettingsModal), { ssr: false });
 
-const CallbackUrlListener = ({ onCallbackUrl }: { onCallbackUrl: (url: string) => void }) => {
-  const searchParams = useSearchParams();
-  const callbackUrl = searchParams.get("callbackUrl");
-
-  useEffect(() => {
-    if (callbackUrl) {
-      onCallbackUrl(callbackUrl);
-    }
-  }, [callbackUrl, onCallbackUrl]);
-
-  return null;
-};
-
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
-  const [authMode, setAuthMode] = useState<"login" | "signup">("login");
   const { data: session } = useSession();
+  const router = useRouter();
+  const pathname = usePathname();
   const [dbUser, setDbUser] = useState<ClientProfile | null>(null);
-  const [callbackUrl, setCallbackUrl] = useState<string | null>(null);
-
-  const handleCallbackUrl = useCallback((url: string) => {
-    setCallbackUrl(url);
-  }, []);
 
   const email = session?.user?.email;
   useEffect(() => {
@@ -90,18 +70,18 @@ const Navbar = () => {
   }, [email]);
 
   const user = dbUser || session?.user;
+  const needsOnboarding = !!dbUser && !dbUser.onboardingData?.completed;
+
+  // Personalisation lives on the login page; send users there until it's saved, then bring them back.
+  useEffect(() => {
+    if (needsOnboarding) router.push(`/login?callbackUrl=${encodeURIComponent(pathname)}`);
+  }, [needsOnboarding, pathname, router]);
 
   const openAuth = (mode: "login" | "signup") => {
-    setAuthMode(mode);
-    setIsAuthModalOpen(true);
+    const params = new URLSearchParams({ callbackUrl: pathname });
+    if (mode === "signup") params.set("mode", "signup");
+    router.push(`/login?${params}`);
   };
-
-  useEffect(() => {
-    if (callbackUrl && !session) {
-      setAuthMode("login");
-      setIsAuthModalOpen(true);
-    }
-  }, [callbackUrl, session]);
 
   const handleLogout = () => {
     signOut();
@@ -127,13 +107,9 @@ const Navbar = () => {
     },
   ];
 
-  const pathname = usePathname();
 
   return (
     <>
-      <Suspense fallback={null}>
-        <CallbackUrlListener onCallbackUrl={handleCallbackUrl} />
-      </Suspense>
       {/* Desktop Navigation */}
       <nav className="hidden lg:block fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b ">
         <div className="container mx-auto w-full px-6">
@@ -141,13 +117,14 @@ const Navbar = () => {
             {/* Logo */}
             <div className="flex items-center">
               <Link href="/" className="flex items-center gap-2">
-                <Image 
-                  src="/assets/logo.png" 
-                  alt="IELTS Wallet Logo" 
-                  width={40} 
-                  height={44} 
-                  priority 
-                  className="w-10 h-auto"
+                <Image
+                  src="/assets/ielts-wallet-logo.webp"
+                  alt="IELTS Wallet"
+                  width={1497}
+                  height={687}
+                  sizes="96px"
+                  priority
+                  className="h-11 w-auto"
                 />
               </Link>
             </div>
@@ -256,15 +233,15 @@ const Navbar = () => {
       <nav className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-lg border-b border-border h-16">
         <div className="flex items-center justify-between h-full px-4">
           <Link href="/" className="flex items-center gap-2">
-            <Image 
-              src="/assets/logo.png" 
-              alt="IELTS Wallet Logo" 
-              width={32} 
-              height={35} 
+            <Image
+              src="/assets/ielts-wallet-logo.webp"
+              alt="IELTS Wallet"
+              width={1497}
+              height={687}
+              sizes="80px"
               priority
-              className="w-8 h-auto"
+              className="h-9 w-auto"
             />
-            <div className="font-bold text-sm tracking-tight">IELTS Wallet</div>
           </Link>
           <div className="flex items-center gap-2">
             {!user && (
@@ -385,12 +362,6 @@ const Navbar = () => {
           )}
         </AnimatePresence>
       </nav>
-
-      <AuthModal 
-        isOpen={isAuthModalOpen} 
-        onClose={() => setIsAuthModalOpen(false)} 
-        initialMode={authMode}
-      />
 
       <ProfileModal 
         isOpen={isProfileModalOpen}

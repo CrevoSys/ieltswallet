@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
-import { createUser, getUserProfile } from "@/lib/user-service";
+import { createUser } from "@/lib/user-service";
+import clientPromise from "@/lib/mongodb-client";
+import { sendCode, EmailSendError } from "@/lib/email-verification";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -18,7 +20,8 @@ export async function POST(req: Request) {
     const name = typeof body.name === "string" ? body.name.trim() : "";
     const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
     const password = typeof body.password === "string" ? body.password : "";
-    const role = body.role === "Institute" ? "Institute" : "Individual";
+    // shortcut: Institute workspaces are under development, so every sign-up is Individual for now.
+    const role = "Individual";
 
     if (!name || !email || !password) {
       return NextResponse.json(
@@ -37,9 +40,17 @@ export async function POST(req: Request) {
       );
     }
 
-    const existingUser = await getUserProfile(email);
+    // Case-insensitive: older accounts may be stored as "Name@Gmail.com"; don't create a second one.
+    const users = (await clientPromise).db().collection("users");
+    const existingUser = await users.findOne(
+      { email },
+      { collation: { locale: "en", strength: 2 }, projection: { _id: 1, emailVerified: 1, password: 1 } }
+    );
+    // An account that signed up but never verified proves nothing about who owns the email,
+    // so a new sign-up replaces it (the old code stops working). Everything else is a real account.
+    const isUnverifiedSignup = existingUser?.emailVerified === null && !!existingUser.password;
 
-    if (existingUser) {
+    if (existingUser && !isUnverifiedSignup) {
       return NextResponse.json(
         { message: "User already exists" },
         { status: 400 }
@@ -48,19 +59,33 @@ export async function POST(req: Request) {
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    await createUser({
-      name,
-      email,
-      password: hashedPassword,
-      role,
-    });
+    if (existingUser) {
+      await users.updateOne({ _id: existingUser._id }, { $set: { name, password: hashedPassword, role } });
+    } else {
+      await createUser({
+        name,
+        email,
+        password: hashedPassword,
+        role,
+        emailVerified: null,
+      });
+    }
+
+    await sendCode(email, "verify");
 
     return NextResponse.json(
-      { message: "User registered successfully", user: { email } },
+      { message: "We emailed you a verification code", needsVerification: true, user: { email } },
       { status: 201 }
     );
   } catch (error: unknown) {
     console.error("Registration error:", error);
+    if (error instanceof EmailSendError) {
+      // The account exists but is unverified; signing up again replaces it, so the user can just retry.
+      return NextResponse.json(
+        { message: "We couldn't send your verification email. Please try again in a few minutes." },
+        { status: 502 }
+      );
+    }
     return NextResponse.json(
       { message: "Error registering user" },
       { status: 500 }
