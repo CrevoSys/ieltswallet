@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { User, Building2, CheckCircle2 } from "lucide-react";
+import { User, Building2, CheckCircle2, Construction } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -62,33 +62,25 @@ export const RoleSelection = ({
           )}
         </button>
 
-        <button
-          onClick={() => setRole("Institute")}
-          className={cn(
-            "p-4 sm:p-6 rounded-[24px] sm:rounded-[32px] border-2 transition-all text-left relative overflow-hidden group h-24 sm:h-32",
-            role === "Institute"
-              ? "bg-purple-500/10 border-purple-500 shadow-lg shadow-purple-500/10"
-              : "bg-muted border-transparent hover:border-border"
-          )}
+        {/* Institute workspaces aren't ready yet: shown so users know it's coming, but not selectable. */}
+        <div
+          aria-disabled="true"
+          className="p-4 sm:p-6 rounded-[24px] sm:rounded-[32px] border-2 border-dashed border-border bg-muted/40 text-left relative overflow-hidden h-24 sm:h-32 cursor-not-allowed"
         >
-          <div className="relative z-10 flex items-center gap-4 sm:gap-6">
-            <div className={cn(
-              "w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center shadow-lg",
-              role === "Institute" ? "bg-purple-500 text-white" : "bg-card text-muted-foreground/40"
-            )}>
+          <div className="relative z-10 flex items-center gap-4 sm:gap-6 opacity-60">
+            <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center bg-card text-muted-foreground/60">
               <Building2 className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
             <div>
               <h4 className="text-lg sm:text-xl font-bold text-foreground mb-0.5">Institute</h4>
-              <p className="text-xs sm:text-sm text-muted-foreground font-medium italic">Management/B2B.</p>
+              <p className="text-xs sm:text-sm text-muted-foreground font-medium">Management/B2B.</p>
             </div>
           </div>
-          {role === "Institute" && (
-            <div className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2">
-              <CheckCircle2 className="w-6 h-6 sm:w-8 sm:h-8 text-purple-500" />
-            </div>
-          )}
-        </button>
+          <span className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-500/30 px-3 py-1 text-xs font-bold">
+            <Construction className="w-3.5 h-3.5" />
+            Under development
+          </span>
+        </div>
       </div>
 
       <Button

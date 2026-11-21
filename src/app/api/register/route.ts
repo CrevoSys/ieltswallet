@@ -20,7 +20,8 @@ export async function POST(req: Request) {
     const name = typeof body.name === "string" ? body.name.trim() : "";
     const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
     const password = typeof body.password === "string" ? body.password : "";
-    const role = body.role === "Institute" ? "Institute" : "Individual";
+    // shortcut: Institute workspaces are under development, so every sign-up is Individual for now.
+    const role = "Individual";
 
     if (!name || !email || !password) {
       return NextResponse.json(
