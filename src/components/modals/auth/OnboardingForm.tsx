@@ -1,12 +1,15 @@
 "use client";
 
 import React from "react";
-import { BookOpen, GraduationCap, Globe2, Calendar, Building2, Users } from "lucide-react";
+import { BookOpen, GraduationCap, Globe2, Calendar, Building2, Users, Target, FileText, CalendarDays } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-interface OnboardingData {
+export interface OnboardingData {
+  testType: string;
+  targetBand: string;
+  examDate: string;
   learningType: string;
   currentEducation: string;
   targetCountry: string;
@@ -19,7 +22,7 @@ interface OnboardingFormProps {
   role: "Individual" | "Institute";
   onboardingData: OnboardingData;
   setOnboardingData: (data: OnboardingData) => void;
-  onBack: () => void;
+  onBack?: () => void;
   onSubmit: () => void;
   isLoading: boolean;
   error: string;
@@ -41,12 +44,14 @@ export const OnboardingForm = ({
   return (
     <div className="w-full">
       <div className="mb-6 sm:mb-8 onboarding-item">
-        <button
-          onClick={onBack}
-          className="text-xs sm:text-sm font-bold text-blue-600 hover:underline mb-3 sm:mb-4 flex items-center"
-        >
-          ← Back to role
-        </button>
+        {onBack && (
+          <button
+            onClick={onBack}
+            className="text-xs sm:text-sm font-bold text-blue-600 hover:underline mb-3 sm:mb-4 flex items-center"
+          >
+            ← Back to role
+          </button>
+        )}
         <h2 className="text-2xl sm:text-3xl font-black text-foreground mb-1 sm:mb-2 tracking-tight">Tell us more</h2>
         <p className="text-sm sm:text-base text-muted-foreground font-medium">Help us personalize your experience.</p>
       </div>
@@ -60,6 +65,53 @@ export const OnboardingForm = ({
       <div className="space-y-4 sm:space-y-5">
         {role === "Individual" ? (
           <>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 onboarding-item">
+              <div className="space-y-1.5 sm:space-y-2">
+                <label htmlFor="ob-test-type" className="text-xs sm:text-sm font-bold text-foreground ml-1 flex items-center gap-2">
+                  <FileText className="w-4 h-4 text-blue-500" /> IELTS Test
+                </label>
+                <select
+                  id="ob-test-type"
+                  className="w-full h-12 sm:h-14 px-4 rounded-2xl border-2 border-border focus:border-blue-500 focus:ring-0 transition-all font-medium bg-card appearance-none text-sm sm:text-base"
+                  value={onboardingData.testType}
+                  onChange={(e) => updateData("testType", e.target.value)}
+                >
+                  <option value="">Select test</option>
+                  <option value="Academic">Academic</option>
+                  <option value="General Training">General Training</option>
+                  <option value="UKVI">UKVI</option>
+                </select>
+              </div>
+              <div className="space-y-1.5 sm:space-y-2">
+                <label htmlFor="ob-target-band" className="text-xs sm:text-sm font-bold text-foreground ml-1 flex items-center gap-2">
+                  <Target className="w-4 h-4 text-blue-500" /> Target Band
+                </label>
+                <select
+                  id="ob-target-band"
+                  className="w-full h-12 sm:h-14 px-4 rounded-2xl border-2 border-border focus:border-blue-500 focus:ring-0 transition-all font-medium bg-card appearance-none text-sm sm:text-base"
+                  value={onboardingData.targetBand}
+                  onChange={(e) => updateData("targetBand", e.target.value)}
+                >
+                  <option value="">Band</option>
+                  {["5.5", "6.0", "6.5", "7.0", "7.5", "8.0", "8.5", "9.0"].map((b) => (
+                    <option key={b} value={b}>{b}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="space-y-1.5 sm:space-y-2">
+                <label htmlFor="ob-exam-date" className="text-xs sm:text-sm font-bold text-foreground ml-1 flex items-center gap-2">
+                  <CalendarDays className="w-4 h-4 text-blue-500" /> Exam Date
+                </label>
+                <Input
+                  id="ob-exam-date"
+                  type="date"
+                  className="h-12 sm:h-14 rounded-2xl border-2 border-border focus:border-blue-500 focus:ring-0 transition-all font-medium text-sm sm:text-base"
+                  value={onboardingData.examDate}
+                  onChange={(e) => updateData("examDate", e.target.value)}
+                />
+              </div>
+            </div>
+
             <div className="space-y-1.5 sm:space-y-2 onboarding-item">
               <label className="text-xs sm:text-sm font-bold text-foreground ml-1 flex items-center gap-2">
                 <BookOpen className="w-4 h-4 text-blue-500" /> Learning Type
@@ -158,7 +210,7 @@ export const OnboardingForm = ({
               ? "bg-blue-600 hover:bg-blue-700 shadow-blue-500/20"
               : "bg-purple-600 hover:bg-purple-700 shadow-purple-500/20"
           )}
-          disabled={isLoading || (role === "Individual" ? (!onboardingData.learningType || !onboardingData.targetCountry) : !onboardingData.instituteName)}
+          disabled={isLoading || (role === "Individual" ? (!onboardingData.testType || !onboardingData.targetBand || !onboardingData.learningType || !onboardingData.targetCountry) : !onboardingData.instituteName)}
         >
           {isLoading ? "Saving..." : "Start Exploring"}
         </Button>

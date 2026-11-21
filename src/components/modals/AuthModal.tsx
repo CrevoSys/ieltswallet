@@ -14,7 +14,8 @@ import { SignupForm } from "./auth/SignupForm";
 import { RoleSelection } from "./auth/RoleSelection";
 import { OnboardingForm } from "./auth/OnboardingForm";
 import { SuccessView } from "./auth/SuccessView";
-import { FlowerShape, SemiCircle } from "../ui/DecorativeShapes";
+import { CheckEmailView } from "./auth/CheckEmailView";
+import { clearProfileCache } from "@/lib/profile-client";
 
 type AuthMode = "login" | "signup";
 type SignupStep = "details" | "role" | "onboarding";
@@ -23,15 +24,19 @@ interface AuthModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialMode?: AuthMode;
+  /** Logged-in user who has not filled the personalisation step yet. */
+  needsOnboarding?: boolean;
 }
 
 
-export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalProps) => {
+export const AuthModal = ({ isOpen, onClose, initialMode = "login", needsOnboarding = false }: AuthModalProps) => {
   const [mode, setMode] = useState<AuthMode>(initialMode);
   const [signupStep, setSignupStep] = useState<SignupStep>("details");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+  // Email that was just registered and must be verified before logging in.
+  const [verifyEmail, setVerifyEmail] = useState("");
 
   // Form States
   const [email, setEmail] = useState("");
@@ -41,6 +46,9 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
   
   // Onboarding States
   const [onboardingData, setOnboardingData] = useState({
+    testType: "",
+    targetBand: "",
+    examDate: "",
     learningType: "",
     currentEducation: "",
     targetCountry: "",
@@ -51,6 +59,8 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
 
   const { data: session, update: updateSession } = useSession();
   const onboardingRef = useRef<HTMLDivElement>(null);
+  // Set once onboarding is saved, so a late profile fetch can't reopen the form.
+  const onboardedRef = useRef(false);
 
   useEffect(() => {
     if (signupStep === "onboarding" && onboardingRef.current) {
@@ -70,11 +80,17 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
   }, [signupStep]);
 
   useEffect(() => {
-    if (session?.user && !session.user.role && isOpen) {
+    if (!isOpen || !session?.user || onboardedRef.current) return;
+    if (needsOnboarding) {
+      setRole(session.user.role === "Institute" ? "Institute" : "Individual");
+      setMode("signup");
+      setSignupStep("onboarding");
+      setSuccess(false);
+    } else if (!session.user.role) {
       setMode("signup");
       setSignupStep("role");
     }
-  }, [session, isOpen]);
+  }, [session, isOpen, needsOnboarding]);
 
   // Stop the page behind the modal from scrolling while it is open.
   useEffect(() => {
@@ -94,6 +110,7 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
     setSignupStep("details");
     setError("");
     setSuccess(false);
+    setVerifyEmail("");
   };
 
   const handleClose = () => {
@@ -122,7 +139,21 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
           setError(data.message || "Failed to update role");
         }
       } else {
-        setSignupStep("onboarding");
+        // New email/password account: create it and ask for verification. Personalisation
+        // happens after the first login (Navbar opens it for users who haven't done it).
+        const res = await fetch("/api/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, password, role }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) {
+          // Password stays in memory only until the code is verified, to sign straight in.
+          setVerifyEmail(email);
+        } else {
+          setError(data.message || "Registration failed");
+          setSignupStep("details");
+        }
       }
     } catch {
       setError("An error occurred. Please try again.");
@@ -131,41 +162,39 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
     }
   };
 
+  // Code accepted: sign in with the password typed a moment ago, then go to personalisation.
+  const handleVerified = async () => {
+    const result = await signIn("credentials", { email: verifyEmail, password, redirect: false });
+    setVerifyEmail("");
+    setPassword("");
+    if (result?.error) {
+      setMode("login");
+      setError("Email verified! Please log in.");
+      return;
+    }
+    setMode("signup");
+    setSignupStep("onboarding");
+  };
+
+  // Login was refused because the email isn't verified: send a fresh code and show the code screen.
+  const handleNeedsVerification = (loginEmail: string, loginPassword: string) => {
+    setEmail(loginEmail);
+    setPassword(loginPassword);
+    setError("");
+    setVerifyEmail(loginEmail);
+    fetch("/api/verify-email/resend", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: loginEmail }),
+    }).catch(() => {});
+  };
+
   const handleOnboardingSubmit = async () => {
     setIsLoading(true);
     setError("");
 
     try {
-      if (!session?.user) {
-        // Complete actual registration for new credentials user first
-        const res = await fetch("/api/register", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, email, password, role }),
-        });
-
-        if (!res.ok) {
-          const data = await res.json();
-          setError(data.message || "Registration failed");
-          setIsLoading(false);
-          return;
-        }
-
-        // Sign in to get session
-        const result = await signIn("credentials", {
-          email,
-          password,
-          redirect: false,
-        });
-
-        if (result?.error) {
-          setError(result.error);
-          setIsLoading(false);
-          return;
-        }
-      }
-
-      // Save onboarding data
+      // Save onboarding data (only reachable when logged in)
       const res = await fetch("/api/user/onboarding", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -173,6 +202,8 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
       });
 
       if (res.ok) {
+        onboardedRef.current = true;
+        clearProfileCache();
         setSuccess(true);
         setTimeout(handleClose, 2000);
       } else {
@@ -190,84 +221,91 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-[calc(100vw-32px)] md:max-w-[1000px] p-0 border-none bg-transparent shadow-none overflow-y-auto max-h-[95vh] sm:overflow-visible [&>button]:hidden">
-        <div className="relative bg-card rounded-[24px] sm:rounded-[48px] shadow-2xl overflow-hidden flex flex-col md:flex-row min-h-[500px] md:min-h-[600px] w-full border border-border/50">
-          <FlowerShape className="absolute top-1/2 -translate-y-1/2 -left-32 w-64 h-64 opacity-20 hidden md:block" />
-          <SemiCircle className="absolute top-0 right-0 w-64 h-64 -mr-24 -mt-24 opacity-20 hidden md:block" />
-          <button 
+        <div className="relative bg-card rounded-[24px] sm:rounded-[32px] shadow-2xl overflow-hidden flex flex-col md:flex-row min-h-[500px] md:min-h-[640px] w-full border border-border/50">
+          <button
             onClick={handleClose}
-            className="absolute top-4 right-4 sm:top-6 sm:right-6 z-50 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-muted/50 hover:bg-muted flex items-center justify-center transition-colors text-muted-foreground"
+            aria-label="Close"
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 z-50 w-9 h-9 rounded-full bg-muted/60 hover:bg-muted flex items-center justify-center transition-colors text-muted-foreground"
           >
-            <X className="w-4 h-4 sm:w-5 sm:h-5" />
+            <X className="w-4 h-4" />
           </button>
 
-          {/* Left Side: Branding */}
-          <div className="hidden md:flex w-full md:w-[42%] bg-gradient-to-br from-blue-600 to-indigo-700 p-12 text-white flex-col justify-between relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -mr-32 -mt-32" />
-            <div className="absolute bottom-0 left-0 w-64 h-64 bg-black/5 rounded-full blur-3xl -ml-32 -mb-32" />
-            
-            <div className="relative z-10">
-              <div className="flex items-center gap-2 mb-12">
-                <div className="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center">
-                  <Image 
-                    src="/assets/logo.png" 
-                    width={24} 
-                    height={24} 
-                    alt="IELTS Wallet" 
-                    priority
-                    style={{ width: 'auto', height: 'auto' }}
-                  />
-                </div>
-                <span className="font-black text-xl tracking-tight">IELTS WALLET</span>
+          {/* Left Side: Photo */}
+          <div className="hidden md:flex md:w-[45%] relative text-white flex-col justify-between p-10 overflow-hidden">
+            <Image
+              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&q=80"
+              alt="Students studying together on laptops"
+              fill
+              sizes="450px"
+              priority
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-blue-950/95 via-blue-900/60 to-blue-900/30" />
+
+            <div className="relative z-10 flex items-center gap-2.5">
+              <div className="w-10 h-10 bg-white/15 backdrop-blur rounded-xl flex items-center justify-center">
+                <Image src="/assets/logo.png" width={24} height={24} alt="" style={{ width: "auto", height: "auto" }} />
               </div>
-              
+              <span className="font-black text-lg tracking-tight">IELTS WALLET</span>
+            </div>
+
+            <div className="relative z-10">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={mode}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.25 }}
                 >
-                  <h2 className="text-4xl font-black mb-6 leading-tight">
-                    {mode === "login" ? "Welcome Back to IELTS Wallet." : "Join the Future of IELTS."}
+                  <h2 className="text-3xl lg:text-4xl font-black mb-3 leading-tight">
+                    {mode === "login" ? "Your band score is waiting." : "Start your journey to Band 8+."}
                   </h2>
-                  <p className="text-blue-100 text-lg font-medium leading-relaxed opacity-90">
-                    {mode === "login" 
-                      ? "Sign in to continue your journey. Your AI tutor and progress are waiting for you."
-                      : "Create an account to unlock AI-powered writing reviews, speaking mocks, and more."}
+                  <p className="text-blue-100/90 text-base font-medium leading-relaxed">
+                    {mode === "login"
+                      ? "Pick up where you left off with your AI tutor and progress tracking."
+                      : "AI writing reviews, speaking mocks and a study plan built around you."}
                   </p>
                 </motion.div>
               </AnimatePresence>
-            </div>
-            
-            <div className="relative z-10 space-y-6">
-              <div className="flex items-center gap-4 group">
-                <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-colors">
-                  <Star className="w-5 h-5 text-blue-200 fill-blue-200/20" />
-                </div>
-                <div className="text-sm">
-                  <div className="font-bold">Score 8.0+ Potential</div>
-                  <div className="text-blue-200/80 font-medium">Real-time AI band scoring</div>
-                </div>
-              </div>
-              <div className="flex items-center gap-4 group">
-                <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-colors">
+
+              <div className="mt-8 flex items-center gap-6 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-4">
+                <div className="flex items-center gap-3">
                   <Users className="w-5 h-5 text-blue-200" />
+                  <div className="text-sm">
+                    <div className="font-bold">25K+</div>
+                    <div className="text-blue-200/80 text-xs">Active students</div>
+                  </div>
                 </div>
-                <div className="text-sm">
-                  <div className="font-bold">25K+ Active Students</div>
-                  <div className="text-blue-200/80 font-medium">Learn with a global community</div>
+                <div className="h-8 w-px bg-white/20" />
+                <div className="flex items-center gap-3">
+                  <Star className="w-5 h-5 text-amber-300 fill-amber-300" />
+                  <div className="text-sm">
+                    <div className="font-bold">AI band scoring</div>
+                    <div className="text-blue-200/80 text-xs">Instant feedback</div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Right Side: Forms */}
-          <div className="flex-1 p-6 sm:p-12 bg-background relative overflow-hidden flex flex-col justify-center">
-            <FlowerShape className="absolute top-0 right-0 w-80 h-80 -mr-32 -mt-32 opacity-[0.03] text-foreground rotate-12" />
+          <div className="flex-1 px-6 py-10 sm:p-12 bg-background relative overflow-hidden flex flex-col justify-center">
             
             <AnimatePresence mode="wait">
               {success ? (
                 <SuccessView mode={mode} />
+              ) : verifyEmail ? (
+                <CheckEmailView
+                  email={verifyEmail}
+                  onVerified={handleVerified}
+                  onBackToLogin={() => {
+                    setVerifyEmail("");
+                    setPassword("");
+                    setSignupStep("details");
+                    setMode("login");
+                  }}
+                />
               ) : mode === "login" ? (
                 <motion.div
                   key="login"
@@ -277,6 +315,7 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                 >
                   <LoginForm
                     onSuccess={() => setSuccess(true)}
+                    onNeedsVerification={handleNeedsVerification}
                     onSwitchToSignup={() => setMode("signup")}
                     isLoading={isLoading}
                     setIsLoading={setIsLoading}
@@ -320,7 +359,7 @@ export const AuthModal = ({ isOpen, onClose, initialMode = "login" }: AuthModalP
                         role={role}
                         onboardingData={onboardingData}
                         setOnboardingData={setOnboardingData}
-                        onBack={() => setSignupStep("role")}
+                        onBack={session?.user ? undefined : () => setSignupStep("role")}
                         onSubmit={handleOnboardingSubmit}
                         isLoading={isLoading}
                         error={error}

@@ -1,5 +1,5 @@
 // Browser-side profile cache shared by Navbar and Pricing, so one page load = one /api/user/profile call.
-export type ClientProfile = { email?: string; plan?: string; credits?: number; renewalDate?: string };
+export type ClientProfile = { email?: string; plan?: string; credits?: number; renewalDate?: string; onboardingData?: { completed?: boolean }; hasPassword?: boolean };
 
 const TTL_MS = 60_000;
 let cache: { email: string; at: number; promise: Promise<ClientProfile | null> } | null = null;

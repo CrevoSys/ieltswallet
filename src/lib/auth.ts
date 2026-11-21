@@ -1,18 +1,48 @@
 import { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
+import GoogleProvider from "next-auth/providers/google";
+import FacebookProvider from "next-auth/providers/facebook";
 import { MongoDBAdapter } from "@auth/mongodb-adapter";
 import clientPromise from "@/lib/mongodb-client";
 import bcrypt from "bcryptjs";
+import { timingSafeEqual } from "crypto";
 import { Adapter } from "next-auth/adapters";
-import { syncUserData } from "@/lib/user-service";
+import { ObjectId } from "mongodb";
+import { syncUserData, getUserProfile } from "@/lib/user-service";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
+import { isBcrypt, looksLikeOtherHash, isSessionRevoked, EMAIL_NOT_VERIFIED } from "@/lib/password-rules";
 
 // Same message for unknown email and wrong password, so attackers cannot tell which emails exist.
 const INVALID_LOGIN = "Invalid email or password";
 
+
+function safeEqual(a: string, b: string) {
+  const x = Buffer.from(a);
+  const y = Buffer.from(b);
+  return x.length === y.length && timingSafeEqual(x, y);
+}
+
+// Compared against when the email is unknown, so both paths take the same bcrypt time (no email probing by timing).
+const DUMMY_HASH = bcrypt.hashSync("dummy-password-for-timing", 10);
+
+const SESSION_MAX_AGE = 7 * 24 * 60 * 60; // seconds; renewed while the user stays active
+// shortcut: a revoked session (password changed / account taken over) keeps working for up to this long,
+// because the DB is only re-checked this often; lower it if instant logout matters more than DB reads.
+const RECHECK_MS = 5 * 60 * 1000;
+
 export const authOptions: NextAuthOptions = {
   adapter: MongoDBAdapter(clientPromise) as Adapter,
   providers: [
+    GoogleProvider({
+      clientId: process.env.GOOGLE_CLIENT_ID!,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+      // Google verifies emails, so an existing email/password account can safely be linked.
+      allowDangerousEmailAccountLinking: true,
+    }),
+    FacebookProvider({
+      clientId: process.env.FACEBOOK_CLIENT_ID!,
+      clientSecret: process.env.FACEBOOK_CLIENT_SECRET!,
+    }),
     CredentialsProvider({
       name: "credentials",
       credentials: {
@@ -25,8 +55,13 @@ export const authOptions: NextAuthOptions = {
         }
 
         const email = credentials.email.trim();
-        // 10 attempts per 15 min per IP+email slows down password guessing.
-        if (!rateLimit(`login:${clientIp(req?.headers)}:${email.toLowerCase()}`, 10, 15 * 60 * 1000)) {
+        const emailKey = email.toLowerCase();
+        // Per IP+email stops one attacker; per email alone stops one spread across many IPs.
+        // The per-email cap is higher so an attacker can't easily lock a real user out.
+        if (
+          !rateLimit(`login:${clientIp(req?.headers)}:${emailKey}`, 10, 15 * 60 * 1000) ||
+          !rateLimit(`login-email:${emailKey}`, 30, 15 * 60 * 1000)
+        ) {
           throw new Error("Too many login attempts. Please try again in 15 minutes.");
         }
 
@@ -38,16 +73,31 @@ export const authOptions: NextAuthOptions = {
         });
 
         if (!user || !user.password) {
+          await bcrypt.compare(credentials.password, DUMMY_HASH);
           throw new Error(INVALID_LOGIN);
         }
 
-        const isPasswordCorrect = await bcrypt.compare(
-          credentials.password,
-          user.password
-        );
+        const isHashed = isBcrypt(user.password);
+        // Legacy accounts may hold a plain-text password: accept it once, then store the bcrypt hash.
+        const isPasswordCorrect = isHashed
+          ? await bcrypt.compare(credentials.password, user.password)
+          : !looksLikeOtherHash(user.password) && safeEqual(credentials.password, user.password);
 
         if (!isPasswordCorrect) {
           throw new Error(INVALID_LOGIN);
+        }
+
+        // Only checked after the password, so this message doesn't reveal which emails exist.
+        // null = signed up after verification was added and not verified yet; older accounts have no field.
+        if (user.emailVerified === null) {
+          throw new Error(EMAIL_NOT_VERIFIED);
+        }
+
+        if (!isHashed) {
+          await db.collection("users").updateOne(
+            { _id: user._id },
+            { $set: { password: await bcrypt.hash(credentials.password, 10) } }
+          );
         }
 
         const syncedUser = await syncUserData(user.email);
@@ -65,34 +115,47 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
-    async jwt({ token, user, trigger, session }) {
+    async jwt({ token, user, trigger }) {
       if (user) {
         token.id = user.id;
         token.role = (user as { role?: string }).role || "Individual";
         token.credits = (user as { credits?: number }).credits ?? 5;
         token.plan = (user as { plan?: string }).plan ?? 'Free';
         token.renewalDate = (user as { renewalDate?: Date }).renewalDate ?? new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
+        token.authAt = Date.now();
+        token.checkedAt = Date.now();
+        return token;
       }
-      // Re-read the DB only when the client asks (update()); authorize() already synced on sign-in.
-      if (token.email && trigger === "update") {
-        try {
-          const syncedUser = await syncUserData(token.email);
-          if (syncedUser) {
-            token.role = syncedUser.role || token.role || "Individual";
-            token.credits = syncedUser.credits ?? (token.credits as number) ?? 5;
-            token.plan = syncedUser.plan || (token.plan as string) || "Free";
-            token.renewalDate = syncedUser.renewalDate || (token.renewalDate as Date);
-          }
-        } catch (err) {
-          console.error("JWT syncUserData error:", err);
-        }
+
+      const isUpdate = trigger === "update";
+      if (!token.email || (!isUpdate && Date.now() - (token.checkedAt ?? 0) < RECHECK_MS)) {
+        return token;
       }
-      if (trigger === "update" && session) {
-        if (session.role) token.role = session.role;
-        if (session.credits !== undefined) token.credits = session.credits;
-        if (session.plan) token.plan = session.plan;
-        if (session.user?.name) token.name = session.user.name;
-        if (session.user?.image) token.picture = session.user.image;
+
+      // Values always come from the DB, never from the client's update() payload,
+      // so nobody can give themselves a plan, credits or role from the browser console.
+      let dbUser;
+      try {
+        dbUser = isUpdate ? await syncUserData(token.email) : await getUserProfile(token.email);
+      } catch (err) {
+        // A DB hiccup must not log everyone out; try again on the next request.
+        console.error("JWT user check error:", err);
+        return token;
+      }
+
+      if (!dbUser || isSessionRevoked(dbUser, token.authAt)) {
+        // Throwing makes next-auth clear the session cookie.
+        throw new Error("Session revoked");
+      }
+
+      token.checkedAt = Date.now();
+      if (isUpdate) {
+        token.role = dbUser.role || token.role || "Individual";
+        token.credits = dbUser.credits ?? token.credits ?? 5;
+        token.plan = dbUser.plan || token.plan || "Free";
+        token.renewalDate = dbUser.renewalDate || token.renewalDate;
+        if (dbUser.name) token.name = dbUser.name;
+        if (dbUser.image) token.picture = dbUser.image;
       }
       return token;
     },
@@ -110,7 +173,26 @@ export const authOptions: NextAuthOptions = {
     },
   },
   events: {
+    // Fires when Google links to an account that already exists with the same email. That account's
+    // password was never proven to belong to the email owner (no email verification), so someone may
+    // have pre-registered it: drop the password and log out every existing session.
+    async linkAccount({ user }) {
+      if (!ObjectId.isValid(user.id)) return;
+      const db = (await clientPromise).db();
+      await db.collection("users").updateOne(
+        { _id: new ObjectId(user.id), password: { $exists: true }, emailVerified: null },
+        { $unset: { password: "" }, $set: { emailVerified: new Date(), passwordChangedAt: new Date() } }
+      );
+    },
     async createUser({ user }) {
+      // Created through Google/Facebook, which already verified the email.
+      if (ObjectId.isValid(user.id)) {
+        const db = (await clientPromise).db();
+        await db.collection("users").updateOne(
+          { _id: new ObjectId(user.id), emailVerified: null },
+          { $set: { emailVerified: new Date() } }
+        );
+      }
       if (user.email) {
         await syncUserData(user.email);
       }
@@ -126,9 +208,12 @@ export const authOptions: NextAuthOptions = {
   },
   pages: {
     signIn: "/login",
+    // There is no /login page; send OAuth errors home (?error=...) instead of a 404.
+    error: "/",
   },
   session: {
     strategy: "jwt",
+    maxAge: SESSION_MAX_AGE,
   },
   secret: process.env.NEXTAUTH_SECRET,
 };

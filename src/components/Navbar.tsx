@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -70,6 +70,7 @@ const Navbar = () => {
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "signup">("login");
   const { data: session } = useSession();
+  const router = useRouter();
   const [dbUser, setDbUser] = useState<ClientProfile | null>(null);
   const [callbackUrl, setCallbackUrl] = useState<string | null>(null);
 
@@ -90,6 +91,12 @@ const Navbar = () => {
   }, [email]);
 
   const user = dbUser || session?.user;
+  const needsOnboarding = !!dbUser && !dbUser.onboardingData?.completed;
+
+  // Ask for the personalisation details right after login until they are saved.
+  useEffect(() => {
+    if (needsOnboarding) setIsAuthModalOpen(true);
+  }, [needsOnboarding]);
 
   const openAuth = (mode: "login" | "signup") => {
     setAuthMode(mode);
@@ -97,11 +104,21 @@ const Navbar = () => {
   };
 
   useEffect(() => {
-    if (callbackUrl && !session) {
+    if (!callbackUrl) return;
+    if (!session) {
       setAuthMode("login");
       setIsAuthModalOpen(true);
+      return;
     }
-  }, [callbackUrl, session]);
+    // Back to the page that asked for login, same site only (never an open redirect).
+    try {
+      const target = new URL(callbackUrl, window.location.origin);
+      if (target.origin === window.location.origin) router.push(target.pathname + target.search + target.hash);
+    } catch {
+      // malformed callbackUrl: stay here
+    }
+    setCallbackUrl(null);
+  }, [callbackUrl, session, router]);
 
   const handleLogout = () => {
     signOut();
@@ -388,8 +405,13 @@ const Navbar = () => {
 
       <AuthModal 
         isOpen={isAuthModalOpen} 
-        onClose={() => setIsAuthModalOpen(false)} 
+        onClose={() => {
+          setIsAuthModalOpen(false);
+          // Refresh so a saved onboarding stops the modal reopening.
+          if (email) getProfile(email).then((data) => data && setDbUser(data));
+        }}
         initialMode={authMode}
+        needsOnboarding={needsOnboarding}
       />
 
       <ProfileModal 

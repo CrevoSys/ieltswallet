@@ -39,7 +39,7 @@ export async function POST(req: Request) {
   } catch (error: unknown) {
     console.error("Role update error:", error);
     return NextResponse.json(
-      { message: "Error updating role", error: error instanceof Error ? error.message : "Unknown error" },
+      { message: "Error updating role" },
       { status: 500 }
     );
   }

@@ -19,10 +19,10 @@ export async function GET() {
     }
 
     // Don't return the password
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { password, ...userWithoutPassword } = user;
 
-    return NextResponse.json(userWithoutPassword);
+    // Tells the settings screen whether to show "Set" or "Change" password.
+    return NextResponse.json({ ...userWithoutPassword, hasPassword: !!password });
   } catch (error) {
     console.error("Profile fetch error:", error);
     return NextResponse.json({ message: "Internal server error" }, { status: 500 });
@@ -38,7 +38,22 @@ export async function PUT(req: Request) {
     }
 
     const data = await req.json();
-    const { name, image, phone, bio } = data;
+    const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+    const name = str(data.name);
+    const image = str(data.image);
+    const phone = str(data.phone);
+    const bio = str(data.bio);
+
+    if (name.length > 100 || bio.length > 500 || phone.length > 30 || image.length > 2000) {
+      return NextResponse.json({ message: "One of the fields is too long" }, { status: 400 });
+    }
+    if (phone && !/^[+\d\s()-]+$/.test(phone)) {
+      return NextResponse.json({ message: "Phone may only contain digits, spaces and + ( ) -" }, { status: 400 });
+    }
+    // Only https image URLs (Cloudinary uploads, Google/Facebook avatars); blocks javascript:/data: payloads.
+    if (image && !/^https:\/\/[^\s"'<>]+$/.test(image)) {
+      return NextResponse.json({ message: "Invalid image URL" }, { status: 400 });
+    }
 
     const updateData: UserUpdateData = {};
     if (name) updateData.name = name;
