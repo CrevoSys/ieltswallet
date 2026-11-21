@@ -1,7 +1,7 @@
 // Email verification codes. Pure (only node:crypto) so `node --test` can check it.
 import { createHmac, randomInt, timingSafeEqual } from "node:crypto";
 
-export const OTP_TTL_MS = 10 * 60 * 1000; // matches "expires in 10 minutes" in the Resend template
+export const OTP_TTL_MS = 10 * 60 * 1000; // matches "expires in 10 minutes" in the email template
 export const OTP_MAX_ATTEMPTS = 5;
 
 export const generateOtp = () => String(randomInt(0, 1_000_000)).padStart(6, "0");
