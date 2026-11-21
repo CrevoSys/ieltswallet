@@ -28,7 +28,7 @@ export async function POST(req: Request) {
     const users = (await clientPromise).db().collection("users");
     const user = await users.findOne<OtpRecord & { _id: ObjectId }>({ email, emailVerified: null, password: { $exists: true } });
     // Unknown or already-verified emails get the same answer as a wrong code (no account probing).
-    const result = user ? checkOtp(user, email, code, otpSecret()) : "invalid";
+    const result = user ? checkOtp(user, "verify", email, code, otpSecret()) : "invalid";
 
     if (result !== "ok") {
       // Every wrong guess counts; after 5 the code is dead (see OTP_MAX_ATTEMPTS).

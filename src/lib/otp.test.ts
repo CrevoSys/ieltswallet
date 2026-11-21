@@ -23,11 +23,12 @@ test("hash is bound to email and secret", () => {
 });
 
 test("checkOtp outcomes", () => {
-  assert.equal(checkOtp(record("123456"), "a@b.com", "123456", SECRET, now), "ok");
-  assert.equal(checkOtp(record("123456"), "a@b.com", "654321", SECRET, now), "invalid");
-  assert.equal(checkOtp(record("123456"), "c@d.com", "123456", SECRET, now), "invalid", "other email");
-  assert.equal(checkOtp(record("123456"), "a@b.com", "12345x", SECRET, now), "invalid");
-  assert.equal(checkOtp(record("123456"), "a@b.com", "123456", SECRET, now + 61_000), "expired");
-  assert.equal(checkOtp(record("123456", { emailVerifyAttempts: OTP_MAX_ATTEMPTS }), "a@b.com", "123456", SECRET, now), "locked");
-  assert.equal(checkOtp({}, "a@b.com", "123456", SECRET, now), "expired", "no code issued");
+  assert.equal(checkOtp(record("123456"), "verify", "a@b.com", "123456", SECRET, now), "ok");
+  assert.equal(checkOtp(record("123456"), "verify", "a@b.com", "654321", SECRET, now), "invalid");
+  assert.equal(checkOtp(record("123456"), "verify", "c@d.com", "123456", SECRET, now), "invalid", "other email");
+  assert.equal(checkOtp(record("123456"), "verify", "a@b.com", "12345x", SECRET, now), "invalid");
+  assert.equal(checkOtp(record("123456"), "verify", "a@b.com", "123456", SECRET, now + 61_000), "expired");
+  assert.equal(checkOtp(record("123456", { emailVerifyAttempts: OTP_MAX_ATTEMPTS }), "verify", "a@b.com", "123456", SECRET, now), "locked");
+  assert.equal(checkOtp({}, "verify", "a@b.com", "123456", SECRET, now), "expired", "no code issued");
+  assert.equal(checkOtp(record("123456"), "reset", "a@b.com", "123456", SECRET, now), "expired", "verify code can't reset a password");
 });

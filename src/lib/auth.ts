@@ -208,8 +208,8 @@ export const authOptions: NextAuthOptions = {
   },
   pages: {
     signIn: "/login",
-    // There is no /login page; send OAuth errors home (?error=...) instead of a 404.
-    error: "/",
+    // OAuth failures come back to the login page as ?error=<code>, which shows a message.
+    error: "/login",
   },
   session: {
     strategy: "jwt",

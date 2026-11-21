@@ -11,6 +11,8 @@ import { EMAIL_NOT_VERIFIED } from "@/lib/password-rules";
 interface LoginFormProps {
   /** Login refused because the email isn't verified yet. */
   onNeedsVerification: (email: string, password: string) => void;
+  /** Opens the reset flow, pre-filled with whatever email was typed. */
+  onForgotPassword: (email: string) => void;
   onSuccess: () => void;
   onSwitchToSignup: () => void;
   isLoading: boolean;
@@ -24,6 +26,7 @@ export const inputClass =
 
 export const LoginForm = ({
   onNeedsVerification,
+  onForgotPassword,
   onSuccess,
   onSwitchToSignup,
   isLoading,
@@ -96,7 +99,16 @@ export const LoginForm = ({
           </div>
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="login-password" className="text-sm font-semibold text-foreground">Password</label>
+          <div className="flex items-center justify-between">
+            <label htmlFor="login-password" className="text-sm font-semibold text-foreground">Password</label>
+            <button
+              type="button"
+              onClick={() => onForgotPassword(email)}
+              className="text-xs font-bold text-blue-600 hover:underline"
+            >
+              Forgot password?
+            </button>
+          </div>
           <div className="relative">
             <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground/70" />
             <Input

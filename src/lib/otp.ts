@@ -12,20 +12,32 @@ export function hashOtp(email: string, code: string, secret: string) {
   return createHmac("sha256", secret).update(`${email.toLowerCase()}:${code}`).digest("hex");
 }
 
-export interface OtpRecord {
-  emailVerifyCodeHash?: string;
-  emailVerifyExpires?: Date | string;
-  emailVerifyAttempts?: number;
-}
+/** Codes are stored on the user under a per-purpose prefix, so a verify code can't reset a password. */
+export const OTP_FIELDS = {
+  verify: { hash: "emailVerifyCodeHash", expires: "emailVerifyExpires", attempts: "emailVerifyAttempts" },
+  reset: { hash: "passwordResetCodeHash", expires: "passwordResetExpires", attempts: "passwordResetAttempts" },
+} as const;
+export type OtpPurpose = keyof typeof OTP_FIELDS;
 
+export type OtpRecord = Record<string, unknown>;
 export type OtpResult = "ok" | "invalid" | "expired" | "locked";
 
-export function checkOtp(record: OtpRecord, email: string, code: string, secret: string, now = Date.now()): OtpResult {
-  if (!record.emailVerifyCodeHash || !record.emailVerifyExpires) return "expired";
-  if ((record.emailVerifyAttempts ?? 0) >= OTP_MAX_ATTEMPTS) return "locked";
-  if (new Date(record.emailVerifyExpires).getTime() <= now) return "expired";
+export function checkOtp(
+  record: OtpRecord,
+  purpose: OtpPurpose,
+  email: string,
+  code: string,
+  secret: string,
+  now = Date.now()
+): OtpResult {
+  const f = OTP_FIELDS[purpose];
+  const hash = record[f.hash] as string | undefined;
+  const expires = record[f.expires] as Date | string | undefined;
+  if (!hash || !expires) return "expired";
+  if (((record[f.attempts] as number | undefined) ?? 0) >= OTP_MAX_ATTEMPTS) return "locked";
+  if (new Date(expires).getTime() <= now) return "expired";
   if (!/^\d{6}$/.test(code)) return "invalid";
   const a = Buffer.from(hashOtp(email, code, secret));
-  const b = Buffer.from(record.emailVerifyCodeHash);
+  const b = Buffer.from(hash);
   return a.length === b.length && timingSafeEqual(a, b) ? "ok" : "invalid";
 }

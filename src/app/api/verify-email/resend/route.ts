@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import clientPromise from "@/lib/mongodb-client";
-import { sendVerificationCode, EmailSendError } from "@/lib/email-verification";
+import { sendCode, EmailSendError } from "@/lib/email-verification";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
 
 // Same answer whether or not the email exists, so this can't be used to find accounts.
@@ -24,7 +24,7 @@ export async function POST(req: Request) {
 
     const db = (await clientPromise).db();
     const user = await db.collection("users").findOne({ email, emailVerified: null, password: { $exists: true } });
-    if (user) await sendVerificationCode(email);
+    if (user) await sendCode(email, "verify");
 
     return NextResponse.json(SENT);
   } catch (error) {

@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -43,40 +43,19 @@ import { useSession, signOut } from "next-auth/react";
 import { ThemeToggle } from "./ThemeToggle";
 import { motion, AnimatePresence } from "framer-motion";
 
-import { Suspense, useCallback } from "react";
 
-// Modals are only needed after a click; keep them (and gsap) out of the first page load.
-const AuthModal = dynamic(() => import("./modals/AuthModal").then((m) => m.AuthModal), { ssr: false });
+// Modals are only needed after a click; keep them out of the first page load.
 const ProfileModal = dynamic(() => import("./modals/ProfileModal").then((m) => m.ProfileModal), { ssr: false });
 const SettingsModal = dynamic(() => import("./modals/SettingsModal").then((m) => m.SettingsModal), { ssr: false });
 
-const CallbackUrlListener = ({ onCallbackUrl }: { onCallbackUrl: (url: string) => void }) => {
-  const searchParams = useSearchParams();
-  const callbackUrl = searchParams.get("callbackUrl");
-
-  useEffect(() => {
-    if (callbackUrl) {
-      onCallbackUrl(callbackUrl);
-    }
-  }, [callbackUrl, onCallbackUrl]);
-
-  return null;
-};
-
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
-  const [authMode, setAuthMode] = useState<"login" | "signup">("login");
   const { data: session } = useSession();
   const router = useRouter();
+  const pathname = usePathname();
   const [dbUser, setDbUser] = useState<ClientProfile | null>(null);
-  const [callbackUrl, setCallbackUrl] = useState<string | null>(null);
-
-  const handleCallbackUrl = useCallback((url: string) => {
-    setCallbackUrl(url);
-  }, []);
 
   const email = session?.user?.email;
   useEffect(() => {
@@ -93,32 +72,16 @@ const Navbar = () => {
   const user = dbUser || session?.user;
   const needsOnboarding = !!dbUser && !dbUser.onboardingData?.completed;
 
-  // Ask for the personalisation details right after login until they are saved.
+  // Personalisation lives on the login page; send users there until it's saved, then bring them back.
   useEffect(() => {
-    if (needsOnboarding) setIsAuthModalOpen(true);
-  }, [needsOnboarding]);
+    if (needsOnboarding) router.push(`/login?callbackUrl=${encodeURIComponent(pathname)}`);
+  }, [needsOnboarding, pathname, router]);
 
   const openAuth = (mode: "login" | "signup") => {
-    setAuthMode(mode);
-    setIsAuthModalOpen(true);
+    const params = new URLSearchParams({ callbackUrl: pathname });
+    if (mode === "signup") params.set("mode", "signup");
+    router.push(`/login?${params}`);
   };
-
-  useEffect(() => {
-    if (!callbackUrl) return;
-    if (!session) {
-      setAuthMode("login");
-      setIsAuthModalOpen(true);
-      return;
-    }
-    // Back to the page that asked for login, same site only (never an open redirect).
-    try {
-      const target = new URL(callbackUrl, window.location.origin);
-      if (target.origin === window.location.origin) router.push(target.pathname + target.search + target.hash);
-    } catch {
-      // malformed callbackUrl: stay here
-    }
-    setCallbackUrl(null);
-  }, [callbackUrl, session, router]);
 
   const handleLogout = () => {
     signOut();
@@ -144,13 +107,9 @@ const Navbar = () => {
     },
   ];
 
-  const pathname = usePathname();
 
   return (
     <>
-      <Suspense fallback={null}>
-        <CallbackUrlListener onCallbackUrl={handleCallbackUrl} />
-      </Suspense>
       {/* Desktop Navigation */}
       <nav className="hidden lg:block fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b ">
         <div className="container mx-auto w-full px-6">
@@ -403,17 +362,6 @@ const Navbar = () => {
           )}
         </AnimatePresence>
       </nav>
-
-      <AuthModal 
-        isOpen={isAuthModalOpen} 
-        onClose={() => {
-          setIsAuthModalOpen(false);
-          // Refresh so a saved onboarding stops the modal reopening.
-          if (email) getProfile(email).then((data) => data && setDbUser(data));
-        }}
-        initialMode={authMode}
-        needsOnboarding={needsOnboarding}
-      />
 
       <ProfileModal 
         isOpen={isProfileModalOpen}

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { createUser } from "@/lib/user-service";
 import clientPromise from "@/lib/mongodb-client";
-import { sendVerificationCode, EmailSendError } from "@/lib/email-verification";
+import { sendCode, EmailSendError } from "@/lib/email-verification";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -70,7 +70,7 @@ export async function POST(req: Request) {
       });
     }
 
-    await sendVerificationCode(email);
+    await sendCode(email, "verify");
 
     return NextResponse.json(
       { message: "We emailed you a verification code", needsVerification: true, user: { email } },

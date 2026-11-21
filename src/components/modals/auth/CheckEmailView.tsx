@@ -1,13 +1,13 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence, useAnimate } from "framer-motion";
+import React, { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Lock, LockOpen, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { OtpInput, OTP_LENGTH, emptyOtp } from "./OtpInput";
 
-const LENGTH = 6;
-const RESEND_COOLDOWN_S = 60;
+export const RESEND_COOLDOWN_S = 60;
 
 interface CheckEmailViewProps {
   email: string;
@@ -17,7 +17,7 @@ interface CheckEmailViewProps {
 }
 
 /** Lock badge with soft pulsing rings; swaps to an open lock when verified. */
-const LockBadge = ({ unlocked }: { unlocked: boolean }) => (
+export const LockBadge = ({ unlocked }: { unlocked: boolean }) => (
   <div className="relative w-24 h-24 mx-auto mb-7">
     {!unlocked &&
       [0, 1].map((i) => (
@@ -55,14 +55,13 @@ const LockBadge = ({ unlocked }: { unlocked: boolean }) => (
 );
 
 export const CheckEmailView = ({ email, onVerified, onBackToLogin }: CheckEmailViewProps) => {
-  const [digits, setDigits] = useState<string[]>(Array(LENGTH).fill(""));
+  const [digits, setDigits] = useState<string[]>(emptyOtp);
   const [isVerifying, setIsVerifying] = useState(false);
   const [unlocked, setUnlocked] = useState(false);
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
   const [cooldown, setCooldown] = useState(RESEND_COOLDOWN_S);
-  const inputs = useRef<(HTMLInputElement | null)[]>([]);
-  const [boxesRef, animate] = useAnimate();
+  const [shakeKey, setShakeKey] = useState(0);
 
   useEffect(() => {
     if (cooldown <= 0) return;
@@ -73,7 +72,7 @@ export const CheckEmailView = ({ email, onVerified, onBackToLogin }: CheckEmailV
   const code = digits.join("");
 
   const verify = async (value: string) => {
-    if (value.length !== LENGTH || isVerifying || unlocked) return;
+    if (value.length !== OTP_LENGTH || isVerifying || unlocked) return;
     setIsVerifying(true);
     setError("");
     setInfo("");
@@ -92,46 +91,12 @@ export const CheckEmailView = ({ email, onVerified, onBackToLogin }: CheckEmailV
         return;
       }
       setError(data.message || "Could not verify the code.");
-      animate(boxesRef.current, { x: [0, -10, 10, -6, 6, 0] }, { duration: 0.4 });
-      setDigits(Array(LENGTH).fill(""));
-      inputs.current[0]?.focus();
+      setDigits(emptyOtp());
+      setShakeKey((k) => k + 1);
     } catch {
       setError("An error occurred. Please try again.");
     } finally {
       setIsVerifying(false);
-    }
-  };
-
-  // Fill from index i onward (handles typing one digit and pasting the whole code).
-  const fillFrom = (i: number, raw: string) => {
-    const chars = raw.replace(/\D/g, "").slice(0, LENGTH - i).split("");
-    if (!chars.length) return;
-    const next = [...digits];
-    chars.forEach((c, k) => (next[i + k] = c));
-    setDigits(next);
-    setError("");
-    inputs.current[Math.min(i + chars.length, LENGTH - 1)]?.focus();
-    const joined = next.join("");
-    if (joined.length === LENGTH) verify(joined);
-  };
-
-  const onKeyDown = (i: number, e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Backspace") {
-      e.preventDefault();
-      const next = [...digits];
-      if (next[i]) {
-        next[i] = "";
-      } else if (i > 0) {
-        next[i - 1] = "";
-        inputs.current[i - 1]?.focus();
-      }
-      setDigits(next);
-    } else if (e.key === "ArrowLeft" && i > 0) {
-      inputs.current[i - 1]?.focus();
-    } else if (e.key === "ArrowRight" && i < LENGTH - 1) {
-      inputs.current[i + 1]?.focus();
-    } else if (e.key === "Enter") {
-      verify(code);
     }
   };
 
@@ -147,8 +112,7 @@ export const CheckEmailView = ({ email, onVerified, onBackToLogin }: CheckEmailV
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
-        setDigits(Array(LENGTH).fill(""));
-        inputs.current[0]?.focus();
+        setDigits(emptyOtp());
         setInfo("New code sent. Check your inbox and spam folder.");
       } else {
         setError(data.message || "Could not send a new code.");
@@ -182,36 +146,18 @@ export const CheckEmailView = ({ email, onVerified, onBackToLogin }: CheckEmailV
         )}
       </p>
 
-      <div ref={boxesRef} className="flex justify-center gap-2 sm:gap-2.5 mb-5" onPaste={(e) => {
-        e.preventDefault();
-        fillFrom(0, e.clipboardData.getData("text"));
-      }}>
-        {digits.map((d, i) => (
-          <motion.input
-            key={i}
-            ref={(el) => {
-              inputs.current[i] = el;
-            }}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15 + i * 0.05 }}
-            aria-label={`Digit ${i + 1} of ${LENGTH}`}
-            inputMode="numeric"
-            autoComplete={i === 0 ? "one-time-code" : "off"}
-            autoFocus={i === 0}
-            maxLength={LENGTH}
-            disabled={isVerifying || unlocked}
-            value={d}
-            onChange={(e) => fillFrom(i, e.target.value.slice(-LENGTH))}
-            onKeyDown={(e) => onKeyDown(i, e)}
-            onFocus={(e) => e.target.select()}
-            className={cn(
-              "w-11 h-14 sm:w-12 sm:h-16 rounded-xl border-2 bg-muted/30 text-center text-2xl font-black text-foreground outline-none transition-all",
-              "focus:border-blue-500 focus:bg-background focus:ring-4 focus:ring-blue-500/10",
-              unlocked ? "border-emerald-500 bg-emerald-500/5" : error ? "border-red-400" : d ? "border-blue-500/60" : "border-border"
-            )}
-          />
-        ))}
+      <div className="mb-5">
+        <OtpInput
+          digits={digits}
+          onChange={(d) => {
+            setDigits(d);
+            setError("");
+          }}
+          onComplete={verify}
+          disabled={isVerifying || unlocked}
+          status={unlocked ? "success" : error ? "error" : "idle"}
+          shakeKey={shakeKey}
+        />
       </div>
 
       <AnimatePresence mode="wait">
@@ -232,7 +178,7 @@ export const CheckEmailView = ({ email, onVerified, onBackToLogin }: CheckEmailV
       <Button
         type="button"
         onClick={() => verify(code)}
-        disabled={code.length !== LENGTH || isVerifying || unlocked}
+        disabled={code.length !== OTP_LENGTH || isVerifying || unlocked}
         className="w-full h-12 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-lg shadow-blue-600/25"
       >
         {isVerifying || unlocked ? <Loader2 className="w-5 h-5 animate-spin" /> : "Verify email"}
