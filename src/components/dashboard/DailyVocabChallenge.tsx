@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {  
   Volume2, 
   CheckCircle2, 
@@ -584,7 +585,12 @@ export function DailyVocabChallenge({ initialVocab }: DailyVocabProps) {
   return (
     <section aria-label="Word of the day" className={`${dashCard} w-full`}>
       <div className="flex items-center justify-between gap-3 px-5 sm:px-6 pt-5 sm:pt-6">
-        <h2 className="text-base font-semibold text-slate-900 dark:text-white">Word of the day</h2>
+        <div className="flex items-center gap-3">
+          <h2 className="text-base font-semibold text-slate-900 dark:text-white">Word of the day</h2>
+          <Link href="/dashboard/vocab" className="text-xs font-semibold text-primary hover:underline">
+            Today&apos;s 10 words &amp; full list →
+          </Link>
+        </div>
         <div className="flex items-center gap-1">
           <button
             onClick={() => toggleBookmark(currentWord.id)}
