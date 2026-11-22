@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, Download, Loader2, Search, Volume2 } from "lucide-react";
+import Link from "next/link";
+import { ChevronLeft, ChevronRight, Download, Loader2, Lock, Search, Volume2 } from "lucide-react";
 import { DashboardSidebar } from "@/components/dashboard/DashboardSidebar";
 import { DashboardTopBar } from "@/components/dashboard/DashboardTopBar";
 import { dashCard } from "@/components/dashboard/card";
-import { dailyWords, toCsv, VOCAB_LEVELS, type VocabWord } from "@/lib/vocab";
+import { toCsv, VOCAB_LEVELS, type VocabWord } from "@/lib/vocab";
 
 interface Profile {
   name?: string;
@@ -47,7 +48,10 @@ function Highlight({ text, word }: { text: string; word: string }) {
 
 export default function VocabPage() {
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [today, setToday] = useState<VocabWord[]>([]);
   const [words, setWords] = useState<VocabWord[]>([]);
+  const [locked, setLocked] = useState(false); // free plan: the full sheet needs Premium
+  const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -58,14 +62,22 @@ export default function VocabPage() {
 
   useEffect(() => {
     fetch("/api/user/profile").then((r) => (r.ok ? r.json() : null)).then(setProfile).catch(() => {});
-    fetch("/api/vocab")
+    const fail = () => setError("Could not load the vocabulary list.");
+    fetch(`/api/vocab?day=${new Date().toLocaleDateString("en-CA")}`)
       .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then(setWords)
-      .catch(() => setError("Could not load the vocabulary list."))
+      .then(setToday)
+      .catch(fail)
       .finally(() => setLoading(false));
+    fetch("/api/vocab")
+      .then(async (r) => {
+        if (r.status === 403) {
+          setLocked(true);
+          setTotal((await r.json()).total ?? 0);
+        } else if (r.ok) setWords(await r.json());
+        else fail();
+      })
+      .catch(fail);
   }, []);
-
-  const today = useMemo(() => dailyWords(words), [words]);
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return words.filter(
@@ -164,19 +176,19 @@ export default function VocabPage() {
                   <div>
                     <h2 className="text-lg font-semibold">IELTS Vocabulary Sheet</h2>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      {isFiltered ? `${filtered.length} of ${words.length} words` : `${words.length} words`}
+                      {locked ? `${total} words · Premium` : isFiltered ? `${filtered.length} of ${words.length} words` : `${words.length} words`}
                     </p>
                   </div>
-                  <button
+                  {!locked && <button
                     onClick={exportCsv}
                     disabled={!filtered.length}
                     className="h-10 px-4 inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold disabled:opacity-50"
                   >
                     <Download className="w-4 h-4" />
                     Export {isFiltered ? `${filtered.length} words` : "all"} (CSV)
-                  </button>
+                  </button>}
                 </div>
-                <div className="flex flex-wrap gap-2">
+                {!locked && <div className="flex flex-wrap gap-2">
                   <label className="relative flex-1 min-w-48">
                     <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                     <input
@@ -191,41 +203,59 @@ export default function VocabPage() {
                     <option value="">All levels</option>
                     {VOCAB_LEVELS.map((l) => <option key={l}>{l}</option>)}
                   </select>
-                </div>
+                </div>}
               </div>
 
-              {/* Spreadsheet-style grid */}
-              <div className="overflow-x-auto">
+              {/* Spreadsheet-style grid; free users see today's words blurred behind a lock */}
+              <div className="relative">
+              <div className={locked ? "overflow-hidden blur-sm select-none pointer-events-none" : "overflow-x-auto"} aria-hidden={locked || undefined}>
                 <table className="w-full min-w-[1000px] border-collapse text-sm">
                   <thead className="sticky top-0 z-10">
                     <tr className="bg-slate-50 dark:bg-white/[0.03] text-left text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                      {["#", "Word", "Level", "Pronunciation", "Bangla", "Synonym", "Example"].map((h) => (
+                      {["#", "Word", "Pronunciation", "Bangla", "Synonym", "Example", "Listen"].map((h) => (
                         <th key={h} className="px-3 py-2.5 border-b border-r last:border-r-0 border-slate-200 dark:border-white/[0.06] whitespace-nowrap">{h}</th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
-                    {rows.map((w, i) => (
+                    {(locked ? today : rows).map((w, i) => (
                       <tr key={w.id} className="even:bg-slate-50/50 dark:even:bg-white/[0.015] hover:bg-primary/[0.04] align-top">
                         <td className="px-3 py-2 border-b border-r border-slate-100 dark:border-white/[0.04] text-xs text-slate-400 tabular-nums text-right w-12">{(current - 1) * PAGE_SIZE + i + 1}</td>
                         <td className="px-3 py-2 border-b border-r border-slate-100 dark:border-white/[0.04] font-semibold whitespace-nowrap">{w.word}</td>
-                        <td className="px-3 py-2 border-b border-r border-slate-100 dark:border-white/[0.04]">
-                          <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md ${LEVEL_STYLE[w.level] ?? ""}`}>{w.level}</span>
-                        </td>
                         <td className="px-3 py-2 border-b border-r border-slate-100 dark:border-white/[0.04] text-xs font-mono text-slate-500 whitespace-nowrap">{w.pronunciation}</td>
                         <td className="px-3 py-2 border-b border-r border-slate-100 dark:border-white/[0.04] min-w-40">{w.bangla}</td>
                         <td className="px-3 py-2 border-b border-r border-slate-100 dark:border-white/[0.04] min-w-40 text-slate-600 dark:text-slate-400">{w.synonym}</td>
-                        <td className="px-3 py-2 border-b border-slate-100 dark:border-white/[0.04] min-w-72 text-slate-600 dark:text-slate-400">{w.example}</td>
+                        <td className="px-3 py-2 border-b border-r border-slate-100 dark:border-white/[0.04] min-w-72 text-slate-600 dark:text-slate-400">{w.example}</td>
+                        <td className="px-3 py-2 border-b border-slate-100 dark:border-white/[0.04] w-16 text-center align-middle">
+                          <button onClick={() => speak(w.word)} aria-label={`Pronounce ${w.word}`} className="p-1 rounded-md text-slate-400 hover:text-primary hover:bg-primary/10">
+                            <Volume2 className="w-4 h-4" />
+                          </button>
+                        </td>
                       </tr>
                     ))}
-                    {!loading && rows.length === 0 && (
+                    {!locked && words.length > 0 && rows.length === 0 && (
                       <tr><td colSpan={7} className="px-3 py-10 text-center text-slate-500">No words match these filters.</td></tr>
                     )}
                   </tbody>
                 </table>
               </div>
+              {locked && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center bg-white/40 dark:bg-black/30">
+                  <span className="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+                    <Lock className="w-6 h-6" />
+                  </span>
+                  <div>
+                    <h3 className="text-base font-semibold">The full vocabulary sheet is a Premium feature</h3>
+                    <p className="text-sm text-slate-600 dark:text-slate-300">Unlock all {total || ""} words with search, filters and CSV export. Today&apos;s words above stay free.</p>
+                  </div>
+                  <Link href="/pricing" className="h-10 px-5 inline-flex items-center gap-2 rounded-xl bg-primary hover:bg-primary/90 text-white text-sm font-semibold">
+                    <Lock className="w-4 h-4" /> Unlock
+                  </Link>
+                </div>
+              )}
+              </div>
 
-              <div className="px-5 py-3 flex items-center justify-between text-sm border-t border-slate-200/70 dark:border-white/[0.06]">
+              {!locked && <div className="px-5 py-3 flex items-center justify-between text-sm border-t border-slate-200/70 dark:border-white/[0.06]">
                 <span className="text-slate-500 text-xs">
                   {filtered.length ? `${(current - 1) * PAGE_SIZE + 1}–${Math.min(current * PAGE_SIZE, filtered.length)} of ${filtered.length}` : "0 words"}
                 </span>
@@ -238,7 +268,7 @@ export default function VocabPage() {
                     <ChevronRight className="w-4 h-4" />
                   </button>
                 </div>
-              </div>
+              </div>}
             </section>
           </div>
         </main>
