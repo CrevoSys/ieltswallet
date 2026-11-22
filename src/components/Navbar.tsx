@@ -29,7 +29,6 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
-import ThemeLogo from "@/components/ThemeLogo";
 import dynamic from "next/dynamic";
 import { getProfile, ClientProfile } from "@/lib/profile-client";
 import {
@@ -112,13 +111,13 @@ const Navbar = () => {
   return (
     <>
       {/* Desktop Navigation */}
-      <nav className="hidden lg:block fixed top-3 inset-x-3 md:inset-x-6 mx-auto max-w-7xl z-50 rounded-2xl bg-sky-100/60 dark:bg-sky-950/50 backdrop-blur-[2px] backdrop-saturate-150 border border-sky-200/70 dark:border-sky-400/20 shadow-lg shadow-black/5 dark:shadow-black/30">
+      <nav className="hidden lg:block fixed top-3 inset-x-3 md:inset-x-6 mx-auto max-w-7xl z-50 rounded-2xl bg-[#3B72BF] text-white border border-white/20 shadow-lg shadow-black/5 dark:shadow-black/30">
         <div className="container mx-auto w-full px-6">
           <div className="flex justify-between py-3 items-center">
             {/* Logo */}
             <div className="flex items-center">
               <Link href="/" className="flex items-center gap-2">
-                <ThemeLogo sizes="96px" priority className="h-11 w-auto" />
+                <Image src="/assets/logo-dark.webp" alt="IELTS Wallet" width={738} height={338} sizes="96px" priority className="h-11 w-auto" />
               </Link>
             </div>
 
@@ -141,8 +140,8 @@ const Navbar = () => {
                       className={cn(
                         "gap-2 transition relative h-10 px-4 rounded-xl",
                         isActive
-                          ? "text-primary font-bold bg-primary/10"
-                          : "text-muted-foreground hover:text-foreground hover:bg-accent/40"
+                          ? "text-white font-bold bg-white/15"
+                          : "text-white/80 hover:text-white hover:bg-white/10"
                       )}>
                       {item.icon && <item.icon className="h-4 w-4" />}
                       {item.label}
@@ -156,16 +155,16 @@ const Navbar = () => {
             <div className="flex items-center gap-3">
               {user && (
                 <div className="relative group">
-                  <Badge className="bg-primary/[0.08] dark:bg-primary/15 text-primary border border-primary/20 px-3 py-1.5 font-bold flex gap-1.5 items-center cursor-default hover:bg-primary/15 transition-colors duration-200 shadow-sm">
-                    <Package className="h-3.5 w-3.5 stroke-[2.5px] text-primary" />
-                    <span className="text-primary tracking-tight font-black">{user.plan?.toLowerCase() === "premium" ? "Pro" : "Free"}</span>
-                    <span className="w-px h-3 bg-primary/20 mx-1" />
-                    <span className="text-primary font-black">{user.credits ?? (user.plan?.toLowerCase() === "premium" ? 50 : 5)} Credits</span>
+                  <Badge className="bg-white/15 text-white border border-white/30 px-3 py-1.5 font-bold flex gap-1.5 items-center cursor-default hover:bg-white/20 transition-colors duration-200 shadow-sm">
+                    <Package className="h-3.5 w-3.5 stroke-[2.5px] text-white" />
+                    <span className="text-white tracking-tight font-black">{user.plan?.toLowerCase() === "premium" ? "Pro" : "Free"}</span>
+                    <span className="w-px h-3 bg-white/30 mx-1" />
+                    <span className="text-white font-black">{user.credits ?? (user.plan?.toLowerCase() === "premium" ? 50 : 5)} Credits</span>
                   </Badge>
 
                   {/* Hover Card */}
                   <div className="absolute top-full right-0 w-64 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[60]">
-                    <div className="bg-card rounded-2xl shadow-2xl border border-border p-4 translate-y-2 group-hover:translate-y-0 transition-all duration-300 space-y-4">
+                    <div className="bg-card text-foreground rounded-2xl shadow-2xl border border-border p-4 translate-y-2 group-hover:translate-y-0 transition-all duration-300 space-y-4">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center">
@@ -223,10 +222,10 @@ const Navbar = () => {
       </nav>
 
       {/* Tablet & Mobile Navigation */}
-      <nav className="lg:hidden fixed top-3 inset-x-3 md:inset-x-6 mx-auto max-w-7xl z-50 rounded-2xl bg-sky-100/60 dark:bg-sky-950/50 backdrop-blur-[2px] backdrop-saturate-150 border border-sky-200/70 dark:border-sky-400/20 shadow-lg shadow-black/5 dark:shadow-black/30 h-16">
+      <nav className="lg:hidden fixed top-3 inset-x-3 md:inset-x-6 mx-auto max-w-7xl z-50 rounded-2xl bg-[#3B72BF] text-white border border-white/20 shadow-lg shadow-black/5 dark:shadow-black/30 h-16">
         <div className="flex items-center justify-between h-full px-4">
           <Link href="/" className="flex items-center gap-2">
-            <ThemeLogo sizes="80px" priority className="h-9 w-auto" />
+            <Image src="/assets/logo-dark.webp" alt="IELTS Wallet" width={738} height={338} sizes="80px" priority className="h-9 w-auto" />
           </Link>
           <div className="flex items-center gap-2">
             {!user && (
@@ -253,7 +252,7 @@ const Navbar = () => {
               animate={{ opacity: 1, height: "calc(100vh - 6rem)" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="absolute top-full mt-2 left-0 right-0 rounded-2xl bg-background/95 backdrop-blur-xl border border-border shadow-2xl overflow-y-auto"
+              className="absolute top-full mt-2 left-0 right-0 rounded-2xl bg-background/95 text-foreground backdrop-blur-xl border border-border shadow-2xl overflow-y-auto"
             >
               <div className="p-4 space-y-2 pb-20">
                 <div className="pb-4 mb-4 border-b">
@@ -487,9 +486,9 @@ const NavDropdown = ({ item, pathname }: { item: NavItemType; pathname: string }
         className={cn(
           "gap-1 transition relative h-10 px-4 rounded-xl",
           isActive
-            ? "text-primary font-bold bg-primary/10"
-            : "text-muted-foreground hover:text-foreground hover:bg-accent/40",
-          isOpen && "bg-accent/40 text-foreground"
+            ? "text-white font-bold bg-white/15"
+            : "text-white/80 hover:text-white hover:bg-white/10",
+          isOpen && "bg-white/10 text-white"
         )}
       >
         {typeof item.icon === "function" && <item.icon className="h-4 w-4" />}

@@ -62,11 +62,10 @@ const Footer = () => {
 
   return (
     <footer className="relative bg-background pt-20 pb-12 overflow-hidden">
-      {/* Day sky in light theme, night sky in dark; top fades into the page so the footer joins the FAQ */}
+      {/* Day sky in light theme, night sky in dark */}
       <div aria-hidden className="absolute inset-0 pointer-events-none">
         <Image src="/assets/images/iw-footer-day.webp" alt="" fill sizes="100vw" className="object-cover object-bottom opacity-70 dark:hidden" />
         <Image src="/assets/images/iw-footer-night.webp" alt="" fill sizes="100vw" className="object-cover object-bottom hidden dark:block dark:opacity-20" />
-        <div className="absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-background via-background/70 to-transparent" />
       </div>
 
       <div className="container mx-auto px-6 relative z-10">
