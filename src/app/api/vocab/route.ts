@@ -35,7 +35,8 @@ export async function GET(req: Request) {
       .toArray();
     const words = docs.map(({ _id, ...w }) => ({ id: String(_id), ...w }) as VocabWord);
     const body = day ? dailyWords(words, new Date(+day[1], +day[2] - 1, +day[3])) : words;
-    return NextResponse.json(body, { headers: { "Cache-Control": "private, max-age=3600" } });
+    // The full list depends on the user's plan, so the browser must never reuse it (an upgrade or downgrade applies at once).
+    return NextResponse.json(body, { headers: { "Cache-Control": day ? "private, max-age=3600" : "no-store" } });
   } catch (error) {
     console.error("Vocabulary fetch error:", error);
     return NextResponse.json({ message: "Could not load vocabulary" }, { status: 500 });

@@ -68,7 +68,7 @@ export default function VocabPage() {
       .then(setToday)
       .catch(fail)
       .finally(() => setLoading(false));
-    fetch("/api/vocab")
+    fetch("/api/vocab", { cache: "no-store" }) // skip any copy cached before the Premium lock existed
       .then(async (r) => {
         if (r.status === 403) {
           setLocked(true);
@@ -179,7 +179,15 @@ export default function VocabPage() {
                       {locked ? `${total} words · Premium` : isFiltered ? `${filtered.length} of ${words.length} words` : `${words.length} words`}
                     </p>
                   </div>
-                  {!locked && <button
+                  {locked ? (
+                    <Link
+                      href="/pricing"
+                      className="h-10 px-4 inline-flex items-center gap-2 rounded-xl bg-slate-200 dark:bg-white/10 text-slate-500 dark:text-slate-400 text-sm font-semibold hover:bg-slate-300 dark:hover:bg-white/15"
+                      title="Export is a Premium feature"
+                    >
+                      <Lock className="w-4 h-4" /> Export (CSV) · Premium
+                    </Link>
+                  ) : <button
                     onClick={exportCsv}
                     disabled={!filtered.length}
                     className="h-10 px-4 inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold disabled:opacity-50"
