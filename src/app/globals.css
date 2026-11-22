@@ -228,13 +228,31 @@
 }
 
 @layer utilities {
-  /* Primary gradient variants */
+  /* Primary brand fill: solid navbar blue (was a blue→navy gradient) */
   .bg-gradient-primary {
-    @apply bg-gradient-to-r from-[#3572C6] to-[#0F294A];
+    background-image: none;
+    background-color: #3B72BF;
   }
 
-  .bg-gradient-primary-hover {
-    @apply bg-gradient-to-r from-[#2C5FA8] to-[#0A1C33];
+  .bg-gradient-primary-hover,
+  .hover\:bg-gradient-primary-hover:hover {
+    background-image: none;
+    background-color: #2F5F9F;
+  }
+
+  .dark .bg-gradient-primary {
+    background-color: #1A3A67;
+  }
+
+  .dark .bg-gradient-primary-hover,
+  .dark .hover\:bg-gradient-primary-hover:hover {
+    background-color: #234A80;
+  }
+
+  /* Used as text fill (bg-clip-text): keep the lighter blue so it stays readable in dark mode */
+  .bg-gradient-primary.bg-clip-text,
+  .dark .bg-gradient-primary.bg-clip-text {
+    background-color: #3B72BF;
   }
 
   .bg-gradient-success {
@@ -242,10 +260,6 @@
   }
 
   /* Hover utilities for gradients */
-  .hover\:bg-gradient-primary-hover:hover {
-    @apply bg-gradient-to-r from-[#2C5FA8] to-[#0A1C33];
-  }
-
   .hover\:bg-gradient-success:hover {
     @apply bg-gradient-to-r from-[#00bf63] to-[#3572C6];
   }
@@ -259,7 +273,7 @@
   }
 
   .text-gradient-primary {
-    @apply bg-gradient-to-r from-[#3572C6] to-[#0F294A] bg-clip-text text-transparent;
+    color: #3B72BF;
   }
 
   .no-scrollbar::-webkit-scrollbar {

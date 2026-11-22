@@ -232,7 +232,7 @@ export default function MonicaChat() {
                   <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-background" />
               </div>
               <div>
-                <SheetTitle className="text-lg sm:text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                <SheetTitle className="text-lg sm:text-xl font-bold text-gradient-primary">
                   Monica AI Assistant
                 </SheetTitle>
                 <SheetDescription className="text-xs sm:text-sm font-medium">

@@ -620,7 +620,7 @@ export function DailyVocabChallenge({ initialVocab }: DailyVocabProps) {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           {/* Header Title & Description */}
           <div className="flex items-start gap-4">
-            <div className="relative w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#3572C6] via-[#3572C6] to-[#0F294A] text-white flex items-center justify-center shadow-lg shadow-primary/20 shrink-0">
+            <div className="relative w-12 h-12 rounded-2xl bg-gradient-primary text-white flex items-center justify-center shadow-lg shadow-primary/20 shrink-0">
               <BookMarked className="w-6 h-6" />
               <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>

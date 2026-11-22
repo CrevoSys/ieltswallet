@@ -5,26 +5,58 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { motion } from "framer-motion";
 import {
   Mic,
   MicOff,
   Video,
   VideoOff,
   SkipForward,
-  Globe,
   ArrowLeft,
-  CheckCircle2,
   PhoneOff,
   Clock,
   RotateCcw,
-  RefreshCw,
+  Loader2,
   User,
-  MessageSquare,
   Send
 } from "lucide-react";
 import { CANDIDATE_PROFILES, IELTS_CUE_CARDS, ChatMessage } from "../data";
+
+// Turn a getUserMedia error into something the user can act on
+function describeMediaError(err: unknown): { title: string; hint: string } {
+  const name = err instanceof DOMException ? err.name : "";
+  const message = err instanceof Error ? err.message : "";
+  if (name === "InsecureContext") {
+    return {
+      title: "Camera needs a secure connection",
+      hint: "Browsers only allow the camera on https:// or http://localhost. Open the site that way and try again.",
+    };
+  }
+  if (name === "NotAllowedError" && /system/i.test(message)) {
+    return {
+      title: "Your computer is blocking the camera",
+      hint: "Allow your browser to use the camera and microphone in System Settings → Privacy & Security → Camera / Microphone, restart the browser, then try again.",
+    };
+  }
+  if (name === "NotAllowedError" || name === "SecurityError") {
+    return {
+      title: "Camera access is blocked",
+      hint: "Click the camera or lock icon next to the address bar, set Camera and Microphone to Allow, then try again.",
+    };
+  }
+  if (name === "NotReadableError" || name === "AbortError") {
+    return {
+      title: "Camera is busy",
+      hint: "Another app or tab (Zoom, FaceTime, Meet…) is using your camera or microphone. Close it and try again.",
+    };
+  }
+  if (name === "NotFoundError" || name === "OverconstrainedError") {
+    return {
+      title: "No camera or microphone found",
+      hint: "Connect a camera and microphone, then try again.",
+    };
+  }
+  return { title: "Couldn't start your camera", hint: message || "Something went wrong. Please try again." };
+}
 
 function RealtimeContent() {
   const searchParams = useSearchParams();
@@ -45,6 +77,10 @@ function RealtimeContent() {
 
   // Video stream state
   const localVideoRef = useRef<HTMLVideoElement | null>(null);
+  const [localStream, setLocalStream] = useState<MediaStream | null>(null);
+  const [mediaPermission, setMediaPermission] = useState<"prompt" | "granted" | "denied" | "skipped">("prompt");
+  const [mediaError, setMediaError] = useState<{ title: string; hint: string } | null>(null);
+  const chatScrollRef = useRef<HTMLDivElement | null>(null);
 
   // Chat State
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([
@@ -70,21 +106,62 @@ function RealtimeContent() {
     return () => clearInterval(interval);
   }, [matchStatus]);
 
-  // Handle local camera stream
+  // Skip our prompt if the browser already has camera access for this site
   useEffect(() => {
-    if (isVideoOn) {
-      navigator.mediaDevices
-        ?.getUserMedia({ video: true, audio: true })
-        .then((stream) => {
-          if (localVideoRef.current) {
-            localVideoRef.current.srcObject = stream;
-          }
-        })
-        .catch(() => {
-          // Fallback if camera permissions are restricted
-        });
+    navigator.permissions
+      ?.query({ name: "camera" as PermissionName })
+      .then((status) => {
+        if (status.state === "granted") setMediaPermission("granted");
+      })
+      .catch(() => {
+        // Some browsers (Firefox) can't query camera permission; keep our prompt
+      });
+  }, []);
+
+  // Handle local camera stream (only after the user agreed in our prompt)
+  useEffect(() => {
+    if (!isVideoOn || mediaPermission !== "granted") return;
+    if (!navigator.mediaDevices) {
+      setMediaError(describeMediaError(new DOMException("", "InsecureContext")));
+      setMediaPermission("denied");
+      return;
     }
-  }, [isVideoOn]);
+    let cancelled = false;
+    let active: MediaStream | null = null;
+    navigator.mediaDevices
+      .getUserMedia({ video: true, audio: true })
+      .then((stream) => {
+        if (cancelled) return stream.getTracks().forEach((t) => t.stop());
+        active = stream;
+        setLocalStream(stream);
+        if (localVideoRef.current) {
+          localVideoRef.current.srcObject = stream;
+        }
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        console.error("getUserMedia failed:", err);
+        setMediaError(describeMediaError(err));
+        setMediaPermission("denied");
+      });
+    // Release the camera when it's toggled off or the page is left
+    return () => {
+      cancelled = true;
+      active?.getTracks().forEach((t) => t.stop());
+      setLocalStream(null);
+    };
+  }, [isVideoOn, mediaPermission]);
+
+  // Mute button actually mutes the local mic track
+  useEffect(() => {
+    localStream?.getAudioTracks().forEach((t) => (t.enabled = isMicOn));
+  }, [isMicOn, localStream]);
+
+  // Keep chat pinned to the latest message
+  useEffect(() => {
+    const el = chatScrollRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [chatMessages]);
 
   // Simulate initial match finding after 2.5 seconds
   useEffect(() => {
@@ -188,345 +265,286 @@ function RealtimeContent() {
   const currentPartner = CANDIDATE_PROFILES[currentCandidateIndex];
   const currentCard = IELTS_CUE_CARDS[selectedTopicIndex] || IELTS_CUE_CARDS[0];
 
+  const isConnected = matchStatus === "connected";
+  const hasMedia = mediaPermission === "granted";
+  const micOn = hasMedia && isMicOn;
+  const camOn = hasMedia && isVideoOn;
+  const quickReplies = ["Ready to start Part 2!", "Your turn to speak!", "Great fluency! 👍"];
+  const controlBtn =
+    "h-11 w-11 rounded-full flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60";
+
   return (
-    <div className="flex-1 flex flex-col space-y-4">
-      {/* Back Navigation & Status Bar */}
-      <div className="flex items-center justify-between pb-2 flex-wrap gap-3">
-        <Link href="/speaking-practice">
-          <Button
-            variant="outline"
-            size="sm"
-            className="rounded-full gap-2 border-border hover:bg-muted font-bold text-xs"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back to Practice Hub</span>
-          </Button>
+    <div className="flex-1 flex flex-col gap-4">
+      {/* Top bar */}
+      <div className="flex items-center justify-between gap-3 flex-wrap">
+        <Link
+          href="/speaking-practice"
+          className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Practice Hub
         </Link>
 
-        <div className="flex items-center gap-2">
-          <Badge className="bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 px-3 py-1 font-bold text-xs rounded-full flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block" />
-            <span>1,240 Test Takers Live Online</span>
-          </Badge>
+        <div className="flex items-center gap-3 text-xs text-muted-foreground">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+            1,240 online
+          </span>
+          <span className="h-3 w-px bg-border" />
+          <span>Target band {targetBandFilter}</span>
         </div>
       </div>
 
-      {/* Top Header Card */}
-      <div className="bg-card border border-border rounded-2xl px-5 py-3.5 flex items-center justify-between shadow-sm flex-wrap gap-3">
-        <div className="flex items-center gap-3">
-          <div className="w-3 h-3 rounded-full bg-emerald-500 animate-ping" />
-          <div>
-            <div className="text-xs font-black uppercase tracking-wider text-muted-foreground">Match Status</div>
-            <div className="text-sm font-black text-foreground flex items-center gap-2">
-              {matchStatus === "searching" ? (
-                <span className="text-amber-500 flex items-center gap-1.5">
-                  <RefreshCw className="w-4 h-4 animate-spin" />
-                  Searching for a candidate partner... ({searchSeconds}s)
-                </span>
+      <div className="flex-1 grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-4">
+        {/* Left: stage + cue card */}
+        <div className="flex flex-col gap-4 min-w-0">
+          {/* Video stage */}
+          <div className="relative aspect-video lg:aspect-auto lg:flex-1 lg:min-h-[420px] rounded-2xl overflow-hidden bg-zinc-950 flex items-center justify-center">
+            {/* Status pill */}
+            <div className="absolute top-4 left-4 z-20 inline-flex items-center gap-2 rounded-full bg-black/50 backdrop-blur px-3 py-1.5 text-xs font-medium text-white">
+              {isConnected ? (
+                <>
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  {currentPartner.name} · {currentPartner.country}
+                </>
               ) : (
-                <span className="text-emerald-500 flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4" />
-                  Connected with {currentPartner.name} ({currentPartner.country})
-                </span>
+                <>
+                  <Loader2 className="w-3.5 h-3.5 animate-spin motion-reduce:animate-none" />
+                  Searching · {searchSeconds}s
+                </>
               )}
             </div>
-          </div>
-        </div>
 
-        <div className="flex items-center gap-2">
-          <Badge className="bg-primary/10 text-primary border border-primary/20 px-3 py-1 font-bold text-xs rounded-full">
-            Target Band: {targetBandFilter}
-          </Badge>
-
-          <Button
-            onClick={handleNextMatch}
-            size="sm"
-            className="bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white font-black text-xs uppercase tracking-wider rounded-xl px-4 shadow-md shadow-rose-600/20"
-          >
-            <SkipForward className="w-4 h-4 mr-1.5" />
-            <span>Next Partner</span>
-          </Button>
-        </div>
-      </div>
-
-      {/* Main Omegle Split View Grid */}
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 min-h-[480px]">
-        
-        {/* Left Column: Video Feeds (8 Cols on Desktop) */}
-        <div className="lg:col-span-8 flex flex-col space-y-4">
-          
-          {/* Remote Stream Video Box */}
-          <div className="relative flex-1 min-h-[320px] rounded-3xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center shadow-2xl">
-            
-            {/* SEARCHING RADAR SCAN ANIMATION STATE */}
-            {matchStatus === "searching" && (
-              <div className="text-center space-y-5 p-6 relative z-10 flex flex-col items-center">
-                <div className="relative flex items-center justify-center">
-                  <div className="w-32 h-32 rounded-full border-2 border-emerald-500/40 animate-ping absolute" />
-                  <div className="w-24 h-24 rounded-full border-2 border-cyan-500/50 animate-pulse absolute" />
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 flex items-center justify-center shadow-2xl shadow-emerald-500/40">
-                    <Globe className="w-8 h-8 text-white animate-spin" />
+            {isConnected ? (
+              <div className="flex flex-col items-center gap-3 text-center">
+                <div
+                  className={`w-24 h-24 rounded-full ${currentPartner.avatarBg} flex items-center justify-center ring-4 ring-white/10`}
+                >
+                  <User className="w-11 h-11 text-white" />
+                </div>
+                <div>
+                  <div className="text-base font-semibold text-white">{currentPartner.name}</div>
+                  <div className="text-xs text-zinc-400 mt-0.5">
+                    Target band {currentPartner.targetBand}
                   </div>
                 </div>
-
-                <div className="space-y-1">
-                  <h4 className="text-lg font-black text-white uppercase tracking-tight">
-                    Looking for Candidate Partner...
-                  </h4>
-                  <p className="text-xs font-medium text-slate-400 max-w-sm">
-                    Filtering active online test takers targeting Band {targetBandFilter}...
-                  </p>
-                </div>
-
-                <div className="bg-slate-900/80 border border-slate-800 backdrop-blur-md px-4 py-2 rounded-xl text-[11px] font-semibold text-slate-300">
-                  💡 IELTS Tip: Speak clearly and elaborate on your Part 2 points.
+              </div>
+            ) : (
+              <div className="flex flex-col items-center gap-3 text-center px-6">
+                <Loader2 className="w-8 h-8 text-zinc-500 animate-spin motion-reduce:animate-none" />
+                <div>
+                  <div className="text-base font-semibold text-white">Finding a partner</div>
+                  <div className="text-xs text-zinc-400 mt-0.5">
+                    Matching test takers aiming for band {targetBandFilter}
+                  </div>
                 </div>
               </div>
             )}
 
-            {/* CONNECTED PEER VIDEO SIMULATION STATE */}
-            {matchStatus === "connected" && (
-              <div className="w-full h-full relative flex items-center justify-center bg-gradient-to-b from-slate-900 to-slate-950">
-                <div className="relative flex flex-col items-center space-y-3 z-10">
-                  <motion.div
-                    animate={{ scale: [1, 1.05, 1] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                    className={`w-28 h-28 rounded-full ${currentPartner.avatarBg} flex items-center justify-center shadow-2xl border-4 border-white/20`}
-                  >
-                    <User className="w-14 h-14 text-white" />
-                  </motion.div>
-
-                  <div className="text-center">
-                    <div className="text-lg font-black text-white">{currentPartner.name}</div>
-                    <div className="text-xs font-semibold text-slate-300 flex items-center justify-center gap-1.5">
-                      <span>{currentPartner.country}</span>
-                      <span>•</span>
-                      <span className="text-amber-400 font-bold">Target Band {currentPartner.targetBand}</span>
-                    </div>
-                  </div>
-
-                  {/* Audio Waveform Bar */}
-                  <div className="flex items-center gap-1 pt-2">
-                    <div className="w-1.5 h-6 bg-emerald-400 rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
-                    <div className="w-1.5 h-10 bg-emerald-400 rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
-                    <div className="w-1.5 h-4 bg-emerald-400 rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
-                    <div className="w-1.5 h-8 bg-emerald-400 rounded-full animate-bounce" style={{ animationDelay: "100ms" }} />
-                    <div className="w-1.5 h-5 bg-emerald-400 rounded-full animate-bounce" style={{ animationDelay: "200ms" }} />
-                  </div>
-                </div>
-
-                <div className="absolute top-4 left-4 z-20 flex items-center gap-2 bg-slate-900/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-slate-700/50">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-                  <span className="text-xs font-bold text-white">{currentPartner.name} (Live Stream)</span>
-                </div>
-              </div>
-            )}
-
-            {/* Local Camera Picture-in-Picture Box */}
-            <div className="absolute bottom-4 right-4 z-30 w-36 h-28 sm:w-48 sm:h-36 rounded-2xl overflow-hidden bg-slate-900 border-2 border-white/20 shadow-2xl flex items-center justify-center">
-              {isVideoOn ? (
+            {/* Self view */}
+            <div className="absolute top-4 right-4 z-20 w-28 sm:w-44 aspect-video rounded-xl overflow-hidden bg-zinc-800 ring-1 ring-white/10 flex items-center justify-center">
+              {camOn ? (
                 <video
                   ref={localVideoRef}
                   autoPlay
                   playsInline
                   muted
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover -scale-x-100"
                 />
               ) : (
-                <div className="flex flex-col items-center gap-1 text-slate-400">
-                  <VideoOff className="w-6 h-6" />
-                  <span className="text-[10px] font-bold">Camera Off</span>
-                </div>
+                <VideoOff className="w-5 h-5 text-zinc-500" />
               )}
-
-              <div className="absolute bottom-2 left-2 z-10 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-md text-[10px] font-bold text-white">
-                You {isMicOn ? "🎤" : "🔇"}
+              <div className="absolute bottom-1.5 left-1.5 inline-flex items-center gap-1 rounded-md bg-black/50 px-1.5 py-0.5 text-[10px] font-medium text-white">
+                {!micOn && <MicOff className="w-3 h-3 text-rose-400" />}
+                You
               </div>
+            </div>
+
+            {/* Camera & mic permission prompt */}
+            {(mediaPermission === "prompt" || mediaPermission === "denied") && (
+              <div className="absolute inset-0 z-30 flex items-center justify-center bg-zinc-950/80 backdrop-blur-sm p-6">
+                <div
+                  role="dialog"
+                  aria-labelledby="media-permission-title"
+                  className="w-full max-w-sm rounded-2xl bg-card border border-border p-6 text-center shadow-xl"
+                >
+                  <div className="mx-auto w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+                    <Video className="w-6 h-6" />
+                  </div>
+                  <h2 id="media-permission-title" className="mt-4 text-base font-semibold text-foreground">
+                    {mediaPermission === "denied" ? mediaError?.title ?? "Camera access is blocked" : "Allow camera and microphone?"}
+                  </h2>
+                  <p className="mt-1.5 text-sm text-muted-foreground">
+                    {mediaPermission === "denied"
+                      ? mediaError?.hint
+                      : "Your partner needs to see and hear you to practise speaking. You can turn them off at any time."}
+                  </p>
+                  <div className="mt-5 flex flex-col gap-2">
+                    <Button
+                      // Re-setting "granted" re-runs the stream effect, which triggers the browser prompt
+                      onClick={() => {
+                        setIsVideoOn(true);
+                        setIsMicOn(true);
+                        setMediaPermission("granted");
+                      }}
+                      className="h-10 rounded-full"
+                    >
+                      {mediaPermission === "denied" ? "Try again" : "Allow camera & mic"}
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      onClick={() => setMediaPermission("skipped")}
+                      className="h-10 rounded-full text-muted-foreground"
+                    >
+                      Continue without
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Call controls */}
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 rounded-full bg-black/50 backdrop-blur p-1.5">
+              <button
+                onClick={() => (hasMedia ? setIsMicOn(!isMicOn) : setMediaPermission("prompt"))}
+                aria-label={micOn ? "Mute microphone" : "Unmute microphone"}
+                aria-pressed={!micOn}
+                className={`${controlBtn} ${micOn ? "bg-white/10 hover:bg-white/20 text-white" : "bg-rose-500 hover:bg-rose-600 text-white"}`}
+              >
+                {micOn ? <Mic className="w-5 h-5" /> : <MicOff className="w-5 h-5" />}
+              </button>
+              <button
+                onClick={() => (hasMedia ? setIsVideoOn(!isVideoOn) : setMediaPermission("prompt"))}
+                aria-label={camOn ? "Turn camera off" : "Turn camera on"}
+                aria-pressed={!camOn}
+                className={`${controlBtn} ${camOn ? "bg-white/10 hover:bg-white/20 text-white" : "bg-rose-500 hover:bg-rose-600 text-white"}`}
+              >
+                {camOn ? <Video className="w-5 h-5" /> : <VideoOff className="w-5 h-5" />}
+              </button>
+              <button
+                onClick={handleNextMatch}
+                disabled={!isConnected}
+                className="h-11 px-4 rounded-full inline-flex items-center gap-2 bg-white text-zinc-900 text-sm font-semibold hover:bg-zinc-200 disabled:opacity-50 transition-colors"
+              >
+                <SkipForward className="w-4 h-4" />
+                Next
+              </button>
+              <Link
+                href="/speaking-practice"
+                aria-label="Leave match"
+                className={`${controlBtn} bg-rose-500 hover:bg-rose-600 text-white`}
+              >
+                <PhoneOff className="w-5 h-5" />
+              </Link>
             </div>
           </div>
 
-          {/* Assigned IELTS Cue Card Drawer Panel */}
-          <div className="bg-card border border-border rounded-3xl p-5 shadow-sm space-y-3">
-            <div className="flex items-center justify-between border-b border-border pb-3 flex-wrap gap-2">
-              <div className="flex items-center gap-2">
-                <Badge className="bg-primary/10 text-primary border-primary/20 px-2.5 py-0.5 text-[11px] font-extrabold uppercase">
-                  {currentCard.part}
-                </Badge>
-                <span className="text-xs font-bold text-muted-foreground">Assigned Practice Card</span>
+          {/* Cue card */}
+          <div className="rounded-2xl border border-border bg-card p-5">
+            <div className="flex items-start justify-between gap-4 flex-wrap">
+              <div className="min-w-0">
+                <div className="text-xs font-medium text-primary">{currentCard.part}</div>
+                <h2 className="text-base font-semibold text-foreground mt-1">{currentCard.title}</h2>
               </div>
-
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1">
                 <Button
                   onClick={() => {
                     setPrepTimer(60);
                     setIsPrepTimerRunning(true);
                   }}
                   size="sm"
-                  variant="outline"
-                  className="h-8 text-xs font-bold rounded-xl gap-1.5"
+                  variant="ghost"
+                  className="h-8 gap-1.5 text-xs tabular-nums"
                 >
-                  <Clock className="w-3.5 h-3.5 text-amber-500" />
-                  <span>Prep Timer: {prepTimer}s</span>
+                  <Clock className="w-3.5 h-3.5" />
+                  {isPrepTimerRunning ? `${prepTimer}s` : "Prep 1 min"}
                 </Button>
-
                 <Button
                   onClick={() => setSelectedTopicIndex((prev) => (prev + 1) % IELTS_CUE_CARDS.length)}
                   size="sm"
                   variant="ghost"
-                  className="h-8 text-xs font-bold rounded-xl gap-1 text-muted-foreground hover:text-foreground"
+                  className="h-8 gap-1.5 text-xs"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  <span>New Cue Card</span>
+                  New card
                 </Button>
               </div>
             </div>
-
-            <div>
-              <h4 className="text-base sm:text-lg font-black text-foreground">{currentCard.title}</h4>
-              <p className="text-xs font-bold text-muted-foreground mt-1">You should say:</p>
-              <ul className="list-disc list-inside text-xs font-medium text-muted-foreground space-y-1 mt-1.5">
-                {currentCard.prompts.map((p, idx) => (
-                  <li key={idx}>{p}</li>
-                ))}
-              </ul>
-            </div>
+            <p className="text-xs text-muted-foreground mt-4">You should say:</p>
+            <ul className="mt-2 space-y-1.5 text-sm text-foreground/80">
+              {currentCard.prompts.map((p, idx) => (
+                <li key={idx} className="flex gap-2">
+                  <span className="mt-2 w-1 h-1 rounded-full bg-muted-foreground shrink-0" />
+                  {p}
+                </li>
+              ))}
+            </ul>
           </div>
-
         </div>
 
-        {/* Right Column: Live Chat & Controls (4 Cols on Desktop) */}
-        <div className="lg:col-span-4 flex flex-col space-y-4">
-          
-          {/* Live Chat Box */}
-          <div className="flex-1 bg-card border border-border rounded-3xl p-4 flex flex-col justify-between shadow-sm min-h-[360px]">
-            
-            <div className="flex items-center justify-between border-b border-border pb-3 mb-3">
-              <div className="flex items-center gap-2">
-                <MessageSquare className="w-4 h-4 text-primary" />
-                <span className="text-xs font-black uppercase tracking-wider">Peer Live Chat</span>
-              </div>
-              <span className="text-[10px] font-bold text-muted-foreground">Encrypted</span>
-            </div>
+        {/* Right: chat */}
+        <div className="rounded-2xl border border-border bg-card flex flex-col min-h-[420px] lg:max-h-[calc(100vh-10rem)]">
+          <div className="px-4 py-3 border-b border-border text-sm font-semibold">Chat</div>
 
-            {/* Messages Scroll Area */}
-            <div className="flex-1 overflow-y-auto space-y-2.5 max-h-[320px] pr-1 no-scrollbar">
-              {chatMessages.map((msg) => (
+          <div ref={chatScrollRef} className="flex-1 overflow-y-auto px-4 py-3 space-y-3 no-scrollbar">
+            {chatMessages.map((msg) =>
+              msg.sender === "system" ? (
+                <p key={msg.id} className="text-center text-[11px] text-muted-foreground px-4">
+                  {msg.text}
+                </p>
+              ) : (
                 <div
                   key={msg.id}
-                  className={`flex flex-col ${
-                    msg.sender === "you"
-                      ? "items-end"
-                      : msg.sender === "partner"
-                      ? "items-start"
-                      : "items-center"
-                  }`}
+                  className={`flex flex-col gap-1 ${msg.sender === "you" ? "items-end" : "items-start"}`}
                 >
-                  {msg.sender === "system" ? (
-                    <div className="bg-muted text-muted-foreground text-[10px] font-semibold px-3 py-1 rounded-full my-1 text-center">
-                      {msg.text}
-                    </div>
-                  ) : (
-                    <div
-                      className={`max-w-[85%] rounded-2xl px-3.5 py-2 text-xs font-medium ${
-                        msg.sender === "you"
-                          ? "bg-gradient-primary text-white rounded-br-none"
-                          : "bg-muted text-foreground border border-border rounded-bl-none"
-                      }`}
-                    >
-                      <div>{msg.text}</div>
-                      <div
-                        className={`text-[9px] mt-0.5 ${
-                          msg.sender === "you" ? "text-slate-200" : "text-muted-foreground"
-                        }`}
-                      >
-                        {msg.timestamp}
-                      </div>
-                    </div>
-                  )}
+                  <div
+                    className={`max-w-[85%] rounded-2xl px-3.5 py-2 text-sm ${
+                      msg.sender === "you"
+                        ? "bg-primary text-primary-foreground rounded-br-md"
+                        : "bg-muted text-foreground rounded-bl-md"
+                    }`}
+                  >
+                    {msg.text}
+                  </div>
+                  <span className="text-[10px] text-muted-foreground px-1">{msg.timestamp}</span>
                 </div>
+              )
+            )}
+          </div>
+
+          <div className="p-3 border-t border-border space-y-2">
+            <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
+              {quickReplies.map((reply) => (
+                <button
+                  key={reply}
+                  onClick={() => setInputMessage(reply)}
+                  className="text-xs px-2.5 py-1 rounded-full border border-border text-muted-foreground hover:text-foreground hover:bg-muted whitespace-nowrap transition-colors"
+                >
+                  {reply}
+                </button>
               ))}
             </div>
-
-            {/* Quick Preset Response Chips */}
-            <div className="flex items-center gap-1.5 overflow-x-auto py-2 border-t border-border no-scrollbar">
-              <button
-                onClick={() => setInputMessage("Ready to start Part 2!")}
-                className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-muted hover:bg-muted/80 text-foreground border border-border whitespace-nowrap"
-              >
-                Ready for Part 2!
-              </button>
-              <button
-                onClick={() => setInputMessage("Your turn to speak!")}
-                className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-muted hover:bg-muted/80 text-foreground border border-border whitespace-nowrap"
-              >
-                Your turn!
-              </button>
-              <button
-                onClick={() => setInputMessage("Great fluency!")}
-                className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-muted hover:bg-muted/80 text-foreground border border-border whitespace-nowrap"
-              >
-                Great fluency! 👍
-              </button>
-            </div>
-
-            {/* Message Input Form */}
-            <form onSubmit={handleSendMessage} className="flex items-center gap-2 pt-2">
+            <form onSubmit={handleSendMessage} className="flex items-center gap-2">
               <input
                 type="text"
-                placeholder="Type a chat message..."
+                placeholder="Message"
+                aria-label="Chat message"
                 value={inputMessage}
                 onChange={(e) => setInputMessage(e.target.value)}
-                className="flex-1 bg-muted text-foreground text-xs font-medium px-3.5 py-2.5 rounded-xl border border-border focus:outline-none focus:ring-2 focus:ring-primary/50"
+                className="flex-1 min-w-0 bg-muted text-foreground text-sm px-3.5 h-10 rounded-full focus:outline-none focus:ring-2 focus:ring-primary/40"
               />
               <Button
                 type="submit"
-                size="sm"
-                className="bg-gradient-primary hover:bg-gradient-primary-hover text-white rounded-xl h-9 w-9 p-0 flex items-center justify-center border-none shadow-md"
+                size="icon"
+                aria-label="Send message"
+                disabled={!inputMessage.trim()}
+                className="h-10 w-10 rounded-full shrink-0"
               >
                 <Send className="w-4 h-4" />
               </Button>
             </form>
-
           </div>
-
-          {/* Bottom Media Controls Box */}
-          <div className="bg-card border border-border rounded-3xl p-4 flex items-center justify-between shadow-sm">
-            <div className="flex items-center gap-2">
-              <Button
-                onClick={() => setIsMicOn(!isMicOn)}
-                variant={isMicOn ? "outline" : "destructive"}
-                size="sm"
-                className="rounded-xl font-bold text-xs gap-1.5 h-10"
-              >
-                {isMicOn ? <Mic className="w-4 h-4 text-emerald-500" /> : <MicOff className="w-4 h-4" />}
-                <span>{isMicOn ? "Mic On" : "Muted"}</span>
-              </Button>
-
-              <Button
-                onClick={() => setIsVideoOn(!isVideoOn)}
-                variant={isVideoOn ? "outline" : "destructive"}
-                size="sm"
-                className="rounded-xl font-bold text-xs gap-1.5 h-10"
-              >
-                {isVideoOn ? <Video className="w-4 h-4 text-blue-500" /> : <VideoOff className="w-4 h-4" />}
-                <span>{isVideoOn ? "Cam On" : "Cam Off"}</span>
-              </Button>
-            </div>
-
-            <Link href="/speaking-practice">
-              <Button
-                variant="ghost"
-                size="sm"
-                className="text-rose-500 hover:text-rose-600 hover:bg-rose-500/10 font-bold text-xs rounded-xl h-10 gap-1.5"
-              >
-                <PhoneOff className="w-4 h-4" />
-                <span>Leave Match</span>
-              </Button>
-            </Link>
-          </div>
-
         </div>
-
       </div>
     </div>
   );
@@ -536,10 +554,10 @@ export default function SpeakingRealtimePage() {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col selection:bg-primary/20">
       <Navbar />
-      <main className="flex-1 container mx-auto px-4 py-6 md:py-10 max-w-7xl flex flex-col">
+      <main className="flex-1 container mx-auto px-4 py-6 max-w-7xl flex flex-col">
         <Suspense fallback={
-          <div className="flex-1 flex items-center justify-center p-12 text-center text-muted-foreground font-bold">
-            Loading Realtime Matcher...
+          <div className="flex-1 flex items-center justify-center p-12 text-center text-muted-foreground text-sm">
+            Loading…
           </div>
         }>
           <RealtimeContent />
