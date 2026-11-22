@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { Flame, Mic2, Calendar as CalendarIcon, Clock, ArrowRight, ChevronRight, Check } from "lucide-react";
 import { dashCard } from "./card";
+import { getMonthEvents, isoDay, KIND_META } from "@/lib/calendar-events";
 
 interface RightPanelProps {
   userName: string;
@@ -13,14 +14,7 @@ interface RightPanelProps {
   totalSpeakingSessions: number;
   totalMinutesSpoken: number;
   totalTestsTaken: number;
-  upcomingMocks: Array<{
-    id: string;
-    title: string;
-    date: string;
-    time: string;
-    countdownDays: number;
-    type: string;
-  }>;
+  examDate?: string | null;
 }
 
 export function DashboardRightPanel({
@@ -31,7 +25,7 @@ export function DashboardRightPanel({
   totalSpeakingSessions,
   totalMinutesSpoken,
   totalTestsTaken,
-  upcomingMocks,
+  examDate,
 }: RightPanelProps) {
   const week = ["M", "T", "W", "T", "F", "S", "S"];
   const todayIdx = (new Date().getDay() + 6) % 7;
@@ -43,10 +37,14 @@ export function DashboardRightPanel({
   const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
   const startDayOffset = new Date(now.getFullYear(), now.getMonth(), 1).getDay(); // 0 = Sunday
   const today = now.getDate();
-  const activeEventDays = upcomingMocks
-    .map((m) => new Date(m.date))
-    .filter((d) => d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth())
-    .map((d) => d.getDate());
+  const todayIso = isoDay(now.getFullYear(), now.getMonth(), today);
+  const monthEvents = getMonthEvents(now.getFullYear(), now.getMonth(), examDate);
+  // One dot per event kind on each day (IELTS slots are shown in the full calendar only, to keep this light).
+  const dayKinds = (day: number) => [
+    ...new Set(monthEvents.filter((e) => e.date === isoDay(now.getFullYear(), now.getMonth(), day) && e.kind !== "ielts").map((e) => e.kind)),
+  ];
+  const myUpcoming = monthEvents.filter((e) => e.kind !== "ielts" && e.date >= todayIso).slice(0, 3);
+  const daysUntil = (iso: string) => Math.round((Date.parse(`${iso}T00:00:00`) - Date.parse(`${todayIso}T00:00:00`)) / 86_400_000);
 
   const ring = 2 * Math.PI * 26;
 
@@ -154,7 +152,8 @@ export function DashboardRightPanel({
               ))}
               {Array.from({ length: daysInMonth }).map((_, i) => {
                 const day = i + 1;
-                const hasEvent = activeEventDays.includes(day);
+                const kinds = dayKinds(day);
+                const hasEvent = kinds.length > 0;
                 const isToday = day === today;
                 return (
                   <div key={day} className="h-8 flex items-center justify-center">
@@ -168,7 +167,11 @@ export function DashboardRightPanel({
                       }`}
                     >
                       {day}
-                      {hasEvent && !isToday && <span className="absolute bottom-1 w-1 h-1 rounded-full bg-primary" />}
+                      {hasEvent && !isToday && (
+                        <span className="absolute bottom-0.5 flex gap-0.5">
+                          {kinds.map((k) => <span key={k} className={`w-1 h-1 rounded-full ${KIND_META[k].dot}`} />)}
+                        </span>
+                      )}
                     </span>
                   </div>
                 );
@@ -177,33 +180,31 @@ export function DashboardRightPanel({
           </div>
 
           <div className="flex-1 space-y-2 pt-1 border-t border-slate-100 dark:border-white/[0.06]">
-            {upcomingMocks.length === 0 && (
+            {myUpcoming.length === 0 && (
               <p className="text-xs text-slate-500 dark:text-slate-400 text-center pt-3">No tests scheduled yet.</p>
             )}
-            {upcomingMocks.slice(0, 2).map((item) => (
+            {myUpcoming.map((item) => (
               <div key={item.id} className="flex items-center gap-3 pt-3">
-                <div
-                  className={`w-1 self-stretch rounded-full ${item.type === "official" ? "bg-primary" : "bg-slate-200 dark:bg-white/[0.1]"}`}
-                />
+                <div className={`w-1 self-stretch rounded-full ${KIND_META[item.kind].dot}`} />
                 <div className="flex-1 min-w-0">
                   <div className="text-sm font-medium text-slate-900 dark:text-white truncate">{item.title}</div>
                   <div className="flex items-center gap-2 text-[11px] text-slate-500">
-                    <span className="flex items-center gap-1"><CalendarIcon className="w-3 h-3" />{item.date}</span>
+                    <span className="flex items-center gap-1"><CalendarIcon className="w-3 h-3" />{new Date(`${item.date}T00:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
                     <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{item.time}</span>
                   </div>
                 </div>
                 <span className="text-[11px] font-medium px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 whitespace-nowrap">
-                  {item.countdownDays}d
+                  {daysUntil(item.date) === 0 ? "Today" : `${daysUntil(item.date)}d`}
                 </span>
               </div>
             ))}
           </div>
 
           <Link
-            href="/mock-tests"
+            href="/dashboard/calendar"
             className="flex items-center justify-between h-10 px-3 -mx-1 rounded-xl text-sm font-medium text-primary hover:bg-primary/[0.06] transition-colors"
           >
-            View all mock tests
+            Open full calendar
             <ChevronRight className="w-4 h-4" />
           </Link>
         </div>

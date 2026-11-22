@@ -227,7 +227,7 @@ export default function DashboardPage() {
               totalSpeakingSessions={data?.summary?.totalSpeakingSessions ?? 0}
               totalMinutesSpoken={data?.summary?.totalMinutesSpoken ?? 0}
               totalTestsTaken={data?.summary?.totalTestsTaken ?? 0}
-              upcomingMocks={data?.upcomingMocks || []}
+              examDate={data?.user?.examDate}
             />
           </div>
 

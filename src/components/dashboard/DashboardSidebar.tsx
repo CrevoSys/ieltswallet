@@ -87,7 +87,7 @@ export function DashboardSidebar({
     { label: "Mock Tests", href: "/mock-tests", icon: Award, active: pathname.startsWith("/mock-tests") },
     { label: "Daily Vocab", href: "/dashboard#daily-vocab", icon: BookMarked, active: false },
     { label: "Study Plan", href: "/dashboard/study-plan", icon: CalendarCheck, active: pathname.startsWith("/dashboard/study-plan") },
-    { label: "Test Calendar", href: "/dashboard#upcoming-schedule", icon: Calendar, active: false },
+    { label: "Test Calendar", href: "/dashboard/calendar", icon: Calendar, active: pathname.startsWith("/dashboard/calendar") },
     { label: "Start New Test", href: "/practice/cambridge", icon: Plus, active: false },
   ];
 
