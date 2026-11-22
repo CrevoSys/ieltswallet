@@ -2,17 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { 
-  Flame, 
-  Mic2, 
-  Calendar as CalendarIcon, 
-  Clock, 
-  ArrowRight, 
-  ChevronRight,
-  Target
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Flame, Mic2, Calendar as CalendarIcon, Clock, ArrowRight, ChevronRight, Check } from "lucide-react";
+import { dashCard } from "./card";
 
 interface RightPanelProps {
   userName: string;
@@ -42,6 +33,8 @@ export function DashboardRightPanel({
   totalTestsTaken,
   upcomingMocks,
 }: RightPanelProps) {
+  const week = ["M", "T", "W", "T", "F", "S", "S"];
+  const todayIdx = (new Date().getDay() + 6) % 7;
   const readinessPercentage = Math.min(Math.round((currentBand / targetBand) * 100), 100);
 
   // Mini calendar for the current month
@@ -55,217 +48,165 @@ export function DashboardRightPanel({
     .filter((d) => d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth())
     .map((d) => d.getDate());
 
-  return (
-    <aside className="w-full xl:w-80 shrink-0">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-1 gap-5">
-        {/* 1. Student Target Profile & Circular Readiness Progress (like Encan.io) */}
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#131927] border border-slate-200/80 dark:border-slate-800/80 shadow-[0_2px_10px_-2px_rgba(0,0,0,0.03)] space-y-4">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Target Readiness
-          </span>
-          <Badge variant="outline" className="text-[11px] font-bold text-primary bg-primary/10 border-primary/20">
-            {readinessPercentage}% Pacing
-          </Badge>
-        </div>
+  const ring = 2 * Math.PI * 26;
 
-        {/* Circular Progress & Profile info (Encan.io signature avatar with ring) */}
-        <div className="flex flex-col items-center text-center space-y-2.5">
-          <div className="relative w-24 h-24 flex items-center justify-center">
-            {/* SVG circular progress ring */}
-            <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-              <circle
-                cx="50"
-                cy="50"
-                r="40"
-                stroke="currentColor"
-                strokeWidth="6"
-                className="text-slate-100 dark:text-slate-800"
-                fill="transparent"
-              />
-              <circle
-                cx="50"
-                cy="50"
-                r="40"
-                stroke="url(#readinessGrad)"
-                strokeWidth="6"
-                strokeDasharray={`${2 * Math.PI * 40}`}
-                strokeDashoffset={`${2 * Math.PI * 40 * (1 - readinessPercentage / 100)}`}
-                strokeLinecap="round"
-                fill="transparent"
-                className="transition-all duration-700"
-              />
-              <defs>
-                <linearGradient id="readinessGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#3572C6" />
-                  <stop offset="100%" stopColor="#0F294A" />
-                </linearGradient>
-              </defs>
-            </svg>
-            <div className="absolute flex flex-col items-center justify-center">
-              <span className="text-xl font-black text-slate-900 dark:text-white tabular-nums">
-                {currentBand}
+  return (
+    <aside className="w-full xl:w-80 shrink-0 xl:flex xl:flex-col">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:flex xl:flex-col xl:flex-1 gap-4">
+        {/* Profile, readiness and streak */}
+        <div className={`${dashCard} p-5 space-y-5`}>
+          <div className="flex items-center gap-3.5">
+            <div className="relative w-16 h-16 shrink-0">
+              <svg className="w-full h-full -rotate-90" viewBox="0 0 60 60" aria-hidden>
+                <circle cx="30" cy="30" r="26" strokeWidth="4" fill="none" className="stroke-slate-100 dark:stroke-white/[0.08]" />
+                <circle
+                  cx="30" cy="30" r="26" strokeWidth="4" fill="none" strokeLinecap="round"
+                  className="stroke-primary transition-all duration-700"
+                  strokeDasharray={ring}
+                  strokeDashoffset={ring * (1 - readinessPercentage / 100)}
+                />
+              </svg>
+              <span className="absolute inset-0 flex items-center justify-center text-base font-semibold text-slate-900 dark:text-white tabular-nums">
+                {currentBand || "—"}
               </span>
-              <span className="text-[8px] font-bold text-slate-500 dark:text-slate-400 uppercase -mt-0.5">
-                Current
-              </span>
+            </div>
+            <div className="min-w-0">
+              <h4 className="font-semibold text-slate-900 dark:text-white truncate">{userName}</h4>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                {readinessPercentage}% of the way to Band {targetBand}
+              </p>
             </div>
           </div>
 
-          <div>
-            <h4 className="font-extrabold text-base text-slate-900 dark:text-white">{userName}</h4>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Official Target: <strong className="text-slate-900 dark:text-slate-200">Band {targetBand}</strong>
-            </p>
+          <div className="rounded-xl bg-slate-50 dark:bg-white/[0.03] p-4 space-y-3">
+            <div className="flex items-baseline gap-1.5">
+              <Flame className="w-4 h-4 text-amber-500 fill-amber-500 self-center" />
+              <span className="text-xl font-semibold text-slate-900 dark:text-white tabular-nums">{streakDays}</span>
+              <span className="text-sm text-slate-500 dark:text-slate-400">day streak</span>
+            </div>
+            <div className="grid grid-cols-7 gap-1">
+              {week.map((d, i) => {
+                const done = i <= todayIdx && i > todayIdx - streakDays;
+                const isToday = i === todayIdx;
+                return (
+                  <div key={i} className="flex flex-col items-center gap-1.5">
+                    <span className="text-[10px] text-slate-400">{d}</span>
+                    <span
+                      className={`w-7 h-7 rounded-full flex items-center justify-center ${
+                        isToday && done
+                          ? "bg-primary text-white"
+                          : isToday
+                          ? "border-2 border-primary"
+                          : done
+                          ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                          : "border border-dashed border-slate-200 dark:border-white/[0.1]"
+                      }`}
+                    >
+                      {done && <Check className="w-3.5 h-3.5" strokeWidth={3} />}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-        </div>
 
-        {/* Key Metrics Mini Grid */}
-        <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-center">
-          <div className="p-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800">
-            <span className="text-[10px] text-slate-500 font-semibold block">Streak</span>
-            <span className="font-extrabold text-xs text-amber-500 flex items-center justify-center gap-1 mt-0.5">
-              <Flame className="w-3 h-3 fill-amber-500" />
-              {streakDays}d
-            </span>
-          </div>
-          <div className="p-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800">
-            <span className="text-[10px] text-slate-500 font-semibold block">Tests</span>
-            <span className="font-extrabold text-xs text-slate-900 dark:text-white mt-0.5 block">
-              {totalTestsTaken}
-            </span>
-          </div>
-          <div className="p-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800">
-            <span className="text-[10px] text-slate-500 font-semibold block">Speaking</span>
-            <span className="font-extrabold text-xs text-primary mt-0.5 block">
-              {totalSpeakingSessions}
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* 2. Speaking Practice Hub Tracker */}
-      <div className="p-5 rounded-2xl bg-white dark:bg-[#131927] border border-slate-200/80 dark:border-slate-800/80 shadow-[0_2px_10px_-2px_rgba(0,0,0,0.03)] space-y-3.5">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-              <Mic2 className="w-4 h-4" />
+          <div className="grid grid-cols-2 divide-x divide-slate-100 dark:divide-white/[0.06] text-center">
+            <div>
+              <div className="text-lg font-semibold text-slate-900 dark:text-white tabular-nums">{totalTestsTaken}</div>
+              <div className="text-xs text-slate-500 dark:text-slate-400">Tests taken</div>
             </div>
             <div>
-              <h4 className="font-bold text-sm text-slate-900 dark:text-white">AI Speaking Tracker</h4>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">{totalMinutesSpoken} mins spoken with AI</p>
+              <div className="text-lg font-semibold text-slate-900 dark:text-white tabular-nums">{totalSpeakingSessions}</div>
+              <div className="text-xs text-slate-500 dark:text-slate-400">Speaking sessions</div>
             </div>
           </div>
-          <Badge className="bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400 border-amber-200 dark:border-amber-800 text-[10px] font-bold">
-            {totalSpeakingSessions} Mocks
-          </Badge>
         </div>
 
-
-        <Link href="/speaking-practice" className="block pt-0.5">
-          <Button variant="outline" size="sm" className="w-full text-xs font-bold rounded-xl h-9 hover:bg-slate-100 dark:hover:bg-slate-800 justify-between">
-            <span>Start Speaking Session</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Button>
-        </Link>
-      </div>
-
-      {/* 3. Upcoming Milestones & Mini Calendar */}
-      <div className="p-5 rounded-2xl bg-white dark:bg-[#131927] border border-slate-200/80 dark:border-slate-800/80 shadow-[0_2px_10px_-2px_rgba(0,0,0,0.03)] space-y-3.5" id="upcoming-schedule">
-        <div className="flex items-center justify-between">
-          <h4 className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-1.5">
-            <CalendarIcon className="w-4 h-4 text-primary" />
-            Test Schedule
-          </h4>
-          <span className="text-[11px] text-slate-500 font-semibold">
-            {monthLabel}
-          </span>
-        </div>
-
-        {/* Mini Calendar View */}
-        <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800 space-y-2">
-          <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-slate-500">
-            <span>S</span>
-            <span>M</span>
-            <span>T</span>
-            <span>W</span>
-            <span>T</span>
-            <span>F</span>
-            <span>S</span>
+        {/* Speaking */}
+        <Link
+          href="/speaking-practice"
+          className={`${dashCard} p-5 flex items-center gap-3.5 group hover:-translate-y-0.5 hover:shadow-md transition-all`}
+        >
+          <div className="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+            <Mic2 className="w-5 h-5" />
           </div>
-          <div className="grid grid-cols-7 gap-1 text-center text-[11px]">
-            {Array.from({ length: startDayOffset }).map((_, i) => (
-              <span key={`blank-${i}`} className="h-6" />
-            ))}
-            {Array.from({ length: daysInMonth }).map((_, i) => {
-              const day = i + 1;
-              const hasEvent = activeEventDays.includes(day);
-              const isToday = day === today;
-              return (
+          <div className="flex-1 min-w-0">
+            <h4 className="font-semibold text-sm text-slate-900 dark:text-white">AI speaking practice</h4>
+            <p className="text-xs text-slate-500 dark:text-slate-400">{totalMinutesSpoken} min spoken so far</p>
+          </div>
+          <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+        </Link>
+
+        {/* Schedule */}
+        <div className={`${dashCard} p-5 flex flex-col gap-4 xl:flex-1`} id="upcoming-schedule">
+          <div className="flex items-center justify-between">
+            <h4 className="font-semibold text-slate-900 dark:text-white">Test schedule</h4>
+            <span className="text-xs text-slate-500">{monthLabel}</span>
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="grid grid-cols-7 text-center text-[10px] text-slate-400">
+              {["S", "M", "T", "W", "T", "F", "S"].map((d, i) => <span key={i}>{d}</span>)}
+            </div>
+            <div className="grid grid-cols-7 gap-y-1 text-center text-xs">
+              {Array.from({ length: startDayOffset }).map((_, i) => (
+                <span key={`blank-${i}`} className="h-8" />
+              ))}
+              {Array.from({ length: daysInMonth }).map((_, i) => {
+                const day = i + 1;
+                const hasEvent = activeEventDays.includes(day);
+                const isToday = day === today;
+                return (
+                  <div key={day} className="h-8 flex items-center justify-center">
+                    <span
+                      className={`relative w-8 h-8 rounded-full flex items-center justify-center tabular-nums ${
+                        isToday
+                          ? "bg-primary text-white font-semibold"
+                          : hasEvent
+                          ? "text-primary font-semibold"
+                          : "text-slate-600 dark:text-slate-400"
+                      }`}
+                    >
+                      {day}
+                      {hasEvent && !isToday && <span className="absolute bottom-1 w-1 h-1 rounded-full bg-primary" />}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="flex-1 space-y-2 pt-1 border-t border-slate-100 dark:border-white/[0.06]">
+            {upcomingMocks.length === 0 && (
+              <p className="text-xs text-slate-500 dark:text-slate-400 text-center pt-3">No tests scheduled yet.</p>
+            )}
+            {upcomingMocks.slice(0, 2).map((item) => (
+              <div key={item.id} className="flex items-center gap-3 pt-3">
                 <div
-                  key={day}
-                  className={`h-6 rounded-md flex items-center justify-center font-medium ${
-                    isToday
-                      ? "bg-gradient-primary text-white font-bold shadow-xs"
-                      : hasEvent
-                      ? "bg-primary/15 text-primary font-bold"
-                      : "text-slate-500"
-                  }`}
-                >
-                  {day}
+                  className={`w-1 self-stretch rounded-full ${item.type === "official" ? "bg-primary" : "bg-slate-200 dark:bg-white/[0.1]"}`}
+                />
+                <div className="flex-1 min-w-0">
+                  <div className="text-sm font-medium text-slate-900 dark:text-white truncate">{item.title}</div>
+                  <div className="flex items-center gap-2 text-[11px] text-slate-500">
+                    <span className="flex items-center gap-1"><CalendarIcon className="w-3 h-3" />{item.date}</span>
+                    <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{item.time}</span>
+                  </div>
                 </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Milestone Cards */}
-        <div className="space-y-2">
-          {upcomingMocks.length === 0 && (
-            <p className="text-xs text-slate-500 dark:text-slate-400 text-center py-1">No tests scheduled yet.</p>
-          )}
-          {upcomingMocks.slice(0, 2).map((item) => {
-            const isOfficial = item.type === "official";
-            return (
-              <div
-                key={item.id}
-                className={`p-2.5 rounded-xl border text-xs space-y-1 transition-colors ${
-                  isOfficial
-                    ? "bg-primary/5 border-primary/30"
-                    : "bg-slate-50 dark:bg-slate-900/40 border-slate-200/80 dark:border-slate-800 hover:bg-slate-100/60"
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-slate-900 dark:text-white truncate max-w-[170px]">
-                    {item.title}
-                  </span>
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-                    {item.countdownDays}d left
-                  </span>
-                </div>
-                <div className="flex items-center gap-2 text-[10px] text-slate-500">
-                  <span className="flex items-center gap-1">
-                    <CalendarIcon className="w-3 h-3 text-primary" />
-                    {item.date}
-                  </span>
-                  <span>•</span>
-                  <span className="flex items-center gap-1">
-                    <Clock className="w-3 h-3 text-primary" />
-                    {item.time}
-                  </span>
-                </div>
+                <span className="text-[11px] font-medium px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                  {item.countdownDays}d
+                </span>
               </div>
-            );
-          })}
-        </div>
+            ))}
+          </div>
 
-        <Link href="/mock-tests" className="block pt-0.5">
-          <Button variant="ghost" size="sm" className="w-full text-xs font-bold text-primary hover:bg-slate-100 dark:hover:bg-slate-800 justify-between h-8">
-            <span>View Full Mock Schedule</span>
-            <ChevronRight className="w-3.5 h-3.5" />
-          </Button>
-        </Link>
-      </div>
+          <Link
+            href="/mock-tests"
+            className="flex items-center justify-between h-10 px-3 -mx-1 rounded-xl text-sm font-medium text-primary hover:bg-primary/[0.06] transition-colors"
+          >
+            View all mock tests
+            <ChevronRight className="w-4 h-4" />
+          </Link>
+        </div>
       </div>
     </aside>
   );

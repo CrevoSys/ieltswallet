@@ -1,12 +1,8 @@
 "use client";
 
 import React from "react";
-import { 
-  Target, 
-  Award, 
-  BookOpen, 
-  TrendingUp,
-} from "lucide-react";
+import { Target, Award, BookOpen, TrendingUp } from "lucide-react";
+import { dashCard } from "./card";
 
 interface ModuleStatProps {
   moduleStats?: Record<string, { total: number; avgBand: number; targetBand: number }>;
@@ -18,6 +14,13 @@ interface ModuleStatProps {
   totalHours?: number;
 }
 
+const tone = {
+  blue: "text-primary bg-primary/10",
+  amber: "text-amber-600 bg-amber-500/10 dark:text-amber-400",
+  green: "text-emerald-600 bg-emerald-500/10 dark:text-emerald-400",
+  slate: "text-slate-600 bg-slate-500/10 dark:text-slate-300",
+};
+
 export function ModuleQuickStats({
   overallBand = 0,
   targetBand = 7.5,
@@ -26,77 +29,60 @@ export function ModuleQuickStats({
   lostPercentage = 0,
   totalHours = 0,
 }: ModuleStatProps) {
-  
   const kpiCards = [
     {
-      title: "Target Band Score",
-      value: `Band ${targetBand}`,
-      badge: "Goal",
+      title: "Target band",
+      value: targetBand.toFixed(1),
+      chip: "Goal",
+      chipTone: tone.blue,
+      foot: "Your exam goal",
       icon: Target,
-      iconBoxBg: "bg-[#F1F6FC] dark:bg-sky-950/40",
-      iconColor: "text-[#3572C6] dark:text-sky-400",
-      badgeBg: "bg-sky-50 text-sky-700 dark:bg-sky-950/40 dark:text-sky-400 border-sky-200 dark:border-sky-800",
     },
     {
-      title: "Predicted Band Score",
-      value: overallBand > 0 ? `Band ${overallBand}` : "No data",
-      badge: overallBand > 0 ? `${Math.max(targetBand - overallBand, 0).toFixed(1)} to goal` : "Take a test",
+      title: "Predicted band",
+      value: overallBand > 0 ? overallBand.toFixed(1) : "—",
+      chip: overallBand > 0 ? `${Math.max(targetBand - overallBand, 0).toFixed(1)} to go` : "No data",
+      chipTone: tone.amber,
+      foot: overallBand > 0 ? "From your recent tests" : "Take a test to see it",
       icon: Award,
-      iconBoxBg: "bg-[#FFF4D2] dark:bg-amber-950/40",
-      iconColor: "text-[#D97706] dark:text-amber-400",
-      badgeBg: "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400 border-amber-200 dark:border-amber-800",
     },
     {
-      title: "Practice Completed",
-      value: `${totalTests} Tests`,
-      badge: `${totalHours} hrs`,
+      title: "Tests completed",
+      value: String(totalTests),
+      chip: `${totalHours} hrs`,
+      chipTone: tone.slate,
+      foot: "Time spent practising",
       icon: BookOpen,
-      iconBoxBg: "bg-[#F1F6FC] dark:bg-purple-950/40",
-      iconColor: "text-[#234C88] dark:text-purple-400",
-      badgeBg: "bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-400 border-purple-200 dark:border-purple-800",
     },
     {
-      title: "Learning Growth Rate",
+      title: "Growth rate",
       value: `${growthPercentage > 0 ? "+" : ""}${growthPercentage}%`,
-      badge: `${lostPercentage}% wrong`,
+      chip: `${lostPercentage}% wrong`,
+      chipTone: growthPercentage >= 0 ? tone.green : "text-rose-600 bg-rose-500/10",
+      foot: "Change in accuracy",
       icon: TrendingUp,
-      iconBoxBg: "bg-[#E8F5E9] dark:bg-emerald-950/40",
-      iconColor: "text-[#2E7D32] dark:text-emerald-400",
-      badgeBg: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800",
     },
   ];
 
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-      {kpiCards.map((card, idx) => {
-        const Icon = card.icon;
-        return (
-          <div
-            key={idx}
-            className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#131927] border border-slate-200/80 dark:border-slate-800/80 shadow-[0_2px_10px_-2px_rgba(0,0,0,0.03)] hover:shadow-md transition-all duration-200 flex flex-col justify-between min-h-[110px] sm:min-h-[120px] group"
-          >
-            {/* Top row: Icon on left, Badge on right */}
-            <div className="flex items-center justify-between gap-2">
-              <div className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105 ${card.iconBoxBg}`}>
-                <Icon className={`w-5 h-5 stroke-[2.2px] ${card.iconColor}`} />
-              </div>
-              <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border whitespace-nowrap ${card.badgeBg}`}>
-                {card.badge}
-              </span>
-            </div>
-
-            {/* Bottom section: Value and Title */}
-            <div className="pt-2 sm:pt-3">
-              <div className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight tabular-nums leading-none">
-                {card.value}
-              </div>
-              <div className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-1 truncate">
-                {card.title}
-              </div>
-            </div>
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      {kpiCards.map(({ title, value, chip, chipTone, foot, icon: Icon }) => (
+        <div key={title} className={`${dashCard} p-5 flex flex-col gap-3`}>
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-sm font-medium text-slate-600 dark:text-slate-300 truncate">{title}</span>
+            <Icon className="w-4 h-4 text-slate-400 shrink-0" />
           </div>
-        );
-      })}
+          <div className="flex items-baseline gap-2 flex-wrap">
+            <span className="text-[28px] leading-none font-semibold tracking-tight text-slate-900 dark:text-white tabular-nums">
+              {value}
+            </span>
+            <span className={`text-[11px] font-medium px-1.5 py-0.5 rounded-md whitespace-nowrap ${chipTone}`}>
+              {chip}
+            </span>
+          </div>
+          <span className="text-xs text-slate-400 dark:text-slate-500 truncate">{foot}</span>
+        </div>
+      ))}
     </div>
   );
 }

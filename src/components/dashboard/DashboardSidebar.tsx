@@ -17,7 +17,6 @@ import {
   X
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 
 interface DashboardSidebarProps {
   userName: string;
@@ -89,21 +88,16 @@ export function DashboardSidebar({
       )}
 
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 w-64 bg-card border-r border-border/80 flex flex-col justify-between transition-transform duration-300 ease-in-out lg:translate-x-0 h-screen ${
+        className={`fixed top-0 bottom-0 left-0 z-50 w-64 bg-card border-r border-slate-200/70 dark:border-white/[0.06] flex flex-col justify-between transition-transform duration-300 ease-in-out lg:translate-x-0 h-screen ${
           isOpenMobile ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         {/* Top & Nav section with smooth scroll */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-4">
+        <div className="flex-1 overflow-y-auto px-4 pt-5 pb-4 space-y-6">
           {/* Logo Header */}
           <div className="flex items-center justify-between pb-1">
-            <Link href="/" className="flex flex-col items-start group">
-              <ThemeLogo sizes="96px" className="h-10 w-auto transition-transform group-hover:scale-[1.03]" />
-              <div>
-                <span className="text-[9px] uppercase font-bold tracking-widest text-muted-foreground block mt-0.5 ml-1">
-                  Student Portal
-                </span>
-              </div>
+            <Link href="/" className="flex items-center group px-1">
+              <ThemeLogo sizes="96px" className="h-9 w-auto" />
             </Link>
 
             {/* Mobile close button */}
@@ -118,16 +112,16 @@ export function DashboardSidebar({
 
           {/* Quick Start Button */}
           <Link href="/practice/cambridge" className="block">
-            <Button className="w-full h-10 rounded-xl bg-gradient-primary hover:bg-gradient-primary-hover text-white font-bold shadow-xs flex items-center justify-center gap-2 text-xs transition-all">
+            <Button className="w-full h-10 rounded-xl bg-primary hover:bg-primary/90 active:scale-[0.98] text-white font-semibold flex items-center justify-center gap-2 text-sm transition-all">
               <Plus className="w-4 h-4" />
               Start New Test
             </Button>
           </Link>
 
           {/* Navigation Links */}
-          <nav className="space-y-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/80 px-3 pb-1 block">
-              Navigation
+          <nav className="space-y-0.5">
+            <span className="text-[11px] font-medium text-slate-400 dark:text-slate-500 px-3 pb-2 block">
+              Menu
             </span>
 
             {navItems.map((item) => {
@@ -137,28 +131,21 @@ export function DashboardSidebar({
                   key={item.label}
                   href={item.href}
                   onClick={onCloseMobile}
-                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl font-semibold text-xs transition-all ${
+                  className={`relative flex items-center justify-between px-3 h-10 rounded-xl font-medium text-sm transition-colors ${
                     item.active
-                      ? "bg-primary/10 text-primary border border-primary/20 shadow-xs font-bold"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                      ? "bg-primary/[0.08] text-primary before:absolute before:-left-4 before:top-2 before:bottom-2 before:w-[3px] before:rounded-r-full before:bg-primary"
+                      : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-white/[0.04]"
                   }`}
                 >
-                  <div className="flex items-center gap-2.5">
-                    <Icon className={`w-4 h-4 ${item.active ? "text-primary" : "text-muted-foreground"}`} />
+                  <div className="flex items-center gap-3">
+                    <Icon className={`w-[18px] h-[18px] ${item.active ? "text-primary" : "text-slate-400 dark:text-slate-500"}`} />
                     <span>{item.label}</span>
                   </div>
 
                   {item.badge && (
-                    <Badge
-                      variant="outline"
-                      className={`text-[9px] px-1.5 py-0 rounded-md font-bold ${
-                        item.active
-                          ? "bg-primary/15 text-primary border-primary/30"
-                          : "bg-muted text-muted-foreground"
-                      }`}
-                    >
+                    <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400">
                       {item.badge}
-                    </Badge>
+                    </span>
                   )}
                 </Link>
               );
@@ -166,37 +153,37 @@ export function DashboardSidebar({
           </nav>
 
           {/* Target Countdown Progress Widget in Sidebar */}
-          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-800/80 space-y-2 mt-4">
+          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/[0.06] space-y-2.5">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-bold text-foreground flex items-center gap-1.5">
+              <span className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
                 <Target className="w-3.5 h-3.5 text-primary" />
                 Target Exam
               </span>
-              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-primary/10 text-primary border border-primary/20">
+              <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-primary/10 text-primary">
                 43d left
               </span>
             </div>
             <div className="text-[11px] text-muted-foreground font-medium">
               Nov 15, 2026 • Target: Band 7.5
             </div>
-            <div className="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-              <div className="h-full bg-gradient-primary rounded-full w-[72%]" />
+            <div className="w-full h-1.5 bg-slate-200/80 dark:bg-white/[0.08] rounded-full overflow-hidden">
+              <div className="h-full bg-primary rounded-full w-[72%]" />
             </div>
           </div>
         </div>
 
         {/* Bottom Section: User Profile & Exit Button */}
-        <div className="p-3 border-t border-border/80 space-y-2.5 bg-card shrink-0 pb-5">
+        <div className="p-4 border-t border-slate-200/70 dark:border-white/[0.06] space-y-2 bg-card shrink-0">
           {/* User Profile Mini Snippet */}
-          <div className="flex items-center gap-2.5 p-2 rounded-xl bg-muted/40 border border-border/60">
-            <div className="w-8 h-8 rounded-lg bg-gradient-primary text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
+          <div className="flex items-center gap-3 px-1 py-1">
+            <div className="w-9 h-9 rounded-full bg-primary/10 text-primary flex items-center justify-center font-semibold text-sm shrink-0">
               {userName.charAt(0).toUpperCase()}
             </div>
             <div className="min-w-0 flex-1">
-              <div className="font-bold text-xs text-foreground truncate">
+              <div className="font-semibold text-sm text-slate-900 dark:text-white truncate">
                 {userName}
               </div>
-              <div className="text-[10px] text-muted-foreground truncate">
+              <div className="text-xs text-slate-500 dark:text-slate-400 truncate">
                 {userEmail || `${plan} Plan`}
               </div>
             </div>
@@ -205,10 +192,10 @@ export function DashboardSidebar({
           {/* EXIT DASHBOARD BUTTON */}
           <Link href="/" className="block">
             <Button
-              variant="outline"
-              className="w-full h-9 rounded-xl font-bold border-border/80 text-muted-foreground hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/20 hover:border-rose-300 dark:hover:border-rose-800/40 transition-all flex items-center justify-center gap-2 text-xs"
+              variant="ghost"
+              className="w-full h-10 rounded-xl font-medium text-slate-500 dark:text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/20 transition-colors flex items-center justify-start gap-3 px-3 text-sm"
             >
-              <LogOut className="w-3.5 h-3.5" />
+              <LogOut className="w-[18px] h-[18px]" />
               Exit Dashboard
             </Button>
           </Link>

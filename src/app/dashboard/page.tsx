@@ -141,7 +141,7 @@ export default function DashboardPage() {
   const weeklyActivity = data?.summary?.weeklyActivity || [];
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B0F19] text-slate-900 dark:text-slate-100 flex antialiased">
+    <div className="min-h-screen bg-[#F6F8FB] dark:bg-background text-slate-900 dark:text-slate-100 flex antialiased">
       {/* 1. Dedicated Left Sidebar with Exit Button at Bottom (No public website navbar/footer) */}
       <DashboardSidebar
         userName={userName}
@@ -161,11 +161,11 @@ export default function DashboardPage() {
         />
 
         {/* Content Viewport with Responsive Desktop Grid */}
-        <main className="flex-1 p-4 sm:p-5 lg:p-6">
-          <div className="max-w-[1550px] mx-auto space-y-6">
-            <div className="flex flex-col xl:flex-row items-start gap-5 sm:gap-6">
+        <main className="flex-1 px-4 sm:px-6 lg:px-8 pt-2 pb-10">
+          <div className="max-w-[1440px] mx-auto space-y-4">
+            <div className="flex flex-col xl:flex-row items-start xl:items-stretch gap-4">
               {/* Center Main Stream (Primary) */}
-            <div className="flex-1 min-w-0 space-y-5 w-full">
+            <div className="flex-1 min-w-0 w-full flex flex-col gap-4">
               {/* 1. Warm Greeting Header Banner with brand styling */}
               <DashboardHeader
                 userName={userName}
@@ -203,6 +203,12 @@ export default function DashboardPage() {
                 lostPointsAnalysis={lostPointsAnalysis}
                 weeklyActivity={weeklyActivity}
               />
+
+              {/* Fills the column down to the right rail's height */}
+              <RecentPracticeList
+                results={data?.recentResults || []}
+                isLoading={loading}
+              />
             </div>
 
             {/* Right Information Rail (Target Profile, Speaking Mocks, Milestones & Calendar) */}
@@ -223,13 +229,6 @@ export default function DashboardPage() {
             <DailyVocabChallenge initialVocab={data?.dailyVocab} />
           </div>
 
-          {/* 6. FULL WIDTH Recent Cambridge Test History */}
-          <div className="w-full">
-            <RecentPracticeList
-              results={data?.recentResults || []}
-              isLoading={loading}
-            />
-          </div>
           </div>
         </main>
       </div>
