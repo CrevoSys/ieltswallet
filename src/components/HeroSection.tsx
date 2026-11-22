@@ -26,7 +26,6 @@ interface ModuleCard {
   tag: string;
   icon: LucideIcon;
   image: string;
-  gradientOverlay: string;
   cardBg: string;
   glowColor: string;
   badgeBg: string;
@@ -45,7 +44,6 @@ const MODULES: ModuleCard[] = [
     tag: "Live Audio",
     icon: Mic,
     image: "/assets/images/speakingg.webp",
-    gradientOverlay: "from-purple-950/80 via-purple-900/30 to-transparent",
     cardBg: "bg-[#F5F0FF] dark:bg-purple-950/30",
     glowColor: "rgba(53,114,198, 0.35)",
     badgeBg: "bg-primary/90 text-white border-primary/40",
@@ -60,7 +58,6 @@ const MODULES: ModuleCard[] = [
     tag: "500+ Audios",
     icon: Headphones,
     image: "/assets/images/listening.webp",
-    gradientOverlay: "from-indigo-950/80 via-indigo-900/30 to-transparent",
     cardBg: "bg-[#EBF9FF] dark:bg-blue-950/30",
     glowColor: "rgba(53,114,198, 0.35)",
     badgeBg: "bg-primary/90 text-white border-primary/40",
@@ -75,7 +72,6 @@ const MODULES: ModuleCard[] = [
     tag: "Real Tests",
     icon: BookOpen,
     image: "/assets/images/reading.webp",
-    gradientOverlay: "from-blue-950/80 via-blue-900/30 to-transparent",
     cardBg: "bg-[#EEFAF3] dark:bg-emerald-950/30",
     glowColor: "rgba(137, 100, 207, 0.35)",
     badgeBg: "bg-primary/90 text-white border-primary/40",
@@ -90,7 +86,6 @@ const MODULES: ModuleCard[] = [
     tag: "Instant Score",
     icon: PenTool,
     image: "/assets/images/writing.webp",
-    gradientOverlay: "from-violet-950/80 via-violet-900/30 to-transparent",
     cardBg: "bg-[#FFF0F3] dark:bg-rose-950/30",
     glowColor: "rgba(137, 100, 207, 0.35)",
     badgeBg: "bg-primary/90 text-white border-primary/40",
@@ -171,7 +166,7 @@ const HeroSection = () => {
     // -mt-20 pulls the hero up behind the fixed navbar (cancels Navbar's h-20 spacer) so the glass nav sits over the image
     <section className="relative -mt-20 overflow-hidden bg-white dark:bg-background text-foreground pt-28 pb-16 md:pt-32 md:pb-24">
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        <Image src="/assets/images/ielts-wallet-bg.webp" alt="" fill priority sizes="100vw" className="object-cover blur-[1.5px] scale-105 dark:hidden" />
+        <Image src="/assets/images/ielts-wallet-bg.webp" alt="" fill priority sizes="100vw" className="object-cover blur-[1.5px] scale-105 opacity-30 dark:hidden" />
         <Image src="/assets/images/ielts-wallet-bg-night.webp" alt="" fill priority sizes="100vw" className="object-cover blur-[1.5px] scale-105 hidden dark:block dark:opacity-20" />
         {/* Fade the image into the page background at the bottom so the next section joins cleanly */}
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
@@ -184,7 +179,7 @@ const HeroSection = () => {
         viewBox="0 0 220 90"
         className="hidden sm:block absolute z-[5] pointer-events-none top-24 md:top-28 right-[6%] w-36 md:w-52 lg:w-60 drop-shadow-[0_6px_10px_rgba(15,41,74,0.25)]"
       >
-        <path d="M2 84 C 50 84, 70 40, 120 52 S 150 60, 158 46" fill="none" stroke="white" strokeOpacity="0.7" strokeWidth="2" strokeDasharray="6 7" strokeLinecap="round" />
+        <path d="M2 84 C 50 84, 70 40, 120 52 S 150 60, 158 46" fill="none" stroke="#9DBFE8" strokeOpacity="0.7" strokeWidth="2" strokeDasharray="6 7" strokeLinecap="round" />
         <g transform="translate(150 6)">
           <polygon points="2,28 62,6 24,38" fill="#FFFFFF" />
           <polygon points="24,38 62,6 34,58" fill="#C6DAF2" />
@@ -196,11 +191,11 @@ const HeroSection = () => {
         
         <h1
           ref={titleRef}
-          className="font-coolvetica invisible max-w-4xl mx-auto text-center text-balance pt-2 md:pt-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-wide text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]"
+          className="font-coolvetica invisible max-w-4xl mx-auto text-center text-balance pt-2 md:pt-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-wide text-foreground dark:text-white dark:drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]"
         >
           Make Your Dream <br /> With <span className="text-[#e68409]">IELTS WALLET</span>
         </h1>
-        <p className="max-w-xl mx-auto mt-4 text-center text-balance text-base md:text-lg text-white/85 drop-shadow-[0_1px_8px_rgba(0,0,0,0.35)]">
+        <p className="max-w-xl mx-auto mt-4 text-center text-balance text-base md:text-lg text-muted-foreground dark:text-white/85 dark:drop-shadow-[0_1px_8px_rgba(0,0,0,0.35)]">
           Cambridge-style mock tests, instant AI feedback on your writing and speaking, and a study plan built around your target score.
         </p>
 
@@ -261,7 +256,7 @@ const HeroSection = () => {
                       priority
                     />
                     {/* Soft gradient overlay for high contrast text readability */}
-                    <div className={`absolute inset-0 bg-gradient-to-t ${module.gradientOverlay} transition-opacity duration-300`} />
+                    <div className="absolute inset-0 bg-gradient-to-t from-blue-950/80 via-blue-900/30 to-transparent" />
                     <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/75" />
                   </div>
 
@@ -288,14 +283,9 @@ const HeroSection = () => {
 
                   {/* Bottom Card Details */}
                   <div className="relative z-10 space-y-2">
-                    <div>
-                      <h2 className="text-2xl font-black text-white tracking-tight uppercase leading-tight drop-shadow-md">
-                        {module.title}
-                      </h2>
-                      <p className="text-xs font-medium text-slate-200 line-clamp-1 mt-0.5">
-                        {module.subtitle}
-                      </p>
-                    </div>
+                    <p className="text-xs font-medium text-slate-200 line-clamp-1">
+                      {module.subtitle}
+                    </p>
 
                     {/* Action Button */}
                     <div className="pt-2">
