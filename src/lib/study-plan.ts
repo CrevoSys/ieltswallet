@@ -95,15 +95,20 @@ function testQueue(mod: Module, done: Set<string>) {
   return [...all.filter((t) => !isDone(t)), ...all.filter(isDone)];
 }
 
-/** Day-by-day plan for the chosen study duration (4 weeks if none), each day pointing at an exact Cambridge test. */
+/**
+ * Day-by-day plan, each day pointing at an exact Cambridge test.
+ * Runs until the day before `examDate` when that is in the future (max 1 year), else for the chosen duration (4 weeks if none).
+ */
 export function buildFullPlan(
   moduleStats: Partial<Record<string, ModuleStat>>,
   targetBand: number,
   duration: string | null | undefined,
   startDate: string,
-  doneTests: Set<string> = new Set()
+  doneTests: Set<string> = new Set(),
+  examDate?: string | null
 ): StoredPlanDay[] {
-  const weeks = DURATION_WEEKS[duration ?? ""] ?? 4;
+  const examDays = examDate && examDate > startDate ? Math.round((Date.parse(examDate) - Date.parse(startDate)) / DAY_MS) : 0;
+  const weeks = examDays ? Math.min(Math.ceil(examDays / 7), 52) : (DURATION_WEEKS[duration ?? ""] ?? 4);
   const pattern = buildStudyPlan(moduleStats, targetBand);
   const queues = new Map<Module, { list: { book: number; test: number }[]; i: number }>();
   const nextTest = (mod: Module) => {
@@ -118,6 +123,7 @@ export function buildFullPlan(
     const phase: Phase = progress <= 0.25 ? "Foundation" : progress <= 0.8 ? "Practice" : "Mock & review";
     pattern.forEach((d, i) => {
       const date = addDays(startDate, w * 7 + i);
+      if (examDays && date >= examDate!) return;
       if (phase !== "Foundation" && i === 6) {
         days.push({ date, week: w + 1, phase, module: "mock", title: "Full mock test, exam conditions", detail: "All 4 modules", minutes: 165, href: "/mock-tests" });
         return;

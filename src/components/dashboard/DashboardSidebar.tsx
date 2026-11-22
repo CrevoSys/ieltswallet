@@ -71,6 +71,12 @@ export function DashboardSidebar({
         body: JSON.stringify({ examDate: value }),
       });
       if (!res.ok) throw new Error((await res.json().catch(() => null))?.message || "Could not save");
+      // Fit an existing study plan to the new exam date (no-op if the user has no plan). Best effort.
+      await fetch("/api/user/study-plan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ today: new Date().toLocaleDateString("en-CA"), keepProgress: true }),
+      }).catch(() => {});
       onExamDateChange?.(value);
       setEditingExam(false);
     } catch (err) {
