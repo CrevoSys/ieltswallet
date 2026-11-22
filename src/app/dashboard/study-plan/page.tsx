@@ -176,7 +176,7 @@ export default function StudyPlanPage() {
         onCloseMobile={() => setMobileOpen(false)}
       />
 
-      <div className="flex-1 lg:pl-24 flex flex-col min-w-0 min-h-screen">
+      <div className="flex-1 flex flex-col min-w-0 min-h-screen">
         <DashboardTopBar onOpenMobileSidebar={() => setMobileOpen(true)} targetBand={targetBand} userName={user?.name} />
 
         <main className="flex-1 px-4 sm:px-6 lg:px-8 pt-2 pb-10">

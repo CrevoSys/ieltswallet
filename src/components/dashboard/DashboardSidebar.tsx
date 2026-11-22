@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -15,6 +15,8 @@ import {
   Plus,
   CalendarClock,
   Target,
+  ChevronLeft,
+  ChevronRight,
   X
 } from "lucide-react";
 
@@ -89,14 +91,30 @@ export function DashboardSidebar({
     { label: "Start New Test", href: "/practice/cambridge", icon: Plus, active: false },
   ];
 
-  // Hover label shown to the right of each rail icon (also the accessible name).
-  const tip = (label: string) => (
+  // Collapsed = icon rail, expanded = icons + labels. Remembered per browser.
+  const [expanded, setExpanded] = useState(false);
+  useEffect(() => {
+    try { setExpanded(localStorage.getItem("sidebar-expanded") === "1"); } catch {}
+  }, []);
+  const toggleExpanded = () => {
+    setExpanded((v) => {
+      try { localStorage.setItem("sidebar-expanded", v ? "0" : "1"); } catch {}
+      return !v;
+    });
+  };
+  // The mobile drawer always shows labels.
+  const wide = expanded || isOpenMobile;
+
+  // Hover label shown to the right of each rail icon when collapsed.
+  const tip = (label: string) => wide ? null : (
     <span className="pointer-events-none absolute left-full ml-3 px-2 py-1 rounded-md bg-slate-900 text-white text-xs font-medium whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 transition-all z-10">
       {label}
     </span>
   );
-  const railBtn =
-    "group relative w-11 h-11 rounded-xl flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-white";
+  const railBtn = `group relative h-11 rounded-xl flex items-center transition-colors focus-visible:outline-2 focus-visible:outline-white ${
+    wide ? "w-full px-3 gap-3" : "w-11 justify-center"
+  }`;
+  const label = (text: string) => wide && <span className="text-sm font-medium truncate">{text}</span>;
   const idle = "text-white/75 hover:text-white hover:bg-white/15";
 
   return (
@@ -107,15 +125,25 @@ export function DashboardSidebar({
       )}
 
       <aside
-        className={`fixed top-4 bottom-4 left-0 z-50 w-20 rounded-r-[28px] bg-primary shadow-[0_8px_30px_rgba(53,114,198,0.35)] flex flex-col items-center py-5 transition-transform duration-300 ease-in-out lg:translate-x-0 ${
-          isOpenMobile ? "translate-x-0" : "-translate-x-full"
-        }`}
+        className={`fixed top-4 bottom-4 left-0 z-50 rounded-r-[28px] bg-primary shadow-[0_8px_30px_rgba(53,114,198,0.35)] flex flex-col py-5 transition-[width,transform] duration-300 ease-in-out lg:translate-x-0 ${
+          wide ? "w-60 px-3 items-stretch" : "w-20 items-center"
+        } ${isOpenMobile ? "translate-x-0" : "-translate-x-full"}`}
       >
+        {/* Expand / collapse (desktop) */}
+        <button
+          onClick={toggleExpanded}
+          aria-label={expanded ? "Collapse sidebar" : "Expand sidebar"}
+          aria-expanded={expanded}
+          className="hidden lg:flex absolute -right-3 top-8 w-6 h-6 rounded-full bg-white text-primary shadow-md border border-slate-200 items-center justify-center hover:scale-110 transition-transform"
+        >
+          {expanded ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+        </button>
+
         <button onClick={onCloseMobile} className={`${railBtn} ${idle} lg:hidden mb-2`} aria-label="Close sidebar">
           <X className="w-5 h-5" />
         </button>
 
-        <nav className="flex-1 flex flex-col items-center justify-center gap-2">
+        <nav className={`flex-1 flex flex-col justify-center gap-2 ${wide ? "items-stretch" : "items-center"}`}>
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
@@ -127,13 +155,14 @@ export function DashboardSidebar({
                 aria-current={item.active ? "page" : undefined}
                 className={`${railBtn} ${item.active ? "bg-white text-primary shadow-sm" : idle}`}
               >
-                <Icon className="w-5 h-5" />
+                <Icon className="w-5 h-5 shrink-0" />
+                {label(item.label)}
                 {tip(item.label)}
               </Link>
             );
           })}
 
-          <div className="w-6 h-px bg-white/25 my-2" />
+          <div className={`h-px bg-white/25 my-2 ${wide ? "w-full" : "w-6"}`} />
 
           {/* Exam date: opens an editor panel beside the rail */}
           <div className="relative">
@@ -143,9 +172,15 @@ export function DashboardSidebar({
               aria-expanded={editingExam}
               className={`${railBtn} ${editingExam ? "bg-white text-primary" : idle}`}
             >
-              <CalendarClock className="w-5 h-5" />
+              <CalendarClock className="w-5 h-5 shrink-0" />
+              {wide && (
+                <span className="min-w-0 text-left">
+                  <span className="block text-sm font-medium">Exam date</span>
+                  <span className="block text-[11px] opacity-80 truncate">{examLabel ?? "Add a date"}</span>
+                </span>
+              )}
               {daysLeft !== null && (
-                <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-white text-primary text-[10px] font-bold flex items-center justify-center shadow-sm">
+                <span className={`${wide ? "ml-auto" : "absolute -top-1 -right-1"} min-w-5 h-5 px-1 rounded-full bg-white text-primary text-[10px] font-bold flex items-center justify-center shadow-sm`}>
                   {daysLeft}
                 </span>
               )}
@@ -208,21 +243,33 @@ export function DashboardSidebar({
         </nav>
 
         {/* Profile + exit */}
-        <div className="flex flex-col items-center gap-2 pt-3">
+        <div className={`flex flex-col gap-2 pt-3 ${wide ? "items-stretch" : "items-center"}`}>
           <div
-            className="group relative w-10 h-10 rounded-full bg-white/20 text-white flex items-center justify-center font-semibold text-sm ring-2 ring-white/40"
+            className={`group relative flex items-center gap-3 ${wide ? "px-1" : ""}`}
             tabIndex={0}
             aria-label={`${userName}${userEmail ? `, ${userEmail}` : `, ${plan} plan`}`}
           >
-            {userName.charAt(0).toUpperCase()}
+            <span className="w-10 h-10 shrink-0 rounded-full bg-white/20 text-white flex items-center justify-center font-semibold text-sm ring-2 ring-white/40">
+              {userName.charAt(0).toUpperCase()}
+            </span>
+            {wide && (
+              <span className="min-w-0 text-white">
+                <span className="block text-sm font-semibold truncate">{userName}</span>
+                <span className="block text-[11px] text-white/70 truncate">{userEmail || `${plan} Plan`}</span>
+              </span>
+            )}
             {tip(userEmail || `${plan} Plan`)}
           </div>
           <Link href="/" aria-label="Exit dashboard" className={`${railBtn} ${idle} hover:bg-rose-500/80`}>
-            <LogOut className="w-5 h-5" />
+            <LogOut className="w-5 h-5 shrink-0" />
+            {label("Exit dashboard")}
             {tip("Exit dashboard")}
           </Link>
         </div>
       </aside>
+
+      {/* Reserves the sidebar's width in the page's flex row on desktop */}
+      <div aria-hidden className={`hidden lg:block shrink-0 transition-[width] duration-300 ${expanded ? "w-64" : "w-24"}`} />
     </>
   );
 }
