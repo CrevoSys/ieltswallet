@@ -27,7 +27,6 @@ interface ModuleCard {
   icon: LucideIcon;
   image: string;
   cardBg: string;
-  glowColor: string;
   badgeBg: string;
   buttonClass: string;
   href?: string;
@@ -45,7 +44,6 @@ const MODULES: ModuleCard[] = [
     icon: Mic,
     image: "/assets/images/speakingg.webp",
     cardBg: "bg-[#F5F0FF] dark:bg-purple-950/30",
-    glowColor: "rgba(53,114,198, 0.35)",
     badgeBg: "bg-primary/90 text-white border-primary/40",
     buttonClass: "bg-gradient-primary hover:bg-gradient-primary-hover text-white shadow-primary/30",
     href: "/speaking-practice",
@@ -59,7 +57,6 @@ const MODULES: ModuleCard[] = [
     icon: Headphones,
     image: "/assets/images/listening.webp",
     cardBg: "bg-[#EBF9FF] dark:bg-blue-950/30",
-    glowColor: "rgba(53,114,198, 0.35)",
     badgeBg: "bg-primary/90 text-white border-primary/40",
     buttonClass: "bg-gradient-primary hover:bg-gradient-primary-hover text-white shadow-primary/30",
     href: "/practice/cambridge",
@@ -73,7 +70,6 @@ const MODULES: ModuleCard[] = [
     icon: BookOpen,
     image: "/assets/images/reading.webp",
     cardBg: "bg-[#EEFAF3] dark:bg-emerald-950/30",
-    glowColor: "rgba(137, 100, 207, 0.35)",
     badgeBg: "bg-primary/90 text-white border-primary/40",
     buttonClass: "bg-gradient-primary hover:bg-gradient-primary-hover text-white shadow-primary/30",
     href: "/practice/cambridge",
@@ -87,7 +83,6 @@ const MODULES: ModuleCard[] = [
     icon: PenTool,
     image: "/assets/images/writing.webp",
     cardBg: "bg-[#FFF0F3] dark:bg-rose-950/30",
-    glowColor: "rgba(137, 100, 207, 0.35)",
     badgeBg: "bg-primary/90 text-white border-primary/40",
     buttonClass: "bg-gradient-primary hover:bg-gradient-primary-hover text-white shadow-primary/30",
     requiresDevModal: true,
@@ -167,7 +162,7 @@ const HeroSection = () => {
     <section className="relative -mt-20 overflow-hidden bg-white dark:bg-background text-foreground pt-28 pb-16 md:pt-32 md:pb-24">
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <Image src="/assets/images/ielts-wallet-bg.webp" alt="" fill priority sizes="100vw" className="object-cover blur-[1.5px] scale-105 opacity-30 dark:hidden" />
-        <Image src="/assets/images/ielts-wallet-bg-night.webp" alt="" fill priority sizes="100vw" className="object-cover blur-[1.5px] scale-105 hidden dark:block dark:opacity-20" />
+        <Image src="/assets/images/ielts-wallet-bg-night.webp" alt="" fill priority sizes="100vw" className="object-cover blur-[1.5px] scale-105 hidden dark:block dark:opacity-5" />
         {/* Fade the image into the page background at the bottom so the next section joins cleanly */}
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
       </div>
@@ -232,12 +227,8 @@ const HeroSection = () => {
                     }
                   }}
                   onClick={() => handleCardClick(module)}
-                  style={{
-                    boxShadow: isHovered 
-                      ? `0 20px 40px -10px ${module.glowColor}, 0 0 25px ${module.glowColor}` 
-                      : '0 10px 25px -10px rgba(0,0,0,0.08)',
-                  }}
-                  className={`relative w-full sm:w-[260px] md:w-[220px] lg:w-[260px] h-[360px] sm:h-[390px] md:h-[410px] rounded-[28px] overflow-hidden cursor-pointer border transition-[border-color,box-shadow] duration-200 z-10 flex flex-col justify-between p-4 md:p-5 select-none transform-gpu ${
+                  style={{ boxShadow: "0 10px 25px -10px rgba(0,0,0,0.08)" }}
+                  className={`relative w-full sm:w-[260px] md:w-[220px] lg:w-[260px] h-[360px] sm:h-[390px] md:h-[410px] rounded-[28px] overflow-hidden cursor-pointer border transition-[border-color] duration-200 z-10 flex flex-col justify-between p-4 md:p-5 select-none transform-gpu ${
                     isHovered 
                       ? "border-primary/50 bg-card ring-2 ring-primary/20 z-30" 
                       : "border-border/80 bg-card hover:border-primary/30 z-10"

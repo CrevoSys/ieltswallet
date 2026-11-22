@@ -111,7 +111,7 @@ const Navbar = () => {
   return (
     <>
       {/* Desktop Navigation */}
-      <nav className="hidden lg:block fixed top-3 inset-x-3 md:inset-x-6 mx-auto max-w-7xl z-50 rounded-2xl bg-[#3B72BF] text-white border border-white/20 shadow-lg shadow-black/5 dark:shadow-black/30">
+      <nav className="hidden lg:block fixed top-3 inset-x-3 md:inset-x-6 mx-auto max-w-7xl z-50 rounded-2xl bg-[#3B72BF]/80 dark:bg-[#1A3A67]/80 backdrop-blur-md text-white border border-white/20 shadow-lg shadow-black/5 dark:shadow-black/30">
         <div className="container mx-auto w-full px-6">
           <div className="flex justify-between py-3 items-center">
             {/* Logo */}
@@ -222,7 +222,7 @@ const Navbar = () => {
       </nav>
 
       {/* Tablet & Mobile Navigation */}
-      <nav className="lg:hidden fixed top-3 inset-x-3 md:inset-x-6 mx-auto max-w-7xl z-50 rounded-2xl bg-[#3B72BF] text-white border border-white/20 shadow-lg shadow-black/5 dark:shadow-black/30 h-16">
+      <nav className="lg:hidden fixed top-3 inset-x-3 md:inset-x-6 mx-auto max-w-7xl z-50 rounded-2xl bg-[#3B72BF]/80 dark:bg-[#1A3A67]/80 backdrop-blur-md text-white border border-white/20 shadow-lg shadow-black/5 dark:shadow-black/30 h-16">
         <div className="flex items-center justify-between h-full px-4">
           <Link href="/" className="flex items-center gap-2">
             <Image src="/assets/logo-dark.webp" alt="IELTS Wallet" width={738} height={338} sizes="80px" priority className="h-9 w-auto" />

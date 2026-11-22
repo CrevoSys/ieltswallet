@@ -29,7 +29,7 @@ const StatsCard = ({ label, value, icon: Icon, delay = 0 }: StatsCardProps) => {
     >
       <Card
         className={cn(
-          "relative h-full rounded-[40px] border-none ring-1 ring-[#CCDCF1] dark:ring-primary/10 bg-[#3276C4]/80 text-white shadow-none p-6 pb-14 flex flex-col items-center text-center overflow-hidden transition-[scale,translate,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.02] hover:-translate-y-1 active:scale-[0.98] active:duration-150 motion-reduce:hover:scale-100 motion-reduce:hover:translate-y-0 hover:shadow-xl hover:shadow-[#3572C6]/30 group"
+          "relative h-full rounded-[40px] border-none ring-1 ring-[#CCDCF1] dark:ring-primary/10 bg-[#3276C4]/80 dark:bg-[#1A3A67]/80 text-white shadow-none p-6 pb-14 flex flex-col items-center text-center overflow-hidden transition-[scale,translate,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.02] hover:-translate-y-1 active:scale-[0.98] active:duration-150 motion-reduce:hover:scale-100 motion-reduce:hover:translate-y-0 hover:shadow-xl hover:shadow-[#3572C6]/30 group"
         )}
       >
         {/* Decorative Background Shape */}
