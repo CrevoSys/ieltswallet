@@ -59,3 +59,81 @@ export function buildStudyPlan(
     };
   });
 }
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Onboarding "How long can you study?" choices → plan length in weeks. */
+const DURATION_WEEKS: Record<string, number> = { "1 month": 4, "3 months": 13, "6 months": 26, "1 year": 52 };
+
+const BOOKS = 19;
+const TESTS_PER_BOOK = 4;
+
+export type Phase = "Foundation" | "Practice" | "Mock & review";
+
+/** One saved day of the user's plan. `date` is the user's local calendar day, "YYYY-MM-DD". */
+export interface StoredPlanDay {
+  date: string;
+  week: number;
+  phase: Phase;
+  module: Module | "mock";
+  title: string;
+  detail: string;
+  minutes: number;
+  href: string;
+}
+
+/** Calendar-day arithmetic on "YYYY-MM-DD" strings (UTC math, so no DST/timezone drift). */
+export const addDays = (iso: string, n: number) =>
+  new Date(Date.parse(`${iso}T00:00:00Z`) + n * DAY_MS).toISOString().slice(0, 10);
+
+/** Every Cambridge test for a module in book order, untaken ones first. `done` holds "book3/listening/test2" keys. */
+function testQueue(mod: Module, done: Set<string>) {
+  const all: { book: number; test: number }[] = [];
+  for (let book = 1; book <= BOOKS; book++)
+    for (let test = 1; test <= TESTS_PER_BOOK; test++) all.push({ book, test });
+  const isDone = (t: { book: number; test: number }) => done.has(`book${t.book}/${mod}/test${t.test}`);
+  return [...all.filter((t) => !isDone(t)), ...all.filter(isDone)];
+}
+
+/** Day-by-day plan for the chosen study duration (4 weeks if none), each day pointing at an exact Cambridge test. */
+export function buildFullPlan(
+  moduleStats: Partial<Record<string, ModuleStat>>,
+  targetBand: number,
+  duration: string | null | undefined,
+  startDate: string,
+  doneTests: Set<string> = new Set()
+): StoredPlanDay[] {
+  const weeks = DURATION_WEEKS[duration ?? ""] ?? 4;
+  const pattern = buildStudyPlan(moduleStats, targetBand);
+  const queues = new Map<Module, { list: { book: number; test: number }[]; i: number }>();
+  const nextTest = (mod: Module) => {
+    if (!queues.has(mod)) queues.set(mod, { list: testQueue(mod, doneTests), i: 0 });
+    const q = queues.get(mod)!;
+    return q.list[q.i++ % q.list.length]; // wraps around if the plan needs more tests than exist
+  };
+
+  const days: StoredPlanDay[] = [];
+  for (let w = 0; w < weeks; w++) {
+    const progress = (w + 1) / weeks;
+    const phase: Phase = progress <= 0.25 ? "Foundation" : progress <= 0.8 ? "Practice" : "Mock & review";
+    pattern.forEach((d, i) => {
+      const date = addDays(startDate, w * 7 + i);
+      if (phase !== "Foundation" && i === 6) {
+        days.push({ date, week: w + 1, phase, module: "mock", title: "Full mock test, exam conditions", detail: "All 4 modules", minutes: 165, href: "/mock-tests" });
+        return;
+      }
+      const { book, test } = nextTest(d.module);
+      days.push({
+        date,
+        week: w + 1,
+        phase,
+        module: d.module,
+        title: `Cambridge ${book} · ${cap(d.module)} Test ${test}`,
+        detail: d.detail,
+        minutes: d.minutes,
+        href: `/practice/cambridge/book${book}/${d.module}/test${test}`,
+      });
+    });
+  }
+  return days;
+}

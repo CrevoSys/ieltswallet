@@ -11,7 +11,6 @@ import { TargetScoreAnalytics } from "@/components/dashboard/TargetScoreAnalytic
 import { RecentPracticeList } from "@/components/dashboard/RecentPracticeList";
 import { DailyVocabChallenge } from "@/components/dashboard/DailyVocabChallenge";
 import { DashboardRightPanel } from "@/components/dashboard/DashboardRightPanel";
-import { StudyPlanCard } from "@/components/dashboard/StudyPlanCard";
 
 interface DashboardData {
   user: {
@@ -160,7 +159,7 @@ export default function DashboardPage() {
       />
 
       {/* 2. Main Application Body Area */}
-      <div className="flex-1 lg:pl-64 flex flex-col min-w-0 min-h-screen">
+      <div className="flex-1 lg:pl-24 flex flex-col min-w-0 min-h-screen">
         {/* Top Header Bar inside Dashboard */}
         <DashboardTopBar
           onOpenMobileSidebar={() => setIsMobileSidebarOpen(true)}
@@ -210,13 +209,6 @@ export default function DashboardPage() {
                 growthHighlights={growthHighlights}
                 lostPointsAnalysis={lostPointsAnalysis}
                 weeklyActivity={weeklyActivity}
-              />
-
-              <StudyPlanCard
-                moduleStats={moduleStats}
-                targetBand={targetBand}
-                duration={data?.user?.studyDuration}
-                examDate={data?.user?.examDate}
               />
 
               {/* Fills the column down to the right rail's height */}
