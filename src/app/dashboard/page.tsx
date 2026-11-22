@@ -11,12 +11,15 @@ import { TargetScoreAnalytics } from "@/components/dashboard/TargetScoreAnalytic
 import { RecentPracticeList } from "@/components/dashboard/RecentPracticeList";
 import { DailyVocabChallenge } from "@/components/dashboard/DailyVocabChallenge";
 import { DashboardRightPanel } from "@/components/dashboard/DashboardRightPanel";
+import { StudyPlanCard } from "@/components/dashboard/StudyPlanCard";
 
 interface DashboardData {
   user: {
     name: string;
     email: string;
     targetBand: number;
+    examDate?: string | null;
+    studyDuration?: string | null;
     currentBand: number;
     streakDays: number;
     credits: number;
@@ -147,6 +150,11 @@ export default function DashboardPage() {
         userName={userName}
         userEmail={userEmail}
         plan={data?.user?.plan || "Individual"}
+        examDate={data?.user?.examDate}
+        targetBand={targetBand}
+        onExamDateChange={(examDate) =>
+          setData((d) => (d ? { ...d, user: { ...d.user, examDate } } : d))
+        }
         isOpenMobile={isMobileSidebarOpen}
         onCloseMobile={() => setIsMobileSidebarOpen(false)}
       />
@@ -202,6 +210,13 @@ export default function DashboardPage() {
                 growthHighlights={growthHighlights}
                 lostPointsAnalysis={lostPointsAnalysis}
                 weeklyActivity={weeklyActivity}
+              />
+
+              <StudyPlanCard
+                moduleStats={moduleStats}
+                targetBand={targetBand}
+                duration={data?.user?.studyDuration}
+                examDate={data?.user?.examDate}
               />
 
               {/* Fills the column down to the right rail's height */}

@@ -171,6 +171,8 @@ export async function GET() {
         name: userDoc?.name || session.user.name || "IELTS Candidate",
         email: userDoc?.email || session.user.email,
         targetBand,
+        examDate: userDoc?.onboardingData?.examDate || null,
+        studyDuration: userDoc?.onboardingData?.targetLearningLength || null,
         currentBand: overallBand,
         streakDays,
         credits: userDoc?.credits ?? 0,

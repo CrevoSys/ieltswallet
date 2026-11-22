@@ -2,8 +2,9 @@
 
 import React, { useMemo } from "react";
 import Link from "next/link";
-import { CalendarCheck, Headphones, BookOpen, PenTool, Mic2, ArrowRight, Clock } from "lucide-react";
+import { CalendarCheck, Headphones, BookOpen, PenTool, Mic2, ArrowRight, Clock, Download } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { dashCard } from "./card";
 import { buildStudyPlan, type Module, type ModuleStat } from "@/lib/study-plan";
 
 const MODULE_STYLE: Record<Module, { icon: React.ElementType; box: string; color: string }> = {
@@ -16,14 +17,47 @@ const MODULE_STYLE: Record<Module, { icon: React.ElementType; box: string; color
 interface StudyPlanCardProps {
   moduleStats: Record<string, ModuleStat>;
   targetBand: number;
+  /** Study length the user chose at onboarding, e.g. "3 months". */
+  duration?: string | null;
+  examDate?: string | null;
 }
 
-export function StudyPlanCard({ moduleStats, targetBand }: StudyPlanCardProps) {
+const esc = (v: string) =>
+  v.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+export function StudyPlanCard({ moduleStats, targetBand, duration, examDate }: StudyPlanCardProps) {
   const plan = useMemo(() => buildStudyPlan(moduleStats, targetBand), [moduleStats, targetBand]);
   const totalMinutes = plan.reduce((sum, d) => sum + d.minutes, 0);
 
+  // Uses the browser's "Save as PDF" print target, so no PDF library is needed.
+  function downloadPdf() {
+    const win = window.open("", "_blank", "width=800,height=900");
+    if (!win) return;
+    const meta = [
+      `Target band ${targetBand}`,
+      duration && `Study duration: ${duration}`,
+      examDate && `Exam date: ${examDate}`,
+      `~${Math.round(totalMinutes / 60)} hrs / week`,
+    ].filter(Boolean).map((m) => esc(String(m))).join(" &middot; ");
+    const rows = plan
+      .map((d) => `<tr><td>${esc(d.day)}</td><td>${esc(d.title)}<div class="sub">${esc(d.detail)}</div></td><td>${d.minutes} min</td></tr>`)
+      .join("");
+    win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Study Plan</title><style>
+      body{font-family:system-ui,sans-serif;color:#0f172a;padding:32px}
+      h1{margin:0 0 4px;font-size:24px} .meta{color:#64748b;font-size:13px;margin-bottom:24px}
+      table{width:100%;border-collapse:collapse;font-size:14px}
+      th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #e2e8f0;vertical-align:top}
+      th{font-size:12px;color:#64748b;text-transform:uppercase} .sub{color:#64748b;font-size:12px;margin-top:2px}
+    </style></head><body><h1>Study Plan</h1><div class="meta">${meta}</div>
+      <table><thead><tr><th>Day</th><th>Task</th><th>Time</th></tr></thead><tbody>${rows}</tbody></table>
+    </body></html>`);
+    win.document.close();
+    win.focus();
+    win.print();
+  }
+
   return (
-    <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-xs" aria-labelledby="study-plan-title">
+    <section className={`${dashCard} p-5 sm:p-6`} id="study-plan" aria-labelledby="study-plan-title">
       <div className="flex items-start justify-between gap-4 mb-4">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
@@ -31,16 +65,30 @@ export function StudyPlanCard({ moduleStats, targetBand }: StudyPlanCardProps) {
           </div>
           <div>
             <h2 id="study-plan-title" className="font-extrabold text-base sm:text-lg tracking-tight">
-              Your 7-Day Study Plan
+              Study Plan
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground font-medium">
-              Built from your scores — weakest skills get the most time
+              {duration ? `Your ${duration} plan · ` : ""}Weakest skills get the most time
             </p>
           </div>
         </div>
-        <Badge variant="outline" className="shrink-0 font-bold text-xs rounded-full">
-          ~{Math.round(totalMinutes / 60)} hrs / week
-        </Badge>
+        <div className="flex items-center gap-2 shrink-0">
+          {duration && (
+            <Badge variant="outline" className="hidden sm:inline-flex font-bold text-xs rounded-full">
+              {duration}
+            </Badge>
+          )}
+          <Badge variant="outline" className="font-bold text-xs rounded-full">
+            ~{Math.round(totalMinutes / 60)} hrs / week
+          </Badge>
+          <button
+            onClick={downloadPdf}
+            className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-border text-xs font-semibold hover:bg-muted transition-colors"
+          >
+            <Download className="w-3.5 h-3.5" />
+            PDF
+          </button>
+        </div>
       </div>
 
       <ol className="space-y-2">

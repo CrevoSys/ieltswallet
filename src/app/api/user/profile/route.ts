@@ -60,6 +60,14 @@ export async function PUT(req: Request) {
     if (image) updateData.image = image;
     if (phone) updateData.phone = phone;
     if (bio) updateData.bio = bio;
+    // Exam date is editable from the dashboard; "" clears it.
+    if ("examDate" in data) {
+      const examDate = str(data.examDate);
+      if (examDate && (!/^\d{4}-\d{2}-\d{2}$/.test(examDate) || Number.isNaN(Date.parse(examDate)))) {
+        return NextResponse.json({ message: "Invalid exam date" }, { status: 400 });
+      }
+      updateData["onboardingData.examDate"] = examDate;
+    }
 
     if (Object.keys(updateData).length === 0) {
       return NextResponse.json({ message: "No data to update" }, { status: 400 });

@@ -12,6 +12,7 @@ export interface UserUpdateData {
   phone?: string;
   bio?: string;
   onboardingData?: Record<string, unknown>;
+  "onboardingData.examDate"?: string;
   password?: string;
   passwordChangedAt?: Date;
   emailVerified?: Date | null;
