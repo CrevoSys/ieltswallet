@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { dailyWords, toCsv, type VocabWord } from "./vocab.ts";
 
 const word = (id: number, extra: Partial<VocabWord> = {}): VocabWord => ({
-  id, word: `w${id}`, pos: "noun", meaning: "m", example: "e", usage: "u", band: "7", topic: "t", ...extra,
+  id: String(id), level: "Beginner", word: `w${id}`, pronunciation: "p", bangla: "b", synonym: "s", example: "e", ...extra,
 });
 const list = Array.from({ length: 25 }, (_, i) => word(i + 1));
 
@@ -18,9 +18,9 @@ test("daily words: 10 per day, next day continues, wraps around", () => {
 });
 
 test("csv escapes quotes, commas and formula-like cells", () => {
-  const csv = toCsv([word(1, { example: 'He said "yes", then left', usage: "=SUM(A1)" })]);
+  const csv = toCsv([word(1, { synonym: "=SUM(A1)", example: 'He said "yes", then left' })]);
   const [header, row] = csv.split("\r\n");
-  assert.equal(header, "id,word,pos,band,topic,meaning,example,usage");
-  assert.match(row, /"He said ""yes"", then left"/);
-  assert.match(row, /'=SUM\(A1\)$/);
+  assert.equal(header, "word,level,pronunciation,bangla,synonym,example");
+  assert.match(row, /"He said ""yes"", then left"$/);
+  assert.match(row, /,'=SUM\(A1\),/);
 });

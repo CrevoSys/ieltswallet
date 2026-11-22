@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { ChevronDown, ChevronLeft, ChevronRight, Download, Loader2, Search, Volume2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, Loader2, Search, Volume2 } from "lucide-react";
 import { DashboardSidebar } from "@/components/dashboard/DashboardSidebar";
 import { DashboardTopBar } from "@/components/dashboard/DashboardTopBar";
 import { dashCard } from "@/components/dashboard/card";
-import { dailyWords, toCsv, VOCAB_URL, type VocabWord } from "@/lib/vocab";
+import { dailyWords, toCsv, VOCAB_LEVELS, type VocabWord } from "@/lib/vocab";
 
 interface Profile {
   name?: string;
@@ -15,11 +15,10 @@ interface Profile {
 }
 
 const PAGE_SIZE = 50;
-const BAND_STYLE: Record<VocabWord["band"], string> = {
-  "6": "bg-slate-100 text-slate-600 dark:bg-white/[0.06] dark:text-slate-300",
-  "7": "bg-sky-50 text-sky-700 dark:bg-sky-950/40 dark:text-sky-300",
-  "8": "bg-violet-50 text-violet-700 dark:bg-violet-950/40 dark:text-violet-300",
-  "9": "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300",
+const LEVEL_STYLE: Record<string, string> = {
+  Beginner: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300",
+  Intermediate: "bg-sky-50 text-sky-700 dark:bg-sky-950/40 dark:text-sky-300",
+  Advanced: "bg-violet-50 text-violet-700 dark:bg-violet-950/40 dark:text-violet-300",
 };
 
 const speak = (text: string) => {
@@ -52,17 +51,14 @@ export default function VocabPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [open, setOpen] = useState<number | null>(null);
 
   const [query, setQuery] = useState("");
-  const [topic, setTopic] = useState("");
-  const [band, setBand] = useState("");
-  const [pos, setPos] = useState("");
+  const [level, setLevel] = useState("");
   const [page, setPage] = useState(1);
 
   useEffect(() => {
     fetch("/api/user/profile").then((r) => (r.ok ? r.json() : null)).then(setProfile).catch(() => {});
-    fetch(VOCAB_URL)
+    fetch("/api/vocab")
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then(setWords)
       .catch(() => setError("Could not load the vocabulary list."))
@@ -70,23 +66,19 @@ export default function VocabPage() {
   }, []);
 
   const today = useMemo(() => dailyWords(words), [words]);
-  const topics = useMemo(() => [...new Set(words.map((w) => w.topic))].sort(), [words]);
-
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return words.filter(
       (w) =>
-        (!topic || w.topic === topic) &&
-        (!band || w.band === band) &&
-        (!pos || w.pos === pos) &&
-        (!q || w.word.toLowerCase().includes(q) || w.meaning.toLowerCase().includes(q))
+        (!level || w.level === level) &&
+        (!q || [w.word, w.bangla, w.synonym].some((f) => f.toLowerCase().includes(q)))
     );
-  }, [words, query, topic, band, pos]);
+  }, [words, query, level]);
 
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const current = Math.min(page, pages);
   const rows = filtered.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
-  const isFiltered = Boolean(query || topic || band || pos);
+  const isFiltered = Boolean(query || level);
 
   const exportCsv = () => {
     // BOM so Excel reads UTF-8 (curly quotes, accents) correctly.
@@ -94,7 +86,7 @@ export default function VocabPage() {
     const url = URL.createObjectURL(blob);
     const a = Object.assign(document.createElement("a"), {
       href: url,
-      download: isFiltered ? `ielts-vocabulary-${filtered.length}-words.csv` : "ielts-vocabulary-1200.csv",
+      download: isFiltered ? `ielts-vocabulary-${filtered.length}-words.csv` : `ielts-vocabulary-${words.length}.csv`,
     });
     a.click();
     URL.revokeObjectURL(url);
@@ -137,56 +129,42 @@ export default function VocabPage() {
                 <div className={`${dashCard} p-10 flex justify-center`}><Loader2 className="w-6 h-6 animate-spin text-primary" /></div>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4 items-start">
-                  {today.map((w, i) => {
-                    const expanded = open === w.id;
-                    return (
-                      <article key={w.id} className={`${dashCard} p-4 flex flex-col gap-3`}>
-                        <div className="flex items-start justify-between gap-2">
-                          <span className="text-[11px] font-semibold text-slate-400 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                          <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md ${BAND_STYLE[w.band]}`}>Band {w.band}</span>
+                  {today.map((w, i) => (
+                    <article key={w.id} className={`${dashCard} p-4 flex flex-col gap-3`}>
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="text-[11px] font-semibold text-slate-400 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                        <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md ${LEVEL_STYLE[w.level] ?? ""}`}>{w.level}</span>
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <h3 className="text-xl font-semibold tracking-tight font-serif break-words">{w.word}</h3>
+                          <button onClick={() => speak(w.word)} aria-label={`Pronounce ${w.word}`} className="p-1 rounded-md text-slate-400 hover:text-primary hover:bg-primary/10">
+                            <Volume2 className="w-4 h-4" />
+                          </button>
                         </div>
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <h3 className="text-xl font-semibold tracking-tight font-serif break-words">{w.word}</h3>
-                            <button onClick={() => speak(w.word)} aria-label={`Pronounce ${w.word}`} className="p-1 rounded-md text-slate-400 hover:text-primary hover:bg-primary/10">
-                              <Volume2 className="w-4 h-4" />
-                            </button>
-                          </div>
-                          <div className="text-xs text-slate-500 dark:text-slate-400 italic">{w.pos} · {w.topic}</div>
-                        </div>
-                        <p className="text-sm text-slate-700 dark:text-slate-300">{w.meaning}</p>
-                        <blockquote className="text-sm text-slate-600 dark:text-slate-400 border-l-2 border-primary/40 pl-3">
-                          <Highlight text={w.example} word={w.word} />
-                        </blockquote>
-                        <button
-                          onClick={() => setOpen(expanded ? null : w.id)}
-                          aria-expanded={expanded}
-                          className="mt-auto h-9 px-3 inline-flex items-center justify-between rounded-lg border border-slate-200 dark:border-white/10 text-xs font-semibold hover:bg-muted"
-                        >
-                          {expanded ? "Hide usage" : "Show usage"}
-                          <ChevronDown className={`w-4 h-4 transition-transform ${expanded ? "rotate-180" : ""}`} />
-                        </button>
-                        {expanded && (
-                          <div className="rounded-lg bg-primary/[0.05] p-3 text-sm text-slate-700 dark:text-slate-300">
-                            <div className="text-[11px] font-semibold uppercase tracking-wide text-primary mb-1">How to use it</div>
-                            {w.usage}
-                          </div>
-                        )}
-                      </article>
-                    );
-                  })}
+                        <div className="text-xs text-slate-500 dark:text-slate-400 font-mono">{w.pronunciation}</div>
+                      </div>
+                      <p className="text-base font-medium text-slate-800 dark:text-slate-200">{w.bangla}</p>
+                      <blockquote className="text-sm text-slate-600 dark:text-slate-400 border-l-2 border-primary/40 pl-3">
+                        <Highlight text={w.example} word={w.word} />
+                      </blockquote>
+                      <div className="mt-auto text-xs text-slate-500 dark:text-slate-400">
+                        <span className="font-semibold text-slate-600 dark:text-slate-300">Synonym:</span> {w.synonym}
+                      </div>
+                    </article>
+                  ))}
                 </div>
               )}
             </section>
 
-            {/* 1200-word sheet */}
+            {/* Full word sheet */}
             <section className={`${dashCard} overflow-hidden`}>
               <div className="p-5 flex flex-col gap-4 border-b border-slate-200/70 dark:border-white/[0.06]">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <h2 className="text-lg font-semibold">IELTS Vocabulary Sheet</h2>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      {isFiltered ? `${filtered.length} of ${words.length} words` : `${words.length} words`} across {topics.length} topics
+                      {isFiltered ? `${filtered.length} of ${words.length} words` : `${words.length} words`}
                     </p>
                   </div>
                   <button
@@ -204,53 +182,44 @@ export default function VocabPage() {
                     <input
                       value={query}
                       onChange={(e) => resetPage(setQuery)(e.target.value)}
-                      placeholder="Search word or meaning"
+                      placeholder="Search word, Bangla or synonym"
                       aria-label="Search vocabulary"
                       className={`${select} w-full pl-9`}
                     />
                   </label>
-                  <select value={topic} onChange={(e) => resetPage(setTopic)(e.target.value)} aria-label="Topic" className={select}>
-                    <option value="">All topics</option>
-                    {topics.map((t) => <option key={t}>{t}</option>)}
-                  </select>
-                  <select value={band} onChange={(e) => resetPage(setBand)(e.target.value)} aria-label="Band" className={select}>
-                    <option value="">All bands</option>
-                    {["6", "7", "8", "9"].map((b) => <option key={b} value={b}>Band {b}</option>)}
-                  </select>
-                  <select value={pos} onChange={(e) => resetPage(setPos)(e.target.value)} aria-label="Part of speech" className={select}>
-                    <option value="">All types</option>
-                    {["noun", "verb", "adjective", "adverb", "phrase"].map((p) => <option key={p}>{p}</option>)}
+                  <select value={level} onChange={(e) => resetPage(setLevel)(e.target.value)} aria-label="Level" className={select}>
+                    <option value="">All levels</option>
+                    {VOCAB_LEVELS.map((l) => <option key={l}>{l}</option>)}
                   </select>
                 </div>
               </div>
 
               {/* Spreadsheet-style grid */}
               <div className="overflow-x-auto">
-                <table className="w-full min-w-[1100px] border-collapse text-sm">
+                <table className="w-full min-w-[1000px] border-collapse text-sm">
                   <thead className="sticky top-0 z-10">
                     <tr className="bg-slate-50 dark:bg-white/[0.03] text-left text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                      {["#", "Word", "Type", "Band", "Topic", "Meaning", "Example", "Usage"].map((h) => (
+                      {["#", "Word", "Level", "Pronunciation", "Bangla", "Synonym", "Example"].map((h) => (
                         <th key={h} className="px-3 py-2.5 border-b border-r last:border-r-0 border-slate-200 dark:border-white/[0.06] whitespace-nowrap">{h}</th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
-                    {rows.map((w) => (
+                    {rows.map((w, i) => (
                       <tr key={w.id} className="even:bg-slate-50/50 dark:even:bg-white/[0.015] hover:bg-primary/[0.04] align-top">
-                        <td className="px-3 py-2 border-b border-r border-slate-100 dark:border-white/[0.04] text-xs text-slate-400 tabular-nums text-right w-12">{w.id}</td>
+                        <td className="px-3 py-2 border-b border-r border-slate-100 dark:border-white/[0.04] text-xs text-slate-400 tabular-nums text-right w-12">{(current - 1) * PAGE_SIZE + i + 1}</td>
                         <td className="px-3 py-2 border-b border-r border-slate-100 dark:border-white/[0.04] font-semibold whitespace-nowrap">{w.word}</td>
-                        <td className="px-3 py-2 border-b border-r border-slate-100 dark:border-white/[0.04] text-xs italic text-slate-500">{w.pos}</td>
                         <td className="px-3 py-2 border-b border-r border-slate-100 dark:border-white/[0.04]">
-                          <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md ${BAND_STYLE[w.band]}`}>{w.band}</span>
+                          <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md ${LEVEL_STYLE[w.level] ?? ""}`}>{w.level}</span>
                         </td>
-                        <td className="px-3 py-2 border-b border-r border-slate-100 dark:border-white/[0.04] text-xs whitespace-nowrap">{w.topic}</td>
-                        <td className="px-3 py-2 border-b border-r border-slate-100 dark:border-white/[0.04] min-w-56">{w.meaning}</td>
-                        <td className="px-3 py-2 border-b border-r border-slate-100 dark:border-white/[0.04] min-w-72 text-slate-600 dark:text-slate-400">{w.example}</td>
-                        <td className="px-3 py-2 border-b border-slate-100 dark:border-white/[0.04] min-w-64 text-slate-600 dark:text-slate-400">{w.usage}</td>
+                        <td className="px-3 py-2 border-b border-r border-slate-100 dark:border-white/[0.04] text-xs font-mono text-slate-500 whitespace-nowrap">{w.pronunciation}</td>
+                        <td className="px-3 py-2 border-b border-r border-slate-100 dark:border-white/[0.04] min-w-40">{w.bangla}</td>
+                        <td className="px-3 py-2 border-b border-r border-slate-100 dark:border-white/[0.04] min-w-40 text-slate-600 dark:text-slate-400">{w.synonym}</td>
+                        <td className="px-3 py-2 border-b border-slate-100 dark:border-white/[0.04] min-w-72 text-slate-600 dark:text-slate-400">{w.example}</td>
                       </tr>
                     ))}
                     {!loading && rows.length === 0 && (
-                      <tr><td colSpan={8} className="px-3 py-10 text-center text-slate-500">No words match these filters.</td></tr>
+                      <tr><td colSpan={7} className="px-3 py-10 text-center text-slate-500">No words match these filters.</td></tr>
                     )}
                   </tbody>
                 </table>

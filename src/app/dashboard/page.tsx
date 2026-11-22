@@ -84,20 +84,6 @@ interface DashboardData {
     time: string;
     countdownDays: number;
   }>;
-  dailyVocab?: {
-    word: string;
-    phonetic: string;
-    partOfSpeech: string;
-    bandTarget: string;
-    definition: string;
-    synonyms: string[];
-    example: string;
-    quiz: {
-      question: string;
-      options: Array<{ text: string; isCorrect: boolean }>;
-      explanation: string;
-    };
-  };
 }
 
 export default function DashboardPage() {
@@ -233,7 +219,7 @@ export default function DashboardPage() {
 
           {/* 5. FULL WIDTH Daily Lexical Resource & Vocabulary Challenge */}
           <div id="daily-vocab" className="w-full">
-            <DailyVocabChallenge initialVocab={data?.dailyVocab} />
+            <DailyVocabChallenge />
           </div>
 
           </div>
