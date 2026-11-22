@@ -37,3 +37,19 @@ export const getGeminiResponse = async (prompt: string, history: { role: string;
     throw error;
   }
 };
+
+/** Sends one prompt in JSON mode and returns the parsed object. Throws on bad JSON. */
+export const generateJson = async <T>(prompt: string): Promise<T> => {
+  const model = getGenAI().getGenerativeModel({
+    model: "gemini-2.5-flash",
+    generationConfig: { responseMimeType: "application/json" },
+  });
+  const result = await model.generateContent(prompt);
+  return JSON.parse(result.response.text()) as T;
+};
+
+/** Prompt line telling the model which language to write explanations in ("bn" = Bengali, otherwise English). */
+export const feedbackLanguageLine = (language?: unknown) =>
+  language === "bn"
+    ? "Write every explanation (each \"reason\") in Bengali (বাংলা)."
+    : "Write every explanation (each \"reason\") in English.";
