@@ -2,7 +2,7 @@
 
 import { Award, BookOpen, LucideIcon, Target, Users } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { SemiCircle } from "./ui/DecorativeShapes";
 
@@ -14,18 +14,22 @@ interface StatsCardProps {
 }
 
 
+// Strong ease-out: fast start reads as responsive, long settle reads as smooth.
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+
 const StatsCard = ({ label, value, icon: Icon, delay = 0 }: StatsCardProps) => {
+  const reduceMotion = useReducedMotion();
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay }}
+      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.97, filter: "blur(4px)" }}
+      whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.6, ease: EASE_OUT, delay }}
       className="h-full"
     >
       <Card
         className={cn(
-          "relative h-full rounded-[40px] border-none ring-1 ring-[#CCDCF1] dark:ring-primary/10 bg-[#3276C4]/80 text-white shadow-none p-6 pb-14 flex flex-col items-center text-center overflow-hidden transition-all duration-300 hover:scale-[1.05] hover:shadow-xl hover:shadow-[#3572C6]/30 group"
+          "relative h-full rounded-[40px] border-none ring-1 ring-[#CCDCF1] dark:ring-primary/10 bg-[#3276C4]/80 text-white shadow-none p-6 pb-14 flex flex-col items-center text-center overflow-hidden transition-[scale,translate,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:scale-[1.02] hover:-translate-y-1 active:scale-[0.98] active:duration-150 motion-reduce:hover:scale-100 motion-reduce:hover:translate-y-0 hover:shadow-xl hover:shadow-[#3572C6]/30 group"
         )}
       >
         {/* Decorative Background Shape */}
@@ -45,7 +49,7 @@ const StatsCard = ({ label, value, icon: Icon, delay = 0 }: StatsCardProps) => {
 
         {/* Icon */}
         <div className={cn(
-          "w-14 h-14 rounded-full flex items-center justify-center relative z-10 shadow-sm mb-4 transition-transform duration-500 group-hover:rotate-12 bg-white"
+          "w-14 h-14 rounded-full flex items-center justify-center relative z-10 shadow-sm mb-4 transition-[rotate] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:rotate-12 motion-reduce:group-hover:rotate-0 bg-white"
         )}>
           <Icon className="w-7 h-7 text-cta stroke-[2.5px]" />
         </div>
@@ -76,13 +80,16 @@ const stats = [
   { label: "Active Students", value: "25k+", icon: Users },
 ];
 
+// Non-uniform stagger (shrinking gaps) so the row lands as one cascade, not a metronome.
+const STAGGER = [0, 0.07, 0.12, 0.15];
+
 export function StatsSection() {
   return (
     <section className="py-16 px-4 bg-background">
       <div className="container mx-auto">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           {stats.map((stat, index) => (
-            <StatsCard key={index} {...stat} delay={index * 0.1} />
+            <StatsCard key={index} {...stat} delay={STAGGER[index]} />
           ))}
         </div>
       </div>
