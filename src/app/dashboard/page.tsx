@@ -84,20 +84,6 @@ interface DashboardData {
     time: string;
     countdownDays: number;
   }>;
-  dailyVocab?: {
-    word: string;
-    phonetic: string;
-    partOfSpeech: string;
-    bandTarget: string;
-    definition: string;
-    synonyms: string[];
-    example: string;
-    quiz: {
-      question: string;
-      options: Array<{ text: string; isCorrect: boolean }>;
-      explanation: string;
-    };
-  };
 }
 
 export default function DashboardPage() {
@@ -227,13 +213,13 @@ export default function DashboardPage() {
               totalSpeakingSessions={data?.summary?.totalSpeakingSessions ?? 0}
               totalMinutesSpoken={data?.summary?.totalMinutesSpoken ?? 0}
               totalTestsTaken={data?.summary?.totalTestsTaken ?? 0}
-              upcomingMocks={data?.upcomingMocks || []}
+              examDate={data?.user?.examDate}
             />
           </div>
 
           {/* 5. FULL WIDTH Daily Lexical Resource & Vocabulary Challenge */}
           <div id="daily-vocab" className="w-full">
-            <DailyVocabChallenge initialVocab={data?.dailyVocab} />
+            <DailyVocabChallenge />
           </div>
 
           </div>

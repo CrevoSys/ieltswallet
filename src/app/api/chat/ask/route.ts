@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
-import { getGeminiResponse } from "@/lib/gemini";
+import { getMonicaResponse } from "@/lib/openrouter";
 import { rateLimit } from "@/lib/rate-limit";
 
 const MAX_PROMPT_CHARS = 4000;
@@ -35,10 +35,18 @@ export async function POST(req: NextRequest) {
         parts: [{ text: m.parts[0].text.slice(0, MAX_PROMPT_CHARS) }],
       }));
 
-    const text = await getGeminiResponse(prompt, safeHistory);
+    const text = await getMonicaResponse(prompt, safeHistory);
     return NextResponse.json({ text });
   } catch (error) {
     console.error("Chat ask error:", error);
+    const status = (error as { status?: number })?.status;
+    if (status === 429 || status === 402) {
+      // 429 = provider rate limit, 402 = OpenRouter account out of credits
+      return NextResponse.json(
+        { error: "Monica has reached her AI usage limit. Please try again later." },
+        { status: 503 }
+      );
+    }
     return NextResponse.json({ error: "Failed to get a response" }, { status: 500 });
   }
 }

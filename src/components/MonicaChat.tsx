@@ -157,7 +157,11 @@ export default function MonicaChat() {
         body: JSON.stringify({ prompt: val, history: apiHistory }),
       });
       const askData = await askRes.json();
-      if (!askRes.ok) throw new Error(askData.error || "Chat request failed");
+      if (!askRes.ok) {
+        // Server errors are written for the user (rate limit, usage limit, etc.), so show them as-is.
+        setMessages((prev) => [...prev, { role: "model", content: `**Error:** ${askData.error || "Chat request failed"}` }]);
+        return;
+      }
       const response: string = askData.text;
 
       const botMessage: Message = { role: "model", content: response };
@@ -178,10 +182,7 @@ export default function MonicaChat() {
       }
     } catch (error) {
       console.error("Gemini Error:", error);
-      const isApiKeyError = error instanceof Error && error.message.includes("API_KEY_INVALID");
-      const errorMessage = isApiKeyError
-        ? "Invalid API Key. Please check your configuration."
-        : "I'm having trouble connecting right now. Please try again later.";
+      const errorMessage = "I'm having trouble connecting right now. Please try again later.";
       
       setMessages((prev) => [
         ...prev,

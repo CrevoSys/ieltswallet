@@ -6,6 +6,7 @@ import clientPromise from "@/lib/mongodb-client";
 import TestResult from "@/models/TestResult";
 import AIReview from "@/models/AIReview";
 import { addDays, buildFullPlan, type ModuleStat, type StoredPlanDay } from "@/lib/study-plan";
+import { generateJson } from "@/lib/gemini";
 
 const DEFAULT_TARGET_BAND = 7.5;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -16,6 +17,7 @@ interface StudyPlanDoc {
   createdAt: Date;
   days: StoredPlanDay[];
   completed: string[];
+  weekNotes?: string[];
 }
 
 interface UserDoc {
@@ -24,6 +26,25 @@ interface UserDoc {
   plan?: string;
   onboardingData?: { targetBand?: string; examDate?: string; targetLearningLength?: string };
   studyPlan?: StudyPlanDoc;
+}
+
+/** One short Gemini coaching note per week. Best effort: the plan still saves without notes. */
+async function coachNotes(days: StoredPlanDay[], stats: Record<string, ModuleStat>, targetBand: number, examDate: string | null) {
+  const weeks: string[] = [];
+  for (const d of days) weeks[d.week - 1] = `${weeks[d.week - 1] ?? `Week ${d.week} (${d.phase}):`} ${d.module}`;
+  const scores = Object.entries(stats).map(([m, s]) => `${m}: ${s.total ? s.avgBand.toFixed(1) : "no score yet"}`).join(", ");
+  try {
+    const notes = await generateJson<unknown>(`You are an IELTS coach. A student's target band is ${targetBand}. Current bands: ${scores}.
+${examDate ? `Exam date: ${examDate}.` : ""}
+Their study plan, week by week (task module for each day):
+${weeks.filter(Boolean).join("\n")}
+For EACH week, write one motivating, specific focus tip (max 30 words) saying what to concentrate on that week and why.
+Return a JSON array of exactly ${weeks.length} strings, in week order.`);
+    return Array.isArray(notes) ? weeks.map((_, i) => (typeof notes[i] === "string" ? notes[i].slice(0, 300) : "")) : undefined;
+  } catch (e) {
+    console.error("Study plan coach notes failed:", e);
+    return undefined;
+  }
 }
 
 const users = async () => (await clientPromise).db().collection<UserDoc>("users");
@@ -64,26 +85,31 @@ export async function GET() {
   });
 }
 
-/** Creates (or regenerates) the plan from today, using the user's scores and tests already taken. */
+/**
+ * Creates (or regenerates) the plan from today, using the user's scores and tests already taken.
+ * `keepProgress: true` (sent when the exam date changes) only rebuilds an existing plan, keeping past days and ticks.
+ */
 export async function POST(req: Request) {
   try {
     const user = await auth();
     if (!user?.id) return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
 
-    const { today } = await req.json().catch(() => ({}));
+    const { today, keepProgress } = await req.json().catch(() => ({}));
     if (!plausibleToday(today)) return NextResponse.json({ message: "Invalid date" }, { status: 400 });
 
     await dbConnect();
     const col = await users();
     const [doc, results, reviews] = await Promise.all([
-      col.findOne({ email: user.email }, { projection: { onboardingData: 1 } }),
+      col.findOne({ email: user.email }, { projection: { onboardingData: 1, studyPlan: 1 } }),
       TestResult.find({ userId: user.id }).select("bookId moduleId testId graded bandScore").lean().exec(),
       AIReview.find({ userId: user.id }).select("type bandScore").lean().exec(),
     ]);
     if (!doc) return NextResponse.json({ message: "User not found" }, { status: 404 });
+    if (keepProgress && !doc.studyPlan) return NextResponse.json({ studyPlan: null });
 
     const targetBand = Number(doc.onboardingData?.targetBand) || DEFAULT_TARGET_BAND;
-    const duration: string | null = doc.onboardingData?.targetLearningLength || null;
+    const examDate = doc.onboardingData?.examDate || null;
+    const duration: string | null = examDate && examDate > today ? "Until exam" : doc.onboardingData?.targetLearningLength || null;
 
     // Same band sources as /api/user/analytics: graded tests + AI writing/speaking reviews.
     const bands: Record<string, number[]> = { listening: [], reading: [], writing: [], speaking: [] };
@@ -102,12 +128,23 @@ export async function POST(req: Request) {
       (results as { bookId?: string; moduleId: string; testId?: string }[]).map((r) => `${r.bookId}/${r.moduleId}/${r.testId}`)
     );
 
+    const old = keepProgress ? doc.studyPlan : undefined;
+    const past = old?.days.filter((d) => d.date < today) ?? [];
+    const weekOffset = past.at(-1)?.week ?? 0;
+    const days = [
+      ...past,
+      ...buildFullPlan(moduleStats, targetBand, doc.onboardingData?.targetLearningLength, today, done, examDate).map((d) => ({
+        ...d,
+        week: d.week + weekOffset,
+      })),
+    ];
     const studyPlan: StudyPlanDoc = {
-      startDate: today,
+      startDate: old?.startDate ?? today,
       duration,
       createdAt: new Date(),
-      days: buildFullPlan(moduleStats, targetBand, duration, today, done),
-      completed: [],
+      days,
+      completed: old?.completed.filter((c) => c <= today) ?? [],
+      weekNotes: await coachNotes(days, moduleStats, targetBand, examDate),
     };
     await col.updateOne({ email: user.email }, { $set: { studyPlan } });
     return NextResponse.json({ studyPlan });

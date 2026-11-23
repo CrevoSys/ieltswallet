@@ -46,3 +46,12 @@ test("each day links to an exact test, skipping tests already taken", () => {
   assert.equal(plan.at(-1)!.phase, "Mock & review");
   assert.equal(plan.at(-1)!.href, "/mock-tests");
 });
+
+test("exam date caps the plan at the day before the exam", () => {
+  const plan = buildFullPlan({}, 7, "6 months", "2026-11-16", new Set(), "2026-11-26");
+  assert.equal(plan.length, 10);
+  assert.equal(plan.at(-1)!.date, "2026-11-25");
+  assert.equal(plan.at(-1)!.week, 2);
+  // past or missing exam date falls back to duration
+  assert.equal(buildFullPlan({}, 7, "1 month", "2026-11-16", new Set(), "2026-11-01").length, 28);
+});

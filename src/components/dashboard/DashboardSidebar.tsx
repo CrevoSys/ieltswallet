@@ -71,6 +71,12 @@ export function DashboardSidebar({
         body: JSON.stringify({ examDate: value }),
       });
       if (!res.ok) throw new Error((await res.json().catch(() => null))?.message || "Could not save");
+      // Fit an existing study plan to the new exam date (no-op if the user has no plan). Best effort.
+      await fetch("/api/user/study-plan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ today: new Date().toLocaleDateString("en-CA"), keepProgress: true }),
+      }).catch(() => {});
       onExamDateChange?.(value);
       setEditingExam(false);
     } catch (err) {
@@ -85,9 +91,9 @@ export function DashboardSidebar({
     { label: "Cambridge Practice", href: "/practice/cambridge", icon: BookOpen, active: pathname.startsWith("/practice/cambridge") },
     { label: "AI Speaking", href: "/speaking-practice", icon: Mic2, active: pathname.startsWith("/speaking-practice") },
     { label: "Mock Tests", href: "/mock-tests", icon: Award, active: pathname.startsWith("/mock-tests") },
-    { label: "Daily Vocab", href: "/dashboard#daily-vocab", icon: BookMarked, active: false },
+    { label: "Daily Vocab", href: "/dashboard/vocab", icon: BookMarked, active: pathname.startsWith("/dashboard/vocab") },
     { label: "Study Plan", href: "/dashboard/study-plan", icon: CalendarCheck, active: pathname.startsWith("/dashboard/study-plan") },
-    { label: "Test Calendar", href: "/dashboard#upcoming-schedule", icon: Calendar, active: false },
+    { label: "Test Calendar", href: "/dashboard/calendar", icon: Calendar, active: pathname.startsWith("/dashboard/calendar") },
     { label: "Start New Test", href: "/practice/cambridge", icon: Plus, active: false },
   ];
 

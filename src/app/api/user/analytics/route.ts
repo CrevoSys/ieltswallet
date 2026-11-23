@@ -138,26 +138,6 @@ export async function GET() {
     const speakingCount = bandsByModule.speaking.length;
     const writingCount = aiReviews.filter((r) => r.type === "writing").length;
 
-    // Daily vocab is learning content (same for everyone), not user data.
-    const dailyVocab = {
-      word: "Substantiate",
-      phonetic: "/səbˈstæn.ʃi.eɪt/",
-      partOfSpeech: "verb",
-      bandTarget: "Band 8.0+ Academic",
-      definition: "To provide evidence or factual support to prove the truth or validity of an assertion.",
-      synonyms: ["Corroborate", "Validate", "Authenticate", "Vindicate"],
-      example: "In Task 2 essays, candidates must substantiate their arguments with empirical data rather than mere generalisations.",
-      quiz: {
-        question: "Which of the following is the closest academic synonym for 'Substantiate'?",
-        options: [
-          { text: "Conceal", isCorrect: false },
-          { text: "Corroborate", isCorrect: true },
-          { text: "Diminish", isCorrect: false },
-          { text: "Contemplate", isCorrect: false },
-        ],
-        explanation: "'Corroborate' means to confirm or give support to a statement, theory, or finding with evidence.",
-      },
-    };
 
     const targetBand = Number(userDoc?.onboardingData?.targetBand) || DEFAULT_TARGET_BAND;
     const streakDays = computeStreak([
@@ -199,7 +179,6 @@ export async function GET() {
       unfinishedTask: null,
       recentResults,
       upcomingMocks: [],
-      dailyVocab,
     });
   } catch (error) {
     console.error("Analytics fetch error:", error);

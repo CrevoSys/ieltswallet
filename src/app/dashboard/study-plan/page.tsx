@@ -16,6 +16,7 @@ interface StudyPlan {
   duration: string | null;
   days: StoredPlanDay[];
   completed: string[];
+  weekNotes?: string[];
 }
 interface PlanResponse {
   user: { name: string; email: string; plan: string; targetBand: number; examDate: string | null; studyDuration: string | null };
@@ -52,13 +53,13 @@ export default function StudyPlanPage() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const today = localToday();
 
-  useEffect(() => {
+  const load = () =>
     fetch("/api/user/study-plan")
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then(setData)
       .catch(() => setError("Could not load your study plan"))
       .finally(() => setLoading(false));
-  }, []);
+  useEffect(() => { load(); }, []);
 
   const plan = data?.studyPlan ?? null;
   const completed = useMemo(() => new Set(plan?.completed ?? []), [plan]);
@@ -171,7 +172,7 @@ export default function StudyPlanPage() {
         plan={user?.plan}
         examDate={user?.examDate}
         targetBand={targetBand}
-        onExamDateChange={(examDate) => setData((d) => (d ? { ...d, user: { ...d.user, examDate } } : d))}
+        onExamDateChange={() => { setWeek(null); load(); }} // the sidebar already refit the plan to the new date
         isOpenMobile={mobileOpen}
         onCloseMobile={() => setMobileOpen(false)}
       />
@@ -332,9 +333,15 @@ export default function StudyPlanPage() {
                       Week {shownWeek} <span className="text-slate-400 font-medium">· {weeks[shownWeek - 1]?.[0].phase}</span>
                     </div>
                     <div className="text-xs text-slate-500 dark:text-slate-400">
-                      {weeks[shownWeek - 1]?.filter((d) => completed.has(d.date)).length ?? 0} / 7 done
+                      {weeks[shownWeek - 1]?.filter((d) => completed.has(d.date)).length ?? 0} / {weeks[shownWeek - 1]?.length ?? 7} done
                     </div>
                   </div>
+                  {plan.weekNotes?.[shownWeek - 1] && (
+                    <p className="px-5 py-3 text-sm text-slate-600 dark:text-slate-300 bg-primary/[0.04] border-b border-slate-200/70 dark:border-white/[0.06]">
+                      <span className="font-semibold text-primary">Coach tip · </span>
+                      {plan.weekNotes[shownWeek - 1]}
+                    </p>
+                  )}
                   <div className="hidden md:grid grid-cols-[120px_1fr_80px_150px] px-5 py-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400 bg-slate-50 dark:bg-white/[0.02] border-b border-slate-200/70 dark:border-white/[0.06]">
                     <span>Day</span><span>Task</span><span>Time</span><span className="text-right">Status</span>
                   </div>

@@ -6,6 +6,7 @@ import AIReview from "@/models/AIReview";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import clientPromise from "@/lib/mongodb-client";
 import { rateLimit } from "@/lib/rate-limit";
+import { GEMINI_MODEL } from "@/lib/gemini";
 
 const getGenAI = () => {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -55,7 +56,7 @@ export async function POST(req: NextRequest) {
 
     const genAI = getGenAI();
     const model = genAI.getGenerativeModel({
-      model: "gemini-2.5-flash",
+      model: GEMINI_MODEL,
       generationConfig: {
         responseMimeType: "application/json",
       },
