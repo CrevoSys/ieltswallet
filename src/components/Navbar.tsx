@@ -21,7 +21,6 @@ import {
   Coins,
   ChevronDown,
   Keyboard,
-  Gamepad2,
   Users2,
   MessageSquare,
   Sparkles,
@@ -99,7 +98,6 @@ const Navbar = () => {
       children: [
         { label: "Vocabulary", href: "/vocabulary", icon: BookOpen, description: "Essential IELTS words" },
         { label: "Typing Practice", href: "/typing-practice", icon: Keyboard, description: "Improve your typing speed" },
-        { label: "Typing Game", href: "/typing-game", icon: Gamepad2, description: "Play and learn typing" },
         { label: "Community Forum", href: "/community", icon: Users2, description: "Join the IELTS discussion" },
         { label: "IELTS Blog", href: "/blog", icon: MessageSquare, description: "Tips, tricks and updates" },
         { label: "Success Stories", href: "/stories", icon: Sparkles, description: "Inspiring student journeys" },
