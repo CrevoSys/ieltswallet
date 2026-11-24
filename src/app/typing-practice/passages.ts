@@ -5,7 +5,6 @@ export const sections = [
     title: "Writing Task 2",
     levels: ["Agree or disagree", "Advantages and disadvantages", "Problem and solution", "Discuss both views", "Two-part question"],
   },
-  { title: "Speaking", levels: ["Part 2 cue card"] },
 ];
 
 export const drillLevels = sections[0].levels;
@@ -166,29 +165,5 @@ export const passages: Passage[] = [
     difficulty: "Two-part question",
     question: "Many people today spend several hours a day on social media. Why do they do this? What effects does this have on their relationships with other people?",
     content: "Social media has become a central part of modern life, and many people now spend several hours every day scrolling through apps on their phones. This essay will discuss the reasons for this behaviour and its effects on personal relationships.\nThere are a number of reasons why social media is so popular. The most important is that these platforms are designed to be addictive. Endless feeds, notifications and likes give users small rewards that encourage them to keep checking their phones. In addition, social media allows people to stay in touch with friends and family who live far away and to share photos and news instantly. For many young people, it is also a way of following trends and feeling part of a group, so they worry about missing out if they log off.\nThe effects on relationships are both positive and negative. On the positive side, social media helps people maintain long-distance friendships and reconnect with old classmates. People with unusual interests can also find supportive communities online. On the negative side, heavy use can damage face-to-face relationships. It is now common to see families or friends sitting together while each person looks at a screen, which reduces real conversation. Moreover, constantly comparing oneself with the perfect lives shown online can lead to jealousy and low self-esteem, which may make people withdraw from others.\nIn conclusion, people spend a lot of time on social media because it is designed to hold their attention and helps them stay connected. However, while it can support some relationships, excessive use often weakens the quality of real-life communication.",
-  },
-  {
-    id: 20,
-    title: "A Book You Enjoyed",
-    category: "Books",
-    difficulty: "Part 2 cue card",
-    question: "Describe a book that you enjoyed reading.\nYou should say:\n- what the book was\n- when you read it\n- what it was about\nand explain why you enjoyed it.",
-    content: "I'd like to talk about a novel called The Alchemist by Paulo Coelho, which I read about two years ago during my summer holidays. A friend of mine recommended it, and to be honest, I wasn't expecting much at first, because I don't usually read fiction. But once I started, I finished it in just two days.\nThe story is about a young shepherd boy from Spain called Santiago. He has a recurring dream about finding treasure near the pyramids in Egypt, so he decides to sell his sheep and follow his dream. On his journey, he meets all sorts of interesting characters, including a king, a crystal merchant and an alchemist, and each of them teaches him something about life. Without giving away the ending, I can say that the treasure turns out to be quite different from what he expected.\nThere are a few reasons why I enjoyed it so much. First of all, the language is really simple, so it was easy to read in English, and I actually learned quite a lot of new vocabulary. More importantly, the message of the book really stayed with me. It's basically about the idea that we should follow our dreams even when it's difficult, and that the journey itself is just as valuable as the goal. At that time, I was trying to decide what to study at university, so the book came at exactly the right moment for me. I've recommended it to lots of friends since then.",
-  },
-  {
-    id: 21,
-    title: "A Place to Visit Again",
-    category: "Travel",
-    difficulty: "Part 2 cue card",
-    question: "Describe a place you visited that you would like to visit again.\nYou should say:\n- where it is\n- when you went there\n- what you did there\nand explain why you would like to go back.",
-    content: "The place I'd like to describe is Cox's Bazar, a coastal town in the south-east of Bangladesh, which is famous for having one of the longest natural sea beaches in the world. I went there with my family about three years ago, during the winter holidays, when the weather is cool and dry.\nWe stayed there for four days in a small hotel very close to the beach. Every morning, we went for long walks along the sand and watched the fishermen bringing in their boats. One day, we took a trip to a place called Himchari, where there's a beautiful waterfall and a hill with an amazing view over the sea. In the evenings, we sat on the beach eating fresh seafood from the little stalls and watched the sunset, which was honestly one of the most beautiful things I've ever seen.\nThere are several reasons why I'd love to go back. Firstly, it was a really peaceful place, and I felt completely relaxed there, away from the noise and traffic of the city. Secondly, it was one of the few times my whole family was together for several days without any work or studies to worry about, so it brings back really happy memories. And finally, I didn't have enough time to see everything. I'd especially like to visit Saint Martin's Island next time, which is a small coral island nearby that I've heard is absolutely stunning. So hopefully I'll be able to go back with my friends after my exams.",
-  },
-  {
-    id: 22,
-    title: "A Skill That Took Time",
-    category: "Skills",
-    difficulty: "Part 2 cue card",
-    question: "Describe a skill that took you a long time to learn.\nYou should say:\n- what the skill was\n- when you learned it\n- how you learned it\nand explain why it took a long time to learn.",
-    content: "The skill I'm going to talk about is swimming, which might sound surprising because a lot of people learn it as small children. In my case, though, I only learned to swim properly when I was about sixteen, and it took me almost a whole year.\nWhen I was younger, I was actually quite afraid of water, because I once slipped into a pond and had a bit of a frightening experience. So I always avoided swimming pools, and my parents didn't push me. But when I started secondary school, all my friends used to go swimming at the weekends, and I felt left out, so I finally decided to take lessons at a local sports centre.\nMy instructor was really patient. In the first few weeks, we didn't even try to swim. We just practised floating and putting my face in the water, so that I could get used to it and feel calm. After that, we slowly worked on breathing and kicking, and then on the arm movements.\nThere were two main reasons why it took so long. The first was my fear. Even when I knew the technique, I would panic as soon as my feet couldn't touch the bottom. The second was that I could only practise once a week, so progress was quite slow. But eventually, one day I swam a full length of the pool without stopping, and I felt incredibly proud. Now I swim regularly, and it's one of my favourite ways to relax.",
   },
 ];

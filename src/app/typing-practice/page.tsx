@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
-import { RotateCcw, HelpCircle } from "lucide-react";
+import { RotateCcw, HelpCircle, GraduationCap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import TypingOnboarding from "@/components/TypingOnboarding";
@@ -19,12 +20,12 @@ const formatTime = (ms: number) => {
   return `${Math.floor(seconds / 60)}:${(seconds % 60).toString().padStart(2, "0")}`;
 };
 
-// Shared look for the selected item in the sidebar: a raised white chip on the tinted panel.
+// Shared look for sidebar items: selected ones are filled with the brand orange.
 const chip = (active: boolean) =>
   cn(
-    "transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 active:scale-[0.98]",
+    "transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta/40 active:scale-[0.98]",
     active
-      ? "bg-background text-foreground shadow-[0_1px_2px_rgb(0_0_0/0.06),0_1px_1px_rgb(0_0_0/0.04)] ring-1 ring-border"
+      ? "bg-cta text-white shadow-sm shadow-cta/25"
       : "text-muted-foreground hover:text-foreground hover:bg-background/60"
   );
 
@@ -48,14 +49,18 @@ function Segmented<T extends string | number>({
   return (
     <div role="group" aria-label={label}>
       <SidebarLabel>{label}</SidebarLabel>
-      <div className="grid grid-flow-col auto-cols-fr gap-0.5 rounded-xl bg-muted p-1">
+      <div className="grid grid-flow-col auto-cols-fr gap-0.5 rounded-xl bg-cta/10 p-1 ring-1 ring-cta/15">
         {options.map((o) => (
           <button
             key={o}
             type="button"
             aria-pressed={value === o}
             onClick={() => onChange(o)}
-            className={cn("min-h-9 rounded-lg text-sm font-medium tabular-nums", chip(value === o))}
+            className={cn(
+              "min-h-9 rounded-lg text-sm font-medium tabular-nums",
+              chip(value === o),
+              value !== o && "text-cta/80 hover:bg-cta/10 hover:text-cta"
+            )}
           >
             {format(o)}
           </button>
@@ -107,7 +112,6 @@ export default function TypingPracticePage() {
     [currentPassage, selectedWordCount]
   );
   const isExam = !drillLevels.includes(selectedDifficulty);
-  const isSpeaking = currentPassage.difficulty === "Part 2 cue card";
 
   // Stable identity so the difficulty effect below doesn't re-fire on every passage change.
   const resetPractice = useCallback((passage?: (typeof passages)[number]) => {
@@ -204,10 +208,10 @@ export default function TypingPracticePage() {
     <div className="min-h-screen bg-background flex flex-col">
       <Navbar />
 
-      <div className="flex flex-1 flex-col lg:pl-72">
-        {/* Fixed on desktop: stays put while the page scrolls; its own list scrolls inside. */}
-        <aside className="shrink-0 border-b border-border bg-muted/40 lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:w-72 lg:border-b-0 lg:border-r">
-          <div className="flex flex-col gap-7 px-5 pt-24 pb-8 lg:h-full lg:overflow-y-auto lg:px-6 lg:pt-24">
+      <div className="flex flex-1 flex-col lg:pl-[19rem]">
+        {/* Fixed on desktop, starting below the floating navbar; its own list scrolls inside. */}
+        <aside className="shrink-0 border-b border-border bg-muted/40 lg:fixed lg:top-24 lg:bottom-4 lg:left-4 lg:z-30 lg:w-72 lg:rounded-2xl lg:border lg:bg-card lg:shadow-sm">
+          <div className="flex flex-col gap-7 px-5 pt-8 pb-8 lg:h-full lg:overflow-y-auto lg:px-5 lg:pt-6 lg:pb-5">
             {sections.map((section) => (
               <div key={section.title}>
                 <SidebarLabel>{section.title}</SidebarLabel>
@@ -229,7 +233,7 @@ export default function TypingPracticePage() {
                       )}
                     >
                       {level}
-                      <span className="text-xs tabular-nums text-muted-foreground">
+                      <span className="text-xs tabular-nums opacity-70">
                         {passages.filter((p) => p.difficulty === level).length}
                       </span>
                     </button>
@@ -272,7 +276,7 @@ export default function TypingPracticePage() {
                     className={cn("w-full min-h-10 rounded-xl px-3.5 py-2.5 text-left", chip(currentPassage.id === p.id))}
                   >
                     <span className="block text-sm font-medium">{p.title}</span>
-                    <span className="mt-0.5 block text-xs text-muted-foreground">{p.category}</span>
+                    <span className="mt-0.5 block text-xs opacity-70">{p.category}</span>
                   </button>
                 ))}
               </nav>
@@ -289,28 +293,35 @@ export default function TypingPracticePage() {
           </div>
         </aside>
 
-        <main className="min-w-0 flex-1 px-5 pt-8 pb-16 md:px-10 lg:px-12 lg:pt-24">
+        <main className="min-w-0 flex-1 px-5 pt-8 pb-16 md:px-10 lg:px-12 lg:pt-4">
           <div className="max-w-5xl">
-            <header className="mb-6">
-              <p className="text-sm text-muted-foreground">
-                {currentPassage.category} · {currentPassage.difficulty} · {targetContent.split(/\s+/).length} words
-              </p>
-              <h1 className="mt-2 text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
-                {currentPassage.title}
-              </h1>
+            <header className="mb-6 flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p className="text-sm text-muted-foreground">
+                  {currentPassage.category} · {currentPassage.difficulty} · {targetContent.split(/\s+/).length} words
+                </p>
+                <h1 className="mt-2 text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
+                  {currentPassage.title}
+                </h1>
+              </div>
+              <Link
+                href="/typing-practice/learn"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-cta/40 bg-cta/10 px-3.5 text-sm font-medium text-cta transition-colors hover:bg-cta/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta/40"
+              >
+                <GraduationCap className="h-4 w-4" />
+                New to Typing? Learn First
+              </Link>
             </header>
 
             {currentPassage.question && (
               <div className="mb-8 rounded-2xl border border-border bg-muted/40 px-6 py-5">
                 <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground">
-                  {isSpeaking ? "Speaking Part 2 cue card" : `Writing Task 2 · ${currentPassage.difficulty}`}
+                  Writing Task 2 · {currentPassage.difficulty}
                 </p>
                 <p className="mt-2 whitespace-pre-line text-lg leading-relaxed text-foreground">{currentPassage.question}</p>
                 <p className="mt-3 text-sm text-muted-foreground">
-                  {isSpeaking
-                    ? "Below is a band 7 sample answer, about two minutes of speech. Type it and notice how it covers every point on the card, then adds a reason at the end."
-                    : "Below is a band 7 sample answer of over 250 words. Type it and notice the shape: an introduction with a clear position, two body paragraphs, a conclusion."}{" "}
-                  Press Enter at each new paragraph.
+                  Below is a band 7 sample answer of over 250 words. Type it and notice the shape: an introduction with a
+                  clear position, two body paragraphs, a conclusion. Press Enter at each new paragraph.
                 </p>
               </div>
             )}
@@ -345,7 +356,7 @@ export default function TypingPracticePage() {
                     ? "Slow down a little. Accuracy counts more than speed while your fingers learn the keys."
                     : "Clean run. Try a longer passage or the next level up."}
                 </p>
-                <Button onClick={() => resetPractice()} size="lg" className="mt-8 rounded-xl">
+                <Button onClick={() => resetPractice()} size="lg" className="mt-8 rounded-xl bg-cta text-white hover:bg-cta-hover">
                   <RotateCcw className="mr-2 h-4 w-4" />
                   Practice again
                 </Button>
@@ -356,7 +367,7 @@ export default function TypingPracticePage() {
                   className={cn(
                     card,
                     "relative cursor-text p-6 transition-[border-color,box-shadow] md:p-10",
-                    isFocused ? "border-primary/40 ring-4 ring-primary/10" : "border-border"
+                    isFocused ? "border-cta/40 ring-4 ring-cta/10" : "border-border"
                   )}
                   onClick={() => inputRef.current?.focus()}
                 >
@@ -378,7 +389,7 @@ export default function TypingPracticePage() {
                           )}
                         >
                           {i === userInput.length && isFocused && (
-                            <span className="absolute -left-px top-[0.25em] bottom-[0.15em] w-0.5 rounded-full bg-primary animate-pulse" />
+                            <span className="absolute -left-px top-[0.25em] bottom-[0.15em] w-0.5 rounded-full bg-cta animate-pulse" />
                           )}
                           {char === "\n" ? (
                             <>
@@ -411,7 +422,7 @@ export default function TypingPracticePage() {
                   />
 
                   <div className="mt-8 h-1 w-full overflow-hidden rounded-full bg-muted">
-                    <div className="h-full rounded-full bg-primary transition-[width] duration-300" style={{ width: `${progress}%` }} />
+                    <div className="h-full rounded-full bg-cta transition-[width] duration-300" style={{ width: `${progress}%` }} />
                   </div>
                 </div>
 

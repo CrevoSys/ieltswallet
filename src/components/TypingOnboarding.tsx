@@ -5,58 +5,82 @@ import { Button } from "./ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "./ui/dialog";
 import { cn } from "@/lib/utils";
 
+type Step = { title: string; description: string; body: React.ReactNode };
+
 interface TypingOnboardingProps {
   isOpen: boolean;
   onClose: () => void;
+  steps?: Step[];
+  finishLabel?: string;
 }
 
-// One colour per finger, mirrored on both hands.
-const fingers = [
-  { name: "Pinky", color: "bg-rose-400", keys: "QAZP;/" },
-  { name: "Ring", color: "bg-amber-400", keys: "WSXOL." },
-  { name: "Middle", color: "bg-emerald-400", keys: "EDCIK," },
-  { name: "Index", color: "bg-sky-400", keys: "RFVTGBYHNUJM" },
-];
 const rows = ["QWERTYUIOP", "ASDFGHJKL;", "ZXCVBNM,./"];
-const fingerFor = (k: string) => fingers.find((f) => f.keys.includes(k))!;
+// Resting keys, left pinky to right pinky; each lights up in turn, then the thumbs on space.
+const home = ["A", "S", "D", "F", "J", "K", "L", ";"];
+const STEP = 0.45; // seconds per key
+const CYCLE = (home.length + 1) * STEP;
+
+const keyBase =
+  "relative flex items-center justify-center rounded-md border text-xs font-medium h-8 w-6 sm:h-12 sm:w-12 sm:rounded-lg sm:text-sm";
+const tap = (i: number) => ({ animation: `home-tap ${CYCLE}s ease-out ${i * STEP}s infinite` });
 
 function Keyboard() {
   return (
-    <div className="rounded-xl bg-muted/50 p-3 sm:p-4" aria-hidden="true">
-      <div className="space-y-1.5">
-        {rows.map((row, i) => (
-          <div key={row} className="flex justify-center gap-1" style={{ paddingLeft: `${i * 0.75}rem` }}>
+    <div className="rounded-2xl bg-muted/50 px-2 py-6 sm:px-8 sm:py-8" aria-hidden="true">
+      <style>{`
+        @keyframes home-tap {
+          0%, 14%, 100% { transform: translateY(0); background-color: color-mix(in oklab, #CC5500 12%, var(--background)); }
+          4% { transform: translateY(2px); background-color: #CC5500; color: #fff; }
+        }
+        @media (prefers-reduced-motion: reduce) { [data-home-key] { animation: none !important; } }
+      `}</style>
+      <div className="space-y-2">
+        {rows.map((row, r) => (
+          <div key={row} className="flex justify-center gap-1 sm:gap-1.5" style={{ paddingLeft: `${r * 0.75}rem` }}>
             {row.split("").map((k) => {
-              const home = i === 1 && k !== "G" && k !== "H";
-              return (
+              const i = home.indexOf(k);
+              return i === -1 ? (
+                <div key={k} className={cn(keyBase, "border-border/60 bg-background/50 text-muted-foreground/40")}>
+                  {k}
+                </div>
+              ) : (
                 <div
                   key={k}
-                  className={cn(
-                    "relative flex h-8 w-7 items-center justify-center overflow-hidden rounded-md border text-xs font-medium sm:h-10 sm:w-10 sm:text-sm",
-                    home ? "border-foreground/30 bg-background text-foreground" : "border-border bg-background/60 text-muted-foreground"
-                  )}
+                  data-home-key
+                  style={tap(i)}
+                  className={cn(keyBase, "border-cta/40 bg-cta/10 text-cta")}
                 >
                   {k}
-                  {(k === "F" || k === "J") && <span className="absolute bottom-1.5 h-0.5 w-2 rounded bg-foreground/60" />}
-                  <span className={cn("absolute inset-x-0 bottom-0 h-1", fingerFor(k).color)} />
+                  {(k === "F" || k === "J") && <span className="absolute bottom-1.5 h-0.5 w-2.5 rounded bg-current" />}
                 </div>
               );
             })}
           </div>
         ))}
-        <div className="flex justify-center pt-0.5">
-          <div className="h-8 w-40 rounded-md border border-border bg-background/60 sm:h-10 sm:w-56" />
+        <div className="flex justify-center pt-1">
+          <div
+            data-home-key
+            style={tap(home.length)}
+            className={cn(keyBase, "w-32 border-cta/40 bg-cta/10 text-xs text-cta sm:w-72")}
+          >
+            space
+          </div>
         </div>
       </div>
-      <ul className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-        {fingers.map((f) => (
-          <li key={f.name} className="flex items-center gap-1.5">
-            <span className={cn("h-2 w-2 rounded-full", f.color)} />
-            {f.name}
-          </li>
-        ))}
-        <li>Thumbs: space</li>
-      </ul>
+      <div className="mt-6 grid grid-cols-3 text-center text-sm">
+        <p>
+          <span className="block font-medium text-foreground">Left hand</span>
+          <span className="text-muted-foreground">A S D F</span>
+        </p>
+        <p>
+          <span className="block font-medium text-foreground">Thumbs</span>
+          <span className="text-muted-foreground">Space</span>
+        </p>
+        <p>
+          <span className="block font-medium text-foreground">Right hand</span>
+          <span className="text-muted-foreground">J K L ;</span>
+        </p>
+      </div>
     </div>
   );
 }
@@ -79,19 +103,40 @@ function Points({ items }: { items: [string, string][] }) {
   );
 }
 
-const steps = [
+const homeRowStep: Step = {
+  title: "Put your fingers on the home row",
+  description: "Left hand on A S D F, right hand on J K L ;. Feel for the bumps on F and J without looking.",
+  body: (
+    <div className="space-y-5">
+      <Keyboard />
+      <p className="text-sm text-muted-foreground">
+        This is where your hands rest. Each finger reaches up or down for nearby keys, then comes back here. Keep your eyes on the screen, not the keyboard.
+      </p>
+    </div>
+  ),
+};
+
+/** Shown before the learn-to-type lessons. */
+export const learnSteps: Step[] = [
+  homeRowStep,
   {
-    title: "Put your fingers on the home row",
-    description: "Left hand on A S D F, right hand on J K L ;. Feel for the bumps on F and J without looking.",
+    title: "How a lesson works",
+    description: "Each lesson adds a few keys, starting with F and J, and ends with real words.",
     body: (
-      <div className="space-y-5">
-        <Keyboard />
-        <p className="text-sm text-muted-foreground">
-          Each finger reaches only the keys in its colour, then returns to the home row. Keep your eyes on the screen.
-        </p>
-      </div>
+      <Points
+        items={[
+          ["Press the key that lights up", "The orange key on the keyboard is the next letter. A tick appears when you get it right."],
+          ["A wrong key makes an error sound", "The letter turns red and counts as a mistake. Press the right key to move on."],
+          ["Follow the finger hint", "Below the letters you will see which finger to use, like \"left index finger\"."],
+          ["Go back to the home row", "After each key, return your finger to its resting place. Try not to look down."],
+        ]}
+      />
     ),
   },
+];
+
+const defaultSteps: Step[] = [
+  homeRowStep,
   {
     title: "How a session works",
     description: "Choose a level, a passage length and a time limit at the top of the page.",
@@ -122,7 +167,12 @@ const steps = [
   },
 ];
 
-export default function TypingOnboarding({ isOpen, onClose }: TypingOnboardingProps) {
+export default function TypingOnboarding({
+  isOpen,
+  onClose,
+  steps = defaultSteps,
+  finishLabel = "Start practising",
+}: TypingOnboardingProps) {
   const [step, setStep] = useState(0);
   const last = step === steps.length - 1;
 
@@ -133,21 +183,21 @@ export default function TypingOnboarding({ isOpen, onClose }: TypingOnboardingPr
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && close()}>
-      <DialogContent className="sm:max-w-xl gap-0 p-6 sm:p-8">
+      <DialogContent className="sm:max-w-3xl gap-0 p-6 sm:p-10">
         <p className="text-sm text-muted-foreground tabular-nums">
           Step {step + 1} of {steps.length}
         </p>
-        <DialogTitle className="mt-2 text-xl font-semibold leading-snug">{steps[step].title}</DialogTitle>
-        <DialogDescription className="mt-2 text-muted-foreground">{steps[step].description}</DialogDescription>
+        <DialogTitle className="mt-2 text-2xl font-semibold leading-snug tracking-tight">{steps[step].title}</DialogTitle>
+        <DialogDescription className="mt-2 text-base text-muted-foreground">{steps[step].description}</DialogDescription>
 
-        <div className="mt-6 min-h-[18rem]">{steps[step].body}</div>
+        <div className="mt-8 min-h-[22rem]">{steps[step].body}</div>
 
         <div className="mt-8 flex items-center justify-between gap-3 border-t border-border pt-5">
           <div className="flex gap-1.5" aria-hidden="true">
             {steps.map((_, i) => (
               <span
                 key={i}
-                className={cn("h-1.5 rounded-full transition-all", i === step ? "w-6 bg-primary" : "w-1.5 bg-muted-foreground/30")}
+                className={cn("h-1.5 rounded-full transition-all", i === step ? "w-6 bg-cta" : "w-1.5 bg-muted-foreground/30")}
               />
             ))}
           </div>
@@ -161,7 +211,7 @@ export default function TypingOnboarding({ isOpen, onClose }: TypingOnboardingPr
                 Skip
               </Button>
             )}
-            <Button onClick={() => (last ? close() : setStep(step + 1))}>{last ? "Start practising" : "Next"}</Button>
+            <Button className="bg-cta text-white hover:bg-cta-hover" onClick={() => (last ? close() : setStep(step + 1))}>{last ? finishLabel : "Next"}</Button>
           </div>
         </div>
       </DialogContent>
