@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { groupIds, isKnown, type Answers, type ListeningTest as Test } from "@/types/listening";
-import { grade } from "@/lib/listening";
+import { grade, lastResultKey } from "@/lib/listening";
 import { cn } from "@/lib/utils";
 import QuestionRenderer from "./QuestionRenderer";
 import AudioPlayer from "./AudioPlayer";
@@ -60,7 +60,13 @@ export default function ListeningTest({ test }: { test: Test }) {
   const submit = () => {
     const unanswered = 40 - test.parts.reduce((n, _, i) => n + doneIn(i), 0);
     if (unanswered > 0 && !window.confirm(`${unanswered} question(s) unanswered. Submit anyway?`)) return;
-    setResult(grade(test, answers));
+    const r = grade(test, answers);
+    setResult(r);
+    try {
+      localStorage.setItem(lastResultKey(test.book, test.test), JSON.stringify({ score: r.score, band: r.band }));
+    } catch {
+      // storage blocked: the result still shows, it just won't appear in the book list
+    }
     window.scrollTo({ top: 0 });
   };
   const retry = () => {

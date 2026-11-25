@@ -1,69 +1,134 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Headphones, Play } from "lucide-react";
+import { ArrowRight, Headphones, Play } from "lucide-react";
 import { BOOKS, TESTS } from "@/types/listening";
+import { lastResultKey } from "@/lib/listening";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
-// Cambridge 21 → 10, two per row; clicking a book reveals its Test 1–4 buttons.
+const LATEST = Math.max(...BOOKS);
+
+type Last = { score: number; band: number };
+
+// Written by the test page on submit.
+function readLast(book: number, test: number): Last | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(lastResultKey(book, test)) ?? "null") as Last | null;
+    return v && typeof v.band === "number" && typeof v.score === "number" ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+// Cambridge 21 → 10, three per row. Clicking a book opens a modal with its four tests and each test's last band.
 export default function BookPicker() {
-  const [open, setOpen] = useState<number | null>(null);
+  const [book, setBook] = useState<number | null>(null);
+  const [results, setResults] = useState<Record<number, Last | null>>({});
+
+  useEffect(() => {
+    if (book !== null) setResults(Object.fromEntries(TESTS.map((t) => [t, readLast(book, t)])));
+  }, [book]);
 
   return (
-    <div className="grid grid-cols-1 items-start gap-5 sm:grid-cols-2">
-      {[...BOOKS].reverse().map((b) => {
-        const isOpen = open === b;
-        return (
-          <div
+    <>
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {[...BOOKS].reverse().map((b) => (
+          <button
             key={b}
+            type="button"
+            onClick={() => setBook(b)}
+            aria-haspopup="dialog"
             className={cn(
-              "overflow-hidden rounded-3xl border bg-card transition-all duration-200",
-              isOpen ? "border-primary shadow-lg shadow-primary/15 ring-4 ring-primary/10" : "border-border hover:border-primary/40 hover:shadow-md"
+              "group flex w-full items-center gap-5 rounded-2xl border border-border bg-card p-5 text-left shadow-sm",
+              "transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-cta/50 hover:shadow-lg hover:shadow-cta/10 active:scale-[0.99]",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+              "motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
             )}
           >
-            <button
-              type="button"
-              onClick={() => setOpen(isOpen ? null : b)}
-              aria-expanded={isOpen}
-              aria-controls={`tests-${b}`}
-              className="flex w-full items-center gap-4 p-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/40"
-            >
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-primary text-white shadow-md shadow-primary/30">
-                <Headphones className="h-7 w-7" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-xs font-bold uppercase tracking-widest text-primary">Cambridge IELTS</span>
-                <span className="block text-3xl font-black leading-tight text-foreground">Book {b}</span>
-                <span className="block text-sm font-medium text-muted-foreground">4 listening tests · 40 questions each</span>
-              </span>
-              <span
-                className={cn(
-                  "flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-200",
-                  isOpen ? "rotate-180 bg-primary text-primary-foreground" : "bg-primary/10 text-primary"
+            {/* The book number is the card's picture. */}
+            <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-cta/10 text-4xl font-black tabular-nums tracking-tight text-cta transition-colors duration-200 group-hover:bg-cta group-hover:text-white">
+              {b}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="flex items-center gap-2">
+                <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">Listening</span>
+                {b === LATEST && (
+                  <span className="rounded-full bg-cta/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cta">Latest</span>
                 )}
-              >
-                <ChevronDown className="h-5 w-5" />
               </span>
-            </button>
+              <span className="mt-1 block text-xl font-extrabold leading-snug text-foreground">Cambridge IELTS {b}</span>
+              <span className="mt-1.5 flex items-center gap-1.5 text-sm text-muted-foreground">
+                <Headphones aria-hidden className="h-3.5 w-3.5" />4 tests · 40 questions each
+              </span>
+            </span>
+            <span
+              aria-hidden
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-200 group-hover:border-cta group-hover:bg-cta group-hover:text-white motion-reduce:transition-none"
+            >
+              <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" />
+            </span>
+          </button>
+        ))}
+      </div>
 
-            {isOpen && (
-              <div id={`tests-${b}`} className="grid grid-cols-2 gap-3 border-t border-primary/15 bg-primary/5 p-4 sm:grid-cols-4">
-                {TESTS.map((t) => (
-                  <Link
-                    key={t}
-                    href={`/listening/${b}/${t}`}
-                    className="group flex items-center justify-center gap-2 rounded-xl border border-primary/25 bg-card px-3 py-3 text-sm font-bold text-foreground transition-colors hover:border-transparent hover:bg-gradient-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-                  >
-                    <Play className="h-3.5 w-3.5 fill-current text-primary group-hover:text-white" />
-                    Test {t}
-                  </Link>
-                ))}
+      <Dialog open={book !== null} onOpenChange={(o) => !o && setBook(null)}>
+        <DialogContent className="gap-0 overflow-hidden p-0 sm:max-w-xl">
+          {book !== null && (
+            <>
+              <div className="flex items-center gap-4 border-b border-border bg-cta/5 p-6 pr-12">
+                <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-cta text-3xl font-black tabular-nums text-white shadow-md shadow-cta/30">
+                  {book}
+                </span>
+                <div className="min-w-0">
+                  <DialogTitle className="text-2xl font-extrabold">Cambridge IELTS {book}</DialogTitle>
+                  <DialogDescription className="mt-1.5">Choose a listening test · 4 parts · 40 questions · about 30 min</DialogDescription>
+                </div>
               </div>
-            )}
-          </div>
-        );
-      })}
-    </div>
+
+              <ul className="grid grid-cols-1 gap-3 p-6 sm:grid-cols-2">
+                {TESTS.map((t) => {
+                  const last = results[t];
+                  return (
+                    <li key={t}>
+                      <Link
+                        href={`/listening/${book}/${t}`}
+                        className={cn(
+                          "group/t flex h-full flex-col gap-4 rounded-2xl border border-border bg-card p-4",
+                          "transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-cta hover:shadow-lg hover:shadow-cta/10 active:scale-[0.98]",
+                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
+                        )}
+                      >
+                        <span className="flex items-center justify-between">
+                          <span>
+                            <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">Test</span>
+                            <span className="block text-3xl font-black leading-none tabular-nums text-foreground">{t}</span>
+                          </span>
+                          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-cta/10 text-cta transition-colors duration-200 group-hover/t:bg-cta group-hover/t:text-white">
+                            <Play aria-hidden className="ml-0.5 h-4 w-4 fill-current" />
+                          </span>
+                        </span>
+                        <span className="flex items-center justify-between border-t border-border pt-3 text-sm">
+                          <span className="text-muted-foreground">Previous band</span>
+                          {last ? (
+                            <span className="flex items-baseline gap-1.5">
+                              <span className="text-xs tabular-nums text-muted-foreground">{last.score}/40</span>
+                              <span className="rounded-full bg-cta px-2.5 py-0.5 text-sm font-bold tabular-nums text-white">{last.band.toFixed(1)}</span>
+                            </span>
+                          ) : (
+                            <span className="font-semibold text-muted-foreground">—</span>
+                          )}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }

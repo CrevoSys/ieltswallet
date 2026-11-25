@@ -61,3 +61,6 @@ const BANDS: [number, number][] = [
 ];
 
 export const bandFromScore = (score: number) => BANDS.find(([min]) => score >= min)?.[1] ?? 0;
+
+/** localStorage key holding a test's last submitted result: { score, band }. */
+export const lastResultKey = (book: number, test: number) => `listening:cambridge-${book}:test-${test}:last`;
