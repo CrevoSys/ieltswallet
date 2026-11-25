@@ -1,0 +1,122 @@
+{
+  "testId": "cam18-test1",
+  "book": 18,
+  "testNumber": 1,
+  "published": false,
+  "parts": [
+    {
+      "partNumber": 1,
+      "transcript": "ANNOUNCER: Part one. You will hear a woman phoning a community art centre about evening classes.\n\nMAN: Riverside Art Centre, how can I help?\n\nWOMAN: Hi, I'd like to ask about your evening classes, please.\n\n(placeholder audioscript — replace with the real one)",
+      "groups": [
+        {
+          "type": "table_completion",
+          "instruction": "Complete the table below.",
+          "wordLimit": "ONE WORD AND/OR A NUMBER",
+          "title": "Riverside Art Centre – Evening Classes",
+          "headers": ["Class", "Day", "Cost", "Notes"],
+          "rows": [
+            ["Watercolour", "{{1}}", "£85 for 6 weeks", "bring your own {{2}}"],
+            ["Pottery", "Wednesday", "£{{3}}", "max {{4}} students"],
+            ["Life drawing", "Friday", "£70", "held in the {{5}} room; starts at {{6}}"]
+          ]
+        },
+        {
+          "type": "form_completion",
+          "instruction": "Complete the form below.",
+          "wordLimit": "ONE WORD AND/OR A NUMBER",
+          "title": "Booking Form",
+          "content": "Name: Sarah {{7}}\nPostcode: {{8}}\nHow she heard about the centre: from a {{9}}\nPreferred payment: {{10}}"
+        }
+      ]
+    },
+    {
+      "partNumber": 2,
+      "groups": [
+        {
+          "type": "mcq_single",
+          "instruction": "Choose the correct letter, A, B or C.",
+          "questions": [
+            { "number": 11, "text": "The park was originally used as", "options": [{ "key": "A", "text": "farmland" }, { "key": "B", "text": "a private garden" }, { "key": "C", "text": "a factory site" }] },
+            { "number": 12, "text": "The new playground is designed for children aged", "options": [{ "key": "A", "text": "under 5" }, { "key": "B", "text": "5 to 11" }, { "key": "C", "text": "all ages" }] },
+            { "number": 13, "text": "Volunteers are especially needed to", "options": [{ "key": "A", "text": "plant trees" }, { "key": "B", "text": "lead guided walks" }, { "key": "C", "text": "run the café" }] },
+            { "number": 14, "text": "The park closes earlier in winter because of", "options": [{ "key": "A", "text": "staff shortages" }, { "key": "B", "text": "safety concerns" }, { "key": "C", "text": "wildlife protection" }] }
+          ]
+        },
+        {
+          "type": "map_labelling",
+          "instruction": "Label the map below. Choose the correct letter, A–H.",
+          "title": "Greenfield Park",
+          "imageUrl": "/listening/sample-map.svg",
+          "options": [{ "key": "A", "text": "A" }, { "key": "B", "text": "B" }, { "key": "C", "text": "C" }, { "key": "D", "text": "D" }, { "key": "E", "text": "E" }, { "key": "F", "text": "F" }, { "key": "G", "text": "G" }, { "key": "H", "text": "H" }],
+          "items": [
+            { "number": 15, "text": "Visitor centre" },
+            { "number": 16, "text": "Boat hire" },
+            { "number": 17, "text": "Picnic area" },
+            { "number": 18, "text": "Rose garden" },
+            { "number": 19, "text": "Toilets" },
+            { "number": 20, "text": "Bird hide" }
+          ]
+        }
+      ]
+    },
+    {
+      "partNumber": 3,
+      "transcript": "(placeholder audioscript for Part 3)",
+      "groups": [
+        {
+          "type": "mcq_multi",
+          "instruction": "Choose TWO letters, A–E.",
+          "numbers": [21, 22],
+          "text": "Which TWO problems did the students have with their survey?",
+          "options": [{ "key": "A", "text": "The questions were too long." }, { "key": "B", "text": "Too few people replied." }, { "key": "C", "text": "The deadline was too short." }, { "key": "D", "text": "Some answers were unclear." }, { "key": "E", "text": "The software kept crashing." }]
+        },
+        {
+          "type": "mcq_multi",
+          "instruction": "Choose TWO letters, A–E.",
+          "numbers": [23, 24],
+          "text": "Which TWO changes will they make to the presentation?",
+          "options": [{ "key": "A", "text": "add more charts" }, { "key": "B", "text": "shorten the introduction" }, { "key": "C", "text": "include a case study" }, { "key": "D", "text": "invite questions earlier" }, { "key": "E", "text": "use fewer slides" }]
+        },
+        {
+          "type": "matching",
+          "instruction": "What does each student say about the following research methods? Choose SIX answers from the box and write the correct letter, A–G, next to Questions 25–30.",
+          "title": "Opinions",
+          "options": [{ "key": "A", "text": "too expensive" }, { "key": "B", "text": "very reliable" }, { "key": "C", "text": "hard to organise" }, { "key": "D", "text": "out of date" }, { "key": "E", "text": "surprisingly useful" }, { "key": "F", "text": "too time-consuming" }, { "key": "G", "text": "not relevant to the topic" }],
+          "items": [
+            { "number": 25, "text": "online questionnaires" },
+            { "number": 26, "text": "face-to-face interviews" },
+            { "number": 27, "text": "focus groups" },
+            { "number": 28, "text": "observation" },
+            { "number": 29, "text": "library archives" },
+            { "number": 30, "text": "government statistics" }
+          ]
+        }
+      ]
+    },
+    {
+      "partNumber": 4,
+      "groups": [
+        {
+          "type": "note_completion",
+          "instruction": "Complete the notes below.",
+          "wordLimit": "ONE WORD ONLY",
+          "title": "Urban Bees",
+          "content": "# Why cities suit bees\n- Gardens provide a wide {{31}} of flowers\n- Fewer {{32}} are used than on farms\n# Challenges\n- Lack of suitable {{33}} sites\n- Heat from {{34}} surfaces"
+        },
+        {
+          "type": "summary_completion",
+          "instruction": "Complete the summary using the list of words, A–F, below.",
+          "title": "Rooftop hives",
+          "paragraph": "Rooftop hives became popular after a {{35}} campaign. Beekeepers report that city honey has a more {{36}} taste, although the hives need regular {{37}}.",
+          "wordBox": [{ "key": "A", "text": "complex" }, { "key": "B", "text": "national" }, { "key": "C", "text": "inspection" }, { "key": "D", "text": "local" }, { "key": "E", "text": "watering" }, { "key": "F", "text": "bitter" }]
+        },
+        {
+          "type": "flowchart_completion",
+          "instruction": "Complete the flow-chart below.",
+          "title": "Starting a city hive",
+          "steps": ["Get permission from the {{38}}", "Choose a sheltered spot facing {{39}}", "Buy a starter colony", "Register the hive with the {{40}}"]
+        }
+      ]
+    }
+  ]
+}

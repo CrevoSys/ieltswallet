@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" font-family="sans-serif">
+  <rect width="600" height="400" fill="#f4f7f2"/>
+  <ellipse cx="420" cy="230" rx="120" ry="70" fill="#bfdcef" stroke="#6aa5cc"/>
+  <text x="420" y="235" text-anchor="middle" font-size="16" fill="#3b6f91">Lake</text>
+  <path d="M0 120 H600 M300 0 V400" stroke="#d9c9a3" stroke-width="18"/>
+  <rect x="40" y="20" width="90" height="60" fill="#fff" stroke="#555"/>
+  <text x="85" y="56" text-anchor="middle" font-size="14">Car park</text>
+  <text x="300" y="395" text-anchor="middle" font-size="14">Main entrance ↑</text>
+  <g font-size="20" font-weight="bold" fill="#1f2937">
+    <circle cx="170" cy="190" r="16" fill="#fff" stroke="#1f2937"/><text x="170" y="197" text-anchor="middle">A</text>
+    <circle cx="240" cy="60" r="16" fill="#fff" stroke="#1f2937"/><text x="240" y="67" text-anchor="middle">B</text>
+    <circle cx="350" cy="340" r="16" fill="#fff" stroke="#1f2937"/><text x="350" y="347" text-anchor="middle">C</text>
+    <circle cx="250" cy="300" r="16" fill="#fff" stroke="#1f2937"/><text x="250" y="307" text-anchor="middle">D</text>
+    <circle cx="420" cy="60" r="16" fill="#fff" stroke="#1f2937"/><text x="420" y="67" text-anchor="middle">E</text>
+    <circle cx="330" cy="200" r="16" fill="#fff" stroke="#1f2937"/><text x="330" y="207" text-anchor="middle">F</text>
+    <circle cx="555" cy="200" r="16" fill="#fff" stroke="#1f2937"/><text x="555" y="207" text-anchor="middle">G</text>
+    <circle cx="90" cy="300" r="16" fill="#fff" stroke="#1f2937"/><text x="90" y="307" text-anchor="middle">H</text>
+  </g>
+</svg>
