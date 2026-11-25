@@ -1,0 +1,175 @@
+{
+  "book": 21,
+  "test": 1,
+  "parts": [
+    {
+      "part": 1,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 1–6. Complete the form below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "title": "Riverside Community Centre – Membership Form",
+          "content": "Example: Type of membership: family\n\nName: Mrs Anna {{1}}\nAddress: 27 {{2}} Road, Westbridge\nPostcode: {{3}}\nPhone: 07700 900 412\n\n# Activities\n- Main interest: {{4}} classes on Tuesday evenings\n- Children's club on {{5}} mornings\n- Pays an extra £{{6}} per term for the swimming pool",
+          "answers": {
+            "1": ["Harding"],
+            "2": ["Lyndon"],
+            "3": ["WB4 7TQ", "WB47TQ"],
+            "4": ["pottery"],
+            "5": ["Saturday", "Saturdays"],
+            "6": ["35", "35.00"]
+          }
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 7–10. Complete the table below.\nWrite ONE WORD ONLY for each answer.",
+          "title": "Weekend courses",
+          "columns": ["Course", "Day", "Notes"],
+          "rows": [
+            ["Photography", "Saturday", "bring your own {{7}}"],
+            ["First aid", "Sunday", "certificate given at the {{8}}"],
+            ["Cooking", "Saturday", "focuses on {{9}} dishes"],
+            ["Yoga", "Sunday", "wear {{10}} clothing"]
+          ],
+          "answers": {
+            "7": ["camera"],
+            "8": ["end"],
+            "9": ["vegetarian"],
+            "10": ["loose", "comfortable"]
+          }
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 11–14. Choose the correct letter, A, B or C.",
+          "title": "Greenfield Country Park",
+          "questions": [
+            {
+              "id": 11,
+              "text": "The park was originally used as",
+              "options": ["A a private hunting estate.", "B farmland for a local village.", "C a quarry for building stone."],
+              "answer": ["B"]
+            },
+            {
+              "id": 12,
+              "text": "What has recently changed at the visitor centre?",
+              "options": ["A It now opens earlier in the morning.", "B It has a new exhibition space.", "C Entry is now free for children."],
+              "answer": ["B"]
+            },
+            {
+              "id": 13,
+              "text": "Visitors are asked not to",
+              "options": ["A feed the ducks on the lake.", "B bring dogs into the woodland.", "C cycle on the main paths."],
+              "answer": ["A"]
+            },
+            {
+              "id": 14,
+              "text": "The guided walks are most popular with",
+              "options": ["A school groups.", "B retired people.", "C young families."],
+              "answer": ["C"]
+            }
+          ]
+        },
+        {
+          "type": "map",
+          "instruction": "Questions 15–20. Label the map below.\nWrite the correct letter, A–H, next to Questions 15–20.",
+          "title": "Greenfield Country Park",
+          "image": "/listening/sample-map.svg",
+          "options": ["A", "B", "C", "D", "E", "F", "G", "H"],
+          "questions": [
+            { "id": 15, "text": "Café", "answer": ["F"] },
+            { "id": 16, "text": "Bike hire", "answer": ["B"] },
+            { "id": 17, "text": "Picnic area", "answer": ["D"] },
+            { "id": 18, "text": "Bird hide", "answer": ["G"] },
+            { "id": 19, "text": "Children's playground", "answer": ["H"] },
+            { "id": 20, "text": "Information point", "answer": ["C"] }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "groups": [
+        {
+          "type": "checkbox",
+          "instruction": "Questions 21 and 22. Choose TWO letters, A–E.",
+          "ids": [21, 22],
+          "max": 2,
+          "text": "Which TWO problems did the students have with their survey?",
+          "options": [
+            "A Too few people replied.",
+            "B Some questions were unclear.",
+            "C It took too long to complete.",
+            "D The sample was not varied enough.",
+            "E The online form kept crashing."
+          ],
+          "answer": ["B", "D"]
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 23 and 24. Choose TWO letters, A–E.",
+          "ids": [23, 24],
+          "max": 2,
+          "text": "Which TWO things does the tutor suggest they add to the report?",
+          "options": [
+            "A a summary of earlier research",
+            "B more charts",
+            "C quotations from participants",
+            "D a section on limitations",
+            "E a longer conclusion"
+          ],
+          "answer": ["C", "D"]
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 25–30. What do the students decide about each part of their presentation?\nChoose SIX answers from the box and write the correct letter, A–H, next to Questions 25–30.",
+          "optionsTitle": "Decisions",
+          "options": [
+            "A cut it completely",
+            "B make it shorter",
+            "C move it earlier",
+            "D add an example",
+            "E use a video instead",
+            "F ask the audience a question",
+            "G keep it as it is",
+            "H share it between both speakers"
+          ],
+          "questions": [
+            { "id": 25, "text": "Introduction", "answer": ["F"] },
+            { "id": 26, "text": "Background", "answer": ["B"] },
+            { "id": 27, "text": "Method", "answer": ["E"] },
+            { "id": 28, "text": "Results", "answer": ["D"] },
+            { "id": 29, "text": "Personal reflections", "answer": ["A"] },
+            { "id": 30, "text": "Conclusion", "answer": ["H"] }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 31–40. Complete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "title": "Urban Bees",
+          "content": "# Why bees thrive in cities\n- Gardens and parks offer a wide {{31}} of flowers\n- Fewer {{32}} are sprayed than on farms\n- City temperatures are slightly {{33}}, so the season is longer\n\n# Research methods\n- Hives fitted with sensors measuring weight and {{34}}\n- Pollen identified using its {{35}}\n\n# Findings\n- Honey production was highest near {{36}} lines\n- Bees travelled further when the weather was {{37}}\n- Rooftop hives suffered from strong {{38}}\n\n# Recommendations\n- Councils should plant more {{39}} trees\n- Beekeepers need better {{40}} before keeping hives",
+          "answers": {
+            "31": ["variety", "range"],
+            "32": ["pesticides", "chemicals"],
+            "33": ["higher", "warmer"],
+            "34": ["humidity"],
+            "35": ["DNA"],
+            "36": ["railway", "rail"],
+            "37": ["dry"],
+            "38": ["winds", "wind"],
+            "39": ["lime", "linden"],
+            "40": ["training"]
+          }
+        }
+      ]
+    }
+  ]
+}

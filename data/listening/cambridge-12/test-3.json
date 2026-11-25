@@ -1,0 +1,319 @@
+{
+  "book": 12,
+  "test": 3,
+  "parts": [
+    {
+      "part": 1,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 1–10. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "title": "Cambridge 12 Test 3 – demo form",
+          "content": "- Placeholder note 1: {{1}}\n- Placeholder note 2: {{2}}\n- Placeholder note 3: {{3}}\n- Placeholder note 4: {{4}}\n- Placeholder note 5: {{5}}\n- Placeholder note 6: {{6}}\n- Placeholder note 7: {{7}}\n- Placeholder note 8: {{8}}\n- Placeholder note 9: {{9}}\n- Placeholder note 10: {{10}}",
+          "answers": {
+            "1": [
+              "answer1"
+            ],
+            "2": [
+              "answer2"
+            ],
+            "3": [
+              "answer3"
+            ],
+            "4": [
+              "answer4"
+            ],
+            "5": [
+              "answer5"
+            ],
+            "6": [
+              "answer6"
+            ],
+            "7": [
+              "answer7"
+            ],
+            "8": [
+              "answer8"
+            ],
+            "9": [
+              "answer9"
+            ],
+            "10": [
+              "answer10"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 11–20. Choose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 11,
+              "text": "Placeholder question 11",
+              "options": [
+                "A first option",
+                "B second option",
+                "C third option"
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 12,
+              "text": "Placeholder question 12",
+              "options": [
+                "A first option",
+                "B second option",
+                "C third option"
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 13,
+              "text": "Placeholder question 13",
+              "options": [
+                "A first option",
+                "B second option",
+                "C third option"
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 14,
+              "text": "Placeholder question 14",
+              "options": [
+                "A first option",
+                "B second option",
+                "C third option"
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 15,
+              "text": "Placeholder question 15",
+              "options": [
+                "A first option",
+                "B second option",
+                "C third option"
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 16,
+              "text": "Placeholder question 16",
+              "options": [
+                "A first option",
+                "B second option",
+                "C third option"
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 17,
+              "text": "Placeholder question 17",
+              "options": [
+                "A first option",
+                "B second option",
+                "C third option"
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 18,
+              "text": "Placeholder question 18",
+              "options": [
+                "A first option",
+                "B second option",
+                "C third option"
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 19,
+              "text": "Placeholder question 19",
+              "options": [
+                "A first option",
+                "B second option",
+                "C third option"
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 20,
+              "text": "Placeholder question 20",
+              "options": [
+                "A first option",
+                "B second option",
+                "C third option"
+              ],
+              "answer": [
+                "A"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "groups": [
+        {
+          "type": "checkbox",
+          "instruction": "Questions 21 and 22. Choose TWO letters, A–E.",
+          "ids": [
+            21,
+            22
+          ],
+          "max": 2,
+          "text": "Which TWO placeholder statements are correct?",
+          "options": [
+            "A option",
+            "B option",
+            "C option",
+            "D option",
+            "E option"
+          ],
+          "answer": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 23–30. Choose the correct letter, A–F, next to Questions 23–30.",
+          "options": [
+            "A choice",
+            "B choice",
+            "C choice",
+            "D choice",
+            "E choice",
+            "F choice"
+          ],
+          "questions": [
+            {
+              "id": 23,
+              "text": "Placeholder item 23",
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 24,
+              "text": "Placeholder item 24",
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 25,
+              "text": "Placeholder item 25",
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 26,
+              "text": "Placeholder item 26",
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 27,
+              "text": "Placeholder item 27",
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 28,
+              "text": "Placeholder item 28",
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 29,
+              "text": "Placeholder item 29",
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 30,
+              "text": "Placeholder item 30",
+              "answer": [
+                "A"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 31–40. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "title": "Demo lecture notes",
+          "content": "- Placeholder note 31: {{31}}\n- Placeholder note 32: {{32}}\n- Placeholder note 33: {{33}}\n- Placeholder note 34: {{34}}\n- Placeholder note 35: {{35}}\n- Placeholder note 36: {{36}}\n- Placeholder note 37: {{37}}\n- Placeholder note 38: {{38}}\n- Placeholder note 39: {{39}}\n- Placeholder note 40: {{40}}",
+          "answers": {
+            "31": [
+              "answer31"
+            ],
+            "32": [
+              "answer32"
+            ],
+            "33": [
+              "answer33"
+            ],
+            "34": [
+              "answer34"
+            ],
+            "35": [
+              "answer35"
+            ],
+            "36": [
+              "answer36"
+            ],
+            "37": [
+              "answer37"
+            ],
+            "38": [
+              "answer38"
+            ],
+            "39": [
+              "answer39"
+            ],
+            "40": [
+              "answer40"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

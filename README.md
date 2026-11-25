@@ -188,6 +188,128 @@ npm run start
 
 ---
 
+## 🎧 Listening module
+
+Routes: `/listening` (books 10–21) → `/listening/{book}` (tests 1–4) → `/listening/{book}/{test}` (the test).
+One page renders every test from `data/listening/cambridge-{book}/test-{test}.json`. Nothing in the code is book-specific.
+
+| Piece | Where |
+| --- | --- |
+| Types + validation (zod) | `src/types/listening.ts` |
+| Loader (shows which field is wrong) | `src/lib/listening-data.ts` |
+| Answer checking + band table | `src/lib/listening.ts` (tests: `npm test`) |
+| Question components | `src/components/listening/questions/` |
+| Type → component map | `src/components/listening/QuestionRenderer.tsx` |
+| Audio URL / signed URL | `src/lib/audio.ts`, `src/app/api/audio/route.ts` |
+| Placeholder data | `npm run listening:demo` (skips files that already exist) |
+
+**Audio.** Upload to R2 as `audio/cambridge-{book}/test-{test}/part-{part}.mp3`. Public bucket: set
+`NEXT_PUBLIC_AUDIO_BASE_URL`. Private bucket: leave it empty and set `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`,
+`R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`, and the player will fetch a 1-hour signed URL from `/api/audio`. To use a different file for one
+part, add `"audioUrl": "https://…"` to that part. See `.env.example`.
+
+### How to add a real test
+
+1. Open `data/listening/cambridge-{book}/test-{test}.json` (for example `cambridge-18/test-2.json`) and replace its demo content.
+2. Keep `book`, `test` and four `parts` (`"part": 1` to `4`, in order). Each part has a `groups` array.
+   Groups appear on screen **in array order**, so copy them in the order the book prints them.
+3. For each block in the PDF that starts "Questions X–Y", add one group. Paste the heading and instructions into
+   `instruction`, using `\n` for a line break. CAPITALISED words such as "ONE WORD ONLY" are shown in bold automatically.
+4. Copy the answers from the answer key at the back of the book. Every answer is an **array of accepted
+   alternatives**. Matching ignores case, extra spaces and a trailing full stop. Write each variant the key allows
+   (`"15th"`, `"fifteenth"`), and split optional words into separate entries (`"(the) bridge"` → `["bridge", "the bridge"]`).
+5. Questions 1–40 must each appear exactly once. Run `npm run dev` and open the test. If the JSON is wrong, the page lists
+   every broken field (for example `parts.1.groups.0.questions.2.options.0: must start with a capital letter`).
+   Fix those first: some checks, such as a missing answer key or a duplicated number, only run once the field errors are gone.
+6. Images (maps, plans) go in `public/listening/…` and are referenced as `"/listening/…"`.
+
+The six group types, each shown as it maps from the book:
+
+**1. `note-completion`**: notes, forms, sentences and summaries. Each gap is `{{n}}`. Lines starting `# ` are headings, `- ` are bullets.
+```json
+{
+  "type": "note-completion",
+  "instruction": "Questions 1–5. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+  "title": "Hotel Booking Form",
+  "content": "Name: Mrs {{1}}\nRoom: {{2}} room\n\n# Extras\n- Breakfast at {{3}} am\n- Parking costs £{{4}} a night\n- Leaving on {{5}}",
+  "answers": { "1": ["Smith"], "2": ["double"], "3": ["7.30", "7:30"], "4": ["12"], "5": ["Friday"] }
+}
+```
+
+**2. `table-completion`**: `columns` are the header cells and each `rows` entry is one table row. A cell can hold any number of `{{n}}`.
+```json
+{
+  "type": "table-completion",
+  "instruction": "Questions 6–8. Complete the table below.\nWrite ONE WORD ONLY for each answer.",
+  "columns": ["Tour", "Starts at", "Includes"],
+  "rows": [["City walk", "{{6}}", "free {{7}}"], ["River trip", "the pier", "a {{8}} on board"]],
+  "answers": { "6": ["museum"], "7": ["map"], "8": ["lunch"] }
+}
+```
+
+**3. `mcq`**: one answer from A/B/C. Each option starts with its letter.
+```json
+{
+  "type": "mcq",
+  "instruction": "Questions 11–12. Choose the correct letter, A, B or C.",
+  "questions": [
+    { "id": 11, "text": "The museum was built in", "options": ["A 1850.", "B 1902.", "C 1925."], "answer": ["B"] },
+    { "id": 12, "text": "Visitors must", "options": ["A book ahead.", "B pay cash.", "C leave bags."], "answer": ["A"] }
+  ]
+}
+```
+
+**4. `checkbox`**: "Choose TWO/THREE letters". `ids` are the question numbers, and `max` equals the number of ids and of letters in `answer`.
+Each correct letter earns one mark, in any order.
+```json
+{
+  "type": "checkbox",
+  "instruction": "Questions 21 and 22. Choose TWO letters, A–E.",
+  "ids": [21, 22],
+  "max": 2,
+  "text": "Which TWO problems did the students mention?",
+  "options": ["A cost", "B time", "C noise", "D distance", "E weather"],
+  "answer": ["B", "D"]
+}
+```
+
+**5. `matching`**: the lettered box goes in `options`, and each numbered item gets a letter dropdown.
+```json
+{
+  "type": "matching",
+  "instruction": "Questions 25–27. What does the speaker say about each place?\nChoose THREE answers from the box and write the correct letter, A–E, next to Questions 25–27.",
+  "optionsTitle": "Comments",
+  "options": ["A too crowded", "B good value", "C hard to reach", "D recently reopened", "E closed in winter"],
+  "questions": [
+    { "id": 25, "text": "The castle", "answer": ["D"] },
+    { "id": 26, "text": "The market", "answer": ["A"] },
+    { "id": 27, "text": "The lighthouse", "answer": ["C"] }
+  ]
+}
+```
+
+**6. `map`**: a map, plan or diagram image with the letters printed on it, and one question per label.
+```json
+{
+  "type": "map",
+  "instruction": "Questions 15–17. Label the map below.\nWrite the correct letter, A–H, next to Questions 15–17.",
+  "title": "Greenfield Park",
+  "image": "/listening/cambridge-18-test-2-map.png",
+  "options": ["A", "B", "C", "D", "E", "F", "G", "H"],
+  "questions": [
+    { "id": 15, "text": "Café", "answer": ["F"] },
+    { "id": 16, "text": "Bike hire", "answer": ["B"] },
+    { "id": 17, "text": "Toilets", "answer": ["H"] }
+  ]
+}
+```
+
+`data/listening/cambridge-21/test-1.json` is a complete worked example that uses all six types.
+A group with a `type` the app doesn't know shows a warning box on the page instead of crashing it.
+To add a new type, add its zod schema to `BY_TYPE` in `src/types/listening.ts`, write the component, and register it in `QuestionRenderer.tsx`.
+
+---
+
 ## 📸 Screenshots
 
 ### 🏠 Homepage

@@ -1,0 +1,143 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { ChevronLeft } from "lucide-react";
+import { groupIds, isKnown, type Answers, type ListeningTest as Test } from "@/types/listening";
+import { grade } from "@/lib/listening";
+import { cn } from "@/lib/utils";
+import QuestionRenderer from "./QuestionRenderer";
+import AudioPlayer from "./AudioPlayer";
+import Results from "./Results";
+
+const answered = (v: Answers[string] | undefined) => typeof v === "string" && v.trim() !== "";
+
+export default function ListeningTest({ test }: { test: Test }) {
+  const storageKey = `listening:cambridge-${test.book}:test-${test.test}`;
+  const [answers, setAnswers] = useState<Answers>({});
+  const [loaded, setLoaded] = useState(false);
+  const [idx, setIdx] = useState(0);
+  const [result, setResult] = useState<ReturnType<typeof grade> | null>(null);
+
+  // Read after mount (not in useState) so server and client render the same first frame.
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved) setAnswers(JSON.parse(saved) as Answers);
+    } catch {
+      // corrupt or blocked storage: start empty
+    }
+    setLoaded(true);
+  }, [storageKey]);
+
+  useEffect(() => {
+    if (!loaded) return;
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(answers));
+    } catch {
+      // storage full/blocked: answers still live in memory
+    }
+  }, [answers, loaded, storageKey]);
+
+  const part = test.parts[idx];
+  const last = idx === test.parts.length - 1;
+  const go = (i: number) => {
+    setIdx(i);
+    window.scrollTo({ top: 0 });
+  };
+  const setAnswer = (id: number | string, value: string | string[]) => setAnswers((a) => ({ ...a, [id]: value }));
+  // A checkbox group counts one per letter picked.
+  const doneIn = (i: number) =>
+    test.parts[i].groups.reduce((n, g) => {
+      if (isKnown(g) && g.type === "checkbox") {
+        const v = answers[g.ids[0]];
+        return n + (Array.isArray(v) ? Math.min(v.length, g.ids.length) : 0);
+      }
+      return n + groupIds(g).filter((id) => answered(answers[id])).length;
+    }, 0);
+  const totalIn = (i: number) => test.parts[i].groups.flatMap(groupIds).length;
+
+  const submit = () => {
+    const unanswered = 40 - test.parts.reduce((n, _, i) => n + doneIn(i), 0);
+    if (unanswered > 0 && !window.confirm(`${unanswered} question(s) unanswered. Submit anyway?`)) return;
+    setResult(grade(test, answers));
+    window.scrollTo({ top: 0 });
+  };
+  const retry = () => {
+    setAnswers({});
+    setResult(null);
+    go(0);
+  };
+
+  return (
+    <div className="min-h-screen bg-background pb-32 text-foreground">
+      <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-3 px-4 py-3">
+          <Link href="/listening" aria-label="Back to tests" className="text-muted-foreground hover:text-primary">
+            <ChevronLeft className="h-5 w-5" />
+          </Link>
+          <h1 className="flex-1 text-base font-black sm:text-lg">
+            Cambridge IELTS {test.book} – Test {test.test}
+          </h1>
+          {!result && (
+            <nav aria-label="Parts" className="flex w-full gap-1 sm:w-auto">
+              {test.parts.map((p, i) => (
+                <button
+                  key={p.part}
+                  type="button"
+                  onClick={() => go(i)}
+                  aria-current={i === idx ? "step" : undefined}
+                  className={cn(
+                    "flex-1 rounded-md border px-3 py-1.5 text-xs font-bold sm:flex-none",
+                    i === idx ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-muted"
+                  )}
+                >
+                  Part {p.part}
+                  <span className="ml-1 font-semibold opacity-70">
+                    {doneIn(i)}/{totalIn(i)}
+                  </span>
+                </button>
+              ))}
+            </nav>
+          )}
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-5xl px-4 py-6">
+        {result ? (
+          <Results {...result} onRetry={retry} />
+        ) : (
+          <>
+            <article className="rounded-lg border border-border bg-card p-4 shadow-sm sm:p-8">
+              <h2 className="mb-6 text-2xl font-black tracking-wide">PART {part.part}</h2>
+              <div className="space-y-10 text-[15px] leading-relaxed">
+                {part.groups.map((g, i) => (
+                  <QuestionRenderer key={i} group={g} answers={answers} onChange={setAnswer} />
+                ))}
+              </div>
+            </article>
+            <div className="mt-6 flex justify-between">
+              <button
+                type="button"
+                onClick={() => go(idx - 1)}
+                disabled={idx === 0}
+                className="rounded-lg border border-border px-5 py-2.5 font-bold hover:bg-muted disabled:opacity-40"
+              >
+                Previous
+              </button>
+              <button
+                type="button"
+                onClick={last ? submit : () => go(idx + 1)}
+                className="rounded-lg bg-primary px-6 py-2.5 font-bold text-primary-foreground hover:opacity-90"
+              >
+                {last ? "Submit" : "Next"}
+              </button>
+            </div>
+          </>
+        )}
+      </main>
+
+      {!result && <AudioPlayer book={test.book} test={test.test} part={part.part} audioUrl={part.audioUrl} />}
+    </div>
+  );
+}

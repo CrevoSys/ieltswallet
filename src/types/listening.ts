@@ -1,0 +1,165 @@
+import { z } from "zod";
+
+// Zod schemas are the source of truth; the TS types below are inferred from them.
+// Shape and examples: README → "How to add a real test".
+
+export const BOOKS = Array.from({ length: 12 }, (_, i) => 10 + i); // Cambridge 10–21
+export const TESTS = [1, 2, 3, 4];
+export const PARTS = [1, 2, 3, 4];
+
+const id = z.number().int().min(1).max(40);
+/** Accepted alternatives, e.g. ["15", "15th", "fifteen"]. */
+const accepted = z.array(z.string().min(1)).min(1);
+/** "A some text" — the first character is the letter the user picks. */
+const lettered = z.string().regex(/^[A-Z](\s|$)/, 'must start with a capital letter, e.g. "A Library"');
+const letters = z.array(lettered).min(2);
+const base = { instruction: z.string().min(1), title: z.string().optional() };
+
+export const NoteCompletionSchema = z.object({
+  type: z.literal("note-completion"),
+  ...base,
+  content: z.string().min(1),
+  answers: z.record(z.string(), accepted),
+});
+
+export const TableCompletionSchema = z.object({
+  type: z.literal("table-completion"),
+  ...base,
+  columns: z.array(z.string()).min(1),
+  rows: z.array(z.array(z.string())).min(1),
+  answers: z.record(z.string(), accepted),
+});
+
+export const McqSchema = z.object({
+  type: z.literal("mcq"),
+  ...base,
+  questions: z.array(z.object({ id, text: z.string().min(1), options: letters, answer: accepted })).min(1),
+});
+
+export const CheckboxSchema = z.object({
+  type: z.literal("checkbox"),
+  ...base,
+  ids: z.array(id).min(2),
+  max: z.number().int().min(2),
+  text: z.string().optional(),
+  options: letters,
+  answer: accepted,
+});
+
+const lettersQuestions = z.array(z.object({ id, text: z.string().min(1), answer: accepted })).min(1);
+
+export const MatchingSchema = z.object({
+  type: z.literal("matching"),
+  ...base,
+  optionsTitle: z.string().optional(),
+  options: letters,
+  questions: lettersQuestions,
+});
+
+export const MapSchema = z.object({
+  type: z.literal("map"),
+  ...base,
+  image: z.string().min(1),
+  options: letters,
+  questions: lettersQuestions,
+});
+
+export type NoteCompletionGroup = z.infer<typeof NoteCompletionSchema>;
+export type TableCompletionGroup = z.infer<typeof TableCompletionSchema>;
+export type McqGroup = z.infer<typeof McqSchema>;
+export type CheckboxGroup = z.infer<typeof CheckboxSchema>;
+export type MatchingGroup = z.infer<typeof MatchingSchema>;
+export type MapGroup = z.infer<typeof MapSchema>;
+export type KnownGroup = NoteCompletionGroup | TableCompletionGroup | McqGroup | CheckboxGroup | MatchingGroup | MapGroup;
+/** A group whose "type" has no renderer; the page shows a warning box for it instead of failing the whole test. */
+export type UnknownGroup = { type: string; unknown: true };
+export type Group = KnownGroup | UnknownGroup;
+
+const BY_TYPE = {
+  "note-completion": NoteCompletionSchema,
+  "table-completion": TableCompletionSchema,
+  mcq: McqSchema,
+  checkbox: CheckboxSchema,
+  matching: MatchingSchema,
+  map: MapSchema,
+};
+
+// Dispatch on "type" by hand so a broken group reports its own field errors, not a vague union error.
+export const GroupSchema = z.unknown().transform((g, ctx): Group => {
+  const type = (g as { type?: unknown } | null)?.type;
+  const schema = BY_TYPE[type as keyof typeof BY_TYPE];
+  if (!schema) {
+    if (typeof type !== "string") ctx.addIssue({ code: "custom", path: ["type"], message: 'missing "type"' });
+    return { type: String(type), unknown: true };
+  }
+  const r = schema.safeParse(g);
+  if (r.success) return r.data;
+  for (const i of r.error.issues) ctx.addIssue({ code: "custom", path: i.path, message: i.message });
+  return z.NEVER;
+});
+
+export const PartSchema = z.object({
+  part: z.number().int().min(1).max(4),
+  audioUrl: z.string().optional(),
+  groups: z.array(GroupSchema).min(1),
+});
+export type Part = z.infer<typeof PartSchema>;
+
+const PLACEHOLDER = /\{\{(\d+)\}\}/g;
+export const placeholdersIn = (s: string) => [...s.matchAll(PLACEHOLDER)].map((m) => Number(m[1]));
+
+export const isKnown = (g: Group): g is KnownGroup => !("unknown" in g);
+
+/** Question numbers a group asks, in screen order. */
+export function groupIds(g: Group): number[] {
+  if (!isKnown(g)) return [];
+  switch (g.type) {
+    case "note-completion":
+      return placeholdersIn(g.content);
+    case "table-completion":
+      return g.rows.flat().flatMap(placeholdersIn);
+    case "checkbox":
+      return g.ids;
+    default:
+      return g.questions.map((q) => q.id);
+  }
+}
+
+export const TestSchema = z
+  .object({
+    book: z.number().int().min(10).max(21),
+    test: z.number().int().min(1).max(4),
+    parts: z.array(PartSchema).length(4),
+  })
+  .superRefine((t, ctx) => {
+    const seen = new Set<number>();
+    t.parts.forEach((p, pi) => {
+      if (p.part !== pi + 1) ctx.addIssue({ code: "custom", path: ["parts", pi, "part"], message: `expected ${pi + 1}` });
+      p.groups.forEach((g, gi) => {
+        const path = ["parts", pi, "groups", gi];
+        if (!isKnown(g)) return;
+        const ids = groupIds(g);
+        for (const n of ids) {
+          if (seen.has(n)) ctx.addIssue({ code: "custom", path, message: `question ${n} appears twice` });
+          seen.add(n);
+        }
+        if (g.type === "note-completion" || g.type === "table-completion") {
+          for (const n of ids)
+            if (!g.answers[n]) ctx.addIssue({ code: "custom", path: [...path, "answers", String(n)], message: `no answer for {{${n}}}` });
+          for (const k of Object.keys(g.answers))
+            if (!ids.includes(Number(k))) ctx.addIssue({ code: "custom", path: [...path, "answers", k], message: `no {{${k}}} in the text` });
+        }
+        if (g.type === "checkbox") {
+          if (g.ids.length !== g.max) ctx.addIssue({ code: "custom", path: [...path, "ids"], message: `needs exactly ${g.max} ids (max)` });
+          if (g.answer.length !== g.max) ctx.addIssue({ code: "custom", path: [...path, "answer"], message: `needs exactly ${g.max} letters (max)` });
+        }
+      });
+    });
+    const missing = Array.from({ length: 40 }, (_, i) => i + 1).filter((n) => !seen.has(n));
+    if (missing.length) ctx.addIssue({ code: "custom", path: ["parts"], message: `missing questions: ${missing.join(", ")}` });
+  });
+
+export type ListeningTest = z.infer<typeof TestSchema>;
+
+/** User answers keyed by question number. A checkbox group stores its letters under its first id. */
+export type Answers = Record<string, string | string[]>;
