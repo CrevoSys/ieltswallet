@@ -7,8 +7,8 @@ export default function ListeningBooksPage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main className="container mx-auto max-w-6xl px-4 pt-16 pb-24">
-        <h1 className="mb-8 text-3xl font-black tracking-tight md:text-4xl">Choose a Cambridge book</h1>
+      <main className="container mx-auto max-w-4xl px-4 pt-16 pb-24">
+        <h1 className="mb-8 text-3xl font-black tracking-tight md:text-4xl">Choose a Cambridge book for listening</h1>
         <BookPicker />
       </main>
     </div>

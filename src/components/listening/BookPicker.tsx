@@ -1,63 +1,69 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Headphones } from "lucide-react";
+import { ChevronDown, Headphones, Play } from "lucide-react";
 import { BOOKS, TESTS } from "@/types/listening";
 import { cn } from "@/lib/utils";
 
-// Cambridge 21 → 10 in two rows; clicking a book opens its Test 1–4 menu.
+// Cambridge 21 → 10, two per row; clicking a book reveals its Test 1–4 buttons.
 export default function BookPicker() {
   const [open, setOpen] = useState<number | null>(null);
-  const root = useRef<HTMLDivElement>(null);
-
-  // Close on outside click or Escape.
-  useEffect(() => {
-    if (open === null) return;
-    const onDown = (e: PointerEvent) => !root.current?.contains(e.target as Node) && setOpen(null);
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
-    document.addEventListener("pointerdown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
 
   return (
-    <div ref={root} className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-      {[...BOOKS].reverse().map((b) => (
-        <div key={b} className="relative">
-          <button
-            type="button"
-            onClick={() => setOpen(open === b ? null : b)}
-            aria-expanded={open === b}
-            aria-controls={`tests-${b}`}
+    <div className="grid grid-cols-1 items-start gap-5 sm:grid-cols-2">
+      {[...BOOKS].reverse().map((b) => {
+        const isOpen = open === b;
+        return (
+          <div
+            key={b}
             className={cn(
-              "w-full rounded-2xl border bg-card p-5 text-left transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
-              open === b ? "border-primary" : "border-border"
+              "overflow-hidden rounded-3xl border bg-card transition-all duration-200",
+              isOpen ? "border-primary shadow-lg shadow-primary/15 ring-4 ring-primary/10" : "border-border hover:border-primary/40 hover:shadow-md"
             )}
           >
-            <Headphones className="mb-3 h-5 w-5 text-primary" />
-            <span className="block text-xs font-bold uppercase tracking-widest text-muted-foreground">Cambridge</span>
-            <span className="flex items-center justify-between text-3xl font-black">
-              {b}
-              <ChevronDown className={cn("h-5 w-5 text-muted-foreground transition-transform", open === b && "rotate-180")} />
-            </span>
-          </button>
-          {open === b && (
-            <ul id={`tests-${b}`} className="absolute inset-x-0 top-full z-20 mt-2 overflow-hidden rounded-xl border border-border bg-card shadow-lg">
-              {TESTS.map((t) => (
-                <li key={t}>
-                  <Link href={`/listening/${b}/${t}`} className="block px-4 py-2.5 text-sm font-bold hover:bg-muted hover:text-primary">
+            <button
+              type="button"
+              onClick={() => setOpen(isOpen ? null : b)}
+              aria-expanded={isOpen}
+              aria-controls={`tests-${b}`}
+              className="flex w-full items-center gap-4 p-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/40"
+            >
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-primary text-white shadow-md shadow-primary/30">
+                <Headphones className="h-7 w-7" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs font-bold uppercase tracking-widest text-primary">Cambridge IELTS</span>
+                <span className="block text-3xl font-black leading-tight text-foreground">Book {b}</span>
+                <span className="block text-sm font-medium text-muted-foreground">4 listening tests · 40 questions each</span>
+              </span>
+              <span
+                className={cn(
+                  "flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-200",
+                  isOpen ? "rotate-180 bg-primary text-primary-foreground" : "bg-primary/10 text-primary"
+                )}
+              >
+                <ChevronDown className="h-5 w-5" />
+              </span>
+            </button>
+
+            {isOpen && (
+              <div id={`tests-${b}`} className="grid grid-cols-2 gap-3 border-t border-primary/15 bg-primary/5 p-4 sm:grid-cols-4">
+                {TESTS.map((t) => (
+                  <Link
+                    key={t}
+                    href={`/listening/${b}/${t}`}
+                    className="group flex items-center justify-center gap-2 rounded-xl border border-primary/25 bg-card px-3 py-3 text-sm font-bold text-foreground transition-colors hover:border-transparent hover:bg-gradient-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                  >
+                    <Play className="h-3.5 w-3.5 fill-current text-primary group-hover:text-white" />
                     Test {t}
                   </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      ))}
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })}
     </div>
   );
 }
