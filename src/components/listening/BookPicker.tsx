@@ -59,8 +59,8 @@ export default function BookPicker() {
                 )}
               </span>
               <span className="mt-1 block text-xl font-extrabold leading-snug text-foreground">Cambridge IELTS {b}</span>
-              <span className="mt-1.5 flex items-center gap-1.5 text-sm text-muted-foreground">
-                <Headphones aria-hidden className="h-3.5 w-3.5" />4 tests · 40 questions each
+              <span className="mt-1.5 flex items-center gap-1.5 whitespace-nowrap text-sm text-muted-foreground">
+                <Headphones aria-hidden className="h-3.5 w-3.5 shrink-0" />4 tests · 40 Qs each
               </span>
             </span>
             <span
