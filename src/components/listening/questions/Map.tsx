@@ -11,7 +11,7 @@ export default function MapQuestion({ group, ...p }: QuestionProps<MapGroup>) {
         {group.questions.map((q) => (
           <li key={q.id} className="flex items-center gap-3">
             <QNum id={q.id} />
-            <span className="flex-1">{q.text}</span>
+            <span>{q.text}</span>
             <LetterSelect id={q.id} options={group.options} {...p} />
           </li>
         ))}

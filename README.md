@@ -287,6 +287,7 @@ Each correct letter earns one mark, in any order.
   ]
 }
 ```
+For a flowchart ("Complete the flowchart below"), add `"flowchart": true` and a `title`: the questions are then drawn as boxed steps joined by arrows.
 
 **6. `map`**: a map, plan or diagram image with the letters printed on it, and one question per label.
 ```json

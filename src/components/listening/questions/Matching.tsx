@@ -1,10 +1,11 @@
+import { Fragment } from "react";
 import type { MatchingGroup } from "@/types/listening";
 import { GroupTitle, LetterSelect, QNum, letterOf, type QuestionProps } from "./shared";
 
 export default function Matching({ group, ...p }: QuestionProps<MatchingGroup>) {
   return (
     <div className="space-y-4">
-      <GroupTitle title={group.title} />
+      {!group.flowchart && <GroupTitle title={group.title} />}
       <div className="mx-auto w-full max-w-md rounded-md border-2 border-foreground/60 p-4">
         {group.optionsTitle && <p className="mb-2 font-bold">{group.optionsTitle}</p>}
         <ul className="space-y-1">
@@ -16,15 +17,37 @@ export default function Matching({ group, ...p }: QuestionProps<MatchingGroup>) 
           ))}
         </ul>
       </div>
-      <ol className="space-y-2">
-        {group.questions.map((q) => (
-          <li key={q.id} className="flex items-center gap-3">
-            <QNum id={q.id} />
-            <span className="flex-1">{q.text}</span>
-            <LetterSelect id={q.id} options={group.options} {...p} />
-          </li>
-        ))}
-      </ol>
+      {group.flowchart ? (
+        <div className="mx-auto w-full max-w-xl border border-foreground/80 p-4">
+          {group.title && <h4 className="mb-4 text-xl font-bold">{group.title}</h4>}
+          {group.questions.map((q, i) => (
+            <Fragment key={q.id}>
+              {i > 0 && (
+                <div aria-hidden className="py-2 text-center text-lg leading-none">
+                  ↓
+                </div>
+              )}
+              <div className="flex flex-wrap items-center gap-2 border border-foreground/80 px-4 py-4">
+                <span>{q.text}</span>
+                <span aria-hidden className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-foreground/30 text-xs font-semibold text-muted-foreground">
+                  {q.id}
+                </span>
+                <LetterSelect id={q.id} options={group.options} {...p} />
+              </div>
+            </Fragment>
+          ))}
+        </div>
+      ) : (
+        <ol className="space-y-2">
+          {group.questions.map((q) => (
+            <li key={q.id} className="flex items-center gap-3">
+              <QNum id={q.id} />
+              <span>{q.text}</span>
+              <LetterSelect id={q.id} options={group.options} {...p} />
+            </li>
+          ))}
+        </ol>
+      )}
     </div>
   );
 }

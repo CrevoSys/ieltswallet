@@ -371,6 +371,19 @@
     },
     {
       "part": 3,
+      "transcript": "Food Science Course Feedback\nANNOUNCER: Part three. You will hear two food science students called Nadia and Fergus talking to their tutor about their course. First, you have some time to look at questions 21 to 26. Now listen carefully, and answer questions 21~26.\nTUTOR: Thanks for coming along Nadia and Fergus. So, this is a chance for you to give us some feedback about different aspects of your course. What would you like to begin with?\nNADIA: I've enjoyed the sessions on food safety. There was some information there that I found really surprising, although some was stuff I knew already, like the rise in rates of obesity.\nFERGUS: Yeah, that's been in the news a lot. I hadn't realized that unsafe food causes more than 200 different diseases.\nNADIA: No, I had no idea it was that many. And speaking of diseases, I knew resistance to antibiotics is on the increase, but I didn't know why.\nFERGUS: That it's partly because when animals are treated with antibiotics then consumed by humans. The antibiotics get into the food chain. I had no idea about that either.\nNADIA: Then the sessions provided a lot of information about plastic pollution from food packaging in the ocean. But I think that most of us were already aware of that.\nFERGUS: But I thought we could have done more on how much food is thrown away unnecessarily through fear of it being out of date. That was only mentioned in passing.\nTUTOR: OK, I'll bear that in mind. What did you think about the sessions from visiting lecturers, Fergus?\nFERGUS: For me, the most interesting one was about that project to prevent companies giving incorrect information to consumers about food.\nTUTOR: Food fraud, yes.\nFERGUS: I thought it was really good to address a problem that's faced by so many different groups, people with special religious rules, as well as vegetarians and vegans.\nNADIA: And those with allergies.\nFERGUS: Yeah. And another thing, we've had effective ways of analyzing DNA for some time now, and these can easily be applied to analyzing food. But what the researchers succeeded in doing was to ensure that these tests were carried out at different stages in the food's journey. From the producer to the consumer.\nNADIA: So they knew that the food actually came from the place it was supposed to, and had the ingredients it was meant to.\nFERGUS: Exactly. So customers can be confident about what they buy.\nNADIA: And the researchers had a good system for publicizing their findings too.\nFERGUS: Well, I thought there were some problems with that actually.\nTUTOR: OK, and do you have any recommendations for new topics that we could include in the course?\nNADIA: Well, I'm interested in how crop yields can be increased without damaging the environment.\nFERGUS: But we've already done quite a bit on that. But not so much on the seafood industry, where stocks are in danger of being over exploited as a food source, unless we can find ways of keeping stocks up.\nNADIA: Yes. That'd be a good topic, and I'm interested in the idea of a personalized approach to diet. Now we have the technology to analyze exactly what individuals need.\nFERGUS: That sounds more like a medical topic than food science.\nNADIA: OK. What about sessions on the variety of food and eating habits around the world? That's very relevant nowadays.\nFERGUS: Yes, I think the whole class would be interested in that.\nNADIA: Then there's technological stuff, things like 3D printing of food and smart packaging.\nFERGUS: Mmm - maybe too specialist.\nANNOUNCER: Before you hear the rest of the discussion, you have some time to look at questions 27~30. Now listen and answer questions 27~30.\nTUTOR: Now, I'm particularly interested in your project, the one where you developed a new food product. So, talk me through the stages. First, you had to decide on your initial aim.\nFERGUS: We decided we wanted to create something people could eat on the go, rather than in a restaurant.\nNADIA: Yeah, so we chose falafel, which was originally a Middle Eastern snack.\nFERGUS: We made up our minds about that pretty quickly. I know some students found it a lot harder to choose, and wasted a lot of time.\nNADIA: Then we had to do the literature review. We hadn't done one of these before, so the handout with advice for the project was very useful here.\nFERGUS: Yes, especially the advice on how to present the information. Then, product development, actually deciding what we'd use to make the falafel. And for me, the interesting thing about that was that we wanted it to be something a bit different from an ordinary falafel.\nNADIA: We really made the right choice when we finally decided to use Jackfruit, even though it wasn't something that either of us had ever tasted before.\nFERGUS: Yeah, like the name tells you, it's a fruit, but actually it's really good in savory dishes. The product production working out how to make the falafel was harder than I expected because I'd never made them before.\nNADIA: It was mostly trial and error. We started off with the basic recipe, and then experimented, and when it went wrong.\nFERGUS: Which it did a lot of the time.\nNADIA: We just moved on and kept adapting it, and in the end, it turned out fine, and we had a lot of fun.\nFERGUS: We did.\nTUTOR: Thank you. Well, your project was a very good...\nANNOUNCER: That is the end of part three. You now have 30 seconds to check your answers to part three.",
+      "answerQuotes": {
+        "21": "unsafe food causes more than 200 different diseases",
+        "22": "when animals are treated with antibiotics",
+        "23": "these tests were carried out at different stages",
+        "24": "faced by so many different groups",
+        "25": "not so much on the seafood industry",
+        "26": "the whole class would be interested in that",
+        "27": "We made up our minds about that pretty quickly",
+        "28": "the handout with advice for the project was very useful here",
+        "29": "decided to use Jackfruit",
+        "30": "we had a lot of fun"
+      },
       "groups": [
         {
           "type": "checkbox",
@@ -380,89 +393,183 @@
             22
           ],
           "max": 2,
-          "text": "Which TWO placeholder statements are correct?",
+          "text": "Which TWO facts in the sessions on food safety were new information for Nadia and Fergus?",
           "options": [
-            "A option",
-            "B option",
-            "C option",
-            "D option",
-            "E option"
+            "A the amount of plastic in the ocean",
+            "B the number of diseases caused by contaminated food",
+            "C the amount of food that is wasted",
+            "D the number of people who are obese",
+            "E the result of treating animals with antibiotics"
+          ],
+          "answer": [
+            "B",
+            "E"
+          ]
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 23 and 24. Choose TWO letters, A–E.",
+          "ids": [
+            23,
+            24
+          ],
+          "max": 2,
+          "text": "Which TWO features of a project aiming to prevent food fraud impressed Fergus?",
+          "options": [
+            "A the new technology it used",
+            "B the publicity it received",
+            "C the use of multiple tests on food items",
+            "D the variety of dietary requirements included",
+            "E the way information was made widely accessible"
+          ],
+          "answer": [
+            "C",
+            "D"
+          ]
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 25 and 26. Choose TWO letters, A–E.",
+          "ids": [
+            25,
+            26
+          ],
+          "max": 2,
+          "text": "Which TWO topics do both students recommend should be included in the course?",
+          "options": [
+            "A sustainable fishing",
+            "B targeted nutrition",
+            "C global differences in consumption",
+            "D sustainable agriculture",
+            "E digital technology and food"
           ],
           "answer": [
             "A",
-            "B"
+            "C"
           ]
         },
         {
           "type": "matching",
-          "instruction": "Questions 23–30. Choose the correct letter, A–F, next to Questions 23–30.",
+          "instruction": "Questions 27–30. Complete the flowchart below.\nChoose the correct letter, A–F, next to Questions 27–30.",
+          "title": "Student project: developing a new food product",
+          "flowchart": true,
           "options": [
-            "A choice",
-            "B choice",
-            "C choice",
-            "D choice",
-            "E choice",
-            "F choice"
+            "A This was challenging but enjoyable.",
+            "B This led to some disagreement.",
+            "C This was easy to decide on.",
+            "D This was helped by the guidelines provided.",
+            "E This seemed like an unnecessary stage.",
+            "F This involved selecting a new ingredient."
           ],
           "questions": [
             {
-              "id": 23,
-              "text": "Placeholder item 23",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 24,
-              "text": "Placeholder item 24",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 25,
-              "text": "Placeholder item 25",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 26,
-              "text": "Placeholder item 26",
-              "answer": [
-                "A"
-              ]
-            },
-            {
               "id": 27,
-              "text": "Placeholder item 27",
+              "text": "Initial aim",
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 28,
-              "text": "Placeholder item 28",
+              "text": "Literature review",
               "answer": [
-                "A"
+                "D"
               ]
             },
             {
               "id": 29,
-              "text": "Placeholder item 29",
+              "text": "Product development",
               "answer": [
-                "A"
+                "F"
               ]
             },
             {
               "id": 30,
-              "text": "Placeholder item 30",
+              "text": "Product production",
               "answer": [
                 "A"
               ]
             }
           ]
         }
+      ],
+      "cues": [
+        0.0,
+        0,
+        1.71,
+        10.75,
+        45.81,
+        54.83,
+        58.39,
+        64.65,
+        66.89,
+        69.79,
+        77.49,
+        80.69,
+        86.21,
+        89.37,
+        97.25,
+        103.25,
+        105.73,
+        108.85,
+        115.89,
+        119.67,
+        126.51,
+        129.91,
+        131.73,
+        136.39,
+        145.05,
+        147.01,
+        156.89,
+        158.65,
+        159.55,
+        168.25,
+        175.21,
+        177.55,
+        184.23,
+        185.31,
+        188.81,
+        192.97,
+        198.11,
+        203.69,
+        208.89,
+        211.77,
+        221.21,
+        222.29,
+        228.71,
+        233.27,
+        238.83,
+        238.83,
+        244.03,
+        245.95,
+        249.27,
+        256.21,
+        260.69,
+        288.55,
+        296.33,
+        303.43,
+        306.31,
+        309.63,
+        315.73,
+        320.77,
+        324.11,
+        329.33,
+        332.01,
+        338.53,
+        343.41,
+        348.43,
+        356.61,
+        366.47,
+        373.49,
+        381.73,
+        384.23,
+        390.25,
+        392.73,
+        399.85,
+        400.77,
+        407.33,
+        407.33,
+        410.85
       ]
     },
     {

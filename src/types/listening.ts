@@ -53,6 +53,8 @@ export const MatchingSchema = z.object({
   type: z.literal("matching"),
   ...base,
   optionsTitle: z.string().optional(),
+  /** Draw the questions as boxed steps joined by arrows, under the title. */
+  flowchart: z.boolean().optional(),
   options: letters,
   questions: lettersQuestions,
 });
