@@ -1,5 +1,9 @@
 import type { NextConfig } from "next";
 
+// Listening audio: the public bucket's origin, plus the R2 S3 endpoint used by signed URLs.
+const audioBase = process.env.NEXT_PUBLIC_AUDIO_BASE_URL;
+const mediaSrc = ["'self'", "blob:", "https://*.r2.cloudflarestorage.com", audioBase ? new URL(audioBase).origin : ""].join(" ").trim();
+
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
@@ -34,6 +38,7 @@ const nextConfig: NextConfig = {
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://m.stripe.network",
               "img-src 'self' data: blob: https: http:",
               "font-src 'self' data: https://fonts.gstatic.com",
+              `media-src ${mediaSrc}`,
               "connect-src 'self' https: wss: http:",
               "frame-src 'self' https://js.stripe.com https://hooks.stripe.com",
               "frame-ancestors 'self'",
@@ -73,7 +78,6 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: [
       "lucide-react",
-      "framer-motion",
       "motion",
       "@radix-ui/react-dialog",
       "@radix-ui/react-dropdown-menu",

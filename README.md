@@ -203,7 +203,7 @@ One page renders every test from `data/listening/cambridge-{book}/test-{test}.js
 | Audio URL / signed URL | `src/lib/audio.ts`, `src/app/api/audio/route.ts` |
 | Placeholder data | `npm run listening:demo` (skips files that already exist) |
 
-**Audio.** Upload to R2 as `audio/cambridge-{book}/test-{test}/part-{part}.mp3`. Public bucket: set
+**Audio.** Upload to R2 as `cambridge-{book}/test-{test}/part-{part}.mp3`. Public bucket: set
 `NEXT_PUBLIC_AUDIO_BASE_URL`. Private bucket: leave it empty and set `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`,
 `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`, and the player will fetch a 1-hour signed URL from `/api/audio`. To use a different file for one
 part, add `"audioUrl": "https://…"` to that part. See `.env.example`.

@@ -1,5 +1,5 @@
 import { BOOKS, TESTS } from "@/types/listening";
-import { loadTest } from "@/lib/listening-data";
+import { loadTest } from "@/lib/ielts/listening-data";
 import ListeningTest from "@/components/listening/ListeningTest";
 
 type Params = { params: Promise<{ book: string; test: string }> };

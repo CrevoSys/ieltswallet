@@ -1,5 +1,5 @@
-import clientPromise from "@/lib/mongodb-client";
-import { generateOtp, hashOtp, OTP_TTL_MS, OTP_FIELDS, type OtpPurpose } from "@/lib/otp";
+import clientPromise from "@/lib/db/mongodb-client";
+import { generateOtp, hashOtp, OTP_TTL_MS, OTP_FIELDS, type OtpPurpose } from "@/lib/auth/otp";
 
 // Sent through EmailJS's REST API from the server: the code must never reach the browser.
 // Templates live in the EmailJS dashboard: "To Email" must be {{email}} (the user's address), content uses {{USER_NAME}} and {{OTP_CODE}};

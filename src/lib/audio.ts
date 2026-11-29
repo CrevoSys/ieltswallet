@@ -1,7 +1,7 @@
 const BASE = process.env.NEXT_PUBLIC_AUDIO_BASE_URL ?? "";
 
 export const audioKey = (book: number, test: number, part: number) =>
-  `audio/cambridge-${book}/test-${test}/part-${part}.mp3`;
+  `cambridge-${book}/test-${test}/part-${part}.mp3`;
 
 /** Public-bucket URL. Empty base → use resolveAudioUrl, which asks /api/audio for a signed URL. */
 export const getAudioUrl = (book: number, test: number, part: number) =>

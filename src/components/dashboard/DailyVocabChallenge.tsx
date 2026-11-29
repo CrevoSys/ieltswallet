@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Volume2, ArrowRight, ArrowLeft, Loader2 } from "lucide-react";
 import { dashCard } from "./card";
-import type { VocabWord } from "@/lib/vocab";
+import type { VocabWord } from "@/lib/ielts/vocab";
 
 /** Dashboard card: today's 10 words from the MongoDB vocabulary, one at a time. */
 export function DailyVocabChallenge() {

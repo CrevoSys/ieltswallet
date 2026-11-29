@@ -1,7 +1,7 @@
 import { TestPart } from "../../types";
 
 // Helper to generate Reading test parts 
-function generateReadingTest(testNum: number): TestPart[] {
+function generateReadingTest(): TestPart[] {
   return [
     {
       partNumber: 1,
@@ -51,8 +51,8 @@ function generateReadingTest(testNum: number): TestPart[] {
 }
 
 export const readingTests: Record<string, TestPart[]> = {
-  test1: generateReadingTest(1),
-  test2: generateReadingTest(2),
-  test3: generateReadingTest(3),
-  test4: generateReadingTest(4),
+  test1: generateReadingTest(),
+  test2: generateReadingTest(),
+  test3: generateReadingTest(),
+  test4: generateReadingTest(),
 };

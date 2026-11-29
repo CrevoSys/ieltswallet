@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
-import { getSessionMessages } from "@/lib/chat-service";
+import { authOptions } from "@/lib/auth/auth";
+import { getSessionMessages } from "@/lib/ai/chat-service";
 
 export async function GET(
   req: NextRequest,
@@ -33,7 +33,7 @@ export async function DELETE(
 
   try {
     const { sessionId } = await params;
-    const { deleteChatSession } = await import("@/lib/chat-service");
+    const { deleteChatSession } = await import("@/lib/ai/chat-service");
     await deleteChatSession(sessionId, session.user.id);
     return NextResponse.json({ success: true });
   } catch (err) {

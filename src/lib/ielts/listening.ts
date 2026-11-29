@@ -1,5 +1,5 @@
 // Answer checking + band conversion. Runs in the browser; no runtime imports so `node --test` can load it.
-import type { Answers, Group, ListeningTest } from "../types/listening";
+import type { Answers, Group, ListeningTest } from "@/types/listening";
 
 /** Case-insensitive, trimmed, inner spaces collapsed, trailing full stop ignored. */
 export const normalize = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ").replace(/\.+$/, "").trim();

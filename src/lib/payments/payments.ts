@@ -1,4 +1,4 @@
-import clientPromise from "@/lib/mongodb-client";
+import clientPromise from "@/lib/db/mongodb-client";
 import { PLANS, PlanId, activateOrderIn } from "./payments-core";
 
 export { PLANS, getPlan } from "./payments-core";

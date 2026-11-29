@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Search, Bell, Menu } from "lucide-react";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
 interface DashboardTopBarProps {
   onOpenMobileSidebar: () => void;

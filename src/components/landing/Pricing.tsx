@@ -8,18 +8,18 @@ import {
   CheckCircle2,
   Sparkles
 } from "lucide-react";
-import { Card } from "./ui/card";
-import { Badge } from "./ui/badge";
-import { Button } from "./ui/button";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { motion } from "framer-motion";
-import { SemiCircle, FlowerShape } from "./ui/DecorativeShapes";
+import { motion } from "motion/react";
+import { SemiCircle, FlowerShape } from "@/components/ui/DecorativeShapes";
 import dynamic from "next/dynamic";
 import { useSession } from "next-auth/react";
 import { getProfile } from "@/lib/profile-client";
 
 const PaymentModal = dynamic(
-  () => import("./modals/PaymentModal").then((mod) => mod.PaymentModal),
+  () => import("@/components/modals/PaymentModal").then((mod) => mod.PaymentModal),
   { ssr: false }
 );
 

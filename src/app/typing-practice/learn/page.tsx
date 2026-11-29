@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Check, RotateCcw } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import TypingOnboarding, { learnSteps } from "@/components/TypingOnboarding";
+import Navbar from "@/components/layout/Navbar";
+import TypingOnboarding, { learnSteps } from "@/components/typing/TypingOnboarding";
 import { Button } from "@/components/ui/button";
 import { Keyboard, fingerForKey } from "@/components/ui/keyboard";
 import { cn } from "@/lib/utils";

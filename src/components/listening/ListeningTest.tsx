@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { groupIds, isKnown, type Answers, type ListeningTest as Test } from "@/types/listening";
-import { grade, lastResultKey } from "@/lib/listening";
+import { grade, lastResultKey } from "@/lib/ielts/listening";
 import { cn } from "@/lib/utils";
 import QuestionRenderer from "./QuestionRenderer";
 import AudioPlayer from "./AudioPlayer";

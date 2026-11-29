@@ -40,12 +40,12 @@ import {
 
 import { useSession, signOut } from "next-auth/react";
 import { ThemeToggle } from "./ThemeToggle";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 
 
 // Modals are only needed after a click; keep them out of the first page load.
-const ProfileModal = dynamic(() => import("./modals/ProfileModal").then((m) => m.ProfileModal), { ssr: false });
-const SettingsModal = dynamic(() => import("./modals/SettingsModal").then((m) => m.SettingsModal), { ssr: false });
+const ProfileModal = dynamic(() => import("@/components/modals/ProfileModal").then((m) => m.ProfileModal), { ssr: false });
+const SettingsModal = dynamic(() => import("@/components/modals/SettingsModal").then((m) => m.SettingsModal), { ssr: false });
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);

@@ -1,4 +1,4 @@
-import clientPromise from "@/lib/mongodb-client";
+import clientPromise from "@/lib/db/mongodb-client";
 
 /** Atomically take one credit if the user has one (no check-then-write race). Returns false if none left. */
 export async function takeCredit(email: string): Promise<boolean> {

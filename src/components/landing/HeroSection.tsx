@@ -7,8 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Star, Headphones, BookOpen, PenTool, Mic, ArrowRight, Play, LucideIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { DevelopmentModal } from "./modals/DevelopmentModal";
+import { motion } from "motion/react";
+import { DevelopmentModal } from "@/components/modals/DevelopmentModal";
 
 gsap.registerPlugin(SplitText);
 

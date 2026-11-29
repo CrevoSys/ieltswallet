@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
-import clientPromise from "@/lib/mongodb-client";
-import { dailyWords, type VocabWord } from "@/lib/vocab";
+import { authOptions } from "@/lib/auth/auth";
+import clientPromise from "@/lib/db/mongodb-client";
+import { dailyWords, type VocabWord } from "@/lib/ielts/vocab";
 
 const DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
 

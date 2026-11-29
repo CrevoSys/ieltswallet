@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { ObjectId } from "mongodb";
-import clientPromise from "@/lib/mongodb-client";
-import { otpSecret } from "@/lib/email-verification";
-import { checkOtp, OTP_FIELDS, type OtpRecord } from "@/lib/otp";
-import { rateLimit, clientIp } from "@/lib/rate-limit";
+import clientPromise from "@/lib/db/mongodb-client";
+import { otpSecret } from "@/lib/auth/email-verification";
+import { checkOtp, OTP_FIELDS, type OtpRecord } from "@/lib/auth/otp";
+import { rateLimit, clientIp } from "@/lib/auth/rate-limit";
 
 const MESSAGES = {
   invalid: "That code is incorrect.",

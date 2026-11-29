@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { signIn } from "next-auth/react";
 import { SocialAuthButtons } from "./SocialAuthButtons";
-import { EMAIL_NOT_VERIFIED } from "@/lib/password-rules";
+import { EMAIL_NOT_VERIFIED } from "@/lib/auth/password-rules";
 
 interface LoginFormProps {
   /** Login refused because the email isn't verified yet. */

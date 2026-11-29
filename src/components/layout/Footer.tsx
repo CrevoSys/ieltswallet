@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import ThemeLogo from "@/components/ThemeLogo";
+import ThemeLogo from "@/components/layout/ThemeLogo";
 import Link from "next/link";
 import React from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { 
   Github, 
   Twitter, 

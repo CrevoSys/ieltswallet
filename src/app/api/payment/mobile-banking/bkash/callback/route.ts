@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { executeBkashPayment, queryBkashPayment } from "@/lib/bkash";
-import { activateOrder } from "@/lib/payments";
+import { executeBkashPayment, queryBkashPayment } from "@/lib/payments/bkash";
+import { activateOrder } from "@/lib/payments/payments";
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);

@@ -2,9 +2,9 @@
 
 import { Award, BookOpen, LucideIcon, Target, Users } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
-import { SemiCircle } from "./ui/DecorativeShapes";
+import { SemiCircle } from "@/components/ui/DecorativeShapes";
 
 interface StatsCardProps {
   label: string;

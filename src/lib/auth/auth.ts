@@ -3,14 +3,14 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
 import FacebookProvider from "next-auth/providers/facebook";
 import { MongoDBAdapter } from "@auth/mongodb-adapter";
-import clientPromise from "@/lib/mongodb-client";
+import clientPromise from "@/lib/db/mongodb-client";
 import bcrypt from "bcryptjs";
 import { timingSafeEqual } from "crypto";
 import { Adapter } from "next-auth/adapters";
 import { ObjectId } from "mongodb";
-import { syncUserData, getUserProfile } from "@/lib/user-service";
-import { rateLimit, clientIp } from "@/lib/rate-limit";
-import { isBcrypt, looksLikeOtherHash, isSessionRevoked, EMAIL_NOT_VERIFIED } from "@/lib/password-rules";
+import { syncUserData, getUserProfile } from "@/lib/auth/user-service";
+import { rateLimit, clientIp } from "@/lib/auth/rate-limit";
+import { isBcrypt, looksLikeOtherHash, isSessionRevoked, EMAIL_NOT_VERIFIED } from "@/lib/auth/password-rules";
 
 // Same message for unknown email and wrong password, so attackers cannot tell which emails exist.
 const INVALID_LOGIN = "Invalid email or password";

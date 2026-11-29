@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { NagadPayment } from "@/lib/nagad";
-import { activateOrder } from "@/lib/payments";
+import { NagadPayment } from "@/lib/payments/nagad";
+import { activateOrder } from "@/lib/payments/payments";
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);

@@ -1,5 +1,5 @@
 import { WithId, Document } from "mongodb";
-import clientPromise from "./mongodb-client";
+import clientPromise from "@/lib/db/mongodb-client";
 
 export interface UserUpdateData {
   credits?: number;

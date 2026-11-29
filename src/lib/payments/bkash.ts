@@ -1,5 +1,5 @@
 import { fetchJson, errorDetail } from "@/lib/http";
-import BkashToken from "@/lib/bkashToken";
+import BkashToken from "@/lib/payments/bkashToken";
 
 export interface BkashConfig {
     base_url: string;

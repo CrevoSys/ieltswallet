@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth/next";
-import { authOptions } from "@/lib/auth";
-import { updateUserProfile, getUserProfile, UserUpdateData } from "@/lib/user-service";
+import { authOptions } from "@/lib/auth/auth";
+import { updateUserProfile, getUserProfile, UserUpdateData } from "@/lib/auth/user-service";
 
 export async function GET() {
   try {

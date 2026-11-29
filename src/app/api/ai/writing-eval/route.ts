@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
-import dbConnect from "@/lib/dbConnect";
+import { authOptions } from "@/lib/auth/auth";
+import dbConnect from "@/lib/db/dbConnect";
 import AIReview from "@/models/AIReview";
 import { GoogleGenerativeAI } from "@google/generative-ai";
-import clientPromise from "@/lib/mongodb-client";
-import { rateLimit } from "@/lib/rate-limit";
-import { GEMINI_MODEL } from "@/lib/gemini";
+import clientPromise from "@/lib/db/mongodb-client";
+import { rateLimit } from "@/lib/auth/rate-limit";
+import { GEMINI_MODEL } from "@/lib/ai/gemini";
 
 const getGenAI = () => {
   const apiKey = process.env.GEMINI_API_KEY;

@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
-import { getMonicaResponse } from "@/lib/openrouter";
-import { rateLimit } from "@/lib/rate-limit";
+import { authOptions } from "@/lib/auth/auth";
+import { getMonicaResponse } from "@/lib/ai/openrouter";
+import { rateLimit } from "@/lib/auth/rate-limit";
 
 const MAX_PROMPT_CHARS = 4000;
 const MAX_HISTORY = 40;

@@ -1,14 +1,14 @@
 import { Suspense } from "react";
-import FeatureCard from "@/components/FeatureCard";
-import HeroSection from "@/components/HeroSection";
-import Navbar from "@/components/Navbar";
-import { StatsSection } from "@/components/StatsCard";
+import FeatureCard from "@/components/landing/FeatureCard";
+import HeroSection from "@/components/landing/HeroSection";
+import Navbar from "@/components/layout/Navbar";
+import { StatsSection } from "@/components/landing/StatsCard";
 
-import Pricing from "@/components/Pricing";
-import Testimonials from "@/components/Testimonials";
-import LazyMonicaChat from "@/components/LazyMonicaChat";
-import FAQSection from "@/components/FAQSection";
-import Footer from "@/components/Footer";
+import Pricing from "@/components/landing/Pricing";
+import Testimonials from "@/components/landing/Testimonials";
+import LazyMonicaChat from "@/components/chat/LazyMonicaChat";
+import FAQSection from "@/components/landing/FAQSection";
+import Footer from "@/components/layout/Footer";
 
 // Server component: the page shell renders as HTML; only the interactive sections ship JS.
 export default function Home() {

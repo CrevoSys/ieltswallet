@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
-import dbConnect from "@/lib/dbConnect";
+import { authOptions } from "@/lib/auth/auth";
+import dbConnect from "@/lib/db/dbConnect";
 import TestResult from "@/models/TestResult";
 import AIReview from "@/models/AIReview";
 import User from "@/models/User";

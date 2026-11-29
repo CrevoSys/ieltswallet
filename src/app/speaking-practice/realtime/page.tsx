@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import Navbar from "@/components/Navbar";
+import Navbar from "@/components/layout/Navbar";
 import { Button } from "@/components/ui/button";
 import {
   Mic,
@@ -66,7 +66,7 @@ function RealtimeContent() {
   const [matchStatus, setMatchStatus] = useState<"searching" | "connected">("searching");
   const [searchSeconds, setSearchSeconds] = useState(0);
   const [currentCandidateIndex, setCurrentCandidateIndex] = useState(0);
-  const [targetBandFilter, setTargetBandFilter] = useState(initialTargetBand);
+  const targetBandFilter = initialTargetBand;
   const [selectedTopicIndex, setSelectedTopicIndex] = useState(
     isNaN(initialTopicIndex) ? 0 : initialTopicIndex
   );

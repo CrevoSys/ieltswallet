@@ -2,10 +2,10 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
+import Navbar from "@/components/layout/Navbar";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import {
   ArrowLeft,
   Sparkles,
@@ -25,9 +25,9 @@ import {
   ChevronDown,
   ChevronUp
 } from "lucide-react";
-import { getVapiClient } from "@/lib/vapi.sdk";
+import { getVapiClient } from "@/lib/ai/vapi.sdk";
 import type Vapi from "@vapi-ai/web";
-import { VAPI_ASSISTANT_ID, VAPI_ASSISTANT_CONFIG } from "@/lib/vapi-config";
+import { VAPI_ASSISTANT_ID, VAPI_ASSISTANT_CONFIG } from "@/lib/ai/vapi-config";
 import { IELTS_CUE_CARDS } from "../data";
 
 interface TranscriptMessage {

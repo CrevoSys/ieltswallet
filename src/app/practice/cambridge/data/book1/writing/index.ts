@@ -1,6 +1,6 @@
 import { TestPart } from "../../types";
 
-function generateWritingTest(testNum: number): TestPart[] {
+function generateWritingTest(): TestPart[] {
   return [
     {
       partNumber: 1,
@@ -54,8 +54,8 @@ function generateWritingTest(testNum: number): TestPart[] {
 }
 
 export const writingTests: Record<string, TestPart[]> = {
-  test1: generateWritingTest(1),
-  test2: generateWritingTest(2),
-  test3: generateWritingTest(3),
-  test4: generateWritingTest(4),
+  test1: generateWritingTest(),
+  test2: generateWritingTest(),
+  test3: generateWritingTest(),
+  test4: generateWritingTest(),
 };

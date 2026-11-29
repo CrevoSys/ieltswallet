@@ -8,8 +8,8 @@ import {
 import { DashboardSidebar } from "@/components/dashboard/DashboardSidebar";
 import { DashboardTopBar } from "@/components/dashboard/DashboardTopBar";
 import { dashCard } from "@/components/dashboard/card";
-import type { StoredPlanDay } from "@/lib/study-plan";
-import { downloadStudyPlanPdf } from "@/lib/study-plan-pdf";
+import type { StoredPlanDay } from "@/lib/ielts/study-plan";
+import { downloadStudyPlanPdf } from "@/lib/ielts/study-plan-pdf";
 
 interface StudyPlan {
   startDate: string;

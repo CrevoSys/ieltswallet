@@ -1,5 +1,5 @@
 import { Check, RotateCcw, X } from "lucide-react";
-import type { QuestionResult } from "@/lib/listening";
+import type { QuestionResult } from "@/lib/ielts/listening";
 import { cn } from "@/lib/utils";
 
 type Props = { score: number; band: number; results: QuestionResult[]; onRetry: () => void };

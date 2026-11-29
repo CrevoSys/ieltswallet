@@ -1,4 +1,4 @@
-import dbConnect from "./dbConnect";
+import dbConnect from "@/lib/db/dbConnect";
 import ChatSession from "@/models/ChatSession";
 
 export interface ChatMessage {

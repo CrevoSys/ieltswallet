@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight, Clock, MapPin, ArrowRight, Users } from "luc
 import { DashboardSidebar } from "@/components/dashboard/DashboardSidebar";
 import { DashboardTopBar } from "@/components/dashboard/DashboardTopBar";
 import { dashCard } from "@/components/dashboard/card";
-import { getMonthEvents, isoDay, KIND_META, type CalendarEvent, type EventKind } from "@/lib/calendar-events";
+import { getMonthEvents, isoDay, KIND_META, type CalendarEvent, type EventKind } from "@/lib/ielts/calendar-events";
 
 interface Profile {
   name?: string;
