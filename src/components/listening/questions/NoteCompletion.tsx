@@ -10,11 +10,12 @@ export default function NoteCompletion({ group, ...p }: QuestionProps<NoteComple
         {group.content.split("\n").map((line, i) => {
           if (!line.trim()) return <div key={i} className="h-2" />;
           if (line.startsWith("# ")) return <h5 key={i} className="pt-2 font-bold">{withGaps(line.slice(2), p)}</h5>;
-          if (line.startsWith("- "))
+          if (line.trimStart().startsWith("- "))
             return (
-              <p key={i} className="pl-5 -indent-4">
+              // "  - " (indented) → sub-bullet
+              <p key={i} className={line.startsWith(" ") ? "pl-10 -indent-4" : "pl-5 -indent-4"}>
                 <span className="mr-2">•</span>
-                {withGaps(line.slice(2), p)}
+                {withGaps(line.trimStart().slice(2), p)}
               </p>
             );
           return <p key={i}>{withGaps(line, p)}</p>;
