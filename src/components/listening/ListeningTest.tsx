@@ -2,21 +2,61 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ChevronLeft } from "lucide-react";
-import { groupIds, isKnown, type Answers, type ListeningTest as Test } from "@/types/listening";
+import { ChevronLeft, ChevronUp, FileText } from "lucide-react";
+import {
+  groupIds,
+  isKnown,
+  type Answers,
+  type ListeningTest as Test,
+} from "@/types/listening";
 import { grade, lastResultKey } from "@/lib/ielts/listening";
 import { cn } from "@/lib/utils";
 import QuestionRenderer from "./QuestionRenderer";
 import AudioPlayer from "./AudioPlayer";
 import Results from "./Results";
 
-const answered = (v: Answers[string] | undefined) => typeof v === "string" && v.trim() !== "";
+const answered = (v: Answers[string] | undefined) =>
+  typeof v === "string" && v.trim() !== "";
+
+function TranscriptPanel({ transcript }: { transcript: string }) {
+  return (
+    <section
+      id="part-transcript"
+      aria-label="Audio transcript"
+      className="rounded-lg border border-border bg-muted/40 p-4 sm:p-5 lg:sticky lg:top-20 lg:max-h-[calc(100vh-10rem)] lg:self-start lg:overflow-y-auto"
+    >
+      <div className="space-y-2.5 text-sm leading-relaxed text-foreground/90">
+        {transcript.split("\n").map((line, i) => {
+          const trimmed = line.trim();
+          if (!trimmed) return null;
+          const match = trimmed.match(/^([A-Z][A-Z\s]{1,20}):\s*(.+)$/);
+          if (!match) {
+            return (
+              <h3 key={i} className="text-base font-bold text-foreground">
+                {trimmed}
+              </h3>
+            );
+          }
+          return (
+            <p key={i}>
+              <span className="mr-2 inline-block rounded bg-primary/10 px-1.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-primary">
+                {match[1]}
+              </span>
+              <span>{match[2]}</span>
+            </p>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
 
 export default function ListeningTest({ test }: { test: Test }) {
   const storageKey = `listening:cambridge-${test.book}:test-${test.test}`;
   const [answers, setAnswers] = useState<Answers>({});
   const [loaded, setLoaded] = useState(false);
   const [idx, setIdx] = useState(0);
+  const [showTranscript, setShowTranscript] = useState(false);
   const [result, setResult] = useState<ReturnType<typeof grade> | null>(null);
 
   // Read after mount (not in useState) so server and client render the same first frame.
@@ -43,9 +83,11 @@ export default function ListeningTest({ test }: { test: Test }) {
   const last = idx === test.parts.length - 1;
   const go = (i: number) => {
     setIdx(i);
+    setShowTranscript(false);
     window.scrollTo({ top: 0 });
   };
-  const setAnswer = (id: number | string, value: string | string[]) => setAnswers((a) => ({ ...a, [id]: value }));
+  const setAnswer = (id: number | string, value: string | string[]) =>
+    setAnswers((a) => ({ ...a, [id]: value }));
   // A checkbox group counts one per letter picked.
   const doneIn = (i: number) =>
     test.parts[i].groups.reduce((n, g) => {
@@ -59,11 +101,18 @@ export default function ListeningTest({ test }: { test: Test }) {
 
   const submit = () => {
     const unanswered = 40 - test.parts.reduce((n, _, i) => n + doneIn(i), 0);
-    if (unanswered > 0 && !window.confirm(`${unanswered} question(s) unanswered. Submit anyway?`)) return;
+    if (
+      unanswered > 0 &&
+      !window.confirm(`${unanswered} question(s) unanswered. Submit anyway?`)
+    )
+      return;
     const r = grade(test, answers);
     setResult(r);
     try {
-      localStorage.setItem(lastResultKey(test.book, test.test), JSON.stringify({ score: r.score, band: r.band }));
+      localStorage.setItem(
+        lastResultKey(test.book, test.test),
+        JSON.stringify({ score: r.score, band: r.band }),
+      );
     } catch {
       // storage blocked: the result still shows, it just won't appear in the book list
     }
@@ -78,48 +127,82 @@ export default function ListeningTest({ test }: { test: Test }) {
   return (
     <div className="min-h-screen bg-background pb-32 text-foreground">
       <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-3 px-4 py-3">
-          <Link href="/listening" aria-label="Back to tests" className="text-muted-foreground hover:text-primary">
+        <div
+          className={cn(
+            "mx-auto flex items-center gap-3 px-4 py-3",
+            showTranscript ? "max-w-none" : "max-w-5xl",
+          )}
+        >
+          <Link
+            href="/listening"
+            aria-label="Back to tests"
+            className="text-muted-foreground hover:text-primary"
+          >
             <ChevronLeft className="h-5 w-5" />
           </Link>
           <h1 className="flex-1 text-base font-black sm:text-lg">
             Cambridge IELTS {test.book} – Test {test.test}
           </h1>
-          {!result && (
-            <nav aria-label="Parts" className="flex w-full gap-1 sm:w-auto">
-              {test.parts.map((p, i) => (
-                <button
-                  key={p.part}
-                  type="button"
-                  onClick={() => go(i)}
-                  aria-current={i === idx ? "step" : undefined}
-                  className={cn(
-                    "flex-1 rounded-md border px-3 py-1.5 text-xs font-bold sm:flex-none",
-                    i === idx ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-muted"
-                  )}
-                >
-                  Part {p.part}
-                  <span className="ml-1 font-semibold opacity-70">
-                    {doneIn(i)}/{totalIn(i)}
-                  </span>
-                </button>
-              ))}
-            </nav>
-          )}
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 py-6">
+      <main
+        className={cn(
+          "mx-auto px-4 py-6",
+          showTranscript ? "max-w-none" : "max-w-5xl",
+        )}
+      >
         {result ? (
           <Results {...result} onRetry={retry} />
         ) : (
           <>
-            <article className="rounded-lg border border-border bg-card p-4 shadow-sm sm:p-8">
-              <h2 className="mb-6 text-2xl font-black tracking-wide">PART {part.part}</h2>
-              <div className="space-y-10 text-[15px] leading-relaxed">
-                {part.groups.map((g, i) => (
-                  <QuestionRenderer key={i} group={g} answers={answers} onChange={setAnswer} />
-                ))}
+            <article className={cn(showTranscript ? "py-2" : "rounded-lg border border-border bg-card p-4 shadow-sm sm:p-8")}>
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                <h2 className="text-2xl font-black tracking-wide">
+                  PART {part.part}
+                </h2>
+                {part.transcript && (
+                  <button
+                    type="button"
+                    onClick={() => setShowTranscript((v) => !v)}
+                    aria-expanded={showTranscript}
+                    aria-controls="part-transcript"
+                    className={cn(
+                      "inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-bold transition-colors",
+                      showTranscript
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border bg-background text-foreground hover:bg-muted",
+                    )}
+                  >
+                    {showTranscript ? (
+                      <ChevronUp className="h-4 w-4" />
+                    ) : (
+                      <FileText className="h-4 w-4" />
+                    )}
+                    {showTranscript ? "Hide Transcript" : "Show Transcript"}
+                  </button>
+                )}
+              </div>
+              <div
+                className={cn(
+                  showTranscript &&
+                    part.transcript &&
+                    "grid gap-6 lg:grid-cols-2",
+                )}
+              >
+                {showTranscript && part.transcript && (
+                  <TranscriptPanel transcript={part.transcript} />
+                )}
+                <div className="min-w-0 space-y-10 text-[15px] leading-relaxed">
+                  {part.groups.map((g, i) => (
+                    <QuestionRenderer
+                      key={i}
+                      group={g}
+                      answers={answers}
+                      onChange={setAnswer}
+                    />
+                  ))}
+                </div>
               </div>
             </article>
             <div className="mt-6 flex justify-between">
@@ -143,7 +226,36 @@ export default function ListeningTest({ test }: { test: Test }) {
         )}
       </main>
 
-      {!result && <AudioPlayer book={test.book} test={test.test} part={part.part} audioUrl={part.audioUrl} />}
+      {!result && (
+        <AudioPlayer
+          book={test.book}
+          test={test.test}
+          part={part.part}
+          audioUrl={part.audioUrl}
+        >
+          <nav aria-label="Parts" className="flex gap-1">
+            {test.parts.map((p, i) => (
+              <button
+                key={p.part}
+                type="button"
+                onClick={() => go(i)}
+                aria-current={i === idx ? "step" : undefined}
+                className={cn(
+                  "rounded-md border px-2.5 py-1.5 text-xs font-bold",
+                  i === idx
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border hover:bg-muted",
+                )}
+              >
+                Part {p.part}
+                <span className="ml-1 font-semibold opacity-70">
+                  {doneIn(i)}/{totalIn(i)}
+                </span>
+              </button>
+            ))}
+          </nav>
+        </AudioPlayer>
+      )}
     </div>
   );
 }

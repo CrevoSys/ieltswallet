@@ -10,7 +10,7 @@ export default function TableCompletion({ group, ...p }: QuestionProps<TableComp
           <thead>
             <tr>
               {group.columns.map((c, i) => (
-                <th key={i} className="border border-foreground/40 bg-muted px-3 py-2 text-left font-bold">{c}</th>
+                <th key={i} className="border border-foreground/40 bg-muted px-3 py-2 text-center font-bold">{c}</th>
               ))}
             </tr>
           </thead>

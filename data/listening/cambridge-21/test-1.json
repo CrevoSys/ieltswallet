@@ -4,37 +4,45 @@
   "parts": [
     {
       "part": 1,
+      "transcript": "Sailing Club Course Enquiry\nANNOUNCER: Part one. You will hear a man phoning a sailing club to ask about learning to sail. First, you have some time to look at questions 1~6. Now listen carefully and answer questions 1~6.\nWOMAN: Hello, Oyster Bay Sailing Club. How can I help you?\nMAN: Oh, hi. I'd like to find out about sailing courses for beginners.\nWOMAN: No problem. Is it for yourself?\nMAN: Yes. I had a look online, but I'm not sure which course would be best.\nWOMAN: OK, well you might be interested in our taster days.\nMAN: Possibly.\nWOMAN: So these are for people who've never sailed before. It's basically an introduction to sailing, to find out whether you enjoy it and want to carry on with it.\nMAN: And how much is that?\nWOMAN: It's £120 for the day, but it's reduced to £110 each, if there are two of you.\nMAN: No, it would just be me.\nWOMAN: Oh, that's fine. You'd be in a small group, usually about eight people, but no more than ten, and everyone's always very friendly.\nMAN: And are there any other suitable courses?\nWOMAN: uh, The other option is the Level 1 course. These are two day weekend courses, and we run those all year round.\nMAN: OK, and what do you learn on that course?\nWOMAN: This is a mix of theory and practical skills, so you learn about things like the weather, which is obviously really important. And also the tides, as well as learning basic sailing skills. You go out into the harbour in special training dinghies for beginners. Two people in each dinghy, and an instructor. He or she will make sure you understand everything you need to know about safety.\nMAN: Sounds like hard work.\nWOMAN: Yes, but you'll have a lot of fun too.\nMAN: And the cost of that one is?\nWOMAN: £200, but it's a bit cheaper if you decide to join the club. There's a discount for members.\nMAN: Well, I'm not sure about that yet.\nWOMAN: You've got plenty of time to decide.\nMAN: And Does the cost include everything?\nWOMAN: Yes, everything's included. And you also get a really good dictionary explaining all the sailing terminology. A lot of people struggle with this at first. It's got lots of pictures, so I'm sure you'd find it really helpful. And on completion of the course You get a certificate. Then you're ready to move on to the Level 2 course.\nMAN: Sounds good.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 7~10. Now listen and answer questions 7~10.\nWOMAN: I think that's all the info you need for now, just a couple of general things. For example, it's really important that you know how to swim.\nMAN: Yes, I'm pretty confident in the water.\nWOMAN: Great. The other thing I should tell you is that we provide wet suits and life jackets, but you need to bring swimming trunks and some old trainers.\nMAN: and a towel.\nWOMAN: yes, definitely. and you might want to bring your own toiletries, things like shampoo.\nMAN: ok. What about food and drink? Do I need to bring that? Or is there a cafe at the club?\nWOMAN: Yes, you can get sandwiches, cakes and snacks there. Food's pretty reasonable.\nMAN: OK, good. Well, I think I'm interested in the Level 1 course, but I know absolutely nothing about sailing. So, is there anything I can do to prepare myself a bit?\nWOMAN: I recommend you watch some videos we use for training. They're available online. I can send you the link. They'll give you an idea of what to expect.\nMAN: Perfect, thanks. That would be very helpful. Oh, and just one other thing. I'll be cycling to the club, and will need somewhere to put valuables. I'm just wondering if there are lockers for people to use.\nWOMAN: Yes, there are plenty in the changing rooms.\nMAN: Great, OK, well, could you book me onto the...\nANNOUNCER: That is the end of part one. You now have one minute to check your answers to part one.",
       "groups": [
         {
-          "type": "note-completion",
-          "instruction": "Questions 1–6. Complete the form below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Riverside Community Centre – Membership Form",
-          "content": "Example: Type of membership: family\n\nName: Mrs Anna {{1}}\nAddress: 27 {{2}} Road, Westbridge\nPostcode: {{3}}\nPhone: 07700 900 412\n\n# Activities\n- Main interest: {{4}} classes on Tuesday evenings\n- Children's club on {{5}} mornings\n- Pays an extra £{{6}} per term for the swimming pool",
+          "type": "table-completion",
+          "instruction": "Questions 1–6\nComplete the table below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "title": "Oyster Bay Sailing Club Courses",
+          "columns": ["Name of course", "What you learn", "Cost", "Other information"],
+          "rows": [
+            [
+              "Taster day",
+              "introduction to sailing",
+              "£120 if booking one place",
+              "small groups (max {{1}} people)"
+            ],
+            [
+              "Level 1",
+              "• basic theory e.g. understanding the {{2}} and tides\n• basic sailing skills including {{3}} information",
+              "• £200\n• {{4}} available for club members\n• all inclusive (plus a useful {{5}})",
+              "a {{6}} at the end of the course for all participants"
+            ]
+          ],
           "answers": {
-            "1": ["Harding"],
-            "2": ["Lyndon"],
-            "3": ["WB4 7TQ", "WB47TQ"],
-            "4": ["pottery"],
-            "5": ["Saturday", "Saturdays"],
-            "6": ["35", "35.00"]
+            "1": ["10", "ten"],
+            "2": ["weather"],
+            "3": ["safety"],
+            "4": ["discount"],
+            "5": ["dictionary"],
+            "6": ["certificate"]
           }
         },
         {
-          "type": "table-completion",
-          "instruction": "Questions 7–10. Complete the table below.\nWrite ONE WORD ONLY for each answer.",
-          "title": "Weekend courses",
-          "columns": ["Course", "Day", "Notes"],
-          "rows": [
-            ["Photography", "Saturday", "bring your own {{7}}"],
-            ["First aid", "Sunday", "certificate given at the {{8}}"],
-            ["Cooking", "Saturday", "focuses on {{9}} dishes"],
-            ["Yoga", "Sunday", "wear {{10}} clothing"]
-          ],
+          "type": "note-completion",
+          "instruction": "Questions 7–10\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "# General information\n- Participants must be able to swim.\n- Bring suitable clothing, a {{7}} and toiletries (e.g. shampoo).\n- There is a {{8}} at the club.\n- Online training {{9}} are recommended.\n- {{10}} are available for course participants.",
           "answers": {
-            "7": ["camera"],
-            "8": ["end"],
-            "9": ["vegetarian"],
-            "10": ["loose", "comfortable"]
+            "7": ["towel"],
+            "8": ["cafe", "café"],
+            "9": ["videos"],
+            "10": ["lockers"]
           }
         }
       ]

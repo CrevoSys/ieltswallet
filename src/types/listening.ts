@@ -101,6 +101,7 @@ export const GroupSchema = z.unknown().transform((g, ctx): Group => {
 export const PartSchema = z.object({
   part: z.number().int().min(1).max(4),
   audioUrl: z.string().optional(),
+  transcript: z.string().min(1).optional(),
   groups: z.array(GroupSchema).min(1),
 });
 export type Part = z.infer<typeof PartSchema>;

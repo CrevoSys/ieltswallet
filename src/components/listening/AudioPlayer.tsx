@@ -1,24 +1,51 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Loader2, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  Gauge,
+  Loader2,
+  Pause,
+  Play,
+  RotateCcw,
+  RotateCw,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
 import { resolveAudioUrl } from "@/lib/audio";
 import { cn } from "@/lib/utils";
 
-const RATES = [0.75, 1, 1.25];
-const fmt = (s: number) => (Number.isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00");
+const RATES = [0.75, 1, 1.25, 1.5];
+const fmt = (s: number) =>
+  Number.isFinite(s)
+    ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`
+    : "0:00";
 
-type Props = { book: number; test: number; part: number; audioUrl?: string };
+type Props = {
+  book: number;
+  test: number;
+  part: number;
+  audioUrl?: string;
+  children?: ReactNode;
+};
 
-export default function AudioPlayer({ book, test, part, audioUrl }: Props) {
+export default function AudioPlayer({
+  book,
+  test,
+  part,
+  audioUrl,
+  children,
+}: Props) {
   const ref = useRef<HTMLAudioElement>(null);
   const [src, setSrc] = useState<string>();
-  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [status, setStatus] = useState<"loading" | "ready" | "error">(
+    "loading",
+  );
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(1);
   const [rate, setRate] = useState(1);
+  const [speedOpen, setSpeedOpen] = useState(false);
 
   // New part → load its audio. Speed and volume carry over.
   useEffect(() => {
@@ -30,7 +57,7 @@ export default function AudioPlayer({ book, test, part, audioUrl }: Props) {
     setDuration(0);
     resolveAudioUrl(book, test, part, audioUrl).then(
       (url) => live && setSrc(url),
-      () => live && setStatus("error")
+      () => live && setStatus("error"),
     );
     return () => {
       live = false;
@@ -51,7 +78,15 @@ export default function AudioPlayer({ book, test, part, audioUrl }: Props) {
     else a.pause();
   };
 
+  const skip = (d: number) => {
+    const a = ref.current;
+    if (a)
+      a.currentTime = Math.min(Math.max(a.currentTime + d, 0), a.duration || 0);
+  };
+
   const disabled = status !== "ready";
+  const iconBtn =
+    "flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-40";
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80 pb-[env(safe-area-inset-bottom)]">
@@ -69,30 +104,56 @@ export default function AudioPlayer({ book, test, part, audioUrl }: Props) {
         onEnded={() => setPlaying(false)}
         onError={() => src && setStatus("error")}
       />
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 sm:px-8 lg:px-12">
         {status === "error" ? (
-          <p role="status" className="flex-1 py-2 text-center text-sm font-semibold text-muted-foreground">
-            🎧 Audio not available yet for Part {part}. You can still answer the questions.
+          <p
+            role="status"
+            className="flex-1 py-1.5 text-sm font-semibold text-muted-foreground"
+          >
+            🎧 Audio not available yet for Part {part}. You can still answer the
+            questions.
           </p>
         ) : (
-          <>
+          <div className="flex min-w-0 flex-1 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => skip(-5)}
+              disabled={disabled}
+              aria-label="Back 5 seconds"
+              className={cn(iconBtn, "relative")}
+            >
+              <RotateCcw className="h-5 w-5" />
+              <span className="absolute text-[8px] font-bold">5</span>
+            </button>
             <button
               type="button"
               onClick={toggle}
               disabled={disabled}
               aria-label={playing ? "Pause" : "Play"}
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
             >
               {status === "loading" ? (
-                <Loader2 className="h-5 w-5 animate-spin" />
+                <Loader2 className="h-4 w-4 animate-spin" />
               ) : playing ? (
-                <Pause className="h-5 w-5 fill-current" />
+                <Pause className="h-4 w-4 fill-current" />
               ) : (
-                <Play className="ml-0.5 h-5 w-5 fill-current" />
+                <Play className="ml-0.5 h-4 w-4 fill-current" />
               )}
             </button>
-            <div className="flex min-w-[180px] flex-1 items-center gap-3">
-              <span className="text-xs font-semibold tabular-nums">{fmt(time)}</span>
+            <button
+              type="button"
+              onClick={() => skip(5)}
+              disabled={disabled}
+              aria-label="Forward 5 seconds"
+              className={cn(iconBtn, "relative")}
+            >
+              <RotateCw className="h-5 w-5" />
+              <span className="absolute text-[8px] font-bold">5</span>
+            </button>
+            <div className="flex w-full max-w-sm min-w-[120px] items-center gap-2">
+              <span className="text-xs font-semibold tabular-nums">
+                {fmt(time)}
+              </span>
               <input
                 type="range"
                 aria-label="Seek"
@@ -102,44 +163,91 @@ export default function AudioPlayer({ book, test, part, audioUrl }: Props) {
                 value={time}
                 disabled={disabled}
                 onChange={(e) => {
-                  if (ref.current) ref.current.currentTime = Number(e.target.value);
+                  if (ref.current)
+                    ref.current.currentTime = Number(e.target.value);
                 }}
-                className="h-1.5 flex-1 accent-primary"
+                className="h-1 flex-1 accent-primary"
               />
-              <span className="text-xs font-semibold tabular-nums text-muted-foreground">{fmt(duration)}</span>
+              <span className="text-xs font-semibold tabular-nums text-muted-foreground">
+                {fmt(duration)}
+              </span>
             </div>
-            <div className="flex items-center gap-3">
-              <div className="hidden items-center gap-2 sm:flex">
-                <button type="button" aria-label={volume ? "Mute" : "Unmute"} onClick={() => setVolume(volume ? 0 : 1)} className="text-muted-foreground hover:text-foreground">
-                  {volume ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
-                </button>
-                <input
-                  type="range"
-                  aria-label="Volume"
-                  min={0}
-                  max={1}
-                  step={0.05}
-                  value={volume}
-                  onChange={(e) => setVolume(Number(e.target.value))}
-                  className="h-1.5 w-20 accent-primary"
-                />
-              </div>
-              <div role="group" aria-label="Playback speed" className="flex rounded-md border border-border text-xs font-bold">
-                {RATES.map((r) => (
-                  <button
-                    key={r}
-                    type="button"
-                    aria-pressed={rate === r}
-                    onClick={() => setRate(r)}
-                    className={cn("px-2 py-1.5", rate === r ? "bg-primary text-primary-foreground" : "hover:bg-muted")}
-                  >
-                    {r}x
-                  </button>
-                ))}
-              </div>
+            <div className="hidden items-center gap-1 sm:flex">
+              <button
+                type="button"
+                aria-label={volume ? "Mute" : "Unmute"}
+                onClick={() => setVolume(volume ? 0 : 1)}
+                className={iconBtn}
+              >
+                {volume ? (
+                  <Volume2 className="h-4 w-4" />
+                ) : (
+                  <VolumeX className="h-4 w-4" />
+                )}
+              </button>
+              <input
+                type="range"
+                aria-label="Volume"
+                min={0}
+                max={1}
+                step={0.05}
+                value={volume}
+                onChange={(e) => setVolume(Number(e.target.value))}
+                className="h-1 w-16 accent-primary"
+              />
             </div>
-          </>
+            <div
+              className="relative"
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget))
+                  setSpeedOpen(false);
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => setSpeedOpen((v) => !v)}
+                aria-label={`Playback speed ${rate}x`}
+                aria-expanded={speedOpen}
+                className={cn(
+                  iconBtn,
+                  "w-auto gap-1 px-2 text-xs font-bold",
+                  rate !== 1 && "text-primary",
+                )}
+              >
+                <Gauge className="h-4 w-4" />
+                {rate !== 1 && `${rate}x`}
+              </button>
+              {speedOpen && (
+                <div
+                  role="group"
+                  aria-label="Playback speed"
+                  className="absolute bottom-full left-1/2 mb-2 flex -translate-x-1/2 flex-col rounded-md border border-border bg-card p-1 text-xs font-bold shadow-lg"
+                >
+                  {RATES.map((r) => (
+                    <button
+                      key={r}
+                      type="button"
+                      aria-pressed={rate === r}
+                      onClick={() => {
+                        setRate(r);
+                        setSpeedOpen(false);
+                      }}
+                      className={cn(
+                        "rounded px-3 py-1.5",
+                        rate === r
+                          ? "bg-primary text-primary-foreground"
+                          : "hover:bg-muted",
+                      )}
+                    >
+                      {r}x
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
         )}
+        {children && <div className="ml-auto">{children}</div>}
       </div>
     </div>
   );
