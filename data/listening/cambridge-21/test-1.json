@@ -49,51 +49,96 @@
     },
     {
       "part": 2,
+      "transcript": "Becoming a Film Makeup Artist\nANNOUNCER: Part two. You will hear a woman giving advice on a podcast about how to become a makeup artist in the film industry. First, you have some time to look at questions 11~16. Now listen carefully, and answer questions 11~16.\nIAN: Hello and welcome to the film making podcast. In this week's episode, Claire Lemarre talks to us about how to become a makeup artist. Claire's been working as a makeup artist in the industry for over 20 years, and has lots of useful advice about how to get started.\nCLAIRE: Thanks, Ian. Well, before you can become a makeup artist on films, you have to spend about two years working as a makeup trainee. A good place to get your first job. Would be on a low budget short film. Of course, this means that you'll be working for free, but it's often worth it for the experience. Make sure your transport costs are covered. And remember, there's very unlikely to be any catering provided, so bring plenty of food. If you're lucky, you might start out on a big budget film, where you'll get the most useful experience. On productions like this, makeup and hairstyling are separate departments. So you won't need to bring your curling tongs. But you're likely to get the opportunity to work with a range of age groups as well as different ethnicities. Doing makeup for special effects is highly specialized, so don't expect to be offered any practical experience in that. One problem with working in the makeup department is that it's a high pressure environment. There are very few times when you'll be bored or have nothing to do. It can be stressful, but you'll see that the top makeup artists are very professional, even when they're having to work with directors who are impatient or unhappy with the makeup artist's work. Follow your supervisor's lead, and try to remain calm at all times. I've worked with many very famous actors over the years. At first, I found it overwhelming and could hardly speak. I was so in awe. That's preferable by the way. To becoming too excited and asking for selfies. Now meeting the talent is just a normal part of the job, and to be honest, most actors don't look that special without all the makeup. Every makeup trainee will need a makeup kit, which they'll be expected to have with them at all times. Just the essentials will do for the kinds of tasks you'll be given. It won't be anything complicated. It's worth looking at what the other makeup artists have in their kits, but whatever you do, don't borrow anything without asking first. It's very important to build your portfolio. You should take photos of all the work you do, and ideally show the different stages of makeup application if you can. But remember you'll need to get approval from the makeup designer in charge of the department. As you'll be sending your portfolio digitally, you won't need to get photos printed.\nANNOUNCER: Before you hear the rest of the podcast, you have some time to look at questions 17 to 20. Now listen and answer questions 17~20.\nCLAIRE: So what does a makeup trainee actually do? You need to think about whether you're the right kind of person to do the job, and whether you'd enjoy it. So to give you some idea, here are some of the things you might be required to do. You may be asked to help prep an actor ready for makeup. Some actors will arrive having already cleansed and moisturized their skin. But sometimes you'll need to step in and get this done without wasting any time. Otherwise the makeup artist will get behind schedule. Trainees play a useful role in continuity. It will be your responsibility to take photos, log them digitally, and print out a hard copy to put in each actor's file. This information needs to be kept in good order, as a reshoot can mean replicating makeup months later. General duties mean doing anything from getting the teas and coffees to putting on a wash. Having a positive attitude and being willing to do whatever is asked of you will help you get your next film job. You won't be asked to apply makeup to any of the principal cast, only the extras. If there are dozens of extras involved, you'll need to keep up a swift pace, and not spend too long on each person. It takes quite a lot of confidence to be able to do this well. OK, now, about terms and conditions.\nANNOUNCER: That is the end of part two. You now have 30 seconds to check your answers to part two.",
       "groups": [
         {
           "type": "mcq",
-          "instruction": "Questions 11–14. Choose the correct letter, A, B or C.",
-          "title": "Greenfield Country Park",
+          "instruction": "Questions 11–16. Choose the correct letter, A, B or C.",
+          "title": "Working as a makeup trainee",
           "questions": [
             {
               "id": 11,
-              "text": "The park was originally used as",
-              "options": ["A a private hunting estate.", "B farmland for a local village.", "C a quarry for building stone."],
-              "answer": ["B"]
+              "text": "What should trainees always expect to get when working on low budget short films?",
+              "options": ["A travel expenses", "B a minimum wage", "C meals"],
+              "answer": ["A"]
             },
             {
               "id": 12,
-              "text": "What has recently changed at the visitor centre?",
-              "options": ["A It now opens earlier in the morning.", "B It has a new exhibition space.", "C Entry is now free for children."],
+              "text": "According to the speaker, on big budget films trainees may get experience of",
+              "options": [
+                "A makeup for special effects.",
+                "B working with different ethnicities.",
+                "C creating a variety of hair styles."
+              ],
               "answer": ["B"]
             },
             {
               "id": 13,
-              "text": "Visitors are asked not to",
-              "options": ["A feed the ducks on the lake.", "B bring dogs into the woodland.", "C cycle on the main paths."],
+              "text": "The speaker says a problem for makeup artists is",
+              "options": [
+                "A dealing with difficult directors.",
+                "B being shouted at by their supervisor.",
+                "C waiting around for hours doing nothing."
+              ],
               "answer": ["A"]
             },
             {
               "id": 14,
-              "text": "The guided walks are most popular with",
-              "options": ["A school groups.", "B retired people.", "C young families."],
+              "text": "How did the speaker feel when she met famous actors for the first time?",
+              "options": ["A very shy", "B very proud", "C very disappointed"],
+              "answer": ["A"]
+            },
+            {
+              "id": 15,
+              "text": "What advice does the speaker give about makeup kits?",
+              "options": [
+                "A Always carry a basic kit with you.",
+                "B Only buy the best products for a makeup kit.",
+                "C Ask other makeup artists to check your kit."
+              ],
+              "answer": ["A"]
+            },
+            {
+              "id": 16,
+              "text": "What advice does the speaker give about creating a portfolio?",
+              "options": [
+                "A Keep print and digital photos.",
+                "B Only include a small selection of photos.",
+                "C Get permission to use photos."
+              ],
               "answer": ["C"]
             }
           ]
         },
         {
-          "type": "map",
-          "instruction": "Questions 15–20. Label the map below.\nWrite the correct letter, A–H, next to Questions 15–20.",
-          "title": "Greenfield Country Park",
-          "image": "/listening/sample-map.svg",
-          "options": ["A", "B", "C", "D", "E", "F", "G", "H"],
+          "type": "matching",
+          "instruction": "Questions 17–20. What ability is required for each of the following duties?\nChoose the correct letter, A–C, next to Questions 17–20.",
+          "options": [
+            "A being well-organised",
+            "B being flexible",
+            "C working quickly"
+          ],
           "questions": [
-            { "id": 15, "text": "Café", "answer": ["F"] },
-            { "id": 16, "text": "Bike hire", "answer": ["B"] },
-            { "id": 17, "text": "Picnic area", "answer": ["D"] },
-            { "id": 18, "text": "Bird hide", "answer": ["G"] },
-            { "id": 19, "text": "Children's playground", "answer": ["H"] },
-            { "id": 20, "text": "Information point", "answer": ["C"] }
+            {
+              "id": 17,
+              "text": "Prepping an actor",
+              "answer": ["C"]
+            },
+            {
+              "id": 18,
+              "text": "Continuity",
+              "answer": ["A"]
+            },
+            {
+              "id": 19,
+              "text": "General",
+              "answer": ["B"]
+            },
+            {
+              "id": 20,
+              "text": "Applying makeup",
+              "answer": ["C"]
+            }
           ]
         }
       ]
@@ -146,12 +191,36 @@
             "H share it between both speakers"
           ],
           "questions": [
-            { "id": 25, "text": "Introduction", "answer": ["F"] },
-            { "id": 26, "text": "Background", "answer": ["B"] },
-            { "id": 27, "text": "Method", "answer": ["E"] },
-            { "id": 28, "text": "Results", "answer": ["D"] },
-            { "id": 29, "text": "Personal reflections", "answer": ["A"] },
-            { "id": 30, "text": "Conclusion", "answer": ["H"] }
+            {
+              "id": 25,
+              "text": "Introduction",
+              "answer": ["F"]
+            },
+            {
+              "id": 26,
+              "text": "Background",
+              "answer": ["B"]
+            },
+            {
+              "id": 27,
+              "text": "Method",
+              "answer": ["E"]
+            },
+            {
+              "id": 28,
+              "text": "Results",
+              "answer": ["D"]
+            },
+            {
+              "id": 29,
+              "text": "Personal reflections",
+              "answer": ["A"]
+            },
+            {
+              "id": 30,
+              "text": "Conclusion",
+              "answer": ["H"]
+            }
           ]
         }
       ]
