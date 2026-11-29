@@ -145,127 +145,117 @@
       "part": 2,
       "groups": [
         {
+          "type": "checkbox",
+          "instruction": "Questions 11 and 12. Choose TWO letters, A–E.",
+          "ids": [
+            11,
+            12
+          ],
+          "max": 2,
+          "text": "Which TWO explanations for the popularity of street food are given?",
+          "options": [
+            "A low price",
+            "B locally sourced",
+            "C freshly made",
+            "D convenience",
+            "E unusual food"
+          ],
+          "answer": [
+            "C",
+            "E"
+          ]
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 13 and 14. Choose TWO letters, A–E.",
+          "ids": [
+            13,
+            14
+          ],
+          "max": 2,
+          "text": "Which TWO places are recommended for new street food businesses?",
+          "options": [
+            "A music festivals",
+            "B food markets",
+            "C weddings",
+            "D parties",
+            "E parks"
+          ],
+          "answer": [
+            "B",
+            "E"
+          ]
+        },
+        {
           "type": "mcq",
-          "instruction": "Questions 11–20. Choose the correct letter, A, B or C.",
+          "instruction": "Questions 15 and 16. Choose the correct letter, A, B or C.",
           "questions": [
             {
-              "id": 11,
-              "text": "Placeholder question 11",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 12,
-              "text": "Placeholder question 12",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 13,
-              "text": "Placeholder question 13",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 14,
-              "text": "Placeholder question 14",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
               "id": 15,
-              "text": "Placeholder question 15",
+              "text": "What does the speaker say about getting equipment for a street food business?",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A High quality equipment is a good investment.",
+                "B It's best to buy second-hand equipment.",
+                "C Renting equipment can be cheap."
               ],
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 16,
-              "text": "Placeholder question 16",
+              "text": "What advice is given about creating a product for a street food business?",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A Provide information about the ingredients.",
+                "B It is important to have an original product.",
+                "C The presentation is an important factor."
               ],
               "answer": [
-                "A"
+                "C"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 17–20. What problem did the owners of each of the following street food businesses experience?\nChoose the correct letter, A–F, next to Questions 17–20.",
+          "title": "Street food businesses",
+          "optionsTitle": "Problems",
+          "options": [
+            "A Some ingredients were too expensive.",
+            "B The meals took a long time to prepare.",
+            "C They had no money for marketing.",
+            "D It was difficult to get a permit to sell food.",
+            "E A competitor was selling similar food in their area.",
+            "F They worked very long hours."
+          ],
+          "questions": [
             {
               "id": 17,
-              "text": "Placeholder question 17",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Thai Basil",
               "answer": [
-                "A"
+                "F"
               ]
             },
             {
               "id": 18,
-              "text": "Placeholder question 18",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Basque",
               "answer": [
                 "A"
               ]
             },
             {
               "id": 19,
-              "text": "Placeholder question 19",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Lou's Kitchen",
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 20,
-              "text": "Placeholder question 20",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Chip Chop",
               "answer": [
-                "A"
+                "D"
               ]
             }
           ]
@@ -333,7 +323,19 @@
         364.83,
         372.03,
         375.23
-      ]
+      ],
+      "answerQuotes": {
+        "11": "seeing food prepared in front of them",
+        "12": "trying something they can't get anywhere else",
+        "13": "Food markets on the other hand are great",
+        "14": "if you can get a spot in your local park, fantastic",
+        "15": "get things like hobs and fridges second hand",
+        "16": "It's got to be easy to eat and look attractive",
+        "17": "Their work life balance was non existent",
+        "18": "the price of fish essential for some of their dishes was so high",
+        "19": "some of their dishes were quite complicated",
+        "20": "they'd need a special license"
+      }
     },
     {
       "part": 3,
