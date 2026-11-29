@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronUp, FileText } from "lucide-react";
+import { CheckCheck, ChevronLeft, ChevronUp, FileText } from "lucide-react";
 import {
   groupIds,
   isKnown,
@@ -13,7 +13,7 @@ import { grade, lastResultKey } from "@/lib/ielts/listening";
 import { cn } from "@/lib/utils";
 import QuestionRenderer from "./QuestionRenderer";
 import AudioPlayer from "./AudioPlayer";
-import Results from "./Results";
+import Results, { AnswerTable } from "./Results";
 
 const answered = (v: Answers[string] | undefined) =>
   typeof v === "string" && v.trim() !== "";
@@ -57,6 +57,7 @@ export default function ListeningTest({ test }: { test: Test }) {
   const [loaded, setLoaded] = useState(false);
   const [idx, setIdx] = useState(0);
   const [showTranscript, setShowTranscript] = useState(false);
+  const [checking, setChecking] = useState(false);
   const [result, setResult] = useState<ReturnType<typeof grade> | null>(null);
 
   // Read after mount (not in useState) so server and client render the same first frame.
@@ -84,6 +85,7 @@ export default function ListeningTest({ test }: { test: Test }) {
   const go = (i: number) => {
     setIdx(i);
     setShowTranscript(false);
+    setChecking(false);
     window.scrollTo({ top: 0 });
   };
   const setAnswer = (id: number | string, value: string | string[]) =>
@@ -98,6 +100,9 @@ export default function ListeningTest({ test }: { test: Test }) {
       return n + groupIds(g).filter((id) => answered(answers[id])).length;
     }, 0);
   const totalIn = (i: number) => test.parts[i].groups.flatMap(groupIds).length;
+  const canCheck = doneIn(idx) > 0;
+  const partCheck =
+    checking && canCheck ? grade({ ...test, parts: [part] }, answers) : null;
 
   const submit = () => {
     const unanswered = 40 - test.parts.reduce((n, _, i) => n + doneIn(i), 0);
@@ -156,32 +161,57 @@ export default function ListeningTest({ test }: { test: Test }) {
           <Results {...result} onRetry={retry} />
         ) : (
           <>
-            <article className={cn(showTranscript ? "py-2" : "rounded-lg border border-border bg-card p-4 shadow-sm sm:p-8")}>
+            <article
+              className={cn(
+                showTranscript
+                  ? "py-2"
+                  : "rounded-lg border border-border bg-card p-4 shadow-sm sm:p-8",
+              )}
+            >
               <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-2xl font-black tracking-wide">
                   PART {part.part}
                 </h2>
-                {part.transcript && (
-                  <button
-                    type="button"
-                    onClick={() => setShowTranscript((v) => !v)}
-                    aria-expanded={showTranscript}
-                    aria-controls="part-transcript"
-                    className={cn(
-                      "inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-bold transition-colors",
-                      showTranscript
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "border-border bg-background text-foreground hover:bg-muted",
-                    )}
-                  >
-                    {showTranscript ? (
-                      <ChevronUp className="h-4 w-4" />
-                    ) : (
-                      <FileText className="h-4 w-4" />
-                    )}
-                    {showTranscript ? "Hide Transcript" : "Show Transcript"}
-                  </button>
-                )}
+                <div className="flex flex-wrap gap-2">
+                  {canCheck && (
+                    <button
+                      type="button"
+                      onClick={() => setChecking((v) => !v)}
+                      aria-expanded={checking}
+                      aria-controls="part-check"
+                      className={cn(
+                        "inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-bold transition-colors",
+                        checking
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "border-border bg-background text-foreground hover:bg-muted",
+                      )}
+                    >
+                      <CheckCheck className="h-4 w-4" />
+                      {checking ? "Hide Answers" : "Check Answers"}
+                    </button>
+                  )}
+                  {part.transcript && (
+                    <button
+                      type="button"
+                      onClick={() => setShowTranscript((v) => !v)}
+                      aria-expanded={showTranscript}
+                      aria-controls="part-transcript"
+                      className={cn(
+                        "inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-bold transition-colors",
+                        showTranscript
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "border-border bg-background text-foreground hover:bg-muted",
+                      )}
+                    >
+                      {showTranscript ? (
+                        <ChevronUp className="h-4 w-4" />
+                      ) : (
+                        <FileText className="h-4 w-4" />
+                      )}
+                      {showTranscript ? "Hide Transcript" : "Show Transcript"}
+                    </button>
+                  )}
+                </div>
               </div>
               <div
                 className={cn(
@@ -202,6 +232,19 @@ export default function ListeningTest({ test }: { test: Test }) {
                       onChange={setAnswer}
                     />
                   ))}
+                  {partCheck && (
+                    <section
+                      id="part-check"
+                      aria-label={`Part ${part.part} answers`}
+                      className="space-y-3"
+                    >
+                      <p className="font-bold">
+                        {partCheck.score}/{partCheck.results.length} correct in
+                        Part {part.part}
+                      </p>
+                      <AnswerTable results={partCheck.results} />
+                    </section>
+                  )}
                 </div>
               </div>
             </article>

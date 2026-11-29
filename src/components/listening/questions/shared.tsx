@@ -16,15 +16,19 @@ export const QNum = ({ id }: { id: number }) => (
 export function Gap({ id, answers, onChange }: { id: number } & Omit<QuestionProps<unknown>, "group">) {
   const v = answers[id];
   return (
-    <input
-      aria-label={`Question ${id}`}
-      placeholder={String(id)}
-      value={typeof v === "string" ? v : ""}
-      onChange={(e) => onChange(id, e.target.value)}
-      autoComplete="off"
-      spellCheck={false}
-      className="mx-1 w-32 sm:w-40 border-0 border-b-2 border-dotted border-foreground/50 bg-transparent px-1 py-0.5 text-center font-semibold text-primary placeholder:font-bold placeholder:text-foreground/40 focus:border-solid focus:border-primary focus:outline-none"
-    />
+    <span className="mx-1 inline-flex items-center gap-1.5 whitespace-nowrap indent-0 align-middle">
+      <span aria-hidden className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-foreground/30 text-xs font-semibold text-muted-foreground">
+        {id}
+      </span>
+      <input
+        aria-label={`Question ${id}`}
+        value={typeof v === "string" ? v : ""}
+        onChange={(e) => onChange(id, e.target.value)}
+        autoComplete="off"
+        spellCheck={false}
+        className="h-9 w-28 rounded-md border border-border bg-background px-2 font-semibold text-primary shadow-sm sm:w-36 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+      />
+    </span>
   );
 }
 
