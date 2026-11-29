@@ -1,7 +1,7 @@
 // Run: node --test src/lib/listening.test.ts
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { bandFromScore, grade, isCorrect } from "./listening.ts";
+import { bandFromScore, grade, isCorrect, progressFrom } from "./listening.ts";
 
 test("isCorrect: case, spaces, trailing full stop, alternatives", () => {
   assert.equal(isCorrect("  Smith. ", ["smith"]), true);
@@ -29,4 +29,14 @@ test("band edges", () => {
   assert.equal(bandFromScore(0), 0);
   assert.equal(bandFromScore(30), 7);
   assert.equal(bandFromScore(40), 9);
+});
+
+test("progressFrom keeps the newest result per test and skips foreign ids", () => {
+  const p = progressFrom([
+    { bookId: "cambridge-21", testId: "test-1", score: 35, bandScore: 8 },
+    { bookId: "cambridge-21", testId: "test-1", score: 20, bandScore: 5.5 },
+    { bookId: "cambridge-21", testId: "test-2", score: 30, bandScore: 7 },
+    { bookId: "book-18", testId: "1", score: 10, bandScore: 4 },
+  ]);
+  assert.deepEqual(p, { 21: { 1: { score: 35, band: 8 }, 2: { score: 30, band: 7 } } });
 });

@@ -42,6 +42,9 @@ export default function ListeningTest({ test }: { test: Test }) {
   const [hlReset, setHlReset] = useState(0);
   const [hasHighlights, setHasHighlights] = useState(false);
   const [result, setResult] = useState<ReturnType<typeof grade> | null>(null);
+  const [saveStatus, setSaveStatus] = useState<
+    "saving" | "saved" | "guest" | "error" | null
+  >(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const [time, setTime] = useState(0);
   const seek = (t: number) => {
@@ -124,6 +127,18 @@ export default function ListeningTest({ test }: { test: Test }) {
     } catch {
       // storage blocked: the result still shows, it just won't appear in the book list
     }
+    setSaveStatus("saving");
+    fetch("/api/listening/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ book: test.book, test: test.test, answers }),
+    })
+      .then((res) =>
+        setSaveStatus(
+          res.ok ? "saved" : res.status === 401 ? "guest" : "error",
+        ),
+      )
+      .catch(() => setSaveStatus("error"));
     window.scrollTo({ top: 0 });
   };
   const clear = () => {
@@ -139,6 +154,7 @@ export default function ListeningTest({ test }: { test: Test }) {
     setClearPick({ highlights: false, answers: false });
   };
   const retry = () => {
+    setSaveStatus(null);
     setAnswers({});
     setResult(null);
     go(0);
@@ -173,7 +189,33 @@ export default function ListeningTest({ test }: { test: Test }) {
         )}
       >
         {result ? (
-          <Results {...result} onRetry={retry} />
+          <>
+            {saveStatus && (
+              <p
+                role="status"
+                className={cn(
+                  "mb-4 rounded-lg border px-4 py-2 text-sm font-semibold",
+                  saveStatus === "saved"
+                    ? "border-green-600/30 bg-green-500/10 text-green-700 dark:text-green-400"
+                    : saveStatus === "saving"
+                      ? "border-border text-muted-foreground"
+                      : "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-400",
+                )}
+              >
+                {
+                  {
+                    saving: "Saving your result…",
+                    saved: "Result saved to your account.",
+                    guest:
+                      "Log in to save this result to your account and track book progress.",
+                    error:
+                      "Couldn't save your result. It's still shown here; try submitting again later.",
+                  }[saveStatus]
+                }
+              </p>
+            )}
+            <Results {...result} onRetry={retry} />
+          </>
         ) : (
           <>
             <article

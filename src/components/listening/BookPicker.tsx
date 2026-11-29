@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Headphones, Play } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, Headphones, Play } from "lucide-react";
 import { BOOKS, TESTS } from "@/types/listening";
-import { lastResultKey } from "@/lib/ielts/listening";
+import { lastResultKey, type BookProgress } from "@/lib/ielts/listening";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
@@ -25,11 +25,31 @@ function readLast(book: number, test: number): Last | null {
 // Cambridge 21 → 10, three per row. Clicking a book opens a modal with its four tests and each test's last band.
 export default function BookPicker() {
   const [book, setBook] = useState<number | null>(null);
-  const [results, setResults] = useState<Record<number, Last | null>>({});
+  const [progress, setProgress] = useState<BookProgress>({});
 
+  // Browser copy first (works for guests), then the account's saved results override it.
   useEffect(() => {
-    if (book !== null) setResults(Object.fromEntries(TESTS.map((t) => [t, readLast(book, t)])));
-  }, [book]);
+    const local: BookProgress = {};
+    for (const b of BOOKS)
+      for (const t of TESTS) {
+        const last = readLast(b, t);
+        if (last) (local[b] ??= {})[t] = last;
+      }
+    setProgress(local);
+    fetch("/api/listening/progress")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { progress?: BookProgress } | null) => {
+        const server = d?.progress;
+        if (!server) return;
+        setProgress((p) => {
+          const merged = { ...p };
+          for (const [b, tests] of Object.entries(server)) merged[Number(b)] = { ...merged[Number(b)], ...tests };
+          return merged;
+        });
+      })
+      .catch(() => {});
+  }, []);
+  const doneIn = (b: number) => Object.keys(progress[b] ?? {}).length;
 
   return (
     <>
@@ -62,12 +82,46 @@ export default function BookPicker() {
               <span className="mt-1.5 flex items-center gap-1.5 whitespace-nowrap text-sm text-muted-foreground">
                 <Headphones aria-hidden className="h-3.5 w-3.5 shrink-0" />4 tests · 40 Qs each
               </span>
+              <span className="mt-2.5 flex items-center gap-2">
+                <span
+                  role="progressbar"
+                  aria-label={`Cambridge ${b} progress`}
+                  aria-valuemin={0}
+                  aria-valuemax={TESTS.length}
+                  aria-valuenow={doneIn(b)}
+                  className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted"
+                >
+                  <span
+                    className={cn("block h-full rounded-full transition-[width]", doneIn(b) === TESTS.length ? "bg-green-600" : "bg-cta")}
+                    style={{ width: `${(doneIn(b) / TESTS.length) * 100}%` }}
+                  />
+                </span>
+                {doneIn(b) === TESTS.length ? (
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-green-700 dark:text-green-400">
+                    <CheckCircle2 aria-hidden className="h-3.5 w-3.5" />
+                    Completed
+                  </span>
+                ) : (
+                  <span className="text-xs font-semibold tabular-nums text-muted-foreground">
+                    {doneIn(b)}/{TESTS.length}
+                  </span>
+                )}
+              </span>
             </span>
             <span
               aria-hidden
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-200 group-hover:border-cta group-hover:bg-cta group-hover:text-white motion-reduce:transition-none"
+              className={cn(
+                "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-200 motion-reduce:transition-none",
+                doneIn(b) === TESTS.length
+                  ? "border-green-600 bg-green-600 text-white"
+                  : "border-border text-muted-foreground group-hover:border-cta group-hover:bg-cta group-hover:text-white",
+              )}
             >
-              <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" />
+              {doneIn(b) === TESTS.length ? (
+                <Check className="h-5 w-5" />
+              ) : (
+                <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none" />
+              )}
             </span>
           </button>
         ))}
@@ -89,7 +143,7 @@ export default function BookPicker() {
 
               <ul className="grid grid-cols-1 gap-3 p-6 sm:grid-cols-2">
                 {TESTS.map((t) => {
-                  const last = results[t];
+                  const last = progress[book]?.[t];
                   return (
                     <li key={t}>
                       <Link
@@ -102,7 +156,10 @@ export default function BookPicker() {
                       >
                         <span className="flex items-center justify-between">
                           <span>
-                            <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">Test</span>
+                            <span className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+                              Test
+                              {last && <CheckCircle2 aria-label="Completed" className="h-3.5 w-3.5 text-green-600" />}
+                            </span>
                             <span className="block text-3xl font-black leading-none tabular-nums text-foreground">{t}</span>
                           </span>
                           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-cta/10 text-cta transition-colors duration-200 group-hover/t:bg-cta group-hover/t:text-white">

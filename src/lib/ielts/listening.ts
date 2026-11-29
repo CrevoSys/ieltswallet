@@ -64,3 +64,19 @@ export const bandFromScore = (score: number) => BANDS.find(([min]) => score >= m
 
 /** localStorage key holding a test's last submitted result: { score, band }. */
 export const lastResultKey = (book: number, test: number) => `listening:cambridge-${book}:test-${test}:last`;
+
+/** Book → test → latest saved result. A book is complete when all four tests have one. */
+export type BookProgress = Record<number, Record<number, { score: number; band: number }>>;
+
+/** Build BookProgress from listening TestResult docs sorted newest first ("cambridge-21" / "test-1" ids). */
+export function progressFrom(docs: { bookId?: string; testId?: string; score: number; bandScore: number }[]): BookProgress {
+  const out: BookProgress = {};
+  for (const d of docs) {
+    const book = Number(/^cambridge-(\d+)$/.exec(d.bookId ?? "")?.[1]);
+    const test = Number(/^test-(\d)$/.exec(d.testId ?? "")?.[1]);
+    if (!book || !test) continue; // older practice results use other id formats
+    out[book] ??= {};
+    out[book][test] ??= { score: d.score, band: d.bandScore };
+  }
+  return out;
+}
