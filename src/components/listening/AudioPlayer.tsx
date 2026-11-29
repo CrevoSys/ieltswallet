@@ -1,128 +1,268 @@
 "use client";
 
-import { Loader2, Pause, Play, RotateCw, Volume2, VolumeX } from "lucide-react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from "react";
+import {
+  Gauge,
+  Loader2,
+  Pause,
+  Play,
+  RotateCcw,
+  RotateCw,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
+import { resolveAudioUrl } from "@/lib/audio";
 import { cn } from "@/lib/utils";
-import { RATES, useAudio, useTest } from "./TestProvider";
 
-export const fmtTime = (s: number) =>
-  Number.isFinite(s) && s > 0 ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}` : "0:00";
+const RATES = [0.75, 1, 1.25, 1.5];
+const fmt = (s: number) =>
+  Number.isFinite(s)
+    ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`
+    : "0:00";
 
-const chip =
-  "h-10 px-3 rounded-xl bg-muted text-xs font-black text-foreground hover:bg-muted/70 transition-colors disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40";
+type Props = {
+  book: number;
+  test: number;
+  part: number;
+  audioUrl?: string;
+  children?: ReactNode;
+  /** Lets the page seek/play the same <audio> (transcript click-to-play). */
+  audioRef?: RefObject<HTMLAudioElement | null>;
+  onTime?: (seconds: number) => void;
+};
 
-export default function AudioPlayer() {
-  const { test, mode } = useTest();
-  const a = useAudio();
-  const practice = mode === "practice";
-  const disabled = a.status === "loading" || a.status === "error";
-  const pct = a.duration ? (a.time / a.duration) * 100 : 0;
+export default function AudioPlayer({
+  book,
+  test,
+  part,
+  audioUrl,
+  children,
+  audioRef,
+  onTime,
+}: Props) {
+  const own = useRef<HTMLAudioElement>(null);
+  const ref = audioRef ?? own;
+  const [src, setSrc] = useState<string>();
+  const [status, setStatus] = useState<"loading" | "ready" | "error">(
+    "loading",
+  );
+  const [playing, setPlaying] = useState(false);
+  const [time, setTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [volume, setVolume] = useState(1);
+  const [rate, setRate] = useState(1);
+  const [speedOpen, setSpeedOpen] = useState(false);
 
-  if (a.status === "error") {
-    return (
-      <div role="alert" className="flex items-center justify-between gap-3 rounded-2xl border border-red-500/30 bg-red-500/5 px-4 py-3">
-        <p className="text-sm font-semibold text-red-600 dark:text-red-400">{a.error}</p>
-        <button type="button" onClick={a.retry} className={cn(chip, "inline-flex items-center gap-1.5 shrink-0")}>
-          <RotateCw className="w-3.5 h-3.5" /> Retry
-        </button>
-      </div>
+  // New part → load its audio. Speed and volume carry over.
+  useEffect(() => {
+    let live = true;
+    ref.current?.pause();
+    setStatus("loading");
+    setPlaying(false);
+    setTime(0);
+    setDuration(0);
+    resolveAudioUrl(book, test, part, audioUrl).then(
+      (url) => live && setSrc(url),
+      () => live && setStatus("error"),
     );
-  }
+    return () => {
+      live = false;
+    };
+  }, [book, test, part, audioUrl, ref]);
+
+  useEffect(() => {
+    const a = ref.current;
+    if (!a) return;
+    a.volume = volume;
+    a.defaultPlaybackRate = a.playbackRate = rate;
+  }, [volume, rate, src, ref]);
+
+  const toggle = () => {
+    const a = ref.current;
+    if (!a) return;
+    if (a.paused) a.play().catch(() => setStatus("error"));
+    else a.pause();
+  };
+
+  const skip = (d: number) => {
+    const a = ref.current;
+    if (a)
+      a.currentTime = Math.min(Math.max(a.currentTime + d, 0), a.duration || 0);
+  };
+
+  const disabled = status !== "ready";
+  const iconBtn =
+    "flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-40";
 
   return (
-    <div className="space-y-2">
-      <div className="flex flex-wrap items-center gap-2">
-        <div className="flex flex-1 min-w-[260px] items-center gap-3 rounded-full bg-muted px-2 py-1.5">
-          {(practice || !a.started) && (
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80 pb-[env(safe-area-inset-bottom)]">
+      <audio
+        ref={ref}
+        src={src}
+        preload="metadata"
+        onLoadedMetadata={(e) => {
+          setDuration(e.currentTarget.duration);
+          setStatus("ready");
+        }}
+        onTimeUpdate={(e) => {
+          setTime(e.currentTarget.currentTime);
+          onTime?.(e.currentTarget.currentTime);
+        }}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onEnded={() => setPlaying(false)}
+        onError={() => src && setStatus("error")}
+      />
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 sm:px-8 lg:px-12">
+        {status === "error" ? (
+          <p
+            role="status"
+            className="flex-1 py-1.5 text-sm font-semibold text-muted-foreground"
+          >
+            🎧 Audio not available yet for Part {part}. You can still answer the
+            questions.
+          </p>
+        ) : (
+          <div className="flex min-w-0 flex-1 items-center gap-2">
             <button
               type="button"
-              onClick={a.toggle}
+              onClick={() => skip(-5)}
               disabled={disabled}
-              aria-label={a.playing ? "Pause" : "Play"}
-              className="w-9 h-9 shrink-0 rounded-full bg-foreground text-background flex items-center justify-center disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+              aria-label="Back 5 seconds"
+              className={cn(iconBtn, "relative")}
             >
-              {a.status === "loading" ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : a.playing ? (
-                <Pause className="w-4 h-4 fill-current" />
+              <RotateCcw className="h-5 w-5" />
+              <span className="absolute text-[8px] font-bold">5</span>
+            </button>
+            <button
+              type="button"
+              onClick={toggle}
+              disabled={disabled}
+              aria-label={playing ? "Pause" : "Play"}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+            >
+              {status === "loading" ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : playing ? (
+                <Pause className="h-4 w-4 fill-current" />
               ) : (
-                <Play className="w-4 h-4 fill-current ml-0.5" />
+                <Play className="ml-0.5 h-4 w-4 fill-current" />
               )}
             </button>
-          )}
-          <span className="pl-1 text-sm font-bold text-foreground tabular-nums shrink-0">
-            {fmtTime(a.time)} / {fmtTime(a.duration)}
-          </span>
-          {practice ? (
-            <input
-              type="range"
-              min={0}
-              max={a.duration || 0}
-              step={0.1}
-              value={a.time}
-              disabled={disabled || !a.duration}
-              onChange={(e) => a.seek(Number(e.target.value))}
-              aria-label="Seek"
-              className="flex-1 min-w-0 h-1.5 cursor-pointer accent-foreground disabled:opacity-40"
-            />
-          ) : (
-            <div className="flex-1 h-1.5 rounded-full bg-foreground/10 overflow-hidden" aria-hidden>
-              <div className="h-full bg-foreground/70 transition-[width] duration-300" style={{ width: `${pct}%` }} />
-            </div>
-          )}
-          <div className="flex items-center gap-1 pr-2 shrink-0">
             <button
               type="button"
-              onClick={() => a.setVolume(a.volume > 0 ? 0 : 1)}
-              aria-label={a.volume > 0 ? "Mute" : "Unmute"}
-              className="w-8 h-8 rounded-full flex items-center justify-center text-foreground hover:bg-background/60"
+              onClick={() => skip(5)}
+              disabled={disabled}
+              aria-label="Forward 5 seconds"
+              className={cn(iconBtn, "relative")}
             >
-              {a.volume > 0 ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+              <RotateCw className="h-5 w-5" />
+              <span className="absolute text-[8px] font-bold">5</span>
             </button>
-            <input
-              type="range"
-              min={0}
-              max={1}
-              step={0.05}
-              value={a.volume}
-              onChange={(e) => a.setVolume(Number(e.target.value))}
-              aria-label="Volume"
-              className="hidden sm:block w-16 h-1.5 cursor-pointer accent-foreground"
-            />
-          </div>
-        </div>
-
-        {practice && (
-          <div className="flex items-center gap-1.5">
-            <button type="button" className={chip} disabled={disabled} onClick={() => a.skip(-10)} aria-label="Back 10 seconds">
-              -10s
-            </button>
-            <button type="button" className={chip} disabled={disabled} onClick={() => a.skip(10)} aria-label="Forward 10 seconds">
-              +10s
-            </button>
-            <select
-              value={a.rate}
-              onChange={(e) => a.setRate(Number(e.target.value))}
-              aria-label="Playback speed"
-              className={cn(chip, "cursor-pointer appearance-none pr-3 text-center")}
+            <div className="flex w-full max-w-sm min-w-[120px] items-center gap-2">
+              <span className="text-xs font-semibold tabular-nums">
+                {fmt(time)}
+              </span>
+              <input
+                type="range"
+                aria-label="Seek"
+                min={0}
+                max={duration || 0}
+                step={0.1}
+                value={time}
+                disabled={disabled}
+                onChange={(e) => {
+                  if (ref.current)
+                    ref.current.currentTime = Number(e.target.value);
+                }}
+                className="h-1 flex-1 accent-primary"
+              />
+              <span className="text-xs font-semibold tabular-nums text-muted-foreground">
+                {fmt(duration)}
+              </span>
+            </div>
+            <div className="hidden items-center gap-1 sm:flex">
+              <button
+                type="button"
+                aria-label={volume ? "Mute" : "Unmute"}
+                onClick={() => setVolume(volume ? 0 : 1)}
+                className={iconBtn}
+              >
+                {volume ? (
+                  <Volume2 className="h-4 w-4" />
+                ) : (
+                  <VolumeX className="h-4 w-4" />
+                )}
+              </button>
+              <input
+                type="range"
+                aria-label="Volume"
+                min={0}
+                max={1}
+                step={0.05}
+                value={volume}
+                onChange={(e) => setVolume(Number(e.target.value))}
+                className="h-1 w-16 accent-primary"
+              />
+            </div>
+            <div
+              className="relative"
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget))
+                  setSpeedOpen(false);
+              }}
             >
-              {RATES.map((r) => (
-                <option key={r} value={r}>
-                  {r}x
-                </option>
-              ))}
-            </select>
+              <button
+                type="button"
+                onClick={() => setSpeedOpen((v) => !v)}
+                aria-label={`Playback speed ${rate}x`}
+                aria-expanded={speedOpen}
+                className={cn(
+                  iconBtn,
+                  "w-auto gap-1 px-2 text-xs font-bold",
+                  rate !== 1 && "text-primary",
+                )}
+              >
+                <Gauge className="h-4 w-4" />
+                {rate !== 1 && `${rate}x`}
+              </button>
+              {speedOpen && (
+                <div
+                  role="group"
+                  aria-label="Playback speed"
+                  className="absolute bottom-full left-1/2 mb-2 flex -translate-x-1/2 flex-col rounded-md border border-border bg-card p-1 text-xs font-bold shadow-lg"
+                >
+                  {RATES.map((r) => (
+                    <button
+                      key={r}
+                      type="button"
+                      aria-pressed={rate === r}
+                      onClick={() => {
+                        setRate(r);
+                        setSpeedOpen(false);
+                      }}
+                      className={cn(
+                        "rounded px-3 py-1.5",
+                        rate === r
+                          ? "bg-primary text-primary-foreground"
+                          : "hover:bg-muted",
+                      )}
+                    >
+                      {r}x
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         )}
-      </div>
-
-      <div className="flex items-center justify-between gap-3 min-h-5 px-1 text-xs font-semibold text-muted-foreground">
-        <span aria-live="polite">
-          {a.status === "loading" && "Loading audio…"}
-          {a.status === "buffering" && "Buffering…"}
-          {!practice && a.status !== "loading" && !a.started && "Press play to start. The recording plays once and cannot be paused."}
-          {!practice && a.started && !a.ended && `Now playing: Part ${test.parts[a.audioPart].partNumber}`}
-          {a.ended && "Recording finished."}
-        </span>
+        {children && <div className="ml-auto">{children}</div>}
       </div>
     </div>
   );

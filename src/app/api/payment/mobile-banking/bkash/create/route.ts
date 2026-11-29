@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
-import { createBkashPayment } from "@/lib/bkash";
-import { createPendingOrder, getPlan, newTranId, PlanId } from "@/lib/payments";
+import { authOptions } from "@/lib/auth/auth";
+import { createBkashPayment } from "@/lib/payments/bkash";
+import { createPendingOrder, getPlan, newTranId, PlanId } from "@/lib/payments/payments";
 
 export async function POST(req: Request) {
   try {

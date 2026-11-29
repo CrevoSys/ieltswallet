@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
-import { createUser } from "@/lib/user-service";
-import clientPromise from "@/lib/mongodb-client";
-import { sendCode, EmailSendError } from "@/lib/email-verification";
-import { rateLimit, clientIp } from "@/lib/rate-limit";
+import { createUser } from "@/lib/auth/user-service";
+import clientPromise from "@/lib/db/mongodb-client";
+import { sendCode, EmailSendError } from "@/lib/auth/email-verification";
+import { rateLimit, clientIp } from "@/lib/auth/rate-limit";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

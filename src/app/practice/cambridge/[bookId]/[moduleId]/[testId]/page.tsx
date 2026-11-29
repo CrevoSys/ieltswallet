@@ -2,9 +2,9 @@
 
 import React, { useState, useMemo } from "react";
 import { use } from "react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { motion, AnimatePresence } from "framer-motion";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import { motion, AnimatePresence } from "motion/react";
 import {
   Headphones,
   BookText,
@@ -387,10 +387,11 @@ export default function TestPage({
                           {isLastPart ? (
                             <Button
                               onClick={handleSubmit}
-                              className="h-14 px-8 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-black text-[10px] uppercase tracking-widest shadow-xl shadow-emerald-500/20 gap-2"
+                              disabled={isSubmitting}
+                              className="h-14 px-8 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-black text-[10px] uppercase tracking-widest shadow-xl shadow-emerald-500/20 gap-2 disabled:opacity-60"
                             >
                               <CheckCircle className="w-4 h-4" />
-                              Submit Answers
+                              {isSubmitting ? "Submitting..." : "Submit Answers"}
                             </Button>
                           ) : (
                             <Button

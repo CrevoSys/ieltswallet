@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
-import { getUserChatHistory, saveMessage, syncSession } from "@/lib/chat-service";
+import { authOptions } from "@/lib/auth/auth";
+import { getUserChatHistory, saveMessage, syncSession } from "@/lib/ai/chat-service";
 
 export async function GET() {
   const session = await getServerSession(authOptions);

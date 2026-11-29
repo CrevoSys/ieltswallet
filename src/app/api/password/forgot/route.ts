@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import clientPromise from "@/lib/mongodb-client";
-import { sendCode, EmailSendError } from "@/lib/email-verification";
-import { rateLimit, clientIp } from "@/lib/rate-limit";
+import clientPromise from "@/lib/db/mongodb-client";
+import { sendCode, EmailSendError } from "@/lib/auth/email-verification";
+import { rateLimit, clientIp } from "@/lib/auth/rate-limit";
 
 // Same answer whether or not the email exists, so this can't be used to find accounts.
 const SENT = { message: "If an account exists for that email, we've sent a reset code." };

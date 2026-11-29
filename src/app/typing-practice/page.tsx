@@ -2,11 +2,11 @@
 
 import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
+import Navbar from "@/components/layout/Navbar";
 import { RotateCcw, HelpCircle, GraduationCap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import TypingOnboarding from "@/components/TypingOnboarding";
+import TypingOnboarding from "@/components/typing/TypingOnboarding";
 import { passages, sections, drillLevels } from "./passages";
 
 const wordCountFilters = [25, 50, 75, 100];

@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState, useRef } from "react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { motion, AnimatePresence } from "framer-motion";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import { motion, AnimatePresence } from "motion/react";
 import { 
   BookOpen, 
   Search, 

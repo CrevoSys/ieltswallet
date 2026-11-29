@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
-import dbConnect from "@/lib/dbConnect";
+import { authOptions } from "@/lib/auth/auth";
+import dbConnect from "@/lib/db/dbConnect";
 import TestResult from "@/models/TestResult";
 import { getTestData } from "@/app/practice/cambridge/data";
-import { calculateIELTSBand, isCorrect } from "@/lib/grading";
+import { calculateIELTSBand, isCorrect } from "@/lib/ielts/grading";
 
 const MODULES = ["listening", "reading", "writing", "speaking"];
 

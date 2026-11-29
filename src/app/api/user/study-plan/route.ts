@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
-import dbConnect from "@/lib/dbConnect";
-import clientPromise from "@/lib/mongodb-client";
+import { authOptions } from "@/lib/auth/auth";
+import dbConnect from "@/lib/db/dbConnect";
+import clientPromise from "@/lib/db/mongodb-client";
 import TestResult from "@/models/TestResult";
 import AIReview from "@/models/AIReview";
-import { addDays, buildFullPlan, type ModuleStat, type StoredPlanDay } from "@/lib/study-plan";
-import { generateJson } from "@/lib/gemini";
+import { addDays, buildFullPlan, type ModuleStat, type StoredPlanDay } from "@/lib/ielts/study-plan";
+import { generateJson } from "@/lib/ai/gemini";
 
 const DEFAULT_TARGET_BAND = 7.5;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;

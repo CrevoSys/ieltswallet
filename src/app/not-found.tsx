@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { MoveLeft, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SemiCircle, FlowerShape } from "@/components/ui/DecorativeShapes";

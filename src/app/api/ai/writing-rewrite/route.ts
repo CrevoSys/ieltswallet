@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
-import { rateLimit } from "@/lib/rate-limit";
-import { takeCredit, refundCredit, NO_CREDITS_MESSAGE } from "@/lib/credits";
-import { generateJson, feedbackLanguageLine } from "@/lib/gemini";
+import { authOptions } from "@/lib/auth/auth";
+import { rateLimit } from "@/lib/auth/rate-limit";
+import { takeCredit, refundCredit, NO_CREDITS_MESSAGE } from "@/lib/payments/credits";
+import { generateJson, feedbackLanguageLine } from "@/lib/ai/gemini";
 
 interface Rewrite {
   rewrittenEssay: string;

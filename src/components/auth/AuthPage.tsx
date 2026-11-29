@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { Star, Users, ArrowLeft, Loader2 } from "lucide-react";
 import { useSession, signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
-import ThemeLogo from "@/components/ThemeLogo";
+import ThemeLogo from "@/components/layout/ThemeLogo";
 import Link from "next/link";
 
 import { LoginForm } from "@/components/modals/auth/LoginForm";

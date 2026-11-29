@@ -1,10 +1,10 @@
 "use client";
 
 import React from "react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import Pricing from "@/components/Pricing";
-import { motion } from "framer-motion";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import Pricing from "@/components/landing/Pricing";
+import { motion } from "motion/react";
 import { SemiCircle, FlowerShape } from "@/components/ui/DecorativeShapes";
 
 export default function PricingPage() {

@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { Flame, Mic2, Calendar as CalendarIcon, Clock, ArrowRight, ChevronRight, Check } from "lucide-react";
 import { dashCard } from "./card";
-import { getMonthEvents, isoDay, KIND_META } from "@/lib/calendar-events";
+import { getMonthEvents, isoDay, KIND_META } from "@/lib/ielts/calendar-events";
 
 interface RightPanelProps {
   userName: string;

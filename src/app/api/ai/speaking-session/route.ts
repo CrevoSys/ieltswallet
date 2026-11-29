@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
-import { rateLimit } from "@/lib/rate-limit";
-import { takeCredit, NO_CREDITS_MESSAGE } from "@/lib/credits";
+import { authOptions } from "@/lib/auth/auth";
+import { rateLimit } from "@/lib/auth/rate-limit";
+import { takeCredit, NO_CREDITS_MESSAGE } from "@/lib/payments/credits";
 
 /** Charges one credit when an AI speaking call connects. */
 // shortcut: the call itself runs on the client with the public Vapi key, so this gates honest users only;

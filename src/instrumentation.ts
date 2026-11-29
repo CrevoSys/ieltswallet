@@ -16,9 +16,9 @@ export async function register() {
     };
 
     try {
-      const clientPromise = (await import("@/lib/mongodb-client")).default;
+      const clientPromise = (await import("@/lib/db/mongodb-client")).default;
       await clientPromise;
-      const dbConnect = (await import("@/lib/dbConnect")).default;
+      const dbConnect = (await import("@/lib/db/dbConnect")).default;
       await dbConnect();
       console.log("\x1b[32m%s\x1b[0m", "==================================================");
       console.log("\x1b[32m%s\x1b[0m", "✓ [MongoDB] All connections established and ready!");

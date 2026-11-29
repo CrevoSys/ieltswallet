@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
-import dbConnect from "@/lib/dbConnect";
+import { authOptions } from "@/lib/auth/auth";
+import dbConnect from "@/lib/db/dbConnect";
 import TestResult from "@/models/TestResult";
 import AIReview from "@/models/AIReview";
 import User from "@/models/User";
+import { latestPerTest } from "@/lib/ielts/grading";
 
 interface TestResultDoc {
   _id: string | { toString(): string };
@@ -71,10 +72,13 @@ export async function GET() {
     const aiReviews = (rawAiReviews || []) as unknown as AIReviewDoc[];
     // Only results graded against an answer key carry a real band score.
     const graded = testResults.filter((r) => r.graded === true);
+    // A retake replaces the earlier attempt for scores and the recent list; activity still counts every attempt.
+    const latestTests = latestPerTest(testResults);
+    const latestGraded = latestTests.filter((r) => r.graded === true);
 
     // Per-module bands from graded tests + AI reviews (writing/speaking)
     const bandsByModule: Record<string, number[]> = { listening: [], reading: [], writing: [], speaking: [] };
-    graded.forEach((r) => bandsByModule[r.moduleId]?.push(r.bandScore));
+    latestGraded.forEach((r) => bandsByModule[r.moduleId]?.push(r.bandScore));
     aiReviews.forEach((r) => {
       if (typeof r.bandScore === "number") bandsByModule[r.type]?.push(r.bandScore);
     });
@@ -100,8 +104,8 @@ export async function GET() {
         : 0;
 
     // Lost: share of questions answered wrong across graded tests.
-    const totalQ = graded.reduce((s, r) => s + (r.totalQuestions || 0), 0);
-    const totalCorrect = graded.reduce((s, r) => s + (r.score || 0), 0);
+    const totalQ = latestGraded.reduce((s, r) => s + (r.totalQuestions || 0), 0);
+    const totalCorrect = latestGraded.reduce((s, r) => s + (r.score || 0), 0);
     const lostPercentage = totalQ > 0 ? round1(((totalQ - totalCorrect) / totalQ) * 100) : 0;
 
     // Last 7 days of activity (oldest first), for the weekly chart.
@@ -116,7 +120,7 @@ export async function GET() {
       };
     });
 
-    const recentResults = testResults.slice(0, 10).map((r) => {
+    const recentResults = latestTests.slice(0, 10).map((r) => {
       const bookNumber = (r.bookId || "").replace(/[^0-9]/g, "");
       const testNum = (r.testId || "").replace(/[^0-9]/g, "");
       const isGraded = r.graded === true;
@@ -159,7 +163,7 @@ export async function GET() {
         plan: userDoc?.plan || "Free",
       },
       summary: {
-        totalTestsTaken: testResults.length,
+        totalTestsTaken: latestTests.length,
         totalAIReviews: aiReviews.length,
         totalMockAttempts: 0,
         totalSpeakingSessions: speakingCount,

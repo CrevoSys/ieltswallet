@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight, Download, Loader2, Lock, Search, Volume2 } f
 import { DashboardSidebar } from "@/components/dashboard/DashboardSidebar";
 import { DashboardTopBar } from "@/components/dashboard/DashboardTopBar";
 import { dashCard } from "@/components/dashboard/card";
-import { toCsv, VOCAB_LEVELS, type VocabWord } from "@/lib/vocab";
+import { toCsv, VOCAB_LEVELS, type VocabWord } from "@/lib/ielts/vocab";
 
 interface Profile {
   name?: string;

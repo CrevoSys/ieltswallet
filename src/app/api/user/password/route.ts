@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import bcrypt from "bcryptjs";
-import { authOptions } from "@/lib/auth";
-import { getUserProfile, updateUserProfile } from "@/lib/user-service";
-import { rateLimit } from "@/lib/rate-limit";
-import { isBcrypt } from "@/lib/password-rules";
+import { authOptions } from "@/lib/auth/auth";
+import { getUserProfile, updateUserProfile } from "@/lib/auth/user-service";
+import { rateLimit } from "@/lib/auth/rate-limit";
+import { isBcrypt } from "@/lib/auth/password-rules";
 
 export async function POST(req: Request) {
   try {

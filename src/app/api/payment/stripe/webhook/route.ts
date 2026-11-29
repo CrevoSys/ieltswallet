@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { stripe } from "@/lib/stripe";
-import { activateOrder } from "@/lib/payments";
+import { stripe } from "@/lib/payments/stripe";
+import { activateOrder } from "@/lib/payments/payments";
 import Stripe from "stripe";
 
 // Stripe needs the raw body to verify the signature
