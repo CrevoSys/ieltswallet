@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import QuestionRenderer from "./QuestionRenderer";
 import AudioPlayer from "./AudioPlayer";
 import Results, { AnswerTable } from "./Results";
+import Highlighter from "./Highlighter";
 
 const answered = (v: Answers[string] | undefined) =>
   typeof v === "string" && v.trim() !== "";
@@ -65,11 +66,13 @@ export default function ListeningTest({ test }: { test: Test }) {
     try {
       const saved = localStorage.getItem(storageKey);
       if (saved) setAnswers(JSON.parse(saved) as Answers);
+      const savedPart = Number(localStorage.getItem(`${storageKey}:part`));
+      if (savedPart > 0 && savedPart < test.parts.length) setIdx(savedPart);
     } catch {
       // corrupt or blocked storage: start empty
     }
     setLoaded(true);
-  }, [storageKey]);
+  }, [storageKey, test.parts.length]);
 
   useEffect(() => {
     if (!loaded) return;
@@ -84,6 +87,11 @@ export default function ListeningTest({ test }: { test: Test }) {
   const last = idx === test.parts.length - 1;
   const go = (i: number) => {
     setIdx(i);
+    try {
+      localStorage.setItem(`${storageKey}:part`, String(i));
+    } catch {
+      // storage blocked: reload just starts at Part 1
+    }
     setShowTranscript(false);
     setChecking(false);
     window.scrollTo({ top: 0 });
@@ -213,7 +221,8 @@ export default function ListeningTest({ test }: { test: Test }) {
                   )}
                 </div>
               </div>
-              <div
+              <Highlighter
+                key={idx}
                 className={cn(
                   showTranscript &&
                     part.transcript &&
@@ -235,6 +244,7 @@ export default function ListeningTest({ test }: { test: Test }) {
                   {partCheck && (
                     <section
                       id="part-check"
+                      data-no-highlight
                       aria-label={`Part ${part.part} answers`}
                       className="space-y-3"
                     >
@@ -246,7 +256,7 @@ export default function ListeningTest({ test }: { test: Test }) {
                     </section>
                   )}
                 </div>
-              </div>
+              </Highlighter>
             </article>
             <div className="mt-6 flex justify-between">
               <button
