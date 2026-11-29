@@ -574,45 +574,112 @@
     },
     {
       "part": 4,
+      "transcript": "Cruise Ship Industry Issues\nANNOUNCER: Part four. You will hear part of a presentation by a tourism studies student on the cruise ship industry. First, you have some time to look at questions 31~40. Now listen carefully, and answer questions 31~40.\nMAN: For my presentation today, I'm going to talk about some of the issues facing the cruise ship industry, and then some ways these can be addressed. The cruise ship industry has partly been responsible for the effects of overtourism in recent decades. Overtourism occurs in places where excessive numbers of tourists Cause significant problems. Pollution for example is among the greatest threats to many popular tourist destinations. Of course, for many places, it's a difficult balance to achieve. They want to promote their city or island as a desirable tourist destination. But at the same time, are unable to cope with thousands of cruise ship passengers on a daily basis. The trouble is, excessive tourism is destroying the beauty spots and places of interest that people come to visit. Several cities such as Barcelona Have responded by imposing a tax which all visitors to the city from cruise ships have to pay. But as it's only a couple of Euros, many green campaigners think it won't deter enough people to make any difference. Bruges is another city which became impossible to navigate at times because of the huge numbers of cruise passengers arriving on day trips from the port of Zeebrugge. The city was becoming like a theme park with shops only catering for tourists selling chocolate, which Belgium is famous for, and other souvenirs. The local council took action to limit cruise passengers to a more manageable level. Dubrovnik had to limit the numbers of cruise ships after it became extremely popular as a cruise ship destination, when it featured in a hugely successful TV series. What it does now is control the timing of all cruise ship entries to the city's port. However, many people feel this measure does not go far enough. Cruise ships may be unpopular in some of their destinations, but they also have an image problem. They've always been perceived as a safe holiday for the elderly. With not much on offer for families or young couples. A recent survey showed that cost is also a major factor in putting younger groups off going on a cruise. But what they don't realize is that compared to other types of package holidays. Cruises can actually be good value, as all activities and drinks are often included. And another perception is that cruises have lots of rules about what to wear and how to behave. But these days, most cruises are no longer very formal and behind the times. So what solutions are there for cruise lines to overcome some of these problems? How can they appeal to younger customers? Well One selling point is that cruise ships are becoming more sustainable. New ships are built with hybrid engines with large batteries, which means ships do not have to keep their engines running while docked. Cruise lines are also designing ships especially for those in the age range of 21~45. The decor in these feels contemporary, and there are a range of activities on board that you wouldn't find on a more traditional cruise. There's even a boxing ring on one ship. And most offer diving expeditions, but there's also a huge focus on well being, with a variety of sessions of different kinds. Food is always a very important part of any cruise, and cruise ships have had to radically update their menus to suit the tastes of their younger customers. Vegan dishes are standard. For example, the restaurants on board have also gone paperless, with menus available on screen. Unlike older generations who went on cruises largely to get away from everything, younger people expect to be able to keep in touch with friends and family. Many people going on longer cruises also spend time working, so companies have to guarantee wifi that can be relied upon at all times. My grandparents used to love looking through cruise brochures, even when they weren't planning on going on a cruise. Until very recently, TV ads for cruises always felt dated and aimed at retirees. Cruise lines have been slow to adopt the power of social media, but that's all changing. Leading cruise lines now employ top agencies to produce first rate videos. For social media channels. It will be interesting to see whether the crew...\nANNOUNCER: That is the end of part four. You now have one minute to check your answers to part four.",
+      "answerQuotes": {
+        "31": "Pollution for example is among the greatest threats",
+        "32": "imposing a tax",
+        "33": "selling chocolate",
+        "34": "control the timing of all cruise ship entries",
+        "35": "cost is also a major factor",
+        "36": "cruises have lots of rules",
+        "37": "most offer diving expeditions",
+        "38": "Vegan dishes are standard",
+        "39": "guarantee wifi that can be relied upon",
+        "40": "produce first rate videos"
+      },
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 31–40. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Demo lecture notes",
-          "content": "- Placeholder note 31: {{31}}\n- Placeholder note 32: {{32}}\n- Placeholder note 33: {{33}}\n- Placeholder note 34: {{34}}\n- Placeholder note 35: {{35}}\n- Placeholder note 36: {{36}}\n- Placeholder note 37: {{37}}\n- Placeholder note 38: {{38}}\n- Placeholder note 39: {{39}}\n- Placeholder note 40: {{40}}",
+          "instruction": "Questions 31–40\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "title": "Challenges facing the cruise ship industry",
+          "content": "# Problems with overtourism\n- {{31}} is one of the worst problems.\n- A tourist {{32}} is being introduced in some cities to reduce numbers, e.g. Barcelona.\n- Bruges: action was taken to limit day trips from the nearby port because the city was becoming a 'theme park' (e.g. many shops were only stocking {{33}} and souvenirs).\n- Dubrovnik: limits the number of tourists by managing the {{34}} of cruise ship arrivals.\n# Problems of perception\n- Cruises are generally associated with the elderly.\n- There is an assumption about the {{35}} of cruises.\n- People think there may be too many {{36}}.\n# Solutions\nCruise lines are attracting younger customers by:\n- becoming more sustainable e.g. using hybrid engines.\n- having a wide range of activities e.g. boxing, {{37}} and well-being programmes.\n- offering a diverse selection of food including {{38}} options.\n- providing reliable {{39}}.\n- improving marketing on social media with high quality {{40}}.",
           "answers": {
             "31": [
-              "answer31"
+              "pollution"
             ],
             "32": [
-              "answer32"
+              "tax"
             ],
             "33": [
-              "answer33"
+              "chocolate",
+              "chocolates"
             ],
             "34": [
-              "answer34"
+              "timing"
             ],
             "35": [
-              "answer35"
+              "cost"
             ],
             "36": [
-              "answer36"
+              "rules"
             ],
             "37": [
-              "answer37"
+              "diving"
             ],
             "38": [
-              "answer38"
+              "vegan"
             ],
             "39": [
-              "answer39"
+              "wifi",
+              "wi-fi"
             ],
             "40": [
-              "answer40"
+              "videos"
             ]
           }
         }
+      ],
+      "cues": [
+        0.0,
+        0,
+        0.69,
+        9.73,
+        65.19,
+        74.03,
+        84.05,
+        91.87,
+        98.23,
+        104.43,
+        109.11,
+        116.75,
+        121.17,
+        129.19,
+        138.79,
+        147.59,
+        158.55,
+        169.15,
+        176.07,
+        186.81,
+        192.97,
+        202.13,
+        208.57,
+        212.33,
+        216.43,
+        224.35,
+        229.53,
+        236.09,
+        242.55,
+        248.53,
+        254.13,
+        256.99,
+        262.85,
+        271.81,
+        279.73,
+        288.45,
+        290.59,
+        301.13,
+        311.49,
+        312.69,
+        321.63,
+        331.81,
+        341.99,
+        348.81,
+        355.83,
+        362.03,
+        366.79,
+        369.85,
+        375.15,
+        378.43
       ]
     }
   ]
