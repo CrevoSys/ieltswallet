@@ -23,6 +23,9 @@ import Results, { AnswerTable } from "./Results";
 import Highlighter from "./Highlighter";
 import Transcript from "./Transcript";
 
+const SPLIT_KEY = "listening:transcript-width";
+const clampSplit = (v: number) => Math.min(75, Math.max(25, Math.round(v)));
+
 const answered = (v: Answers[string] | undefined) =>
   typeof v === "string" && v.trim() !== "";
 
@@ -32,6 +35,8 @@ export default function ListeningTest({ test }: { test: Test }) {
   const [loaded, setLoaded] = useState(false);
   const [idx, setIdx] = useState(0);
   const [showTranscript, setShowTranscript] = useState(false);
+  // Transcript column width in % of the split view (lg screens); the rest goes to the questions.
+  const [split, setSplit] = useState(50);
   const [checking, setChecking] = useState(false);
   const [clearOpen, setClearOpen] = useState(false);
   const [clearPick, setClearPick] = useState({
@@ -64,8 +69,33 @@ export default function ListeningTest({ test }: { test: Test }) {
     } catch {
       // corrupt or blocked storage: start empty
     }
+    const savedSplit = Number(localStorage.getItem(SPLIT_KEY));
+    if (savedSplit) setSplit(clampSplit(savedSplit));
     setLoaded(true);
   }, [storageKey, test.parts.length]);
+
+  const saveSplit = (v: number) => {
+    const c = clampSplit(v);
+    setSplit(c);
+    try {
+      localStorage.setItem(SPLIT_KEY, String(c));
+    } catch {
+      // storage blocked: width resets on reload
+    }
+  };
+  const dragSplit = (e: React.PointerEvent<HTMLDivElement>) => {
+    const box = e.currentTarget.parentElement!.getBoundingClientRect();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    const move = (ev: PointerEvent) =>
+      saveSplit(((ev.clientX - box.left) / box.width) * 100);
+    const el = e.currentTarget;
+    el.addEventListener("pointermove", move);
+    el.addEventListener(
+      "pointerup",
+      () => el.removeEventListener("pointermove", move),
+      { once: true },
+    );
+  };
 
   useEffect(() => {
     if (!loaded) return;
@@ -333,11 +363,36 @@ export default function ListeningTest({ test }: { test: Test }) {
                 className={cn(
                   showTranscript &&
                     part.transcript &&
-                    "grid gap-6 lg:grid-cols-2",
+                    "grid gap-6 lg:grid-cols-[var(--split)_auto_minmax(0,1fr)] lg:gap-0",
                 )}
+                style={{ "--split": `${split}%` } as React.CSSProperties}
               >
                 {showTranscript && part.transcript && (
-                  <Transcript part={part} time={time} onSeek={seek} />
+                  <>
+                    <Transcript part={part} time={time} onSeek={seek} />
+                    <div
+                      role="separator"
+                      aria-orientation="vertical"
+                      aria-label="Resize transcript"
+                      aria-valuenow={split}
+                      aria-valuemin={25}
+                      aria-valuemax={75}
+                      tabIndex={0}
+                      data-no-highlight
+                      onPointerDown={dragSplit}
+                      onDoubleClick={() => saveSplit(50)}
+                      onKeyDown={(e) => {
+                        if (e.key === "ArrowLeft") saveSplit(split - 2);
+                        else if (e.key === "ArrowRight") saveSplit(split + 2);
+                        else return;
+                        e.preventDefault();
+                      }}
+                      className="group hidden w-4 cursor-col-resize touch-none select-none justify-center focus:outline-none lg:flex"
+                    >
+                      {/* invisible handle beside the transcript's scrollbar; the line shows only for keyboard focus */}
+                      <div className="w-0.5 rounded-full group-focus-visible:bg-primary" />
+                    </div>
+                  </>
                 )}
                 <div className="min-w-0 space-y-10 text-[15px] leading-relaxed">
                   {part.groups.map((g, i) => (

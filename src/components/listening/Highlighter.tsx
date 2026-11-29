@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Eraser, Highlighter as HighlighterIcon } from "lucide-react";
 
 const MARK_CLASS =
@@ -39,10 +39,12 @@ function highlightRange(range: Range) {
 export default function Highlighter({
   children,
   className,
+  style,
   onMarksChange,
 }: {
   children: ReactNode;
   className?: string;
+  style?: CSSProperties;
   /** Called after a highlight is added or removed: are any left? */
   onMarksChange?: (hasMarks: boolean) => void;
 }) {
@@ -102,7 +104,7 @@ export default function Highlighter({
   };
 
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} className={className} style={style}>
       {children}
       {pop && (
         <button
