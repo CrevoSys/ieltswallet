@@ -7,39 +7,38 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 1–10. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Cambridge 21 Test 3 – demo form",
-          "content": "- Placeholder note 1: {{1}}\n- Placeholder note 2: {{2}}\n- Placeholder note 3: {{3}}\n- Placeholder note 4: {{4}}\n- Placeholder note 5: {{5}}\n- Placeholder note 6: {{6}}\n- Placeholder note 7: {{7}}\n- Placeholder note 8: {{8}}\n- Placeholder note 9: {{9}}\n- Placeholder note 10: {{10}}",
+          "instruction": "Questions 1–10\nComplete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "content": "# Ferry to Shetland Islands\n- Name of ferry company: {{1}} Ferries\n- Ferries depart seven times per {{2}} in summer\n- Cost for four people with car: a little less than £{{3}}\n- Cancellation policy: receive a {{4}} (if cancelled a month in advance)\n# Advice\n- Cabins:\n  - book one with a {{5}}\n  - luxury cabins have a TV\n- Bring snacks and {{6}} for the children\n- A {{7}} is required for the dog kennels\n- Try to see {{8}} in the morning\n- If time, visit {{9}} Castle\n- The {{10}} restaurant in a nearby village is recommended",
           "answers": {
             "1": [
-              "answer1"
+              "Northern"
             ],
             "2": [
-              "answer2"
+              "week"
             ],
             "3": [
-              "answer3"
+              "250"
             ],
             "4": [
-              "answer4"
+              "voucher"
             ],
             "5": [
-              "answer5"
+              "window"
             ],
             "6": [
-              "answer6"
+              "books"
             ],
             "7": [
-              "answer7"
+              "blanket"
             ],
             "8": [
-              "answer8"
+              "dolphins"
             ],
             "9": [
-              "answer9"
+              "Drum"
             ],
             "10": [
-              "answer10"
+              "Italian"
             ]
           }
         }
@@ -127,7 +126,19 @@
         318.73,
         323.27,
         325.65
-      ]
+      ],
+      "answerQuotes": {
+        "1": "it's called Northern Ferries",
+        "2": "seven days a week",
+        "3": "just under £250",
+        "4": "just a voucher",
+        "5": "a cabin with a window",
+        "6": "bring some books for them",
+        "7": "you just need to provide a blanket",
+        "8": "keeping a lookout for dolphins",
+        "9": "Drum Castle",
+        "10": "found an Italian one in a village nearby"
+      }
     },
     {
       "part": 2,
