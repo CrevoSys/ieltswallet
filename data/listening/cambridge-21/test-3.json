@@ -348,85 +348,96 @@
             22
           ],
           "max": 2,
-          "text": "Which TWO placeholder statements are correct?",
+          "text": "Which TWO points do the speakers make about the terms 'ethical' and 'sustainable' fashion?",
           "options": [
-            "A option",
-            "B option",
-            "C option",
-            "D option",
-            "E option"
+            "A Their definitions keep changing.",
+            "B People think they mean the same thing.",
+            "C The term 'eco-friendly' is preferable.",
+            "D They are often used imprecisely.",
+            "E Companies should avoid using them on clothing labels."
           ],
           "answer": [
-            "A",
-            "B"
+            "B",
+            "D"
+          ]
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 23 and 24. Choose TWO letters, A–E.",
+          "ids": [
+            23,
+            24
+          ],
+          "max": 2,
+          "text": "Which TWO claims about wool production do the speakers disagree with?",
+          "options": [
+            "A Sheep are generally well-treated.",
+            "B Wool is easy to recycle.",
+            "C Wool is a long-lasting fabric.",
+            "D Wool production involves few chemicals.",
+            "E Sheep do less environmental damage than other livestock."
+          ],
+          "answer": [
+            "D",
+            "E"
           ]
         },
         {
           "type": "matching",
-          "instruction": "Questions 23–30. Choose the correct letter, A–F, next to Questions 23–30.",
+          "instruction": "Questions 25–30. What comment do the speakers make about each of the following semi-synthetic fabrics?\nChoose the correct letter, A–H, next to Questions 25–30.",
+          "title": "Semi-synthetic fabrics",
+          "optionsTitle": "Comments",
           "options": [
-            "A choice",
-            "B choice",
-            "C choice",
-            "D choice",
-            "E choice",
-            "F choice"
+            "A The production process is fuel efficient.",
+            "B It is the least sustainable of alternative fabrics.",
+            "C Production costs are high.",
+            "D It provides additional health benefits.",
+            "E It is not durable in the long-term.",
+            "F It needs to be produced in a certain way to be sustainable.",
+            "G Chemicals required for production can be reused.",
+            "H This is from a wholly sustainable source."
           ],
           "questions": [
             {
-              "id": 23,
-              "text": "Placeholder item 23",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 24,
-              "text": "Placeholder item 24",
-              "answer": [
-                "A"
-              ]
-            },
-            {
               "id": 25,
-              "text": "Placeholder item 25",
+              "text": "Lyocell",
               "answer": [
-                "A"
+                "G"
               ]
             },
             {
               "id": 26,
-              "text": "Placeholder item 26",
+              "text": "Cupro",
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 27,
-              "text": "Placeholder item 27",
+              "text": "Bamboo",
               "answer": [
-                "A"
+                "F"
               ]
             },
             {
               "id": 28,
-              "text": "Placeholder item 28",
+              "text": "EcoVero",
               "answer": [
                 "A"
               ]
             },
             {
               "id": 29,
-              "text": "Placeholder item 29",
+              "text": "Cork",
               "answer": [
-                "A"
+                "H"
               ]
             },
             {
               "id": 30,
-              "text": "Placeholder item 30",
+              "text": "Hemp",
               "answer": [
-                "A"
+                "D"
               ]
             }
           ]
@@ -500,7 +511,19 @@
         348.63,
         353.03,
         356.69
-      ]
+      ],
+      "answerQuotes": {
+        "21": "most people use these terms interchangeably",
+        "22": "They're often deliberately vague",
+        "23": "I wasn't convinced by the argument that wool production is sustainable because it doesn't use many chemicals",
+        "24": "I couldn't find any evidence for the claim about sheep farming being better for the environment than cattle farming",
+        "25": "Over 99 percent of dissolving agents used in the manufacturing process are used again",
+        "26": "I'm not sure how sustainable this really is",
+        "27": "it was only organic bamboo that's truly sustainable",
+        "28": "takes up half as much energy as conventional fabrics",
+        "29": "it's the only fabric that's fundamentally sustainable",
+        "30": "clothes made from hemp protect the wearer from the sun"
+      }
     },
     {
       "part": 4,
