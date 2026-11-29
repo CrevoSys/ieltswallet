@@ -10,7 +10,8 @@ export interface Sentence {
 }
 
 const SPEAKER = /^([A-Z][A-Z\s]{1,20}):\s*(.+)$/;
-const SENTENCE = /[^.!?]+(?:[.!?]+["'”’)]*|$)/g;
+// A "." before a digit is a decimal point (£67.50), not a sentence end.
+const SENTENCE = /(?:[^.!?]|\.(?=\d))+(?:[.!?]+["'”’)]*|$)/g;
 
 export function splitTranscript(transcript: string): Sentence[] {
   const out: Sentence[] = [];

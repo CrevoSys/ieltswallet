@@ -16,6 +16,10 @@ test("splits headings and speaker lines into sentences", () => {
   ]);
 });
 
+test("does not split on a decimal point", () => {
+  assert.deepEqual(splitTranscript("MAN: It's £67.50, good value. Yes.").map((s) => s.text), ["It's £67.50, good value.", "Yes."]);
+});
+
 test("findQuote is case-insensitive and -1 when absent", () => {
   const s = splitTranscript(t);
   assert.equal(findQuote(s, "how CAN i"), 2);
