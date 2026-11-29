@@ -2,7 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { CheckCheck, ChevronLeft, ChevronUp, FileText } from "lucide-react";
+import {
+  CheckCheck,
+  ChevronLeft,
+  Eraser,
+  ChevronUp,
+  FileText,
+} from "lucide-react";
 import {
   groupIds,
   isKnown,
@@ -23,6 +29,7 @@ function TranscriptPanel({ transcript }: { transcript: string }) {
   return (
     <section
       id="part-transcript"
+      data-no-highlight
       aria-label="Audio transcript"
       className="rounded-lg border border-border bg-muted/40 p-4 sm:p-5 lg:sticky lg:top-20 lg:max-h-[calc(100vh-10rem)] lg:self-start lg:overflow-y-auto"
     >
@@ -59,6 +66,14 @@ export default function ListeningTest({ test }: { test: Test }) {
   const [idx, setIdx] = useState(0);
   const [showTranscript, setShowTranscript] = useState(false);
   const [checking, setChecking] = useState(false);
+  const [clearOpen, setClearOpen] = useState(false);
+  const [clearPick, setClearPick] = useState({
+    highlights: false,
+    answers: false,
+  });
+  // Bumping this remounts the question area, which drops every highlight mark.
+  const [hlReset, setHlReset] = useState(0);
+  const [hasHighlights, setHasHighlights] = useState(false);
   const [result, setResult] = useState<ReturnType<typeof grade> | null>(null);
 
   // Read after mount (not in useState) so server and client render the same first frame.
@@ -94,6 +109,7 @@ export default function ListeningTest({ test }: { test: Test }) {
     }
     setShowTranscript(false);
     setChecking(false);
+    setHasHighlights(false);
     window.scrollTo({ top: 0 });
   };
   const setAnswer = (id: number | string, value: string | string[]) =>
@@ -109,6 +125,9 @@ export default function ListeningTest({ test }: { test: Test }) {
     }, 0);
   const totalIn = (i: number) => test.parts[i].groups.flatMap(groupIds).length;
   const canCheck = doneIn(idx) > 0;
+  const hasAnswers = Object.values(answers).some((v) =>
+    Array.isArray(v) ? v.length > 0 : answered(v),
+  );
   const partCheck =
     checking && canCheck ? grade({ ...test, parts: [part] }, answers) : null;
 
@@ -130,6 +149,18 @@ export default function ListeningTest({ test }: { test: Test }) {
       // storage blocked: the result still shows, it just won't appear in the book list
     }
     window.scrollTo({ top: 0 });
+  };
+  const clear = () => {
+    if (clearPick.highlights) {
+      setHlReset((n) => n + 1);
+      setHasHighlights(false);
+    }
+    if (clearPick.answers) {
+      setAnswers({});
+      setChecking(false);
+    }
+    setClearOpen(false);
+    setClearPick({ highlights: false, answers: false });
   };
   const retry = () => {
     setAnswers({});
@@ -181,6 +212,63 @@ export default function ListeningTest({ test }: { test: Test }) {
                   PART {part.part}
                 </h2>
                 <div className="flex flex-wrap gap-2">
+                  {(hasAnswers || hasHighlights) && (
+                    <div
+                      className="relative"
+                      onBlur={(e) => {
+                        if (!e.currentTarget.contains(e.relatedTarget))
+                          setClearOpen(false);
+                      }}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setClearOpen((v) => !v)}
+                        aria-expanded={clearOpen}
+                        className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-bold text-foreground transition-colors hover:bg-muted"
+                      >
+                        <Eraser className="h-4 w-4" />
+                        Clear
+                      </button>
+                      {clearOpen && (
+                        <div className="absolute right-0 top-full z-40 mt-2 w-56 space-y-2 rounded-lg border border-border bg-card p-3 text-sm shadow-lg">
+                          {(
+                            [
+                              ["highlights", "Clear highlights"],
+                              ["answers", "Clear all answers"],
+                            ] as const
+                          ).map(([k, label]) => (
+                            <label
+                              key={k}
+                              className="flex cursor-pointer items-center gap-2 font-semibold"
+                            >
+                              <input
+                                type="checkbox"
+                                checked={clearPick[k]}
+                                onChange={(e) =>
+                                  setClearPick((p) => ({
+                                    ...p,
+                                    [k]: e.target.checked,
+                                  }))
+                                }
+                                className="h-4 w-4 accent-primary"
+                              />
+                              {label}
+                            </label>
+                          ))}
+                          <button
+                            type="button"
+                            onClick={clear}
+                            disabled={
+                              !clearPick.highlights && !clearPick.answers
+                            }
+                            className="w-full rounded-md bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground hover:opacity-90 disabled:opacity-40"
+                          >
+                            Clear
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  )}
                   {canCheck && (
                     <button
                       type="button"
@@ -222,7 +310,8 @@ export default function ListeningTest({ test }: { test: Test }) {
                 </div>
               </div>
               <Highlighter
-                key={idx}
+                key={`${idx}-${hlReset}`}
+                onMarksChange={setHasHighlights}
                 className={cn(
                   showTranscript &&
                     part.transcript &&

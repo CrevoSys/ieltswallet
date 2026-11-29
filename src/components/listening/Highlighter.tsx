@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Highlighter as HighlighterIcon } from "lucide-react";
+import { Eraser, Highlighter as HighlighterIcon } from "lucide-react";
 
 const MARK_CLASS =
   "rounded-sm bg-yellow-200 text-inherit cursor-pointer dark:bg-yellow-500/40";
@@ -29,71 +29,96 @@ function highlightRange(range: Range) {
     if (t === startContainer && startOffset > 0) t = t.splitText(startOffset);
     const mark = document.createElement("mark");
     mark.className = MARK_CLASS;
-    mark.title = "Click to remove highlight";
     mark.dataset.hl = "";
     t.replaceWith(mark);
     mark.appendChild(t);
   }
 }
 
-// shortcut: highlights live in the DOM only, so they clear on reload or part change; persist offsets if users want them kept.
+// shortcut: highlights live in the DOM only, so they clear on reload, part change or remount (the Clear menu remounts); persist offsets if users want them kept.
 export default function Highlighter({
   children,
   className,
+  onMarksChange,
 }: {
   children: ReactNode;
   className?: string;
+  /** Called after a highlight is added or removed: are any left? */
+  onMarksChange?: (hasMarks: boolean) => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
+  // mode "clear" when the selection touches an existing highlight.
+  const [pop, setPop] = useState<{
+    x: number;
+    y: number;
+    mode: "add" | "clear";
+  } | null>(null);
 
   // selectionchange covers mouse, keyboard and touch selection alike.
   useEffect(() => {
     const onChange = () => {
       const sel = window.getSelection();
       const range = sel && sel.rangeCount ? sel.getRangeAt(0) : null;
+      const node = range?.commonAncestorContainer;
+      const el =
+        node?.nodeType === Node.ELEMENT_NODE
+          ? (node as Element)
+          : node?.parentElement;
       if (
         !range ||
         range.collapsed ||
         !sel!.toString().trim() ||
-        !ref.current?.contains(range.commonAncestorContainer)
+        !ref.current?.contains(node!) ||
+        el?.closest("[data-no-highlight]")
       )
-        return setPos(null);
+        return setPop(null);
+      const hit = [...ref.current.querySelectorAll("mark[data-hl]")].some((m) =>
+        range.intersectsNode(m),
+      );
       const r = range.getBoundingClientRect();
-      setPos({ x: r.left + r.width / 2, y: r.top });
+      setPop({
+        x: r.left + r.width / 2,
+        y: r.top,
+        mode: hit ? "clear" : "add",
+      });
     };
     document.addEventListener("selectionchange", onChange);
     return () => document.removeEventListener("selectionchange", onChange);
   }, []);
 
-  const apply = () => {
+  const act = () => {
     const sel = window.getSelection();
-    if (sel?.rangeCount) highlightRange(sel.getRangeAt(0));
+    const range = sel?.rangeCount ? sel.getRangeAt(0) : null;
+    if (range && pop?.mode === "add") highlightRange(range);
+    if (range && pop?.mode === "clear")
+      ref.current
+        ?.querySelectorAll("mark[data-hl]")
+        .forEach(
+          (m) => range.intersectsNode(m) && m.replaceWith(...m.childNodes),
+        );
     sel?.removeAllRanges();
-    setPos(null);
+    setPop(null);
+    onMarksChange?.(!!ref.current?.querySelector("mark[data-hl]"));
   };
 
   return (
-    <div
-      ref={ref}
-      className={className}
-      onClick={(e) => {
-        const mark = (e.target as HTMLElement).closest("mark[data-hl]");
-        if (mark && !window.getSelection()?.toString())
-          mark.replaceWith(...mark.childNodes);
-      }}
-    >
+    <div ref={ref} className={className}>
       {children}
-      {pos && (
+      {pop && (
         <button
           type="button"
           // Keep the text selected when the button is pressed.
           onMouseDown={(e) => e.preventDefault()}
-          onClick={apply}
-          style={{ left: pos.x, top: pos.y }}
+          onClick={act}
+          style={{ left: pop.x, top: pop.y }}
           className="fixed z-50 -translate-x-1/2 -translate-y-[calc(100%+8px)] inline-flex items-center gap-1.5 rounded-md bg-foreground px-2.5 py-1.5 text-xs font-bold text-background shadow-lg"
         >
-          <HighlighterIcon className="h-3.5 w-3.5" /> Highlight
+          {pop.mode === "add" ? (
+            <HighlighterIcon className="h-3.5 w-3.5" />
+          ) : (
+            <Eraser className="h-3.5 w-3.5" />
+          )}
+          {pop.mode === "add" ? "Highlight" : "Clear highlight"}
         </button>
       )}
     </div>
