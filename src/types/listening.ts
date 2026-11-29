@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { findQuote, splitTranscript } from "@/lib/ielts/transcript";
 
 // Zod schemas are the source of truth; the TS types below are inferred from them.
 // Shape and examples: README → "How to add a real test".
@@ -102,6 +103,10 @@ export const PartSchema = z.object({
   part: z.number().int().min(1).max(4),
   audioUrl: z.string().optional(),
   transcript: z.string().min(1).optional(),
+  /** Start second of each transcript sentence (see splitTranscript); filled by scripts/align-transcript.py. */
+  cues: z.array(z.number().min(0)).optional(),
+  /** Question number → words from the transcript sentence that gives the answer. */
+  answerQuotes: z.record(z.string(), z.string().min(1)).optional(),
   groups: z.array(GroupSchema).min(1),
 });
 export type Part = z.infer<typeof PartSchema>;
@@ -135,6 +140,14 @@ export const TestSchema = z
   .superRefine((t, ctx) => {
     const seen = new Set<number>();
     t.parts.forEach((p, pi) => {
+      const sentences = p.transcript ? splitTranscript(p.transcript) : [];
+      if (p.cues && p.cues.length !== sentences.length)
+        ctx.addIssue({ code: "custom", path: ["parts", pi, "cues"], message: `${p.cues.length} cues for ${sentences.length} transcript sentences` });
+      const partIds = p.groups.flatMap(groupIds);
+      for (const [k, q] of Object.entries(p.answerQuotes ?? {})) {
+        if (!partIds.includes(Number(k))) ctx.addIssue({ code: "custom", path: ["parts", pi, "answerQuotes", k], message: `question ${k} is not in this part` });
+        if (findQuote(sentences, q) < 0) ctx.addIssue({ code: "custom", path: ["parts", pi, "answerQuotes", k], message: `"${q}" is not in the transcript` });
+      }
       if (p.part !== pi + 1) ctx.addIssue({ code: "custom", path: ["parts", pi, "part"], message: `expected ${pi + 1}` });
       p.groups.forEach((g, gi) => {
         const path = ["parts", pi, "groups", gi];

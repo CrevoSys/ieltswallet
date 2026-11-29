@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import {
   Gauge,
   Loader2,
@@ -26,6 +32,9 @@ type Props = {
   part: number;
   audioUrl?: string;
   children?: ReactNode;
+  /** Lets the page seek/play the same <audio> (transcript click-to-play). */
+  audioRef?: RefObject<HTMLAudioElement | null>;
+  onTime?: (seconds: number) => void;
 };
 
 export default function AudioPlayer({
@@ -34,8 +43,11 @@ export default function AudioPlayer({
   part,
   audioUrl,
   children,
+  audioRef,
+  onTime,
 }: Props) {
-  const ref = useRef<HTMLAudioElement>(null);
+  const own = useRef<HTMLAudioElement>(null);
+  const ref = audioRef ?? own;
   const [src, setSrc] = useState<string>();
   const [status, setStatus] = useState<"loading" | "ready" | "error">(
     "loading",
@@ -62,14 +74,14 @@ export default function AudioPlayer({
     return () => {
       live = false;
     };
-  }, [book, test, part, audioUrl]);
+  }, [book, test, part, audioUrl, ref]);
 
   useEffect(() => {
     const a = ref.current;
     if (!a) return;
     a.volume = volume;
     a.defaultPlaybackRate = a.playbackRate = rate;
-  }, [volume, rate, src]);
+  }, [volume, rate, src, ref]);
 
   const toggle = () => {
     const a = ref.current;
@@ -98,7 +110,10 @@ export default function AudioPlayer({
           setDuration(e.currentTarget.duration);
           setStatus("ready");
         }}
-        onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
+        onTimeUpdate={(e) => {
+          setTime(e.currentTarget.currentTime);
+          onTime?.(e.currentTarget.currentTime);
+        }}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onEnded={() => setPlaying(false)}

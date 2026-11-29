@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   CheckCheck,
@@ -21,43 +21,10 @@ import QuestionRenderer from "./QuestionRenderer";
 import AudioPlayer from "./AudioPlayer";
 import Results, { AnswerTable } from "./Results";
 import Highlighter from "./Highlighter";
+import Transcript from "./Transcript";
 
 const answered = (v: Answers[string] | undefined) =>
   typeof v === "string" && v.trim() !== "";
-
-function TranscriptPanel({ transcript }: { transcript: string }) {
-  return (
-    <section
-      id="part-transcript"
-      data-no-highlight
-      aria-label="Audio transcript"
-      className="rounded-lg border border-border bg-muted/40 p-4 sm:p-5 lg:sticky lg:top-20 lg:max-h-[calc(100vh-10rem)] lg:self-start lg:overflow-y-auto"
-    >
-      <div className="space-y-2.5 text-sm leading-relaxed text-foreground/90">
-        {transcript.split("\n").map((line, i) => {
-          const trimmed = line.trim();
-          if (!trimmed) return null;
-          const match = trimmed.match(/^([A-Z][A-Z\s]{1,20}):\s*(.+)$/);
-          if (!match) {
-            return (
-              <h3 key={i} className="text-base font-bold text-foreground">
-                {trimmed}
-              </h3>
-            );
-          }
-          return (
-            <p key={i}>
-              <span className="mr-2 inline-block rounded bg-primary/10 px-1.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-primary">
-                {match[1]}
-              </span>
-              <span>{match[2]}</span>
-            </p>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
 
 export default function ListeningTest({ test }: { test: Test }) {
   const storageKey = `listening:cambridge-${test.book}:test-${test.test}`;
@@ -75,6 +42,14 @@ export default function ListeningTest({ test }: { test: Test }) {
   const [hlReset, setHlReset] = useState(0);
   const [hasHighlights, setHasHighlights] = useState(false);
   const [result, setResult] = useState<ReturnType<typeof grade> | null>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [time, setTime] = useState(0);
+  const seek = (t: number) => {
+    const a = audioRef.current;
+    if (!a) return;
+    a.currentTime = t;
+    a.play().catch(() => {});
+  };
 
   // Read after mount (not in useState) so server and client render the same first frame.
   useEffect(() => {
@@ -110,6 +85,7 @@ export default function ListeningTest({ test }: { test: Test }) {
     setShowTranscript(false);
     setChecking(false);
     setHasHighlights(false);
+    setTime(0);
     window.scrollTo({ top: 0 });
   };
   const setAnswer = (id: number | string, value: string | string[]) =>
@@ -319,7 +295,7 @@ export default function ListeningTest({ test }: { test: Test }) {
                 )}
               >
                 {showTranscript && part.transcript && (
-                  <TranscriptPanel transcript={part.transcript} />
+                  <Transcript part={part} time={time} onSeek={seek} />
                 )}
                 <div className="min-w-0 space-y-10 text-[15px] leading-relaxed">
                   {part.groups.map((g, i) => (
@@ -370,6 +346,8 @@ export default function ListeningTest({ test }: { test: Test }) {
 
       {!result && (
         <AudioPlayer
+          audioRef={audioRef}
+          onTime={setTime}
           book={test.book}
           test={test.test}
           part={part.part}
