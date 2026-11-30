@@ -7,42 +7,122 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 1–10. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Cambridge 21 Test 4 – demo form",
-          "content": "- Placeholder note 1: {{1}}\n- Placeholder note 2: {{2}}\n- Placeholder note 3: {{3}}\n- Placeholder note 4: {{4}}\n- Placeholder note 5: {{5}}\n- Placeholder note 6: {{6}}\n- Placeholder note 7: {{7}}\n- Placeholder note 8: {{8}}\n- Placeholder note 9: {{9}}\n- Placeholder note 10: {{10}}",
+          "instruction": "Questions 1–10\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "# Survey about shopping in Broadbeach\n- Name: Martyn {{1}}\n- Today's journey to Broadbeach town centre: used his {{2}}\n- Purpose of today's trip:\n  - has visited the {{3}}\n  - looking for a new {{4}}\n  - collecting {{5}} (after repair)\n- Preferred day for shopping: {{6}}\n# Opinions about shopping in the town centre\n- Finds the service in shops is excellent\n- Thinks there are too many places selling {{7}}\n- Would like more places to buy {{8}}\n# Opinions about new out-of-town Shopping Centre\n- Likes the {{9}} best\n- Believes the {{10}} is unnecessary",
           "answers": {
             "1": [
-              "answer1"
+              "Leigh"
             ],
             "2": [
-              "answer2"
+              "motorbike",
+              "motorcycle"
             ],
             "3": [
-              "answer3"
+              "hairdresser",
+              "hairdresser's"
             ],
             "4": [
-              "answer4"
+              "suit"
             ],
             "5": [
-              "answer5"
+              "laptop"
             ],
             "6": [
-              "answer6"
+              "Monday"
             ],
             "7": [
-              "answer7"
+              "coffee"
             ],
             "8": [
-              "answer8"
+              "books"
             ],
             "9": [
-              "answer9"
+              "plants"
             ],
             "10": [
-              "answer10"
+              "cinema"
             ]
           }
         }
+      ],
+      "transcript": "Broadbeach Shopping Survey\nANNOUNCER: Part one. You will hear an interviewer who is doing a survey, asking a man some questions about shopping. First, you have some time to look at questions 1~6. Now listen carefully and answer questions 1~6.\nWOMAN: Good morning. I'm doing a survey of shoppers in Broadbeach. Would you have a few minutes to spare to answer some questions?\nMAN: Oh, um, yes, I guess that would be OK.\nWOMAN: Thank you very much. Everybody seems so busy today.\nMAN: Well, actually, I don't have loads of time, so.\nWOMAN: Oh, yes, of course. It really won't take long. Could I start by taking your name please?\nMAN: Martyn Leigh. Martyn's with a Y.\nWOMAN: And is your family name spelled L double E?\nMAN: It's LEIGH.\nWOMAN: Thank you. We don't actually publish your name or details. It just makes it easier for me to identify people when I look at all the results at the end.\nMAN: I see.\nWOMAN: And can I ask how did you get into town today?\nMAN: Well, normally I catch the bus, but I'm on my motorbike today because I'm going to work later.\nWOMAN: And could you tell me what you're doing this morning? I mean the reason for your trip into town.\nMAN: Well, I've just been to the hairdresser. You see, I have a job interview at the council in a few days.\nWOMAN: Oh, really? Well, good luck with that.\nMAN: Thanks a lot, and now I'm on my way to buy a suit that I can wear to the interview. I don't actually own one at the moment.\nWOMAN: OK, is that everything you're planning to do in town?\nMAN: Yeah, well, I've got to go and pick up my laptop. It broke a couple of days ago, so I took it to the shop to get it fixed. They had to order a spare part, but apparently it's ready for collection now. I can't wait to get it back. I'm sure.\nWOMAN: I hate it when my technology breaks down. One more thing, it's Saturday today, is that when you like to do your shopping?\nMAN: Well, it's more of a question of when I'm free. If I'm free on a Monday, that's when I choose to come into town. The shops are less busy then, which I always prefer.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 7~10. Now listen and answer questions 7~10.\nWOMAN: So, I'd like to ask you a few more questions to get your views about shopping in Broadbeach, if that's OK?\nMAN: Sure, what would you like to know specifically?\nWOMAN: What would you say you like best about the shops here?\nMAN: I'd probably say it's the service you get wherever you go.\nWOMAN: OK, and what do you think about the range of shops in Broadbeach?\nMAN: Oh, you can get almost anything you want here.\nWOMAN: And what about recent changes? What do you like and dislike about them? For example, there are a lot of new coffee shops now. Are you enjoying them?\nMAN: No, there are too many of them. It's a shame as those places could be occupied by other kinds of shops.\nWOMAN: What would you like to see instead?\nMAN: Well I think we have enough clothing shops, but there's only one place that sells books at the moment. It'd be nice to have a choice, you know?\nWOMAN: Right, and have you been to the new shopping centre outside Broadbeach yet, Martyn?\nMAN: Yes, once or twice. It's not that far from where I live.\nWOMAN: It's a very modern looking building, isn't it?\nMAN: Yes, yeah, and it's lovely. The glass roof is certainly impressive, but my favorite thing is the plants they've put around the building. They're amazing and so big already.\nWOMAN: And what about the entertainment facilities? Have you used any of them yet, like the new cinema? No.\nMAN: Not yet. I can't see any advantage in having it there, because the one in town is actually bigger.\nWOMAN: OK, well, thank you so much for your...\nANNOUNCER: That is the end of part one. You now have one minute to check your answers to part one.",
+      "cues": [
+        0.0,
+        0.71,
+        2.81,
+        10.21,
+        48.97,
+        57.75,
+        59.19,
+        61.97,
+        65.75,
+        69.13,
+        70.79,
+        73.15,
+        75.71,
+        77.37,
+        79.49,
+        84.29,
+        84.29,
+        85.51,
+        89.23,
+        93.11,
+        94.27,
+        97.31,
+        102.95,
+        104.19,
+        108.51,
+        115.49,
+        118.35,
+        121.13,
+        123.61,
+        126.73,
+        127.81,
+        129.49,
+        134.23,
+        137.63,
+        140.39,
+        143.83,
+        148.41,
+        152.79,
+        154.15,
+        155.43,
+        158.61,
+        164.35,
+        166.99,
+        170.75,
+        176.91,
+        214.01,
+        221.55,
+        228.83,
+        231.79,
+        235.51,
+        240.77,
+        244.39,
+        246.65,
+        249.49,
+        252.95,
+        256.77,
+        258.29,
+        260.81,
+        264.57,
+        267.11,
+        273.91,
+        275.85,
+        281.87,
+        283.35,
+        285.15,
+        287.39,
+        289.51,
+        295.75,
+        298.67,
+        301.61,
+        305.91,
+        305.91,
+        306.85,
+        311.93,
+        316.77,
+        319.33
       ]
     },
     {
