@@ -297,96 +297,194 @@
       "part": 3,
       "groups": [
         {
-          "type": "checkbox",
-          "instruction": "Questions 21 and 22. Choose TWO letters, A–E.",
-          "ids": [
-            21,
-            22
-          ],
-          "max": 2,
-          "text": "Which TWO placeholder statements are correct?",
-          "options": [
-            "A option",
-            "B option",
-            "C option",
-            "D option",
-            "E option"
-          ],
-          "answer": [
-            "A",
-            "B"
+          "type": "mcq",
+          "instruction": "Questions 21–23. Choose the correct letter, A, B or C.",
+          "title": "Presentation on houses of the future",
+          "questions": [
+            {
+              "id": 21,
+              "text": "Which aspect of their presentation are Mia and Leo both concerned about?",
+              "options": [
+                "A meeting the deadline",
+                "B finding suitable examples",
+                "C including original ideas"
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 22,
+              "text": "The students decide to focus their assignment on housing for",
+              "options": [
+                "A family groups.",
+                "B old people.",
+                "C single people."
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 23,
+              "text": "The students agree that demand for accommodation in urban areas should be met by",
+              "options": [
+                "A repurposing offices and factories.",
+                "B constructing tall buildings.",
+                "C developing creative ideas for smaller homes."
+              ],
+              "answer": [
+                "B"
+              ]
+            }
           ]
         },
         {
           "type": "matching",
-          "instruction": "Questions 23–30. Choose the correct letter, A–F, next to Questions 23–30.",
+          "instruction": "Questions 24–30. What opinion is given about each of the following developments?\nChoose the correct letter, A–I, next to Questions 24–30.",
+          "title": "Developments",
+          "optionsTitle": "Opinions",
           "options": [
-            "A choice",
-            "B choice",
-            "C choice",
-            "D choice",
-            "E choice",
-            "F choice"
+            "A This could cause unnecessary anxiety.",
+            "B This would be especially beneficial for city residents.",
+            "C This would be challenging for young people.",
+            "D This would have environmental benefits.",
+            "E This could encourage creativity.",
+            "F This could lead to social problems.",
+            "G This could enable retired people to share a project.",
+            "H This would help some people but cause problems for others.",
+            "I This would suit both existing and new members of a household."
           ],
           "questions": [
             {
-              "id": 23,
-              "text": "Placeholder item 23",
-              "answer": [
-                "A"
-              ]
-            },
-            {
               "id": 24,
-              "text": "Placeholder item 24",
+              "text": "use of roof space for gardens",
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 25,
-              "text": "Placeholder item 25",
+              "text": "shared working spaces",
               "answer": [
-                "A"
+                "E"
               ]
             },
             {
               "id": 26,
-              "text": "Placeholder item 26",
+              "text": "moveable internal walls",
               "answer": [
-                "A"
+                "I"
               ]
             },
             {
               "id": 27,
-              "text": "Placeholder item 27",
+              "text": "smart mirrors in bathrooms",
               "answer": [
                 "A"
               ]
             },
             {
               "id": 28,
-              "text": "Placeholder item 28",
+              "text": "bike sheds with charging points",
               "answer": [
-                "A"
+                "D"
               ]
             },
             {
               "id": 29,
-              "text": "Placeholder item 29",
+              "text": "restriction of cars to certain areas",
               "answer": [
-                "A"
+                "H"
               ]
             },
             {
               "id": 30,
-              "text": "Placeholder item 30",
+              "text": "communal vegetable plots",
               "answer": [
-                "A"
+                "G"
               ]
             }
           ]
         }
+      ],
+      "transcript": "Houses of the Future Presentation\nANNOUNCER: Part three. You will hear two architecture students called Mia and Leo discussing their presentation on houses of the future. First, you have some time to look at questions 21~23. Now listen carefully, and answer questions 21~23.\nMIA: You know that joint presentation we've got to do this semester, Leo?\nLEO: On houses of the future. That's right.\nMIA: I'm a bit concerned. Are we meant to come up with creative new suggestions for these houses?\nLEO: I don't think so. It's more a matter of reporting and evaluating possible developments. But we mustn't be too general. We've got to support our points by referring to specific cases. So, that'll need a lot of work.\nMIA: hmm, I'm afraid so. When's it got to be done by?\nLEO: In about 6 weeks, so that's not too much of a rush. Good.\nMIA: We'd better decide now what type of housing we're going to focus on.\nLEO: How about housing for different generations living together?\nMIA: Hm, we could do. Or accommodation for one person?\nLEO: I think someone else is doing that. uh, I was wondering about housing for the elderly. That's likely to become more important.\nMIA: Yeah, that's true. But I think your suggestion about intergenerational living might be more interesting. Let's go with that.\nLEO: OK, now I think the future demand is mainly going to be for accommodation in urban areas. So, one way of meeting that demand might be to use existing commercial buildings, and adapt them to form accommodation.\nMIA: hmm, or come up with original ways of organizing space. So that people can live in smaller homes. But I think the solution is to design multi-storey apartment blocks.\nLEO: Building up rather than out, yes.\nANNOUNCER: Before you hear the rest of the discussion, you have some time to look at questions 24 to 30. Now listen and answer questions 24~30.\nMIA: Let's think of some specific developments for houses of the future.\nLEO: OK, how about increased use of roof space on high-rise buildings for gardens?\nMIA: Yes. In fact, it doesn't have to be high-rise. You can do it on a one-story building in a suburb. But it would greatly improve how you feel if you live in an urban high-rise.\nLEO: Especially if you don't have a balcony.\nMIA: Yes, I think homes of the future will all need access to a shared working space, somewhere in the same building or a group of houses where people can go and work instead of just having a laptop on the kitchen table.\nLEO: Yes, so they aren't having to travel to an office, but can still interact with others. That's often how new ideas get generated by chatting to someone from a different profession.\nMIA: Yeah, I read about a type of design where the internal walls of an apartment are movable. So the space can be adapted over time as people's needs change.\nLEO: Like when children leave school and start working, but still continue to live with their parents for many years. Or when an elderly relative moves in with the family, it would mean they could still have their own space specially designed for their needs.\nMIA: Yes, have you heard about those smart bathroom mirrors which can monitor people's health? They recognize signs of illness, and contact a doctor automatically.\nLEO: hmm, not so sure they're a good idea.\nMIA: nor am I. People might worry about conditions which aren't serious at all.\nLEO: What about transport? Wouldn't it be good if there were bike sheds with charging points, so people could store their electric bikes securely and charge them up at the same time? Yes.\nMIA: That would encourage more people to cycle instead of using their car. Much better for the planet.\nLEO: hmm. I read about one housing development where cars had to be left just outside it. So the center was all a pedestrianized area. Great for families with children.\nMIA: Maybe, but what if you're disabled or elderly and can't walk far? It wouldn't be so good for people like that. No. I saw a scheme for communal vegetable plots where neighbours could decide what to grow together. That'd be a great way for older people to get to know one another. Especially if they're no longer going out to work.\nLEO: Yes, doing something together is always more enjoyable, isn't it? Do you think we might be able to look into...\nANNOUNCER: That is the end of part three. You now have 30 seconds to check your answers to part three.",
+      "cues": [
+        0.0,
+        0,
+        1.71,
+        10.89,
+        40.99,
+        49.45,
+        53.85,
+        55.33,
+        57.31,
+        58.91,
+        62.85,
+        64.23,
+        68.97,
+        70.93,
+        75.37,
+        77.91,
+        80.09,
+        81.33,
+        86.03,
+        86.93,
+        91.27,
+        95.23,
+        97.03,
+        99.27,
+        102.17,
+        105.15,
+        107.33,
+        109.81,
+        114.35,
+        116.79,
+        122.49,
+        130.91,
+        134.33,
+        137.33,
+        141.93,
+        147.39,
+        188.99,
+        197.47,
+        203.07,
+        208.11,
+        209.05,
+        212.03,
+        215.37,
+        219.87,
+        222.13,
+        236.83,
+        242.01,
+        247.61,
+        253.81,
+        258.69,
+        264.01,
+        272.61,
+        278.85,
+        284.09,
+        286.91,
+        288.01,
+        291.67,
+        293.83,
+        302.95,
+        304.07,
+        308.47,
+        309.69,
+        309.69,
+        315.63,
+        318.97,
+        320.97,
+        325.89,
+        328.23,
+        329.11,
+        335.21,
+        339.01,
+        342.19,
+        350.89,
+        350.89,
+        355.01
       ]
     },
     {
