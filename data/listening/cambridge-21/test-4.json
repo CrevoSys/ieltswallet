@@ -129,131 +129,168 @@
       "part": 2,
       "groups": [
         {
-          "type": "mcq",
-          "instruction": "Questions 11–20. Choose the correct letter, A, B or C.",
+          "type": "checkbox",
+          "instruction": "Questions 11 and 12. Choose TWO letters, A–E.",
+          "ids": [
+            11,
+            12
+          ],
+          "max": 2,
+          "text": "In which TWO areas of the business exhibition did James Craig promote his company last year?",
+          "options": [
+            "A the Digital Marketing Centre",
+            "B the TalkCon Zone",
+            "C the Breakout area",
+            "D the Business Village",
+            "E the Business Connections Zone"
+          ],
+          "answer": [
+            "C",
+            "E"
+          ]
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 13 and 14. Choose TWO letters, A–E.",
+          "ids": [
+            13,
+            14
+          ],
+          "max": 2,
+          "text": "Which TWO facts are given about discounts on popular brands available to exhibitors?",
+          "options": [
+            "A They are available to all members of exhibiting companies.",
+            "B They can be used for both food and clothing.",
+            "C They only apply if people spend at least £400.",
+            "D They can be used by family members.",
+            "E The percentage saved is always the same."
+          ],
+          "answer": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 15–20. Which topic will each of the following speakers focus on?\nChoose the correct letter, A–G, next to Questions 15–20.",
+          "title": "Speakers",
+          "optionsTitle": "Topics",
+          "options": [
+            "A Supporting job seekers",
+            "B Dealing with personal problems",
+            "C Effects of an unexpectedly rapid expansion",
+            "D A global range of business experiences",
+            "E Coping with financial set-backs",
+            "F Developing a company in response to changing markets",
+            "G Combining business success with contributions to charities"
+          ],
           "questions": [
             {
-              "id": 11,
-              "text": "Placeholder question 11",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 12,
-              "text": "Placeholder question 12",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 13,
-              "text": "Placeholder question 13",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 14,
-              "text": "Placeholder question 14",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
               "id": 15,
-              "text": "Placeholder question 15",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Jim Clowrie",
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 16,
-              "text": "Placeholder question 16",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "David France",
               "answer": [
-                "A"
+                "G"
               ]
             },
             {
               "id": 17,
-              "text": "Placeholder question 17",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Oliver Stanton",
               "answer": [
-                "A"
+                "D"
               ]
             },
             {
               "id": 18,
-              "text": "Placeholder question 18",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Francesca Heptonstall",
               "answer": [
                 "A"
               ]
             },
             {
               "id": 19,
-              "text": "Placeholder question 19",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Salman Khan",
               "answer": [
-                "A"
+                "F"
               ]
             },
             {
               "id": 20,
-              "text": "Placeholder question 20",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Annie Craven",
               "answer": [
-                "A"
+                "B"
               ]
             }
           ]
         }
+      ],
+      "transcript": "Annual Business Exhibition\nANNOUNCER: Part two. You will hear a podcast about a large business exhibition which is held every year in London. First, you have some time to look at questions 11~14. Now listen carefully and answer questions 11~14.\nWOMAN: Hello, and welcome to this podcast telling you about our annual business exhibition. This year, as always, it will be full of the very best speakers, features and innovations. Let me start by reading some feedback from James Craig, who's exhibited with us for the past two years. James says, I'm director of a company called TalkCon. Which is an office phone system. The first year we exhibited, we had a stand in the business village where we made a lot of useful contacts. We also used the breakout area, where people could sit down and relax and try out our products. And due to popular request, we used that again last year. Last year, we also sponsored the innovative Business Connections Zone, where people could leave their contact details on a board to contact other companies. And that also effectively raised our corporate profile. We're hoping that in the coming exhibition, we'll also have a presence in the Digital Marketing centre, which is clearly a key area for our company, and also Maybe have our own TalkCon Zone at some stage. The exhibition's open from 8 a.m. to 11 p.m. And there's a range of special events for you to enjoy in the evening, as well as a unique chance to publicize your company. Businesses who exhibit with us can claim discounts on a number of popular brands, including major high street fashion and jewelry outlets. As well as grocery chains, discounts available range from 3.5% up to an amazing 15%. So you can save a lot of money. In fact, the average saving made by each exhibitor came to over £400. The scheme is available to every member of your organization. So this is a benefit that really does have something for you all.\nANNOUNCER: Before you hear the rest of the podcast, you have some time to look at questions 15 to 20. Now listen, and answer questions 15~20.\nWOMAN: Now let me tell you about some of our keynote speakers for this year's exhibition. Jim Clowrie started off selling vegetables from a small plot. Then opened a small cafe. Rather to his surprise, this became a bit of a sensation, and in a remarkably short time, he had opened an amazing 76 restaurants worldwide. He'll be telling you how it all happened and how it changed his life. David France will be giving an inspirational talk about how as a business-minded teenager, he managed to set up his own company, and even to be the first person under 18. To get a business bank account. David's company has gone from strength to strength, but he isn't just interested in making money. He also makes regular donations to organizations. Helping those in need both in the UK and elsewhere in the world. Oliver Stanton was born and educated in the UK, and then went to Malaysia where he set up a rubber-wood furniture business. He then built log houses in the mountains in Japan. Before moving to Hong Kong to set up a digital marketing business. After that, he moved back to the UK with his wife Saiphin, and together they opened a Thai cafe. He'll be telling you about what he discovered during his travels around the world, about business practices in different cultures. Francesca Heptonstall is a broadcaster and businesswoman. Who's known for her down-to-earth attitude. After winning a top job in a TV contest, she launched a number of online deal sites. Her main business interest is in technology, but she's also passionate about helping people gain employment and organises an annual jobs fair. So she'll be concentrating on this in her talk. Salman Khan is the chief executive of QBF Enterprises, and has turned around this business from a major publishing business. to one of the UK's largest digital marketing service providers. He'll be talking about the need for flexibility to cope with new directions in today's business world. Finally, Annie Craven is a consultant and coach who works with people to create lasting changes in their business and life. Her session will offer an interactive look at different obstacles in people's own lives, not just in business. She also looks at how you can overcome them. Whether you're starting out in business or at the top of your game. Now, let me turn to the next.\nANNOUNCER: That is the end of part two. You now have 30 seconds to check your answers to part two.",
+      "cues": [
+        0.0,
+        0,
+        1.73,
+        9.19,
+        33.75,
+        42.29,
+        48.87,
+        56.43,
+        64.27,
+        68.33,
+        71.55,
+        78.83,
+        85.25,
+        91.11,
+        100.19,
+        105.07,
+        120.47,
+        123.11,
+        123.11,
+        124.55,
+        124.55,
+        133.65,
+        144.03,
+        152.77,
+        156.05,
+        162.61,
+        166.03,
+        210.77,
+        210.77,
+        219.03,
+        224.75,
+        229.55,
+        232.13,
+        243.71,
+        253.87,
+        261.03,
+        264.07,
+        270.21,
+        273.65,
+        279.25,
+        288.89,
+        291.63,
+        297.65,
+        305.57,
+        313.67,
+        318.15,
+        320.95,
+        327.93,
+        337.33,
+        341.69,
+        350.17,
+        355.31,
+        363.99,
+        373.97,
+        381.85,
+        384.25,
+        389.87,
+        394.43,
+        397.71
       ]
     },
     {
