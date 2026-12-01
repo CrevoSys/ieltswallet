@@ -73,10 +73,16 @@
               "January 13",
               "January 13th",
               "13 Jan",
-              "13/1"
+              "13/1",
+              "13th of January",
+              "the 13th January",
+              "the 13th of January",
+              "13.01",
+              "13.1"
             ],
             "2": [
-              "48"
+              "48",
+              "forty-eight"
             ],
             "3": [
               "pizza",
@@ -94,14 +100,20 @@
               "April 6",
               "April 6th",
               "6 Apr",
-              "6/4"
+              "6/4",
+              "6th of April",
+              "the 6th April",
+              "the 6th of April",
+              "06.04",
+              "6.4"
             ],
             "7": [
               "natural"
             ],
             "8": [
               "67.50",
-              "67.5"
+              "67.5",
+              "sixty-seven fifty"
             ],
             "9": [
               "shirt"
