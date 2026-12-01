@@ -11,11 +11,13 @@
           "content": "# Advice on family visit\n# Accommodation\n- {{1}} Hotel on George Street\n- cost of family room per night: £{{2}} (approx.)\n# Recommended trips\n- a {{3}} tour of the city centre (starts in Carlton Square)\n- a trip by {{4}} to the old fort\n# Science Museum\n- best day to visit: {{5}}\n- see the exhibition about {{6}}, which opens soon\n# Food\n- Clacton Market:\n  - good for {{7}} food\n  - need to have lunch before {{8}} p.m.\n# Theatre tickets\n- save up to {{9}}% on ticket prices at bargaintickets.com\n# Free activities\n- Blakewell Gardens:\n  - Roots Music Festival\n  - climb Telegraph Hill to see a view of the {{10}}",
           "answers": {
             "1": [
-              "Kings",
-              "King's"
+              "King's",
+              "Kings"
             ],
             "2": [
-              "125"
+              "125",
+              "one hundred twenty-five",
+              "one hundred and twenty-five"
             ],
             "3": [
               "walking"
@@ -33,12 +35,13 @@
               "vegetarian"
             ],
             "8": [
-              "2.30",
               "2:30",
-              "half past two"
+              "2.30",
+              "two thirty"
             ],
             "9": [
-              "75"
+              "75",
+              "seventy-five"
             ],
             "10": [
               "port"
