@@ -12,8 +12,8 @@ export default function NoteCompletion({ group, ...p }: QuestionProps<NoteComple
           if (line.startsWith("# ")) return <h5 key={i} className="pt-2 font-bold">{withGaps(line.slice(2), p)}</h5>;
           if (line.trimStart().startsWith("- "))
             return (
-              // "  - " (indented) → sub-bullet
-              <p key={i} className={line.startsWith(" ") ? "pl-10 -indent-4" : "pl-5 -indent-4"}>
+              // each 2-space indent ("  - ", "    - ") → one more bullet level
+              <p key={i} className="-indent-4" style={{ paddingLeft: `${1.25 + (line.search(/\S/) / 2) * 1.25}rem` }}>
                 <span className="mr-2">•</span>
                 {withGaps(line.trimStart().slice(2), p)}
               </p>
