@@ -38,7 +38,9 @@
           ],
           "answers": {
             "1": [
-              "239"
+              "239",
+              "two hundred thirty-nine",
+              "two hundred and thirty-nine"
             ],
             "2": [
               "modern"
@@ -250,7 +252,7 @@
               "id": 17,
               "text": "bridge foundations",
               "answer": [
-                "C"
+                "B"
               ]
             },
             {
