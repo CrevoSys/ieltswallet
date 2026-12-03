@@ -7,42 +7,192 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 1–10. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Cambridge 19 Test 2 – demo form",
-          "content": "- Placeholder note 1: {{1}}\n- Placeholder note 2: {{2}}\n- Placeholder note 3: {{3}}\n- Placeholder note 4: {{4}}\n- Placeholder note 5: {{5}}\n- Placeholder note 6: {{6}}\n- Placeholder note 7: {{7}}\n- Placeholder note 8: {{8}}\n- Placeholder note 9: {{9}}\n- Placeholder note 10: {{10}}",
+          "instruction": "Questions 1–6\nComplete the form below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "content": "# Guitar Group\n- Coordinator: Gary {{1}}\n- Level: {{2}}\n- Place:\n  - the {{3}}\n  - {{4}} Street\n  - First floor, Room T347\n- Time: Thursday morning at {{5}}\n- Recommended website: 'The perfect {{6}}'",
           "answers": {
             "1": [
-              "answer1"
+              "Mathieson"
             ],
             "2": [
-              "answer2"
+              "beginners",
+              "beginner"
             ],
             "3": [
-              "answer3"
+              "college"
             ],
             "4": [
-              "answer4"
+              "New"
             ],
             "5": [
-              "answer5"
+              "11",
+              "11.00",
+              "11:00",
+              "11am",
+              "11 am",
+              "11 a.m.",
+              "eleven",
+              "eleven o'clock",
+              "11 o'clock"
             ],
             "6": [
-              "answer6"
+              "instrument"
+            ]
+          }
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 7–10\nComplete the table below.\nWrite ONE WORD ONLY for each answer.",
+          "title": "A typical 45-minute guitar lesson",
+          "columns": [
+            "Time",
+            "Activity",
+            "Notes"
+          ],
+          "rows": [
+            [
+              "5 minutes",
+              "tuning guitars",
+              "using an app or by {{7}}"
             ],
+            [
+              "10 minutes",
+              "strumming chords using our thumbs",
+              "keeping time while the teacher is {{8}}"
+            ],
+            [
+              "15 minutes",
+              "playing songs",
+              "often listening to a {{9}} of a song"
+            ],
+            [
+              "10 minutes",
+              "playing single notes and simple tunes",
+              "playing together, then {{10}}"
+            ],
+            [
+              "5 minutes",
+              "noting things to practise at home",
+              ""
+            ]
+          ],
+          "answers": {
             "7": [
-              "answer7"
+              "ear"
             ],
             "8": [
-              "answer8"
+              "clapping"
             ],
             "9": [
-              "answer9"
+              "recording"
             ],
             "10": [
-              "answer10"
+              "alone",
+              "individually",
+              "separately"
             ]
           }
         }
+      ],
+      "transcript": "Inside Coleman's Guitar Experience\nANNOUNCER: Part 1, you will hear two friends talking about a guitar group. First, you have some time to look at questions 1 to 6. Now listen carefully and answer questions 1 to 6.\nWOMAN: Hi, Coleman. How are you?\nCOLEMAN: Good, thanks.\nWOMAN: I wanted to have a chat with you, because our friend Josh told me that you've joined a guitar group. And it sounds interesting. I'd really like to learn myself.\nCOLEMAN: Why don't you come along? I'm sure there's room for another person.\nWOMAN: Really? So, who runs the classes?\nCOLEMAN: He's called a coordinator. His name's Gary Mathieson.\nWOMAN: Let me note that down. Gary, how do you spell his surname?\nCOLEMAN: It's M-A-T-H-I-E-S-O-N.\nWOMAN: Right, thanks.\nCOLEMAN: He's retired actually, but he's a really nice guy. And he used to play in a lot of bands.\nWOMAN: Thanks. So, how long have you been going?\nCOLEMAN: About a month now.\nWOMAN: And could you play anything before you started?\nCOLEMAN: I knew a few chords, but that's all.\nWOMAN: I'm sure everyone will be better than me.\nCOLEMAN: That's what I thought too. When I first spoke to Gary on the phone, he said it was a class for beginners, but I was still worried that everyone would be better than me. But we were all equally hopeless.\nWOMAN: Oh, that's reassuring. So, where do you meet?\nCOLEMAN: Well, when I joined the group, they were meeting in Gary's home. But as the group got bigger, he decided to book a room at the college in town. I prefer going there.\nWOMAN: I know that place. I used to go to tap dancing classes there when I was at secondary school. I haven't been since though, and I can't remember what road it's in. Is it Lock Street?\nCOLEMAN: It's just beyond there, at the bottom of New Street, near the city roundabout.\nWOMAN: Yes, of course.\nCOLEMAN: The guitar club is on the first floor, in room T347.\nWOMAN: Right. And when do you meet? Is it at the weekend?\nCOLEMAN: We meet on Thursdays. It used to be 10:30 and that suited me well, but now we meet at 11. The class that's in there before us asked if they could have the room for another 30 minutes.\nWOMAN: Oh, I see. Well, I'd love to come. But I don't have a guitar.\nCOLEMAN: Well, you can always buy a second-hand one. There's a website called The Perfect Instrument. That sells all kinds of guitars, violins, and so on. I'm sure you'll find something there.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 7 to 10. Now listen and answer questions 7 to 10.\nWOMAN: So, what's a typical lesson like with Gary?\nCOLEMAN: Well, he always starts by getting us to tune our guitars. That takes about 5 minutes.\nWOMAN: Uh huh.\nCOLEMAN: Some people have an app they use, but others do it by ear. Gary goes round and helps them. And while he's doing that, he tells us what he's going to do during the lesson.\nWOMAN: Right.\nCOLEMAN: First, we usually spend about 10 minutes doing some strumming.\nWOMAN: So, is that using, oh, what are they called, plectrums?\nCOLEMAN: Ha, no, we just use our thumbs.\nWOMAN: Ha, much easier.\nCOLEMAN: Gary reminds us where to put our fingers for each chord, and then we play them together. Sometimes we all just start laughing. Because we're so bad at keeping time. So Gary starts clapping to help us.\nWOMAN: Do you learn to play any songs?\nCOLEMAN: Yes. We do at least one song with words and chords. I mean, that's harder than you think.\nWOMAN: Ha, oh, I'm sure it is.\nCOLEMAN: That part of the lesson takes about 15 minutes. He often brings a recording of the song, and plays it to us first. Then he hands out the song, and if there's a new chord in it, we practise that before we play it together, but really slowly.\nWOMAN: Do you do any finger picking?\nCOLEMAN: That's the last 10 minutes of the lesson, when we pick out the individual notes from a tune he's made up. It's always quite simple.\nWOMAN: That must be hard though.\nCOLEMAN: It is. But people like it because they can really concentrate. And if we're all playing well, it sounds quite impressive. The only trouble is that he sometimes gets us to play one at a time. You know, alone.\nWOMAN: Oh, that's scary.\nCOLEMAN: Hmm, it is, but I've got used to it now. At the end he spends about five minutes telling us what to practise for the following week.\nWOMAN: Well, thanks Coleman. I'll go and have a look at that website I think.\nANNOUNCER: That is the end of part 1. You now have one minute to check your answers to part 1.",
+      "cues": [
+        0.0,
+        0,
+        7.31,
+        40.93,
+        49.33,
+        50.85,
+        51.97,
+        52.59,
+        59.69,
+        62.47,
+        65.23,
+        66.93,
+        69.73,
+        70.73,
+        74.03,
+        76.93,
+        79.05,
+        82.61,
+        86.47,
+        96.85,
+        98.81,
+        103.17,
+        106.81,
+        108.53,
+        111.99,
+        113.99,
+        117.87,
+        121.19,
+        124.07,
+        126.39,
+        135.33,
+        139.09,
+        141.79,
+        144.43,
+        149.19,
+        155.33,
+        156.71,
+        159.79,
+        165.41,
+        171.35,
+        173.75,
+        180.69,
+        181.97,
+        189.23,
+        191.15,
+        193.77,
+        195.75,
+        198.37,
+        206.09,
+        213.07,
+        214.75,
+        217.27,
+        220.33,
+        224.09,
+        227.49,
+        232.01,
+        237.77,
+        263.57,
+        271.21,
+        275.95,
+        281.21,
+        283.79,
+        284.23,
+        291.01,
+        293.73,
+        299.63,
+        300.93,
+        307.17,
+        314.45,
+        318.09,
+        320.51,
+        327.17,
+        329.81,
+        332.53,
+        337.29,
+        339.99,
+        341.11,
+        345.71,
+        348.41,
+        350.97,
+        355.69,
+        361.27,
+        372.69,
+        375.67,
+        383.79,
+        386.13,
+        387.61,
+        389.61,
+        394.13,
+        399.27,
+        404.93,
+        407.15,
+        409.11,
+        413.57,
+        421.01,
+        423.31,
+        429.35,
+        431.91
       ]
     },
     {
@@ -50,15 +200,15 @@
       "groups": [
         {
           "type": "mcq",
-          "instruction": "Questions 11–20. Choose the correct letter, A, B or C.",
+          "instruction": "Questions 11–16. Choose the correct letter, A, B or C.",
           "questions": [
             {
               "id": 11,
-              "text": "Placeholder question 11",
+              "text": "What made David leave London and move to Northsea?",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A He was eager to develop a hobby.",
+                "B He wanted to work shorter hours.",
+                "C He found his job in website design unsatisfying."
               ],
               "answer": [
                 "A"
@@ -66,23 +216,23 @@
             },
             {
               "id": 12,
-              "text": "Placeholder question 12",
+              "text": "The Lifeboat Institution in Northsea was built with money provided by",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A a local organisation.",
+                "B a local resident.",
+                "C the local council."
               ],
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 13,
-              "text": "Placeholder question 13",
+              "text": "In his health assessment, the doctor was concerned about the fact that David",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A might be colour blind.",
+                "B was rather short-sighted.",
+                "C had undergone eye surgery."
               ],
               "answer": [
                 "A"
@@ -90,186 +240,356 @@
             },
             {
               "id": 14,
-              "text": "Placeholder question 14",
+              "text": "After arriving at the lifeboat station, they aim to launch the boat within",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A five minutes.",
+                "B six to eight minutes.",
+                "C eight and a half minutes."
               ],
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 15,
-              "text": "Placeholder question 15",
+              "text": "As a 'helmsman', David has the responsibility of deciding",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A who will be the members of his crew.",
+                "B what equipment it will be necessary to take.",
+                "C if the lifeboat should be launched."
               ],
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 16,
-              "text": "Placeholder question 16",
+              "text": "As well as going out on the lifeboat, David",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 17,
-              "text": "Placeholder question 17",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 18,
-              "text": "Placeholder question 18",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 19,
-              "text": "Placeholder question 19",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 20,
-              "text": "Placeholder question 20",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A gives talks on safety at sea.",
+                "B helps with fundraising.",
+                "C recruits new volunteers."
               ],
               "answer": [
                 "A"
               ]
             }
           ]
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 17 and 18. Choose TWO letters, A–E.",
+          "ids": [
+            17,
+            18
+          ],
+          "max": 2,
+          "text": "Which TWO things does David say about the lifeboat volunteer training?",
+          "options": [
+            "A The residential course developed his leadership skills.",
+            "B The training in use of ropes and knots was quite brief.",
+            "C The training exercises have built up his mental strength.",
+            "D The casualty care activities were particularly challenging for him.",
+            "E The wave tank activities provided practice in survival techniques."
+          ],
+          "answer": [
+            "C",
+            "E"
+          ]
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 19 and 20. Choose TWO letters, A–E.",
+          "ids": [
+            19,
+            20
+          ],
+          "max": 2,
+          "text": "Which TWO things does David find most motivating about the work he does?",
+          "options": [
+            "A working as part of a team",
+            "B experiences when working in winter",
+            "C being thanked by those he has helped",
+            "D the fact that it keeps him fit",
+            "E the chance to develop new equipment"
+          ],
+          "answer": [
+            "A",
+            "B"
+          ]
         }
+      ],
+      "transcript": "Working as a Lifeboat Volunteer\nANNOUNCER: Part 2. You will hear a man called David talking on the radio about his work as a lifeboat volunteer. First, you have some time to look at questions 11 to 16. Now listen carefully and answer questions 11 to 16.\nSPEAKER: I never really planned to be a lifeboat volunteer when I came to live in Northsea. I'd been working in London as a website designer, but although that was interesting, I didn't like city life. I'd been really keen on boats as a teenager, and I thought if I went to live by the sea, I might be able to pursue that interest a bit more in my free time. Then, I found that the Lifeboat Institution was looking for volunteers, so I decided to apply. The Lifeboat Institution building here in Northsea's hard to miss. It's one of the largest in the country. It was built 15 years ago, with funds provided by a generous member of the public who'd lived here all her life. As the Lifeboat Institution is a charity that relies on that kind of donation, rather than funding provided by the government, that was a huge help to us. When I applied, I had to have a health assessment. The doctors were particularly interested in my vision. I used to be short sighted, so I'd had to wear glasses, but I'd had laser eye surgery two years earlier, so that was OK. They gave me tests for colour blindness, and they thought I might have a problem there, but it turned out I was OK. When the coastguard gets an alert, all the volunteers are contacted and rush to the lifeboat station. Our target's to get there in five minutes. Then we try to get the boat off the dock and out to sea in another six to eight minutes. Our team's proud that we usually achieve that. The average time across the country's eight and a half minutes. I've recently qualified as what's called a helmsman, which means I have the ultimate responsibility for the lifeboat. I have to check that the equipment we use is in working order. The crew have special life jackets that can support up to four people in the water, and it's ultimately my decision whether it's safe to launch the boat. But it's very rare not to launch it, even in the worst weather. As well as going out on the lifeboat, my work involves other things too. A lot of people underestimate how quickly conditions can change at sea, so I speak to youth groups and sailing clubs in the area. About the sorts of problems that sailors and swimmers can have, if the weather suddenly gets bad. We also have a lot of volunteers who organise activities to raise money for us. And we couldn't manage without them.\nANNOUNCER: Before you hear the rest of the talk, you have some time to look at questions 17 to 20. Now listen and answer questions 17 to 20.\nSPEAKER: The training we get is a continuous process, focusing on technical competence and safe handling techniques, and it's given me the confidence to deal with extreme situations without panicking. I was glad I'd done a first aid course before I started, as that's a big help with the casualty care activities we do. We've done a lot on how to deal with ropes and tie knots - that's an essential skill. After a year, I did a one-week residential course. Led by specialists, they had a wave-tank where they could create extreme weather conditions - so we could get experience at what to do if the boat turned over in a storm at night, for example. Since I started, I've had to deal with a range of emergency situations, but the work's hugely motivating. It's not just about saving lives. I've learned a lot about the technology involved. My background in IT's been useful here, and I can use my expertise to help other volunteers. They're a great group. We're like a family really, which helps when you're dragging yourself out of bed on a cold stormy night. But actually, it's the colder months that can be the most rewarding time. That's when the incidents tend to be more serious, and you realise that you can make a huge difference to the outcome. So, if any of you listeners are interested, why don't you give us a call...\nANNOUNCER: That is the end of part 2. You now have 30 seconds to check your answers to part 2.",
+      "cues": [
+        0.0,
+        0,
+        1.95,
+        9.61,
+        66.89,
+        66.89,
+        72.65,
+        80.13,
+        89.97,
+        97.51,
+        102.05,
+        104.81,
+        111.55,
+        121.87,
+        125.59,
+        129.23,
+        137.67,
+        146.15,
+        152.87,
+        156.05,
+        161.75,
+        165.71,
+        170.63,
+        178.61,
+        181.75,
+        192.51,
+        197.03,
+        202.47,
+        210.61,
+        217.51,
+        223.45,
+        228.71,
+        254.87,
+        262.15,
+        276.93,
+        285.23,
+        291.89,
+        295.71,
+        308.69,
+        317.39,
+        320.31,
+        323.79,
+        330.65,
+        332.37,
+        339.23,
+        344.33,
+        351.63,
+        397.95,
+        397.95
       ]
     },
     {
       "part": 3,
       "groups": [
         {
-          "type": "checkbox",
-          "instruction": "Questions 21 and 22. Choose TWO letters, A–E.",
-          "ids": [
-            21,
-            22
-          ],
-          "max": 2,
-          "text": "Which TWO placeholder statements are correct?",
-          "options": [
-            "A option",
-            "B option",
-            "C option",
-            "D option",
-            "E option"
-          ],
-          "answer": [
-            "A",
-            "B"
-          ]
-        },
-        {
-          "type": "matching",
-          "instruction": "Questions 23–30. Choose the correct letter, A–F, next to Questions 23–30.",
-          "options": [
-            "A choice",
-            "B choice",
-            "C choice",
-            "D choice",
-            "E choice",
-            "F choice"
-          ],
+          "type": "mcq",
+          "instruction": "Questions 21–24. Choose the correct letter, A, B or C.",
           "questions": [
             {
-              "id": 23,
-              "text": "Placeholder item 23",
+              "id": 21,
+              "text": "At first, Don thought the topic of recycling footwear might be too",
+              "options": [
+                "A limited in scope.",
+                "B hard to research.",
+                "C boring for listeners."
+              ],
               "answer": [
                 "A"
+              ]
+            },
+            {
+              "id": 22,
+              "text": "When discussing trainers, Bella and Don disagree about",
+              "options": [
+                "A how popular they are among young people.",
+                "B how suitable they are for school.",
+                "C how quickly they wear out."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 23,
+              "text": "Bella says that she sometimes recycles shoes because",
+              "options": [
+                "A they no longer fit.",
+                "B she no longer likes them.",
+                "C they are no longer in fashion."
+              ],
+              "answer": [
+                "B"
               ]
             },
             {
               "id": 24,
-              "text": "Placeholder item 24",
+              "text": "What did the article say that confused Don?",
+              "options": [
+                "A Public consumption of footwear has risen.",
+                "B Less footwear is recycled now than in the past.",
+                "C People dispose of more footwear than they used to."
+              ],
               "answer": [
-                "A"
+                "B"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 25–28. What reasons did the recycling manager give for rejecting footwear, according to the students?\nChoose the correct letter, A–F, next to Questions 25–28.",
+          "title": "Footwear",
+          "optionsTitle": "Reasons",
+          "options": [
+            "A one shoe was missing",
+            "B the colour of one shoe had faded",
+            "C one shoe had a hole in it",
+            "D the shoes were brand new",
+            "E the shoes were too dirty",
+            "F the stitching on the shoes was broken"
+          ],
+          "questions": [
             {
               "id": 25,
-              "text": "Placeholder item 25",
+              "text": "the high-heeled shoes",
               "answer": [
-                "A"
+                "E"
               ]
             },
             {
               "id": 26,
-              "text": "Placeholder item 26",
+              "text": "the ankle boots",
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 27,
-              "text": "Placeholder item 27",
+              "text": "the baby shoes",
               "answer": [
                 "A"
               ]
             },
             {
               "id": 28,
-              "text": "Placeholder item 28",
+              "text": "the trainers",
               "answer": [
-                "A"
+                "C"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "instruction": "Questions 29 and 30. Choose the correct letter, A, B or C.",
+          "questions": [
             {
               "id": 29,
-              "text": "Placeholder item 29",
+              "text": "Why did the project to make 'new' shoes out of old shoes fail?",
+              "options": [
+                "A People believed the 'new' pairs of shoes were unhygienic.",
+                "B There were not enough good parts to use in the old shoes.",
+                "C The shoes in the 'new' pairs were not completely alike."
+              ],
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 30,
-              "text": "Placeholder item 30",
+              "text": "Bella and Don agree that they can present their topic",
+              "options": [
+                "A from a new angle.",
+                "B with relevant images.",
+                "C in a straightforward way."
+              ],
               "answer": [
                 "A"
               ]
             }
           ]
         }
+      ],
+      "transcript": "Recycling Footwear: Challenges and Opportunities\nANNOUNCER: Part 3, you will hear two students called Bella and Don, discussing a presentation they plan to do on recycling footwear. First you have some time to look at questions 21 to 24. Now listen carefully and answer questions 21 to 24.\nBELLA: Hi, Don. Did you get the copy of the article on recycling footwear that I emailed you?\nDON: Yeah, it's here. I've had a look at it.\nBELLA: So, do you think it's a good topic for our presentation?\nDON: Well, before I started reading it, I thought, recycling footwear? Well, although it's quite interesting, perhaps there isn't enough to say about it. 'Cause we put shoes in recycling bins, they go to charity shops, and that's about it.\nBELLA: But there's much more to it than that.\nDON: I realise that now. And I'm keen to research the topic more.\nBELLA: That's great.\nDON: One of the things I didn't realise until I read the article was just how many pairs of trainers get recycled.\nBELLA: Well, a lot of young people wear them all the time now. They've become more popular than ordinary shoes.\nDON: I know, I guess they are very hard wearing. But don't they look a bit casual for school uniform? I don't think they're right for that.\nBELLA: Actually, I think some of them look quite smart on pupils, better than a scruffy old pair of shoes. So, do you keep shoes a long time?\nDON: Yes, though I do tend to wear my old pairs for doing dirty jobs like cleaning my bike.\nBELLA: I must admit, I've recycled some perfectly good shoes that haven't gone out of fashion and still fit, just because they don't look great on me anymore. That's awful, isn't it?\nDON: I think it's common because there's so much choice. The article did say that recent sales of footwear have increased enormously.\nBELLA: That didn't surprise me.\nDON: No. But then it said that the amount of recycled footwear has fallen, it's 6% now, compared to a previous level of 11%. That doesn't seem to make sense.\nBELLA: That's because not everything goes through the recycling process. Some footwear just isn't good enough to resell for one reason or another, and gets rejected.\nANNOUNCER: Before you hear the rest of the discussion, you have some time to look at questions 25 to 30. Now listen and answer questions 25 to 30.\nBELLA: So, let's find some examples in the article of footwear that was rejected for recycling.\nDON: OK, I think there are some in the interview with the recycling manager. Yeah, here it is.\nBELLA: Hmm. Let's start with the lady's high-heeled shoes. What did he say about those?\nDON: He said they were probably expensive. The material was suede, and they were beige in colour. It looked like someone had only worn them once, but in a very wet field. So the heels were too stained with mud and grass to resell them.\nBELLA: OK, and the leather ankle boots, what was wrong with them?\nDON: Apparently, the heels were worn, but that wasn't the problem. One of the shoes was a much lighter shade than the other one. It had obviously been left in the sun. I suppose even second-hand shoes should look the same.\nBELLA: Sure. Then there were the red baby shoes.\nDON: Oh yes. We're told to tie shoes together when we put them in a recycling bin.\nBELLA: People often don't bother. You'd think it would have been easy to find the other, but it wasn't. That was a shame because they were obviously new.\nDON: The trainers were interesting. He said they looked like they'd been worn by a marathon runner.\nBELLA: Yeah, weren't they split?\nDON: Not exactly. One of the soles was so worn under the foot that you could put your finger through it. Well, we could certainly use some of those examples in our presentation to explain why 90% of shoes that people take to recycling centres or bins get thrown into landfill.\nBELLA: Hmm. What did you think about the project his team set up to avoid this by making new shoes out of the good parts of old shoes?\nDON: It sounded like a good idea. They get so many shoes, they should be able to match parts. I wasn't surprised that it failed though. I mean, who wants to buy second-hand shoes really? Think of all the germs you could catch.\nBELLA: Well, people didn't refuse them for that reason, did they? It was because the pairs of shoes weren't identical.\nDON: They still managed to ship them overseas though.\nBELLA: That's another area we need to discuss.\nDON: You know, I used to consider this topic just from my own perspective. By thinking about my own recycling behaviour, without looking at the bigger picture. So much happens once shoes leave the recycling area.\nBELLA: It's not as simple as you first think, and we can show that by taking a very different approach to it.\nDON: Absolutely. So let's discuss...\nANNOUNCER: That is the end of part 3. You now have 30 seconds to check your answers to part 3.",
+      "cues": [
+        0.0,
+        0,
+        11.57,
+        36.11,
+        44.79,
+        46.31,
+        51.29,
+        52.99,
+        54.51,
+        57.47,
+        63.35,
+        69.17,
+        75.09,
+        77.73,
+        79.29,
+        81.85,
+        82.31,
+        90.25,
+        94.25,
+        97.17,
+        101.03,
+        104.31,
+        105.87,
+        113.47,
+        116.93,
+        123.81,
+        133.41,
+        135.99,
+        139.87,
+        145.09,
+        146.45,
+        147.53,
+        156.47,
+        158.79,
+        163.97,
+        210.11,
+        210.11,
+        217.99,
+        226.21,
+        231.13,
+        233.15,
+        234.83,
+        238.33,
+        240.59,
+        244.19,
+        248.91,
+        254.83,
+        260.55,
+        263.93,
+        269.69,
+        273.39,
+        276.07,
+        279.25,
+        281.03,
+        283.85,
+        285.41,
+        290.21,
+        291.57,
+        297.35,
+        301.69,
+        303.97,
+        308.15,
+        310.79,
+        312.31,
+        318.21,
+        330.25,
+        331.77,
+        339.97,
+        342.45,
+        347.13,
+        350.07,
+        354.61,
+        357.25,
+        360.95,
+        364.41,
+        367.39,
+        369.57,
+        374.57,
+        380.25,
+        384.61,
+        391.47,
+        392.99,
+        399.57,
+        402.05
       ]
     },
     {
@@ -277,42 +597,94 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 31–40. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Demo lecture notes",
-          "content": "- Placeholder note 31: {{31}}\n- Placeholder note 32: {{32}}\n- Placeholder note 33: {{33}}\n- Placeholder note 34: {{34}}\n- Placeholder note 35: {{35}}\n- Placeholder note 36: {{36}}\n- Placeholder note 37: {{37}}\n- Placeholder note 38: {{38}}\n- Placeholder note 39: {{39}}\n- Placeholder note 40: {{40}}",
+          "instruction": "Questions 31–40\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "# Tardigrades\n- more than 1,000 species, 0.05–1.2 millimetres long\n- also known as water 'bears' (due to how they {{31}}) and 'moss piglets'\n# Physical appearance\n- a {{32}} round body and four pairs of legs\n- claws or {{33}} for gripping\n- absence of respiratory organs\n- body filled with a liquid that carries both {{34}} and blood\n- mouth shaped like a {{35}} with teeth called stylets\n# Habitat\n- often found at the bottom of a lake or on plants\n- very resilient and can exist in very low or high {{36}}\n# Cryptobiosis\n- In dry conditions, they roll into a ball called a 'tun'.\n- They stay alive with a much lower metabolism than usual.\n- A type of {{37}} ensures their DNA is not damaged.\n- Research is underway to find out how many days they can stay alive in {{38}}.\n# Feeding\n- consume liquids, e.g., those found in moss or {{39}}\n- may eat other tardigrades\n# Conservation status\n- They are not considered to be {{40}}.",
           "answers": {
             "31": [
-              "answer31"
+              "move"
             ],
             "32": [
-              "answer32"
+              "short"
             ],
             "33": [
-              "answer33"
+              "discs",
+              "disks"
             ],
             "34": [
-              "answer34"
+              "oxygen"
             ],
             "35": [
-              "answer35"
+              "tube"
             ],
             "36": [
-              "answer36"
+              "temperatures",
+              "temperature"
             ],
             "37": [
-              "answer37"
+              "protein"
             ],
             "38": [
-              "answer38"
+              "space"
             ],
             "39": [
-              "answer39"
+              "seaweed"
             ],
             "40": [
-              "answer40"
+              "endangered"
             ]
           }
         }
+      ],
+      "transcript": "Tardigrades: The Microscopic Survivors\nANNOUNCER: Part 4, you will hear a zoology student giving a presentation about an animal called a tardigrade. First, you have some time to look at questions 31 to 40. Now listen carefully and answer questions 31 to 40.\nSPEAKER: For my project on invertebrates, I chose to study tardigrades. These are microscopic, or to be more precise, near-microscopic animals. There are well over 1,000 known species of these tiny animals, which belong to the phylum Tardigrada. Most tardigrades range in length from 0.05 to 1 millimetre, though the largest species can grow to be 1.2 millimetres in length. They are also sometimes called water bears: water because that's where they thrive best, and bear because of the way they move. Moss piglet is another name for tardigrades, because of the way they look when viewed from the front. They were first discovered in Germany in 1773 by Johann Goeze, who coined the name \"Tardigrada\". As I say, there are many different species of tardigrade, too many to describe here, but generally speaking, the different species share similar physical traits. They have a body which is short and also rounded, a bit like a barrel. And the body comprises four segments, each segment has a pair of legs, at the end of which are between four and eight sharp claws. I should also say that some species don't have any claws. What they have are discs. And these work by means of suction. They enable the tardigrade to cling on to surfaces or to grip its prey. Within the body, there are no lungs or any organs for breathing at all. Instead, oxygen and also blood are transported in a fluid that fills the cavity of the body. As far as the tardigrade's head is concerned, the best way I can describe this is that it looks rather strange - a bit squashed even - though many of the websites I looked at described its appearance as cute. Which isn't exactly very scientific. The tardigrade's mouth is a kind of tube that can open outwards to reveal teeth-like structures known as \"stylets\". These are sharp enough to pierce plant or animal cells. So where are tardigrades found? Well, they live in every part of the world, in a variety of habitats, most commonly on the bed of a lake, or on many kinds of plants, or in very wet environments. There's been some interesting research which has found that tardigrades are capable of surviving radiation and very high pressure, and they're also able to withstand temperatures as cold as minus 200 degrees centigrade, or highs of more than 148 degrees centigrade, which is incredibly hot. It has been said that tardigrades could survive long after human beings have been wiped out, even in the event of an asteroid hitting the earth. If conditions become too extreme and tardigrades are at risk of drying out, they enter a state called cryptobiosis. They curl into a ball called a tun. That's T-U-N, by retracting their head and legs, and their metabolism drops to less than 1% of normal levels. They can remain like this until they're reintroduced to water, when they will come back to life in a matter of a few hours. While in a state of cryptobiosis, tardigrades produce a protein that protects their DNA. In 2016, scientists revived two tardigrades that had been tuns for more than 30 years. There was a report that in 1948 a 120-year-old tun was revived, but this experiment has never been repeated. There are currently several tests taking place in space to determine how long tardigrades might be able to survive there. I believe the record so far is 10 days. So moving on, in terms of their diet, tardigrades consume liquids in order to survive. Although they have teeth, they don't use these for chewing. They suck the juices from moss or extract fluid from seaweed, but some species prey on other tardigrades, from other species or within their own. I suppose this isn't surprising given that tardigrades are mainly comprised of liquid and are coated with a type of gel. Finally, I'd like to mention the conservation status of tardigrades. It is estimated that they have been in existence for approximately half a billion years, and in that time, they have survived five mass extinctions. So it will probably come as no surprise to you that tardigrades have not been evaluated by the International Union for Conservation of Nature, and are not on any endangered list. Some researchers have described them as thriving. Does anyone have any questions they'd like to ask?\nANNOUNCER: That is the end of part 4. You now have one minute to check your answers to part 4.",
+      "cues": [
+        0.0,
+        0,
+        8.35,
+        62.51,
+        70.83,
+        75.71,
+        80.81,
+        88.47,
+        100.91,
+        109.53,
+        116.87,
+        126.51,
+        138.35,
+        144.39,
+        154.91,
+        159.49,
+        161.77,
+        164.97,
+        170.87,
+        176.01,
+        184.29,
+        198.33,
+        201.51,
+        210.41,
+        215.15,
+        218.15,
+        231.57,
+        258.85,
+        268.75,
+        277.47,
+        280.63,
+        290.17,
+        298.05,
+        305.89,
+        313.73,
+        324.17,
+        333.27,
+        337.27,
+        345.93,
+        350.11,
+        362.15,
+        371.15,
+        376.01,
+        386.91,
+        400.19,
+        404.91,
+        477.09,
+        477.09
       ]
     }
   ]
