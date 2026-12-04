@@ -6,43 +6,149 @@
       "part": 1,
       "groups": [
         {
-          "type": "note-completion",
-          "instruction": "Questions 1–10. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Cambridge 20 Test 3 – demo form",
-          "content": "- Placeholder note 1: {{1}}\n- Placeholder note 2: {{2}}\n- Placeholder note 3: {{3}}\n- Placeholder note 4: {{4}}\n- Placeholder note 5: {{5}}\n- Placeholder note 6: {{6}}\n- Placeholder note 7: {{7}}\n- Placeholder note 8: {{8}}\n- Placeholder note 9: {{9}}\n- Placeholder note 10: {{10}}",
+          "type": "table-completion",
+          "instruction": "Questions 1–10\nComplete the table below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "title": "Furniture Rental Companies",
+          "columns": [
+            "Name of company",
+            "Information about costs",
+            "Additional notes"
+          ],
+          "rows": [
+            [
+              "Peak Rentals",
+              "Prices range from $105 to ${{1}} per room per month",
+              "• The furniture is very {{2}}\n• Delivers in 1-2 days\n• Special offer: free {{3}} with every living room set"
+            ],
+            [
+              "{{4}} and Oliver",
+              "Mid-range prices\n12% monthly fee for {{5}}",
+              "Also offers a cleaning service"
+            ],
+            [
+              "Larch Furniture",
+              "Offers cheapest prices for renting furniture and {{6}} items",
+              "• Must have own {{7}}\n• Minimum contract length: six months"
+            ],
+            [
+              "{{8}} Rentals",
+              "See the {{9}} for the most up-to-date prices",
+              "{{10}} are allowed within 7 days of delivery"
+            ]
+          ],
           "answers": {
             "1": [
-              "answer1"
+              "239",
+              "two hundred thirty-nine",
+              "two hundred and thirty-nine"
             ],
             "2": [
-              "answer2"
+              "modern"
             ],
             "3": [
-              "answer3"
+              "lamp"
             ],
             "4": [
-              "answer4"
+              "Aaron"
             ],
             "5": [
-              "answer5"
+              "damage"
             ],
             "6": [
-              "answer6"
+              "electronic"
             ],
             "7": [
-              "answer7"
+              "insurance"
             ],
             "8": [
-              "answer8"
+              "Space"
             ],
             "9": [
-              "answer9"
+              "app"
             ],
             "10": [
-              "answer10"
+              "exchanges"
             ]
           }
         }
+      ],
+      "transcript": "Furniture Rental Company Consultation\nANNOUNCER: Part 1. You will hear a woman phoning the owner of a house she is going to rent about companies that she could rent furniture from. First, you have some time to look at questions 1 to 5. Now listen carefully and answer questions 1 to 5.\nMAN: Good morning.\nSHELLEY MAYER: Hi, this is Shelley Mayer. I'm renting your house on Archwood Avenue. I'm due to move in next week.\nMAN: Oh yes, hello, Ms Mayer. What can I do for you?\nSHELLEY MAYER: When I viewed the house, I told you I'll most probably need to rent some furniture - at least until I know whether my temporary work contract is going to be made permanent.\nMAN: Yes, of course. I remember. And I said I could give you some information about furniture rental companies in the city.\nSHELLEY MAYER: That's right.\nMAN: Well, the biggest company is called Peak Rentals. I've recommended them to other people, and I've always heard positive reports about them.\nSHELLEY MAYER: Could you give me an idea of their costs?\nMAN: Sure, I actually have one of their brochures here. It says the monthly price per room starts at $105 and goes up to $239. That depends on which rooms you need furniture for, of course.\nSHELLEY MAYER: Sure. It's just to get a general idea of how much it's gonna cost. And you said you had some positive feedback about this company.\nMAN: Yes. People have mentioned that the furniture from Peak Rentals is more modern than any of the other companies. And also, once you place an order, the furniture will be delivered to you in just 1 or 2 days.\nSHELLEY MAYER: That would be really helpful.\nMAN: Oh, and the brochure says that there's a special offer at the moment, if you rent living room furniture. I believe that's a set of chairs and a TV table. You'll also get a lamp at no extra cost.\nSHELLEY MAYER: Ok, but you know that price range you gave is more than I was hoping to pay.\nMAN: Then you could try Aaron and Oliver.\nSHELLEY MAYER: Sorry, what and Oliver?\nMAN: Aaron, double A R O N.\nSHELLEY MAYER: Ok, are they cheaper?\nMAN: I'd say they're a mid price company, but if you chose them, you need to be aware that they charge an extra 12% every month in case of damage.\nSHELLEY MAYER: I see. I'd have to do the math carefully then.\nMAN: Right. But one helpful thing is that they also do cleaning for customers.\nSHELLEY MAYER: For the furniture?\nMAN: For the house.\nSHELLEY MAYER: Oh, I see. I probably won't need that.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 6 to 10. Now listen and answer questions 6 to 10.\nMAN: There's another company called Larch Furniture. It's quite new, and it has the lowest prices in town. That's for both furniture and also electronic equipment.\nSHELLEY MAYER: Well, that would be good. I'm not bringing much with me, and I won't have much time to go shopping after I start my job.\nMAN: There are two things you need to know about Larch Furniture. First of all, you have to take out insurance on the furniture, and you need to organize that yourself.\nSHELLEY MAYER: That wouldn't be too hard.\nMAN: Also, you can't take out a contract for less than 6 months. But I figure that might not be a problem for you. You're renting the house for 12 months after all, aren't you?\nSHELLEY MAYER: Yes. OK. Well, I...\nMAN: Sorry to interrupt. I just thought of another furniture rental company. It's called Space Rentals, and it's located very near to the house.\nSHELLEY MAYER: OK.\nMAN: I don't have any information about their charges. So it's best to use their app to find out what it would cost you to use them.\nSHELLEY MAYER: OK, thanks. I'll do that.\nMAN: One good thing about that company is that if you don't like the furniture once it's delivered, you can request exchanges, as long as you do that within a week of receiving it.\nSHELLEY MAYER: That sounds really great. Ok, well thanks very much, that's so helpful.\nANNOUNCER: That is the end of part 1. You now have one minute to check your answers to part 1.",
+      "cues": [
+        0.0,
+        0,
+        2.41,
+        11.03,
+        44.87,
+        53.17,
+        54.87,
+        57.17,
+        59.29,
+        62.27,
+        64.17,
+        65.87,
+        76.13,
+        77.03,
+        78.19,
+        83.45,
+        84.01,
+        88.57,
+        92.97,
+        96.53,
+        100.09,
+        108.13,
+        111.71,
+        113.07,
+        117.63,
+        122.31,
+        123.11,
+        129.71,
+        136.41,
+        138.79,
+        146.45,
+        150.21,
+        154.27,
+        159.73,
+        162.51,
+        166.01,
+        170.89,
+        172.53,
+        183.07,
+        184.45,
+        186.87,
+        187.93,
+        191.83,
+        193.95,
+        195.03,
+        196.27,
+        201.15,
+        242.09,
+        249.29,
+        253.17,
+        257.07,
+        261.31,
+        263.35,
+        270.43,
+        274.27,
+        280.41,
+        282.99,
+        286.85,
+        290.13,
+        293.75,
+        296.19,
+        296.19,
+        296.19,
+        298.05,
+        300.65,
+        307.29,
+        307.29,
+        311.25,
+        316.23,
+        317.11,
+        318.65,
+        328.59,
+        332.75,
+        339.55,
+        342.11
       ]
     },
     {
@@ -50,27 +156,28 @@
       "groups": [
         {
           "type": "mcq",
-          "instruction": "Questions 11–20. Choose the correct letter, A, B or C.",
+          "instruction": "Questions 11–16. Choose the correct letter, A, B or C.",
+          "title": "Bidcaster Community Archaeology Project",
           "questions": [
             {
               "id": 11,
-              "text": "Placeholder question 11",
+              "text": "Who was responsible for starting the community project?",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A the castle owners",
+                "B a national charity",
+                "C the local council"
               ],
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 12,
-              "text": "Placeholder question 12",
+              "text": "How was the gold coin found?",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A Heavy rain had removed some of the soil.",
+                "B The ground was dug up by wild rabbits.",
+                "C A person with a metal detector searched the area."
               ],
               "answer": [
                 "A"
@@ -78,11 +185,11 @@
             },
             {
               "id": 13,
-              "text": "Placeholder question 13",
+              "text": "What led the archaeologists to believe there was an ancient village on this site?",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A the lucky discovery of old records",
+                "B the bases of several structures visible in the grass",
+                "C the unusual stones found near the castle"
               ],
               "answer": [
                 "A"
@@ -90,186 +197,353 @@
             },
             {
               "id": 14,
-              "text": "Placeholder question 14",
+              "text": "What are the team still hoping to find?",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A everyday pottery",
+                "B animal bones",
+                "C pieces of jewellery"
               ],
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 15,
-              "text": "Placeholder question 15",
+              "text": "What was found on the other side of the river to the castle?",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A the remains of a large palace",
+                "B the outline of fields",
+                "C a number of small huts"
               ],
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 16,
-              "text": "Placeholder question 16",
+              "text": "What do the team plan to do after work ends this summer?",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A prepare a display for a museum",
+                "B take part in a television programme",
+                "C start to organise school visits"
               ],
               "answer": [
-                "A"
+                "C"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "type": "map",
+          "instruction": "Questions 17–20. Label the map below.\nChoose the correct letter, A–G, next to Questions 17–20.",
+          "title": "Bidcaster Archaeological Dig",
+          "image": "/assets/maps/listening/cambridge-20-test-3-part-2.jpg",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G"
+          ],
+          "questions": [
             {
               "id": 17,
-              "text": "Placeholder question 17",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "bridge foundations",
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 18,
-              "text": "Placeholder question 18",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "rubbish pit",
               "answer": [
                 "A"
               ]
             },
             {
               "id": 19,
-              "text": "Placeholder question 19",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "meeting hall",
               "answer": [
-                "A"
+                "G"
               ]
             },
             {
               "id": 20,
-              "text": "Placeholder question 20",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "fish pond",
               "answer": [
-                "A"
+                "E"
               ]
             }
           ]
         }
+      ],
+      "transcript": "Archaeological Excavation of an Ancient Village\nANNOUNCER: Part 2. You will hear an archaeologist who is part of a community project to excavate an ancient village, talking to members of the public who are visiting the site. First, you have some time to look at questions 11 to 16. Now listen carefully and answer questions 11 to 16.\nHAYDEN: Hello, I'm Hayden. I'm one of the archaeologists investigating the site here at Bidcaster. This is the third summer for this community project. And most of the people digging here are volunteers. I'm a full-time archaeologist for the town council, but I was asked to join the project by NHA, a charity which sets up projects like this up and down the country. As you can see, we're next to Bidcaster Castle, which is great, because the owners let us use their facilities. So, how did we get to where we are today? Many archaeology projects happen when an ancient object is found, and in our case that object was a gold coin. Coins are often found by people using metal detectors to look for things buried in the ground, or coins are uncovered when wild animals like rabbits have been digging tunnels. Here, a walker found it on the ground after a rainstorm washed away some of the earth and sand. When the story of the gold coin hit the news, Peter Swift, an amateur historian, contacted me to say he believed there had been a village on this site. Centuries before the castle was built. Just by chance, the team found some old maps and documents in our library, which showed 500-year-old drawings of ruined buildings on the grassy area between the outer stone walls of the castle and the river. We knew then we were onto something. Over the three summers the team has been here, we found the remains of several buildings, and more broken pots than you can count. Normally you'd expect to find brooches and other jewelry. But we're still waiting to uncover any such items. The people who once lived here were skilled at making tools from animal bones, as you'll see when you visit the exhibition. Besides the discovery of the village, we've also found evidence of human activity on the other side of the river. No other houses or huts so far. But we can see the borders of an ancient field system. At one point we found a long wall and thought it was an ancient palace, but it turned out to be a modern wall. This summer's work will end soon, but we'll be back next summer. In the meantime, we're putting on a series of guided tours for school groups this autumn. Oh, and um maybe you saw the TV documentary about our project. That suggested the objects we found are going to the town's museum, but we don't know that for sure yet.\nANNOUNCER: Before you hear the rest of the talk, you have some time to look at questions 17 to 20. Now listen and answer questions 17 to 20.\nHAYDEN: When you enter the site, please make sure you keep to the paths at all times. There are a few other things, um the highlights of the site if you like that I want to mention. Take a look at the map. Our present location is marked at the bottom. This year, we've identified the foundations of an ancient bridge, and it's really exciting today because a team of divers are in the river searching for lost objects. To reach the bridge, take the main path ahead of you, go straight on, and keep going till the path bends to the left. You'll see a smaller track leading off to the right. Follow that to take you to the river where the divers are. You might be interested to see the rubbish pit. This is very near the castle walls in the northwest corner of the site. It actually dates to the time of the castle and not the ancient village. We found oyster shells and fish bones, and we assumed they were thrown from the castle kitchen above. One area we excavated in the first summer uncovered the site of a meeting hall. We knew it was an important building, because it had two rows of post holes. Deep enough to support a large roof. It's the largest structure in the central area of the site, next to the current excavation area. Last year we discovered a fish pond in the ancient village. Normally these were beside a river. The pond here is further away, but it's possible the river has moved slightly. Anyway, to get there from here, you turn right at the first information board you come to, and follow the path into the trees. Before you come out of the trees, you'll see it on your right. If you reach the river, you've gone too far. So does anyone have an...\nANNOUNCER: That is the end of part 2. You now have 30 seconds to check your answers to part 2.",
+      "cues": [
+        0.0,
+        0,
+        2.23,
+        12.63,
+        66.91,
+        75.45,
+        77.15,
+        82.05,
+        84.95,
+        89.05,
+        100.83,
+        108.85,
+        112.77,
+        122.33,
+        135.03,
+        142.37,
+        153.11,
+        157.01,
+        172.91,
+        176.51,
+        185.91,
+        189.49,
+        193.55,
+        202.87,
+        210.41,
+        213.59,
+        217.57,
+        225.83,
+        230.89,
+        237.63,
+        242.51,
+        252.81,
+        289.39,
+        296.99,
+        303.01,
+        309.27,
+        310.95,
+        315.41,
+        328.07,
+        337.71,
+        341.85,
+        346.35,
+        349.87,
+        355.55,
+        360.81,
+        369.27,
+        375.45,
+        380.33,
+        383.79,
+        391.57,
+        396.29,
+        398.47,
+        404.89,
+        415.33,
+        419.59,
+        423.45,
+        429.21,
+        432.11
       ]
     },
     {
       "part": 3,
       "groups": [
         {
-          "type": "checkbox",
-          "instruction": "Questions 21 and 22. Choose TWO letters, A–E.",
-          "ids": [
-            21,
-            22
-          ],
-          "max": 2,
-          "text": "Which TWO placeholder statements are correct?",
-          "options": [
-            "A option",
-            "B option",
-            "C option",
-            "D option",
-            "E option"
-          ],
-          "answer": [
-            "A",
-            "B"
-          ]
-        },
-        {
-          "type": "matching",
-          "instruction": "Questions 23–30. Choose the correct letter, A–F, next to Questions 23–30.",
-          "options": [
-            "A choice",
-            "B choice",
-            "C choice",
-            "D choice",
-            "E choice",
-            "F choice"
-          ],
+          "type": "mcq",
+          "instruction": "Questions 21–26. Choose the correct letter, A, B or C.",
+          "title": "Project on Theatre Programmes",
           "questions": [
             {
-              "id": 23,
-              "text": "Placeholder item 23",
+              "id": 21,
+              "text": "Finn was pleased to discover that their topic",
+              "options": [
+                "A was not familiar to their module leader.",
+                "B had not been chosen by other students.",
+                "C did not prove to be difficult to research."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 22,
+              "text": "Maya says a mistaken belief about theatre programmes is that",
+              "options": [
+                "A theatres pay companies to produce them.",
+                "B few theatre-goers buy them nowadays.",
+                "C they contain far more adverts than previously."
+              ],
               "answer": [
                 "A"
               ]
             },
             {
+              "id": 23,
+              "text": "Finn was surprised that, in early British theatre, programmes",
+              "options": [
+                "A were difficult for audiences to obtain.",
+                "B were given out free of charge.",
+                "C were seen as a kind of contract."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
               "id": 24,
-              "text": "Placeholder item 24",
+              "text": "Maya feels their project should include an explanation of why companies of actors",
+              "options": [
+                "A promoted their own plays.",
+                "B performed plays outdoors.",
+                "C had to tour with their plays."
+              ],
               "answer": [
                 "A"
               ]
             },
             {
               "id": 25,
-              "text": "Placeholder item 25",
+              "text": "Finn and Maya both think that, compared to nineteenth-century programmes, those from the eighteenth century",
+              "options": [
+                "A were more original.",
+                "B were more colourful.",
+                "C were more informative."
+              ],
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 26,
-              "text": "Placeholder item 26",
+              "text": "Maya doesn't fully understand why, in the twentieth century,",
+              "options": [
+                "A very few theatre programmes were printed in the USA.",
+                "B British theatre programmes failed to develop for so long.",
+                "C theatre programmes in Britain copied fashions from the USA."
+              ],
               "answer": [
-                "A"
+                "B"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 27–30. What comment is made about the programme for each of the following shows?\nChoose the correct letter, A–F, next to Questions 27–30.",
+          "title": "Show",
+          "optionsTitle": "Comments about programme",
+          "options": [
+            "A Its origin is somewhat controversial.",
+            "B It is historically significant for a country.",
+            "C It was effective at attracting audiences.",
+            "D It is included in a recent project.",
+            "E It contains insights into the show.",
+            "F It resembles an artwork."
+          ],
+          "questions": [
             {
               "id": 27,
-              "text": "Placeholder item 27",
+              "text": "Ruy Blas",
               "answer": [
-                "A"
+                "F"
               ]
             },
             {
               "id": 28,
-              "text": "Placeholder item 28",
+              "text": "Man of La Mancha",
               "answer": [
-                "A"
+                "E"
               ]
             },
             {
               "id": 29,
-              "text": "Placeholder item 29",
+              "text": "The Tragedy of Jane Shore",
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 30,
-              "text": "Placeholder item 30",
+              "text": "The Sailors' Festival",
               "answer": [
-                "A"
+                "D"
               ]
             }
           ]
         }
+      ],
+      "transcript": "Theater Studies Students' Discussion on Theater Programs\nANNOUNCER: Part 3. You will hear two theater studies students, Maya and Finn, discussing their project on theater programs. First, you have some time to look at questions 21 to 26. Now listen carefully and answer questions 21 to 26.\nMAYA: So Finn, I've done as much as I can for our project on theater programs. How's your research coming along?\nFINN: Ok, Maya. I didn't know theater programs are called playbills in the USA, till I started looking into the topic. Even though I struggled to find many useful websites, I'm glad we picked this subject. No one else on the course is doing the same as us, although it is one of the research areas of the module convenor.\nMAYA: That might actually put some people off.\nFINN: Huh, I suppose so. Anyway, I hadn't realized there are actually companies specializing in creating theater programs.\nMAYA: Yes, they're quite common nowadays. Contrary to what many people think, theatres don't hire people to do the programs. In fact companies buy the rights to publish programs on the theatre's behalf. And then make their money selling advertising space within the program booklet.\nFINN: It must be easier for theaters to do it that way.\nMAYA: Yes.\nFINN: I remember reading something about programs in early British theater. It said that the cast was always very important.\nMAYA: Yeah, audiences were very familiar with leading actors, and big names would draw huge crowds.\nFINN: But I hadn't realized that if the program named a famous actor, that's who the public expected to perform, and if that didn't happen, people accused the theater of breaking their agreement with the audience. They would demand refunds, and if they didn't get them, there were riots.\nMAYA: Outrageous. That'd never happen now.\nFINN: No, people are too polite, even when they're disappointed if the star of the show misses a performance.\nMAYA: We should definitely include that information about early audiences in our project. I also think it's important to mention that lots of ordinary people at that time were illiterate, so theater programs were of limited value in advertising plays. When a company of actors arrived in a town, they'd parade around the streets in their costumes, beating drums and announcing their upcoming performances.\nFINN: Interesting. I couldn't imagine that happening now either. Hmm.\nMAYA: There's also an interesting comparison to make between 18th and 19th century programs.\nFINN: Wasn't it in the 19th century that theater programs started to resemble programs today?\nMAYA: Yes. And unlike programs from the 18th century, they always used color.\nFINN: And there was a greater variety of designs. But personally, I think 18th-century programs were superior, because they told the theater goers so many things, including about the actors.\nMAYA: And about the writer, the plot, and sometimes the history of the play.\nFINN: That's right. What should we say about theater programs in the 20th century?\nMAYA: I reckon the most important thing is the dramatic change they underwent during World War 2.\nFINN: When the government imposed restrictions on the use of paper.\nMAYA: Yeah, but that was only in the UK, in the USA, programs or rather playbills continued to be published in the same format.\nFINN: Well, here in the UK, programs became merely a single sheet of paper folded to create 4 pages for text. Hmm.\nMAYA: What I don't really get is that after the war, they didn't go back to being more than one sheet, or change in any way for over 25 years. I know there were paper shortages after the war, but only for 5 or 10 years.\nFINN: Hmm, strange.\nANNOUNCER: Before you hear the rest of the discussion, you have some time to look at questions 27 to 30. Now listen and answer questions 27 to 30.\nMAYA: I've got some pictures of programs we could include on the slides for our presentation.\nFINN: I found a couple too, Maya. Let's go through and see what we think.\nMAYA: um Oh, this is an old one, for a play called Ruy Blas.\nFINN: Hmm, never heard of that, but the program looks very decorative.\nMAYA: Good enough to put in a frame on the wall. The images are just beautiful. Finn, what did you find?\nFINN: I've got some pages from a program for Man of La Mancha. I thought this was a good program to show, not because of the pictures. But because it contains articles written by members of the theater company, so we can learn how the production was created, and the thoughts and feelings of the cast.\nMAYA: Good. I've got a copy of a program that's now in a museum. It's for The Tragedy of Jane Shore, and it's said to be the earliest surviving document to have been printed on Australia's first printing press.\nFINN: Fantastic.\nMAYA: Another program to talk about is for the Sailors Festival. It comes from the British Library's digitized collection of programs that was started a few years ago. It already comprises over 200,000 programs, which is amazing.\nFINN: Huh, wish I'd known about it while I was doing my research.\nANNOUNCER: That is the end of part 3. You now have 30 seconds to check your answers to part 3.",
+      "cues": [
+        0.0,
+        0,
+        2.63,
+        10.65,
+        60.51,
+        69.25,
+        74.95,
+        76.93,
+        78.65,
+        85.13,
+        91.23,
+        97.89,
+        100.59,
+        102.19,
+        107.55,
+        111.09,
+        116.17,
+        120.49,
+        125.85,
+        128.61,
+        129.49,
+        134.01,
+        137.03,
+        144.43,
+        156.99,
+        162.35,
+        163.45,
+        164.89,
+        171.57,
+        176.75,
+        187.73,
+        197.27,
+        198.21,
+        201.31,
+        201.31,
+        208.09,
+        213.51,
+        214.61,
+        219.07,
+        223.29,
+        233.05,
+        238.39,
+        239.71,
+        243.53,
+        250.33,
+        253.83,
+        264.27,
+        271.39,
+        271.39,
+        282.73,
+        288.73,
+        292.37,
+        318.33,
+        325.59,
+        330.19,
+        333.05,
+        335.47,
+        341.13,
+        345.75,
+        348.31,
+        350.99,
+        352.93,
+        356.51,
+        361.53,
+        372.13,
+        373.05,
+        376.87,
+        386.91,
+        388.23,
+        392.65,
+        398.77,
+        404.87,
+        411.25,
+        414.17
       ]
     },
     {
@@ -277,42 +551,94 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 31–40. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Demo lecture notes",
-          "content": "- Placeholder note 31: {{31}}\n- Placeholder note 32: {{32}}\n- Placeholder note 33: {{33}}\n- Placeholder note 34: {{34}}\n- Placeholder note 35: {{35}}\n- Placeholder note 36: {{36}}\n- Placeholder note 37: {{37}}\n- Placeholder note 38: {{38}}\n- Placeholder note 39: {{39}}\n- Placeholder note 40: {{40}}",
+          "instruction": "Questions 31–40\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "# Inclusive design\n# Definition\n- Designing products that can be accessed by a diverse range of people without the need for any {{31}}.\n- Not the same as universal design: that is design for everyone, including catering for people with {{32}} problems.\n# Examples of inclusive design\n- {{33}} which are adjustable, avoiding back or neck problems\n- {{34}} in public toilets which are easier to use\n- To assist the elderly:\n  - designers avoid using {{35}} in interfaces\n  - people can make commands using a mouse, keyboard or their {{36}}.\n# Impact of non-inclusive designs\n- Access\n  - Loss of independence for disabled people.\n- Safety\n  - Seatbelts are especially problematic for {{37}} women.\n  - PPE jackets are often unsuitable because of the size of women's {{38}}.\n  - PPE for female {{39}} officers dealing with emergencies is the worst.\n- Comfort in the workplace\n  - The {{40}} in offices is often too low for women.",
           "answers": {
             "31": [
-              "answer31"
+              "adaptation"
             ],
             "32": [
-              "answer32"
+              "cognitive"
             ],
             "33": [
-              "answer33"
+              "desks"
             ],
             "34": [
-              "answer34"
+              "taps"
             ],
             "35": [
-              "answer35"
+              "blue"
             ],
             "36": [
-              "answer36"
+              "voice"
             ],
             "37": [
-              "answer37"
+              "pregnant"
             ],
             "38": [
-              "answer38"
+              "shoulders"
             ],
             "39": [
-              "answer39"
+              "police"
             ],
             "40": [
-              "answer40"
+              "temperature"
             ]
           }
         }
+      ],
+      "transcript": "Inclusive Design: Concepts, Examples and Consequences\nANNOUNCER: Part 4. You will hear a design and technology lecturer talking about inclusive design. First, you have some time to look at questions 31 to 40. Now listen carefully and answer questions 31 to 40.\nSPEAKER: It's only relatively recently that designers have become aware of the need to be inclusive when designing products, but what does that mean exactly? Well, it simply means designing products that span economic, social and cultural barriers. It means making sure products are accessible. So that as many different types of people as possible can use them without any type of adaptation having to be made to the original design. Inclusive design is often linked with universal design, although they are not quite the same thing. Universal design aims to make products that work for everyone. And that includes considering the needs of people who have cognitive difficulties, which can present quite a challenge. Today, examples of successful inclusive design can be seen all around us. In workplaces, it is common to see desks which can be adjusted to suit people of different heights, or for wheelchair users. This still isn't always the case, however, and is one reason why office workers often suffer from back or neck problems. You'll find another example in the public toilets of countless hotels, airports and offices. Taps that you activate by sensor require no pressing or twisting movements. These are not only more hygienic, they're also easier for people with dexterity or mobility issues. The tech industry has been criticized in the past for focusing too much on young consumers, but this is changing. Many products are now designed with the elderly in mind. For example, it's well known that vision declines with age, and that we also become worse at distinguishing between similar colors. In particular shades of blue, which is why software designers rarely create interfaces with this color. Motor skills also decline with age. And some people have difficulty doing everyday things, like picking up a cup or opening a door. This can also affect their ability to use a mouse or keyboard. So voice access is now a routine way of making commands. It's worth looking at the problems non-inclusive designs cause when not enough consideration is given to a range of users, as it can have a serious impact on people's lives. Access is one obvious example, because it has such a huge impact on disabled people's independence. Not being able to access public transport because buses or trains are not wheelchair-friendly means many disabled people can't go out, unless someone goes with them. Safety is another issue, inexplicably, most cars are still crash tested using a dummy based on an average sized male. This has safety implications for all women, particularly those who are pregnant, as the seat belts worn by the dummy are not adapted to accommodate them. Over the past 100 years, workplaces in the UK have on the whole become considerably safer. Employers are legally required to provide well maintained personal protective equipment or PPE. Anything from goggles to full body suits, to workers who need it free of charge. But most PPE is designed to fit men. A recent report found that employers often think that when it comes to female workers, all they need to do to comply with this legal requirement is to buy jackets for example designed for a small man. The problem with this is that women can be tall and still have much smaller shoulders than the average man. Ill-fitting PPE such as hi-vis jackets vests and body armor can put women at risk. The report found that 95% of women said that their PPE often hampered their work. And that this problem was worst in the emergency services, particularly the police. Another problem is related to comfort at work. A very common scenario in offices in summertime is to see women wrapped in blankets or wearing sweaters while the air conditioning is on high. Meanwhile the men are in shorts and t-shirts. This is due to differences in metabolic rates for men and women. There is a standard setting for air conditioning to be at a temperature of 21 degrees. Designed to suit men, and in most modern offices, it's not possible to turn the air conditioning up or down. This means that many offices which mainly employ women are wasting energy by having the air conditioning set too high. As you can see from the examples I've just mentioned, there are serious consequences for designs which don't consider the needs of all users.\nANNOUNCER: This is that is the end of part 4. You now have one minute to check your answers to part 4.",
+      "cues": [
+        0.0,
+        0,
+        0.63,
+        7.55,
+        61.65,
+        70.09,
+        80.59,
+        87.57,
+        90.97,
+        101.71,
+        108.49,
+        112.29,
+        121.41,
+        127.21,
+        137.05,
+        145.85,
+        153.91,
+        160.13,
+        167.95,
+        177.55,
+        181.99,
+        192.11,
+        201.47,
+        203.53,
+        211.15,
+        216.39,
+        226.01,
+        240.57,
+        248.25,
+        262.15,
+        272.19,
+        284.05,
+        292.61,
+        299.71,
+        306.01,
+        310.21,
+        324.27,
+        333.33,
+        341.13,
+        347.29,
+        354.77,
+        358.99,
+        369.95,
+        373.69,
+        377.73,
+        384.59,
+        393.15,
+        402.47,
+        415.73,
+        418.67
       ]
     }
   ]
