@@ -13,7 +13,7 @@ Last updated: **2026-12-05**
 
 | Module | Engine | Cambridge content | Notes |
 | --- | --- | --- | --- |
-| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **15 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 T1–T3 | Answer finder (`answerQuotes`) only on C21 T1–T3 |
+| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **16 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4 | Answer finder (`answerQuotes`) only on C21 T1–T3 |
 | 📖 Reading | ❌ Placeholder questions only (`src/app/practice/cambridge/data`) | 0 / 48 | Biggest piece of work left |
 | ✍️ Writing | ⚠️ Free essay checker at `/writing-lab` (AI eval + rewrite) | 0 / 48 | No Cambridge Task 1/Task 2 prompts yet |
 | 🗣️ Speaking | ⚠️ AI examiner at `/speaking-practice` (Vapi) | 0 / 48 | No Cambridge Part 1–3 questions; minutes spoken not saved |
@@ -23,9 +23,8 @@ Last updated: **2026-12-05**
 
 ## Next up
 
-**Saturday 5 Dec 2026** (C19 Test 3, Test 4 and C18 Tests 1–3 done)
-1. Cambridge 18 Test 4 (Cambridge 18 complete)
-2. Cambridge 17 Tests 1–4
+**Saturday 5 Dec 2026** (C19 Tests 3–4 and C18 Tests 1–4 done; Cambridge 18 and 19 complete)
+1. Cambridge 17 Tests 1–4
 
 **Tomorrow (Sun 6 Dec):** Cambridge 16 Tests 1–4, Cambridge 15 Tests 1–4, Cambridge 14 Test 1 and Test 2.
 
@@ -114,3 +113,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-05 | C18 Test 1 (answers from the key) | `14347d2` |
 | 2026-12-05 | C18 Test 2 (map; answers from the key) | `fb07629` |
 | 2026-12-05 | C18 Test 3 (answers from the key; Part 1 cues 4–13 set by hand) | `198e4e1` |
+| 2026-12-05 | C18 Test 4 (answers from the key; Cambridge 18 complete) | `f756553` |
