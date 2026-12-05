@@ -36,6 +36,7 @@ Last updated: **2026-12-05**
 - [ ] Answers **and every variant** copied from the answer key on the same day (Cambridge 20 needed four `fix:` commits afterwards)
 - [ ] Map / plan image saved in `public/assets/maps/listening/cambridge-{book}-test-{n}-part-{p}.jpg`
 - [ ] Transcript with `cues` from `scripts/align-transcript.py` (audio from R2)
+- [ ] No run of 3+ sentences sharing one cue (the `small.en` model can drop a stretch of audio, as in C18 T3 Part 1; fix those cues from the `small` model's word timings)
 - [ ] `answerQuotes` for every question, so the answer finder works
 - [ ] Page opens with no schema errors and `npm test` passes
 - [ ] One commit: `feat(listening): Cambridge {book} Test {n} questions and synced transcripts`
@@ -50,14 +51,14 @@ Last updated: **2026-12-05**
 Target: all 48 listening tests by **Tue 8 Dec**, so about 10 tests a day (five times the usual pace).
 No buffer days, so check each answer key while you add the test.
 
-- [ ] **Sat 5 Dec** (10 tests): C19 Test 3, Test 4 · C18 Tests 1–4 · C17 Tests 1–4
+- [ ] **Sat 5 Dec** (10 tests): ~~C19 Test 3, Test 4 · C18 Tests 1–4~~ ✅ · C17 Tests 1–4 (6 / 10 done)
 - [ ] **Sun 6 Dec** (10 tests): C16 Tests 1–4 · C15 Tests 1–4 · C14 Test 1, Test 2
 - [ ] **Mon 7 Dec** (10 tests): C14 Test 3, Test 4 · C13 Tests 1–4 · C12 Tests 1–4
 - [ ] **Tue 8 Dec** (8 tests): C11 Tests 1–4 · C10 Tests 1–4. **Listening 48 / 48** 🎉
 
 ### Phase 2: Listening wrap-up (9 – 10 Dec)
 
-- [ ] **Wed 9 Dec**: Add `answerQuotes` to C19 T1–T2, C20 T1–T4 and C21 T4. Recheck the answer keys for C10–C18. Open every book, submit one test per book, and check the band score and dashboard progress
+- [ ] **Wed 9 Dec**: Add `answerQuotes` to C18 T1–T4, C19 T1–T4, C20 T1–T4 and C21 T4. Recheck the answer keys for C10–C17 (C18 and C19 were entered straight from the key). Open every book, submit one test per book, and check the band score and dashboard progress
 - [ ] **Thu 10 Dec**: Run `npm run lint` and `npm run build`. Delete the old Book 1 listening placeholder data (`src/app/practice/cambridge/data/book1/listening`) if it is still unreachable. Fix the "Books 1–19" text in `src/app/practice/page.tsx`, `HeroSection.tsx` and the README. Open a PR to `main`. Optional: keep highlights after a reload (`Highlighter.tsx` shortcut)
 
 ### Phase 3: Reading (11 Dec – 10 Jan)
