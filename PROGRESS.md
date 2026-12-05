@@ -5,7 +5,7 @@
 estimates. Listening is planned to finish by **8 Dec** (about 10 tests a day); later phases assume the usual
 pace of about 2 tests a day (see Cambridge 20 on 30 Nov – 1 Dec).
 
-Last updated: **2026-12-05**
+Last updated: **2026-12-06**
 
 ---
 
@@ -13,7 +13,7 @@ Last updated: **2026-12-05**
 
 | Module | Engine | Cambridge content | Notes |
 | --- | --- | --- | --- |
-| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **19 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×3 | Answer finder (`answerQuotes`) only on C21 T1–T3 |
+| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **20 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4 | Answer finder (`answerQuotes`) only on C21 T1–T3 |
 | 📖 Reading | ❌ Placeholder questions only (`src/app/practice/cambridge/data`) | 0 / 48 | Biggest piece of work left |
 | ✍️ Writing | ⚠️ Free essay checker at `/writing-lab` (AI eval + rewrite) | 0 / 48 | No Cambridge Task 1/Task 2 prompts yet |
 | 🗣️ Speaking | ⚠️ AI examiner at `/speaking-practice` (Vapi) | 0 / 48 | No Cambridge Part 1–3 questions; minutes spoken not saved |
@@ -23,10 +23,14 @@ Last updated: **2026-12-05**
 
 ## Next up
 
-**Saturday 5 Dec 2026** (C19 Tests 3–4, C18 Tests 1–4 and C17 Tests 1–3 done)
-1. Cambridge 17 Test 4
+**Sunday 6 Dec 2026** (Saturday's 10 tests are done; Cambridge 17 complete)
+1. Cambridge 16 Tests 1–4
+2. Cambridge 15 Tests 1–4
+3. Cambridge 14 Test 1 and Test 2
 
-**Tomorrow (Sun 6 Dec):** Cambridge 16 Tests 1–4, Cambridge 15 Tests 1–4, Cambridge 14 Test 1 and Test 2.
+If no answer key is pasted, work the answers out from the transcript and note it in the Done log (as for C17 T3–T4).
+
+**Tomorrow (Mon 7 Dec):** Cambridge 14 Test 3 and Test 4, Cambridge 13 Tests 1–4, Cambridge 12 Tests 1–4.
 
 ---
 
@@ -51,7 +55,7 @@ Last updated: **2026-12-05**
 Target: all 48 listening tests by **Tue 8 Dec**, so about 10 tests a day (five times the usual pace).
 No buffer days, so check each answer key while you add the test.
 
-- [ ] **Sat 5 Dec** (10 tests): ~~C19 Test 3, Test 4 · C18 Tests 1–4 · C17 Tests 1–3~~ ✅ · C17 Test 4 (9 / 10 done)
+- [x] **Sat 5 Dec** (10 tests): C19 Test 3, Test 4 · C18 Tests 1–4 · C17 Tests 1–4 ✅ (C17 finished on 6 Dec)
 - [ ] **Sun 6 Dec** (10 tests): C16 Tests 1–4 · C15 Tests 1–4 · C14 Test 1, Test 2
 - [ ] **Mon 7 Dec** (10 tests): C14 Test 3, Test 4 · C13 Tests 1–4 · C12 Tests 1–4
 - [ ] **Tue 8 Dec** (8 tests): C11 Tests 1–4 · C10 Tests 1–4. **Listening 48 / 48** 🎉
@@ -118,3 +122,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-05 | C17 Test 1 (answers from the key; cues fixed by hand in P1, P3, P4); `## ` note headings now render | `e3375fe` |
 | 2026-12-06 | C17 Test 2 (answers from the key the user pasted; Part 3 end cues set by hand) | `af9aaeb` |
 | 2026-12-06 | C17 Test 3 (no key pasted: answers worked out from the transcript; Part 4 opening cues set by hand) | `1e128d8` |
+| 2026-12-06 | C17 Test 4 (no key pasted: answers worked out from the transcript; Cambridge 17 complete) | `7c0599c` |
