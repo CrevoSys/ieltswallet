@@ -7,42 +7,171 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 1–10. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Cambridge 17 Test 2 – demo form",
-          "content": "- Placeholder note 1: {{1}}\n- Placeholder note 2: {{2}}\n- Placeholder note 3: {{3}}\n- Placeholder note 4: {{4}}\n- Placeholder note 5: {{5}}\n- Placeholder note 6: {{6}}\n- Placeholder note 7: {{7}}\n- Placeholder note 8: {{8}}\n- Placeholder note 9: {{9}}\n- Placeholder note 10: {{10}}",
+          "instruction": "Questions 1–7\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "# Opportunities for voluntary work in Southoe village\n## Library\n- Help with {{1}} books (times to be arranged)\n- Help needed to keep {{2}} of books up to date\n- Library is in the {{3}} Room in the village hall\n## Lunch club\n- Help by providing {{4}}\n- Help with hobbies such as {{5}}\n## Help for individuals needed next week\n- Taking Mrs Carroll to {{6}}\n- Work in the {{7}} at Mr Selsbury's house",
           "answers": {
             "1": [
-              "answer1"
+              "collecting"
             ],
             "2": [
-              "answer2"
+              "records"
             ],
             "3": [
-              "answer3"
+              "West"
             ],
             "4": [
-              "answer4"
+              "transport"
             ],
             "5": [
-              "answer5"
+              "art"
             ],
             "6": [
-              "answer6"
+              "hospital"
             ],
             "7": [
-              "answer7"
+              "garden"
+            ]
+          }
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 8–10\nComplete the table below.\nWrite ONE WORD ONLY for each answer.",
+          "title": "Village social events",
+          "columns": [
+            "Date",
+            "Event",
+            "Location",
+            "Help needed"
+          ],
+          "rows": [
+            [
+              "19 Oct",
+              "{{8}}",
+              "Village hall",
+              "providing refreshments"
             ],
+            [
+              "18 Nov",
+              "dance",
+              "Village hall",
+              "checking {{9}}"
+            ],
+            [
+              "31 Dec",
+              "New Year's Eve party",
+              "Mountfort Hotel",
+              "designing the {{10}}"
+            ]
+          ],
+          "answers": {
             "8": [
-              "answer8"
+              "quiz"
             ],
             "9": [
-              "answer9"
+              "tickets"
             ],
             "10": [
-              "answer10"
+              "poster"
             ]
           }
         }
+      ],
+      "transcript": "Opportunities for voluntary work in Southoe village\nANNOUNCER: Part 1, you will hear a man asking about voluntary work in the village that he has just moved to. First, you have some time to look at questions 1 to 7. Now listen carefully and answer questions 1 to 7.\nJANE: Hello, Jane Fairbanks speaking.\nFRANK: Oh, good morning. My name is Frank Pritchard. I've just retired and moved to Southoe. I'd like to become a volunteer. And I gather you coordinate voluntary work in the village.\nJANE: That's right.\nFRANK: What sort of thing could I do?\nJANE: Well, we need help with the village library. We borrow books from the town library, and individuals also donate them. So one thing you could do is get involved in collecting them. If you've got a car, that is.\nFRANK: Yes, that's no problem.\nJANE: The times are pretty flexible, so we can arrange it to suit you. Oh, another thing is the records that we keep of the books we're given. And those we borrow and need to return to the town library, it would be very useful to have another person to help keep them up to date.\nFRANK: Right. I'm used to working on a computer, I presume they're computerized?\nJANE: Oh, yes.\nFRANK: Is the library purpose built? I haven't noticed it when I've walked around the village.\nJANE: No, we simply have the use of a room in the village hall, the West Room. It's on the left as you go in.\nFRANK: I must go and have a look inside the hall.\nJANE: Yes, it's a nice building.\nFRANK: Do you run a lunch club in the village for elderly people? I know a lot of places do.\nJANE: Yes, we have a very successful club.\nFRANK: I could help with transport, if that's of any use.\nJANE: Oh, definitely. People come to the club from neighboring villages, and we're always in need of more drivers.\nFRANK: And does the club have groups that focus on a particular hobby too? I could get involved in one or two, particularly if there are any art groups.\nJANE: Excellent. I'll find out where we need help and get back to you.\nFRANK: Fine. What about help for individual residents? Do you arrange that at all?\nJANE: Yes, we do it as a one-off. Oh, in fact, there's Mrs Carroll. She needs a lift to the hospital next week, and we're struggling to find someone.\nFRANK: When's her appointment?\nJANE: On Tuesday, it would take the whole morning.\nFRANK: I could do that.\nJANE: Oh, that would be great. Thank you. And also next week, we're arranging to have some work done to Mr Selsbury's house before he moves, as he isn't healthy enough to do it himself. We've got some people to decorate his kitchen. But if you could do some weeding in his garden, that would be wonderful.\nFRANK: OK, I'd enjoy that, and presumably the day and time are flexible.\nJANE: Oh, yes. Just say when would suit you best, and we'll let Mr Selsbury know.\nFRANK: Good.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 8 to 10. Now listen and answer questions 8 to 10.\nJANE: The volunteers group also organizes monthly social events, which is a great way to meet other people, of course.\nFRANK: Uh huh.\nJANE: So, next month on the 19th of October, we're holding a quiz. A couple of residents are great at planning unusual ones, and we always fill the village hall.\nFRANK: That sounds like fun. Can I do anything to help?\nJANE: Well, because of the number of people, we need plenty of refreshments for halfway through. So, if you could provide any, we'd be grateful.\nFRANK: I'm sure I could. I'll think about what to make and let you know.\nJANE: Thank you. Then on November the 18th. We're holding a dance, also in the village hall. We've booked a band that specializes in music of the 1930s - they've been before. And we've had a lot of requests to bring them back.\nFRANK: I'm not really a dancer, but I'd like to do something to help.\nJANE: Well, we sell tickets in advance. And having an extra person to check them at the door as people arrive would be good. It can be quite a bottleneck if everyone arrives at once.\nFRANK: OK, I'm happy with that.\nJANE: Oh. We're also arranging a New Year's Eve party. We're expecting that to be a really big event, so instead of the village hall, it'll be held in the Mountfort hotel. The mountfort, MOUNTFORT Hotel. It isn't in Southoe itself, but it's only a couple of miles away. The hotel will be providing dinner, and we've booked a band. The one thing we haven't got yet is a poster. That isn't something you could do by any chance, is it?\nFRANK: Well, actually, yes. Uh. Before I retired, I was a graphic designer, so that's right up my street.\nJANE: Perfect, I'll give you the details, and then perhaps you could send me a draft.\nFRANK: Of course.\nANNOUNCER: That is the end of part 1. You now have half a minute to check your answers to part 1.",
+      "cues": [
+        0.0,
+        0,
+        8.25,
+        46.35,
+        54.87,
+        57.67,
+        59.05,
+        61.07,
+        63.83,
+        66.15,
+        69.81,
+        71.49,
+        73.77,
+        76.77,
+        82.55,
+        87.29,
+        89.69,
+        91.79,
+        96.75,
+        101.49,
+        110.69,
+        111.49,
+        115.93,
+        117.75,
+        120.25,
+        123.39,
+        129.17,
+        131.65,
+        134.33,
+        136.73,
+        140.59,
+        142.87,
+        145.93,
+        149.75,
+        151.17,
+        157.63,
+        162.51,
+        168.45,
+        169.65,
+        173.95,
+        174.71,
+        178.07,
+        180.59,
+        183.23,
+        186.33,
+        192.09,
+        193.67,
+        197.47,
+        198.89,
+        200.35,
+        200.89,
+        211.97,
+        215.05,
+        220.99,
+        225.75,
+        227.37,
+        232.21,
+        236.89,
+        256.73,
+        263.95,
+        272.81,
+        272.81,
+        278.89,
+        284.67,
+        287.19,
+        289.33,
+        295.89,
+        299.65,
+        301.11,
+        304.11,
+        305.53,
+        308.25,
+        312.27,
+        319.33,
+        322.79,
+        327.51,
+        330.69,
+        336.63,
+        339.79,
+        342.93,
+        342.93,
+        346.65,
+        355.17,
+        366.37,
+        371.47,
+        375.89,
+        379.89,
+        383.59,
+        385.49,
+        385.49,
+        391.17,
+        396.89,
+        400.67,
+        403.41
       ]
     },
     {
@@ -50,130 +179,171 @@
       "groups": [
         {
           "type": "mcq",
-          "instruction": "Questions 11–20. Choose the correct letter, A, B or C.",
+          "instruction": "Questions 11–14. Choose the correct letter, A, B or C.",
+          "title": "Oniton Hall",
           "questions": [
             {
               "id": 11,
-              "text": "Placeholder question 11",
+              "text": "Many past owners made changes to",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A the gardens.",
+                "B the house.",
+                "C the farm."
               ],
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 12,
-              "text": "Placeholder question 12",
+              "text": "Sir Edward Downes built Oniton Hall because he wanted",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A a place for discussing politics.",
+                "B a place to display his wealth.",
+                "C a place for artists and writers."
               ],
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 13,
-              "text": "Placeholder question 13",
+              "text": "Visitors can learn about the work of servants in the past from",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A audio guides.",
+                "B photographs.",
+                "C people in costume."
               ],
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 14,
-              "text": "Placeholder question 14",
+              "text": "What is new for children at Oniton Hall?",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A clothes for dressing up",
+                "B mini tractors",
+                "C the adventure playground"
               ],
               "answer": [
-                "A"
+                "B"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 15–20. Which activity is offered at each of the following locations on the farm?\nChoose the correct letter, A–H, next to Questions 15–20.",
+          "title": "Locations on the farm",
+          "optionsTitle": "Activities",
+          "options": [
+            "A shopping",
+            "B watching cows being milked",
+            "C seeing old farming equipment",
+            "D eating and drinking",
+            "E starting a trip",
+            "F seeing rare breeds of animals",
+            "G helping to look after animals",
+            "H using farming tools"
+          ],
+          "questions": [
             {
               "id": 15,
-              "text": "Placeholder question 15",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "dairy",
               "answer": [
-                "A"
+                "D"
               ]
             },
             {
               "id": 16,
-              "text": "Placeholder question 16",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "large barn",
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 17,
-              "text": "Placeholder question 17",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "small barn",
               "answer": [
-                "A"
+                "G"
               ]
             },
             {
               "id": 18,
-              "text": "Placeholder question 18",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "stables",
               "answer": [
                 "A"
               ]
             },
             {
               "id": 19,
-              "text": "Placeholder question 19",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "shed",
               "answer": [
-                "A"
+                "E"
               ]
             },
             {
               "id": 20,
-              "text": "Placeholder question 20",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "parkland",
               "answer": [
-                "A"
+                "F"
               ]
             }
           ]
         }
+      ],
+      "transcript": "Oniton Hall\nANNOUNCER: Part 2, you will hear a guide at a tourist attraction called Oniton Hall talking to a group of visitors. First, you have some time to look at questions 11 to 14. Now listen carefully and answer questions 11 to 14.\nNICK: Good morning, and welcome to Oniton Hall, one of the largest estates in the area. My name's Nick, and I'm one of the guides. I'll give you a brief introduction to the estate while you're sitting down, and then we'll walk round. The estate consists of the house, gardens, park land and farm, and it dates back to the 14th century. The original house was replaced in the late 17th century. And of course, it has had a large number of owners. Almost all of them have left their mark, generally by adding new rooms. Like the ballroom and conservatory, or by demolishing others. The farm looks much as it's always done, although the current owner has done a great deal of work to the flower beds. In the 17th century, the estate was owned by a very wealthy man called Sir Edward Downes. His intention was to escape from the world of politics. After years as an active politician, and to build a new house worthy of his big collection of books, paintings and sculptures. He broke off contact with his former political allies and hosted meetings of creative and literary people, like painters and poets. Unusually for his time, he didn't care whether his guests were rich or poor, as long as they had talent. Big houses like Oniton had dozens of servants until the 1920s or 30s, and we've tried to show what their working lives were like. Photographs of course don't give much of an idea, so instead, as you go round the house, you'll see volunteers dressed up as nineteenth-century servants, going about their work. They'll explain what they're doing, and tell you their recipes, or what tools they're using. We've just introduced this feature to replace the audio guide. We used to have available. I see there are a number of children here with you today. Well, we have several activities specially for children, like dressing up in the sorts of clothes that children wore in the past. And as it's a fine day, some of you will probably want to play in the adventure playground. Our latest addition is child-sized tractors, that you can drive around the grounds.\nANNOUNCER: Before you hear the rest of the talk, you have some time to look at questions 15 to 20. Now listen and answer questions 15 to 20.\nNICK: We'll also be going into the farm, that's part of the estate, where there's plenty to do. Most of the buildings date from the 18th century. So you can really step back into an agricultural past. Until recently, the dairy was where milk from the cows was turned into cheese. It's now the place to go for lunch, or afternoon tea, or just a cup of coffee, and a slice of homemade cake. The big stone building that dominates the farm is the large barn, and in here is our collection of agricultural tools. These were used in the past to plough the earth, sow seeds, make gates, and much more. There's a small barn, also made of stone, where you can groom the donkeys and horses to keep their coats clean. They really seem to enjoy having it done. And children love grooming them. The horses no longer live in the stables, which instead is the place to go to buy gifts, books, our own jams and pickles. And clothes and blankets made of wool from our sheep. Outside the shed, which is the only brick building, you can climb into a horse-drawn carriage for a lovely relaxing tour of the park and farm. The carriages are well over 100 years old. And finally, the parkland, which was laid out in the 18th century, with a lake and trees that are now well established. You'll see types of cattle and sheep that are hardly ever found on farms these days. We're helping to preserve them to stop their numbers falling further. OK, well, if you'd like to come with me, we will start...\nANNOUNCER: That is the end of part 2. You now have half a minute to check your answers to part 2.",
+      "cues": [
+        0.0,
+        0,
+        8.79,
+        49.75,
+        49.75,
+        58.85,
+        61.29,
+        68.43,
+        78.47,
+        83.21,
+        86.33,
+        93.41,
+        99.89,
+        109.27,
+        116.31,
+        122.27,
+        133.91,
+        145.59,
+        155.63,
+        168.77,
+        184.11,
+        191.81,
+        196.91,
+        200.17,
+        204.05,
+        214.69,
+        222.89,
+        232.61,
+        237.61,
+        275.95,
+        284.15,
+        287.87,
+        294.71,
+        302.09,
+        311.47,
+        321.81,
+        330.17,
+        339.11,
+        342.19,
+        345.55,
+        356.27,
+        361.29,
+        372.55,
+        377.43,
+        387.87,
+        394.27,
+        400.67,
+        407.83,
+        410.73
       ]
     },
     {
@@ -187,89 +357,201 @@
             22
           ],
           "max": 2,
-          "text": "Which TWO placeholder statements are correct?",
+          "text": "Which TWO things do the students agree they need to include in their reviews of Romeo and Juliet?",
           "options": [
-            "A option",
-            "B option",
-            "C option",
-            "D option",
-            "E option"
+            "A analysis of the text",
+            "B a summary of the plot",
+            "C a description of the theatre",
+            "D a personal reaction",
+            "E a reference to particular scenes"
           ],
           "answer": [
-            "A",
-            "B"
+            "D",
+            "E"
           ]
         },
         {
           "type": "matching",
-          "instruction": "Questions 23–30. Choose the correct letter, A–F, next to Questions 23–30.",
+          "instruction": "Questions 23–27. Which opinion do the speakers give about each of the following aspects of The Emporium's production of Romeo and Juliet?\nChoose the correct letter, A–G, next to Questions 23–27.",
+          "title": "Aspects of the production",
+          "optionsTitle": "Opinions",
           "options": [
-            "A choice",
-            "B choice",
-            "C choice",
-            "D choice",
-            "E choice",
-            "F choice"
+            "A They both expected this to be more traditional.",
+            "B They both thought this was original.",
+            "C They agree this created the right atmosphere.",
+            "D They agree this was a major strength.",
+            "E They were both disappointed by this.",
+            "F They disagree about why this was an issue.",
+            "G They disagree about how this could be improved."
           ],
           "questions": [
             {
               "id": 23,
-              "text": "Placeholder item 23",
+              "text": "the set",
               "answer": [
-                "A"
+                "D"
               ]
             },
             {
               "id": 24,
-              "text": "Placeholder item 24",
+              "text": "the lighting",
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 25,
-              "text": "Placeholder item 25",
+              "text": "the costume design",
               "answer": [
                 "A"
               ]
             },
             {
               "id": 26,
-              "text": "Placeholder item 26",
+              "text": "the music",
               "answer": [
-                "A"
+                "E"
               ]
             },
             {
               "id": 27,
-              "text": "Placeholder item 27",
+              "text": "the actors' delivery",
               "answer": [
-                "A"
+                "F"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "instruction": "Questions 28–30. Choose the correct letter, A, B or C.",
+          "questions": [
             {
               "id": 28,
-              "text": "Placeholder item 28",
+              "text": "The students think the story of Romeo and Juliet is still relevant for young people today because",
+              "options": [
+                "A it illustrates how easily conflict can start.",
+                "B it deals with problems that families experience.",
+                "C it teaches them about relationships."
+              ],
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 29,
-              "text": "Placeholder item 29",
+              "text": "The students found watching Romeo and Juliet in another language",
+              "options": [
+                "A frustrating.",
+                "B demanding.",
+                "C moving."
+              ],
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 30,
-              "text": "Placeholder item 30",
+              "text": "Why do the students think Shakespeare's plays have such international appeal?",
+              "options": [
+                "A The stories are exciting.",
+                "B There are recognisable characters.",
+                "C They can be interpreted in many ways."
+              ],
               "answer": [
-                "A"
+                "C"
               ]
             }
           ]
         }
+      ],
+      "transcript": "Romeo and Juliet\nANNOUNCER: Part 3, you will hear two Theater Studies students discussing stage and screen performances of Shakespeare's play Romeo and Juliet. First, you have some time to look at questions 21 and 22. Now listen carefully and answer questions 21 and 22.\nED: Did you make notes while you were watching the performances of Romeo and Juliet, Gemma?\nGEMMA: Yes, I did. I found it quite hard though. I kept getting too involved in the play.\nED: Me too. I ended up not taking notes. I wrote down my impressions when I got home. Do you mind if I check a few things with you, in case I've missed anything, and I've also got some questions about our assignment.\nGEMMA: No, it's good to talk things through. I may have missed things too.\nED: OK, great. So first of all I'm not sure how much information we should include in our reviews.\nGEMMA: Right. Well, I don't think we need to describe what happens, especially as Romeo and Juliet is one of Shakespeare's most well-known plays.\nED: Yeah, everyone knows the story. In an essay, we'd focus on the poetry and Shakespeare's use of imagery, et cetera. But that isn't really relevant in a review. We're supposed to focus on how effective this particular production is.\nGEMMA: Hmm, we should say what made it a success or a failure.\nED: And part of that means talking about the emotional impact the performance had on us. I think that's important.\nGEMMA: Yes. And we should definitely mention how well the director handled important bits of the play, like when Romeo climbs onto Juliet's balcony.\nED: And the fight between Mercutio and Tybalt.\nGEMMA: Yes. It would also be interesting to mention the theater space, and how the director used it, but I don't think we'll have space in 800 words.\nED: No, OK. That all sounds quite straightforward.\nANNOUNCER: Before you hear the rest of the discussion, you have some time to look at questions 23 to 30. Now listen and answer questions 23 to 30.\nED: So, what about the Emporium Theater's production of the play?\nGEMMA: I thought some things worked really well, but there were some problems too.\nED: Yeah. What about the set for example?\nGEMMA: I think it was visually really stunning. I'd say that was probably the most memorable thing about this production.\nED: You're right. The set design was really amazing, but actually I have seen similar ideas used in other productions.\nGEMMA: Hmm. What about the lighting? Some of the scenes were so dimly lit, it was quite hard to see.\nED: I didn't dislike it. It helped to change the mood of the quieter scenes.\nGEMMA: That's a good point.\nED: What did you think of the costumes?\nGEMMA: I was a bit surprised by the contemporary dress, I must say.\nED: Yeah. I think it worked well, but I had assumed it would be more conventional.\nGEMMA: Me too. I liked the music at the beginning, and I thought the musicians were brilliant. But I thought they were wasted, because the music didn't have much impact in Acts 2 and 3.\nED: Yes, that was a shame.\nGEMMA: One problem with this production was that the actors didn't deliver the lines that well. They were speaking too fast.\nED: It was a problem I agree, but I thought it was because they weren't speaking loudly enough, especially at key points in the play.\nGEMMA: I actually didn't have a problem with that.\nED: It's been an interesting experience watching different versions of Romeo and Juliet, hasn't it?\nGEMMA: Definitely. It's made me realize how relevant the play still is.\nED: Right. I mean a lot's changed since Shakespeare's time, but in many ways nothing's changed. There are always disagreements and tension between teenagers and their parents.\nGEMMA: Yes. That's something all young people can relate to, more than the violence and the extreme emotions in the play.\nED: How did you find watching it in translation?\nGEMMA: Really interesting. I expected to find it more challenging, but I could follow the story pretty well.\nED: I stopped worrying about not being able to understand all the words, and focused on the actors' expressions. The ending was pretty powerful.\nGEMMA: Yes, that somehow intensified the emotion for me.\nED: Did you know Shakespeare's been translated into more languages than any other writer?\nGEMMA: What's the reason for his international appeal, do you think?\nED: I was reading that it's because his plays are about basic themes that people everywhere are familiar with.\nGEMMA: Yeah. And they can also be understood on different levels. The characters have such depth.\nED: Right. Which allows directors to experiment and find new angles.\nGEMMA: That's really important, because...\nANNOUNCER: That is the end of part 3. You now have half a minute to check your answers to part 3.",
+      "cues": [
+        0.0,
+        0,
+        11.27,
+        25.61,
+        34.13,
+        39.27,
+        40.73,
+        42.91,
+        44.89,
+        46.25,
+        48.65,
+        51.53,
+        59.09,
+        62.05,
+        63.87,
+        65.53,
+        70.49,
+        72.13,
+        80.57,
+        83.41,
+        88.37,
+        91.61,
+        95.59,
+        100.99,
+        105.59,
+        106.95,
+        107.97,
+        117.25,
+        119.31,
+        120.69,
+        129.69,
+        131.49,
+        178.39,
+        193.09,
+        201.11,
+        204.45,
+        210.05,
+        210.89,
+        213.17,
+        216.55,
+        220.51,
+        221.43,
+        229.05,
+        229.05,
+        231.09,
+        235.25,
+        237.27,
+        240.31,
+        242.13,
+        244.01,
+        247.81,
+        248.55,
+        251.89,
+        253.53,
+        258.45,
+        264.25,
+        266.23,
+        271.03,
+        272.87,
+        279.79,
+        283.51,
+        288.31,
+        289.55,
+        292.89,
+        293.59,
+        298.35,
+        302.49,
+        303.61,
+        311.13,
+        313.97,
+        315.57,
+        320.63,
+        326.83,
+        328.09,
+        332.93,
+        339.05,
+        343.01,
+        349.19,
+        350.17,
+        353.39,
+        355.35,
+        356.25,
+        359.55,
+        364.45,
+        367.93
       ]
     },
     {
@@ -277,42 +559,92 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 31–40. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Demo lecture notes",
-          "content": "- Placeholder note 31: {{31}}\n- Placeholder note 32: {{32}}\n- Placeholder note 33: {{33}}\n- Placeholder note 34: {{34}}\n- Placeholder note 35: {{35}}\n- Placeholder note 36: {{36}}\n- Placeholder note 37: {{37}}\n- Placeholder note 38: {{38}}\n- Placeholder note 39: {{39}}\n- Placeholder note 40: {{40}}",
+          "instruction": "Questions 31–40\nComplete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "content": "# The impact of digital technology on the Icelandic language\n## The Icelandic language\n- has approximately {{31}} speakers\n- has a {{32}} that is still growing\n- has not changed a lot over the last thousand years\n- has its own words for computer-based concepts, such as web browser and {{33}}\n## Young speakers\n- are big users of digital technology, such as {{34}}\n- are becoming {{35}} very quickly\n- are having discussions using only English while they are in the {{36}} at school\n- are better able to identify the content of a {{37}} in English than Icelandic\n## Technology and internet companies\n- write very little in Icelandic because of the small number of speakers and because of how complicated its {{38}} is\n## The Icelandic government\n- has set up a fund to support the production of more digital content in the language\n- believes that Icelandic has a secure future\n- is worried that young Icelanders may lose their {{39}} as Icelanders\n- is worried about the consequences of children not being {{40}} in either Icelandic or English",
           "answers": {
             "31": [
-              "answer31"
+              "321,000",
+              "321000"
             ],
             "32": [
-              "answer32"
+              "vocabulary"
             ],
             "33": [
-              "answer33"
+              "podcast"
             ],
             "34": [
-              "answer34"
+              "smartphones"
             ],
             "35": [
-              "answer35"
+              "bilingual"
             ],
             "36": [
-              "answer36"
+              "playground"
             ],
             "37": [
-              "answer37"
+              "picture"
             ],
             "38": [
-              "answer38"
+              "grammar"
             ],
             "39": [
-              "answer39"
+              "identity"
             ],
             "40": [
-              "answer40"
+              "fluent"
             ]
           }
         }
+      ],
+      "transcript": "Impact of digital technology on Icelandic language\nANNOUNCER: Part 4, you will hear a lecturer on a languages course talking about the impact of digital technology on Icelandic, the native language of Iceland. First, you have some time to look at questions 31 to 40. Now listen carefully and answer questions 31 to 40.\nSPEAKER: Right, everyone. Let's make a start. Over the past few sessions, we've been considering the reasons why some world languages are in decline. And today, I'm going to introduce another factor that affects languages, and the speakers of those languages, and that's technology, and in particular digital technology. In order to illustrate its effect, I'm going to focus on the Icelandic language, which is spoken by around 321,000 people. Most of whom live in Iceland, an island in the North Atlantic Ocean. The problem for this language is not the number of speakers, even though this number is small, nor is it about losing words to other languages such as English. In fact, the vocabulary of Icelandic is continually increasing, because when speakers need a new word for something, they tend to create one, rather than borrowing from another language. All this makes Icelandic quite a special language. It's changed very little in the past millennium, yet it can handle 21st century concepts related to the use of computers and digital technology. Take for example the word for web browser. This is vafri in Icelandic, which comes from the verb 'to wander'. I can't think of a more appropriate term, because that's exactly what you do mentally when you browse the internet. Then there's an Icelandic word for podcast, which is too hard to pronounce, and so on. Icelandic then is alive and growing, but, and it's a big but, young Icelanders spend a great deal of time in the digital world, and this world is predominantly English. Think about smartphones. They didn't even exist until comparatively recently, but today young people use them all the time to read books, watch TV or films. Play games, listen to music, and so on. Obviously, this is a good thing in many respects, because it promotes their bilingual skills. But the extent of the influence of English in the virtual world is staggering. And it's all happening really fast. For their parents and grandparents, the change is less concerning, because they already have their native-speaker skills in Icelandic. But for young speakers, well, the outcome is a little troubling. For example, teachers have found that playground conversations in Icelandic secondary schools can be conducted entirely in English, while teachers of much younger children have reported situations where their classes find it easier to say what is in a picture using English, rather than Icelandic. The very real and worrying consequence of all this, is that the young generation in Iceland is at risk of losing its mother tongue. Of course, this is happening to other European languages too, but while internet companies might be willing to offer say French options in their systems. It's much harder for them to justify the expense of doing the same for a language that has a population the size of a French town, such as Nice. The other drawback of Icelandic is the grammar, which is significantly more complex than in most languages. At the moment, the tech giants are simply not interested in tackling this. So, what is the Icelandic government doing about this? Well, large sums of money are being allocated to a language technology fund that it is hoped will lead to the development of Icelandic sourced apps. And other social media and digital systems, but clearly this is going to be an uphill struggle. On the positive side, they know that Icelandic is still the official language of education and government. It has survived for well over 1,000 years, and the experts predict that its future in this nation state is sound, and will continue to be so. However, there's no doubt that it's becoming an inevitable second choice in young people's lives. This raises important questions when you consider how much of the past is tied up in a language. Will young Icelanders lose their sense of their own identity? Another issue that concerns the government of Iceland is this. If children are learning two languages through different routes. Neither of which they are fully fluent in. Will they be able to express themselves properly?\nANNOUNCER: That is the end of part 4. You now have one minute to check your answers to part 4.",
+      "cues": [
+        0.0,
+        0,
+        12.15,
+        66.23,
+        74.33,
+        76.19,
+        78.19,
+        84.39,
+        96.33,
+        106.11,
+        111.15,
+        121.51,
+        133.99,
+        137.49,
+        147.19,
+        150.35,
+        155.79,
+        167.63,
+        169.23,
+        180.19,
+        182.57,
+        191.81,
+        195.25,
+        200.55,
+        204.89,
+        208.75,
+        215.13,
+        221.19,
+        239.07,
+        251.63,
+        261.35,
+        270.89,
+        278.17,
+        283.65,
+        287.63,
+        296.17,
+        302.97,
+        309.65,
+        319.65,
+        326.25,
+        332.25,
+        336.99,
+        340.61,
+        344.05,
+        347.45,
+        352.89,
+        355.79
       ]
     }
   ]
