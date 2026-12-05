@@ -110,4 +110,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-02 | Answer-key fixes: C20 T1–T4, C21 T2 | `8b3668b`, `ac18317`, `871b7c8`, `60a40f5`, `b90eb63` |
 | 2026-12-02 | C19 Test 1 (map) | `b0d8712` |
 | 2026-12-03 | C19 Test 2 | `5266dfd` |
-| 2026-12-05 | C19 Test 3 | `b7a0611` |
+| 2026-12-05 | C19 Test 3 (answers checked against the key) | `b7a0611`, `7b4dcc8` |
