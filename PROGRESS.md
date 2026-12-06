@@ -13,7 +13,7 @@ Last updated: **2026-12-06**
 
 | Module | Engine | Cambridge content | Notes |
 | --- | --- | --- | --- |
-| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **20 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4 | Answer finder (`answerQuotes`) only on C21 T1–T3 |
+| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **21 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×1 | Answer finder (`answerQuotes`) only on C21 T1–T3 |
 | 📖 Reading | ❌ Placeholder questions only (`src/app/practice/cambridge/data`) | 0 / 48 | Biggest piece of work left |
 | ✍️ Writing | ⚠️ Free essay checker at `/writing-lab` (AI eval + rewrite) | 0 / 48 | No Cambridge Task 1/Task 2 prompts yet |
 | 🗣️ Speaking | ⚠️ AI examiner at `/speaking-practice` (Vapi) | 0 / 48 | No Cambridge Part 1–3 questions; minutes spoken not saved |
@@ -23,8 +23,8 @@ Last updated: **2026-12-06**
 
 ## Next up
 
-**Sunday 6 Dec 2026** (Saturday's 10 tests are done; Cambridge 17 complete)
-1. Cambridge 16 Tests 1–4
+**Sunday 6 Dec 2026** (Saturday's 10 tests are done; Cambridge 17 complete; C16 Test 1 done)
+1. Cambridge 16 Tests 2–4
 2. Cambridge 15 Tests 1–4
 3. Cambridge 14 Test 1 and Test 2
 
@@ -123,3 +123,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-06 | C17 Test 2 (answers from the key the user pasted; Part 3 end cues set by hand) | `af9aaeb` |
 | 2026-12-06 | C17 Test 3 (no key pasted: answers worked out from the transcript; Part 4 opening cues set by hand) | `1e128d8` |
 | 2026-12-06 | C17 Test 4 (no key pasted: answers worked out from the transcript; Cambridge 17 complete) | `7c0599c` |
+| 2026-12-06 | C16 Test 1 (plan map; answers from the key the user pasted; Part 3 end cues set by hand) | `19c31b0` |
