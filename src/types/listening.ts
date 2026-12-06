@@ -20,6 +20,8 @@ export const NoteCompletionSchema = z.object({
   type: z.literal("note-completion"),
   ...base,
   content: z.string().min(1),
+  /** Draw blank-line-separated steps of content as boxes joined by arrows. */
+  flowchart: z.boolean().optional(),
   answers: z.record(z.string(), accepted),
 });
 
