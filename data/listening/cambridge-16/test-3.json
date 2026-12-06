@@ -123,7 +123,19 @@
         410.31,
         416.19,
         417.91
-      ]
+      ],
+      "answerQuotes": {
+        "1": "they're taken to ride in the park",
+        "2": "the instructors themselves are in blue shirts",
+        "3": "submit a reference from someone",
+        "4": "might tell them a story",
+        "5": "What happens if there's rain?",
+        "6": "A snack for break time",
+        "7": "Charlie has to take medication every few hours",
+        "8": "every child's helmet fits properly",
+        "9": "they'll meet up in the tent",
+        "10": "$199"
+      }
     },
     {
       "part": 2,
@@ -282,7 +294,19 @@
         363.23,
         371.13,
         373.97
-      ]
+      ],
+      "answerQuotes": {
+        "11": "don't want to be stuck with a 40 hour week",
+        "12": "surrounded by plants and trees instead of buildings",
+        "13": "They're often in pretty remote areas",
+        "14": "extremely unpleasant when it's cold and windy",
+        "15": "The staff there work hard, but they play hard as well",
+        "16": "quickly make their way up the career ladder",
+        "17": "a 12-month maternity cover contract",
+        "18": "You will be visiting centers in the region",
+        "19": "might be prepared to consider someone who has just completed an appropriate training course",
+        "20": "the possibility of renting a small cottage on the estate"
+      }
     },
     {
       "part": 3,
@@ -474,7 +498,19 @@
         369.69,
         373.91,
         376.87
-      ]
+      ],
+      "answerQuotes": {
+        "21": "I had so many people doing it",
+        "22": "people didn't know which drink I was giving them",
+        "23": "I should probably have ground up the nuts more than I did",
+        "24": "the scales for weighing the fat weren't accurate enough",
+        "25": "put the low calorie items at the beginning and end of the menu",
+        "26": "I suspect they do it on purpose",
+        "27": "only 6% of men and 4% of women",
+        "28": "minor modifications in their environment",
+        "29": "it's going to mean we have a very wide focus",
+        "30": "what we're going to include, and what will go where"
+      }
     },
     {
       "part": 4,
@@ -570,7 +606,19 @@
         428.33,
         431.9,
         436.53
-      ]
+      ],
+      "answerQuotes": {
+        "31": "A grandmother perhaps",
+        "32": "during the previous decade",
+        "33": "for knitting equipment",
+        "34": "if you're experiencing economic hardship",
+        "35": "really quite basic",
+        "36": "were round rather than flat",
+        "37": "other natural materials like bone",
+        "38": "often very rough on the skin",
+        "39": "Regional differences in style developed",
+        "40": "while watching over sheep"
+      }
     }
   ]
 }

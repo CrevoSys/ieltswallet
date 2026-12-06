@@ -127,7 +127,19 @@
         328.05,
         332.73,
         336.25
-      ]
+      ],
+      "answerQuotes": {
+        "1": "Becky Jamieson",
+        "2": "I wouldn't call her until the afternoon",
+        "3": "It's communication that really matters",
+        "4": "offered something for a week at first",
+        "5": "The hourly rate is about 10 pounds",
+        "6": "borrow a suit from Mum",
+        "7": "What about my passport?",
+        "8": "questions about personality",
+        "9": "they'll give you feedback on your performance",
+        "10": "takes a lot less time"
+      }
     },
     {
       "part": 2,
@@ -301,7 +313,19 @@
         374.91,
         380.11,
         383.71
-      ]
+      ],
+      "answerQuotes": {
+        "11": "more than almost any other rail holiday company",
+        "12": "Our holiday starts in Heysham",
+        "13": "lunch on the three days when there are organized trips",
+        "14": "for a small administrative fee",
+        "15": "The dining room looks out at the river",
+        "16": "the earliest surviving reference to it is from 1422",
+        "17": "Snaefell Mountain Railway to the top",
+        "18": "using the pass which we'll give you",
+        "19": "a ride on the steam railway",
+        "20": "which used to be the capital of the Isle of Man"
+      }
     },
     {
       "part": 3,
@@ -485,7 +509,19 @@
         388.97,
         393.73,
         397.75
-      ]
+      ],
+      "answerQuotes": {
+        "21": "they were thought to be good at nurturing",
+        "22": "they are easier to get on with",
+        "23": "a sociable and confident child",
+        "24": "a twin is likely to be quite shy",
+        "25": "think the world revolves around them",
+        "26": "expected to do basic things for themselves",
+        "27": "didn't take into consideration was family size",
+        "28": "they benefit from being teachers for their younger siblings",
+        "29": "I know how to defend myself",
+        "30": "we had to put up with each other"
+      }
     },
     {
       "part": 4,
@@ -590,7 +626,19 @@
         455.68,
         465.82,
         469.22
-      ]
+      ],
+      "answerQuotes": {
+        "31": "it gives shelter to creatures",
+        "32": "made from oil extracted from eucalyptus leaves",
+        "33": "used in the construction of roads",
+        "34": "insects settle on the leaves",
+        "35": "this encourages grass to grow afterwards",
+        "36": "consume water needed by eucalyptus trees",
+        "37": "affecting the composition of the soil",
+        "38": "what's known as dry rainforest",
+        "39": "usually a simple one",
+        "40": "Which builds its nests in the undergrowth there"
+      }
     }
   ]
 }

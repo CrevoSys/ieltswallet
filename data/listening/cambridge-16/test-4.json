@@ -132,7 +132,19 @@
         343.05,
         348.71,
         351.41
-      ]
+      ],
+      "answerQuotes": {
+        "1": "It's free the week beginning the 28th",
+        "2": "it'd be £550 for the week",
+        "3": "which we're calling Chervil Cottage",
+        "4": "The building was built as a garage",
+        "5": "Does it have a garden?",
+        "6": "parking isn't a problem",
+        "7": "We can provide all the wood you need for it",
+        "8": "There's a famous stone bridge",
+        "9": "and the Monument at the top",
+        "10": "the last day of March"
+      }
     },
     {
       "part": 2,
@@ -304,7 +316,19 @@
         331.35,
         347.81,
         350.59
-      ]
+      ],
+      "answerQuotes": {
+        "11": "the increasing number of heavy vehicles",
+        "12": "to make it wider",
+        "13": "it would be dangerous to have a pedestrian crossing where we'd originally planned it",
+        "14": "requesting them not to leave their engines running",
+        "15": "a new car park on the opposite side of the Community Hall",
+        "16": "into this new area beyond the line of trees",
+        "17": "and will be alongside the river",
+        "18": "in the southeast corner near the road",
+        "19": "to the left of the line of trees and near to the river",
+        "20": "directly on people's right as they go from the road"
+      }
     },
     {
       "part": 3,
@@ -492,7 +516,19 @@
         365.57,
         370.83,
         373.81
-      ]
+      ],
+      "answerQuotes": {
+        "21": "helped to cut the number of cars on the road",
+        "22": "the impact of reduced emissions on air pollution",
+        "23": "like a fully functional app",
+        "24": "is having a big publicity campaign",
+        "25": "it's strange that there was such a demand for bike-sharing",
+        "26": "It must be because the public transport system's quite limited",
+        "27": "not enough's been spent on increasing the number of cycle lanes",
+        "28": "An example of good planning",
+        "29": "more than 10 times the price of most other schemes",
+        "30": "why it hasn't been an instant success"
+      }
     },
     {
       "part": 4,
@@ -591,7 +627,19 @@
         461.81,
         472.59,
         475.27
-      ]
+      ],
+      "answerQuotes": {
+        "31": "The sailors were carrying spices back to Europe",
+        "32": "set up a colony there",
+        "33": "the bird appears to be extremely fat",
+        "34": "a dodo head",
+        "35": "capable of movement",
+        "36": "probably employed for balance",
+        "37": "the bird's brain was not small",
+        "38": "was that of smell",
+        "39": "another type of creature, rats",
+        "40": "the forest that had once covered all the island"
+      }
     }
   ]
 }

@@ -126,7 +126,19 @@
         328.55,
         333.73,
         336.39
-      ]
+      ],
+      "answerQuotes": {
+        "1": "design a special cover that goes round an egg",
+        "2": "who can make the highest tower",
+        "3": "design and build a car that's attached to a balloon",
+        "4": "how to construct animals",
+        "5": "To build a bridge",
+        "6": "an idea for a 5 minute movie",
+        "7": "they decorate it and program it",
+        "8": "so we moved them to Wednesdays",
+        "9": "Fradstone Industrial Estate",
+        "10": "there's always plenty available"
+      }
     },
     {
       "part": 2,
@@ -303,7 +315,19 @@
         373.89,
         416.49,
         416.49
-      ]
+      ],
+      "answerQuotes": {
+        "11": "in 1926",
+        "12": "make goods for hospitals",
+        "13": "moving to a new location has never been necessary",
+        "14": "Most mornings you'll have a presentation from one of the managers",
+        "15": "the entrance to the coffee room",
+        "16": "then the door is on your right",
+        "17": "This is right next to reception",
+        "18": "The meeting room is the last one on the right",
+        "19": "And it's the second room you come to",
+        "20": "The boardroom is on the left"
+      }
     },
     {
       "part": 3,
@@ -498,7 +522,19 @@
         360.59,
         364.31,
         367.35
-      ]
+      ],
+      "answerQuotes": {
+        "21": "Much less use than the trip to the Natural History Museum",
+        "22": "the more interested I got",
+        "23": "make it a bit more vague",
+        "24": "I haven't actually evaluated anything",
+        "25": "the possible danger suggested by the bird's look",
+        "26": "the impression of rapid motion it gives",
+        "27": "I saw a real kingfisher once, when I was little",
+        "28": "how ambiguous people are in the way they exploit the natural world",
+        "29": "the never ending cycle of existence",
+        "30": "he's holding it carefully, so he doesn't hurt it"
+      }
     },
     {
       "part": 4,
@@ -589,7 +625,19 @@
         419.19,
         456.65,
         456.65
-      ]
+      ],
+      "answerQuotes": {
+        "31": "the most practical of all philosophies",
+        "32": "never wrote anything down for publication",
+        "33": "but the choices I make with regard to them",
+        "34": "which most of us would see as wholly negative",
+        "35": "put on a play based on the life of Cato",
+        "36": "theories on capitalism",
+        "37": "It's most commonly used to treat depression",
+        "38": "by using logic instead",
+        "39": "turning obstacles into opportunity",
+        "40": "will require considerable practice"
+      }
     }
   ]
 }

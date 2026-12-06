@@ -121,7 +121,19 @@
         316.91,
         320.47,
         323.11
-      ]
+      ],
+      "answerQuotes": {
+        "1": "some of them are in a frame",
+        "2": "We charge £195",
+        "3": "once we've received the payment",
+        "4": "I could have one called 'Grandparents'",
+        "5": "touch up the color a bit",
+        "6": "we'd do them by hand",
+        "7": "or maybe alter the background",
+        "8": "aren't properly in focus",
+        "9": "done in 10 days",
+        "10": "plastic ones sometimes break in the post"
+      }
     },
     {
       "part": 2,
@@ -305,7 +317,19 @@
         415.51,
         426.65,
         429.67
-      ]
+      ],
+      "answerQuotes": {
+        "11": "His heir chose to sell it to the local council",
+        "12": "Developers will construct houses on the existing lower school site",
+        "13": "So most pupils have to wait a considerable time to be served",
+        "14": "discuss with your children each morning which type of food they want to eat",
+        "15": "pupils can eat food from the Food Hall or lunch they've brought from home",
+        "16": "This will serve a different country's cuisine each day",
+        "17": "We'll ask pupils to make suggestions",
+        "18": "the many pupils who don't eat meat or fish",
+        "19": "a former pupil has given a magnificent grand piano",
+        "20": "we're going to start drama classes in there too"
+      }
     },
     {
       "part": 3,
@@ -471,7 +495,19 @@
         373.84,
         379.18,
         382.16
-      ]
+      ],
+      "answerQuotes": {
+        "21": "we might get mixed up about what actually happened",
+        "22": "So it's just a coincidence really",
+        "23": "they didn't really find an answer",
+        "24": "I got marked down for the self assessment as well",
+        "25": "What about history?",
+        "26": "paper might be better",
+        "27": "because our experiment involves humans",
+        "28": "making sure they aren't put under any unnecessary stress",
+        "29": "present our results visually in a graph",
+        "30": "think about our research and evaluate it"
+      }
     },
     {
       "part": 4,
@@ -570,7 +606,19 @@
         438.35,
         444.85,
         446.89
-      ]
+      ],
+      "answerQuotes": {
+        "31": "those who chose to dance showed much more creativity",
+        "32": "dance should be prescribed as therapy",
+        "33": "even those whose standard of fitness is quite low",
+        "34": "by helping people to improve their balance",
+        "35": "it forces their brain to process things more quickly",
+        "36": "having greater motivation to be more active",
+        "37": "can reduce older people's sense of isolation",
+        "38": "burns about 370 calories",
+        "39": "when women with obesity did Zumba",
+        "40": "That they made it a habit"
+      }
     }
   ]
 }
