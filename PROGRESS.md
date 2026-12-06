@@ -133,3 +133,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-06 | Answer finder (`answerQuotes`) for C16 T1–T4 and C15 T1 | `9b3b8dc` |
 | 2026-12-06 | Fix: answer finder for C21 Test 4 (had no `answerQuotes`, so no Show answers button) | `77be153` |
 | 2026-12-06 | Answer finder (`answerQuotes`) for C17–C20 (16 tests); C20 T4 P2 run-on sentence split, its cue estimated | `effaea2` |
+| 2026-12-06 | Book card and test modal redesign (number as cover, per-test progress, band-first rows) | `733c9c1` |
