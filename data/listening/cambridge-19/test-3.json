@@ -172,7 +172,19 @@
         332.71,
         338.99,
         341.75
-      ]
+      ],
+      "answerQuotes": {
+        "1": "It's the area by the harbor.",
+        "2": "So you have to go over the bridge, and then it's on the right.",
+        "3": "As long as you get there by 3:30 you should be fine.",
+        "4": "I know it's rose.",
+        "5": "There's also a big sign on the pavement, so you can look for that.",
+        "6": "It's purple, and the number is 289.",
+        "7": "OK, have you ever tried samphire?",
+        "8": "I'd prefer a melon, it's bigger too.",
+        "9": "That you can put in a curry, and things like coconut.",
+        "10": "And the best are the strawberry ones."
+      }
     },
     {
       "part": 2,
@@ -337,7 +349,19 @@
         382.19,
         382.19,
         382.19
-      ]
+      ],
+      "answerQuotes": {
+        "11": "This is a chance for deaf children to share their reading experiences with author Madeleine Gordon, who is herself hearing impaired.",
+        "12": "With an opportunity for aspiring actors to do some role play.",
+        "13": "'Count on me' is an inspiring and entertaining look at the issues of friendship for 13-14-year-olds.",
+        "14": "This is a creative writing workshop, encouraging children to describe situations where young people experience loneliness.",
+        "15": "It recently received the gold medal at the Waterford Awards.",
+        "16": "'Sticks and stones' is the beautifully illustrated picture book for young readers about a community who organize an African-Caribbean festival to help local children learn about their Jamaican roots.",
+        "17": "But this one actually made me cry with laughter.",
+        "18": "It deals with the serious issue of immigration, and all the challenges the boy has to face at school, and with the language barrier, etc.",
+        "19": "If you don't have time for this, then let them listen to audiobooks.",
+        "20": "Librarians should be able to help you with this."
+      }
     },
     {
       "part": 3,
@@ -551,7 +575,19 @@
         407.35,
         411.85,
         414.73
-      ]
+      ],
+      "answerQuotes": {
+        "21": "It's just that they don't seem to think that science has anything to do with their lives.",
+        "22": "If you could get the right data, the conclusions might be significant, but I suspect it's not going to be easy.",
+        "23": "But if we found out that say a particular diet affects the health of animals, the same thing wouldn't necessarily be true for people, would it?",
+        "24": "In fact, maybe the focus could be on whether mice can control their own diet.",
+        "25": "Then later on, you could do a follow up experiment, adding another variable, like you could give some of the mice the chance to be more active, running on a wheel or something, and the others just sit around and don't do much.",
+        "26": "I'd say about 12, and all young ones, not a mixture of old and young.",
+        "27": "You could use food coloring, that wouldn't hurt them.",
+        "28": "It might be better to give them something like cereal with it.",
+        "29": "So you need something called a weighing chamber to stop the mice from running away.",
+        "30": "OK, so once we've measured the weight gain of each mouse, we can work out the average for each group, as well as the standard deviation."
+      }
     },
     {
       "part": 4,
@@ -650,7 +686,19 @@
         370.39,
         434.85,
         434.85
-      ]
+      ],
+      "answerQuotes": {
+        "31": "Threads and microfibers detached from synthetic clothing every time they're put in a washing machine, and these find their way into the water system.",
+        "32": "Such as by damaging their mouths or by impairing their ability to feed, for example, when microplastics get lodged in their digestive system.",
+        "33": "What's more, salt and many kinds of seafood have also been found to contain microplastics.",
+        "34": "In many countries, including here in the UK, there is legislation which prevents manufacturers from adding plastic microbeads to shower gels, facial cleansers and toothpaste.",
+        "35": "What's more, many of the fertilizers used by both farmers and gardeners contain microplastics.",
+        "36": "By feeding on soil, they mix nutrients into it, thereby making it more fertile.",
+        "37": "And ultimately inhibit plant growth.",
+        "38": "The result was that the worms lost weight rapidly.",
+        "39": "The team also discovered that there was an increase in the amount of acid found in the soil, and this was attributed mainly to the microplastic particles from conventional HDPE plastic.",
+        "40": "That is when soil becomes impoverished by the presence of microplastics, not only ecosystems but also the whole of society are negatively impacted."
+      }
     }
   ]
 }
