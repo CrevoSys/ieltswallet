@@ -384,29 +384,18 @@ _Four main test types with detailed information and availability status_
 
 ## 🚧 Development Roadmap
 
-### Phase 1: Core Platform ✅
+The day-by-day plan, the "done" checklist for each test, and a log of every commit are in **[PROGRESS.md](PROGRESS.md)**.
 
-- [x] Responsive navigation system
-- [x] Homepage with hero section
-- [x] Feature showcase
-- [x] Test cards overview
-- [x] Cambridge materials section
-
-### Phase 2: Interactive Features 🔄
-
-- [ ] Complete mock test implementation
-- [ ] AI writing feedback system
-- [ ] Speaking test functionality
-- [ ] User authentication
-- [ ] Progress tracking dashboard
-
-### Phase 3: Advanced Features 📋
-
-- [ ] Real-time collaboration
-- [ ] Advanced analytics
-- [ ] Mobile app development
-- [ ] Offline mode support
-- [ ] Multi-language support
+| Phase | Dates (est.) | Status |
+| --- | --- | --- |
+| Core platform, auth, payments, dashboard, AI writing and speaking tools | to Nov 2026 | ✅ Done |
+| 1. Listening content, Cambridge 10–21 (48 tests) | 5 – 8 Dec 2026 | 🔄 20 / 48 (C21, C20, C19, C18, C17) |
+| 2. Listening wrap-up: QA, cleanup, PR | 9 – 10 Dec | ⏳ |
+| 3. Reading: engine and Cambridge 10–21 | 11 Dec – 10 Jan 2027 | ⏳ |
+| 4. Writing: Cambridge Task 1 and 2 with AI scoring | 11 – 25 Jan | ⏳ |
+| 5. Speaking: Cambridge Parts 1–3 with AI examiner | 26 Jan – 10 Feb | ⏳ |
+| 6. Full mock tests and progress analytics | 11 – 24 Feb | ⏳ |
+| 7. Launch hardening | 25 Feb – 7 Mar | ⏳ |
 
 ---
 

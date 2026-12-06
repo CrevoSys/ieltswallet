@@ -1,0 +1,125 @@
+# IELTS Wallet — Progress & Plan
+
+**How to use this file:** after every commit, (1) tick the task in the timeline, (2) add a row to the
+[Done log](#done-log) with the commit hash, (3) rewrite [Next up](#next-up). Dates after the listening phase are
+estimates. Listening is planned to finish by **8 Dec** (about 10 tests a day); later phases assume the usual
+pace of about 2 tests a day (see Cambridge 20 on 30 Nov – 1 Dec).
+
+Last updated: **2026-12-06**
+
+---
+
+## Status
+
+| Module | Engine | Cambridge content | Notes |
+| --- | --- | --- | --- |
+| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **20 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4 | Answer finder (`answerQuotes`) only on C21 T1–T3 |
+| 📖 Reading | ❌ Placeholder questions only (`src/app/practice/cambridge/data`) | 0 / 48 | Biggest piece of work left |
+| ✍️ Writing | ⚠️ Free essay checker at `/writing-lab` (AI eval + rewrite) | 0 / 48 | No Cambridge Task 1/Task 2 prompts yet |
+| 🗣️ Speaking | ⚠️ AI examiner at `/speaking-practice` (Vapi) | 0 / 48 | No Cambridge Part 1–3 questions; minutes spoken not saved |
+| 🏁 Full mock tests | ❌ `/mock-tests` cards say "Coming soon", no `/mock-tests/[id]` | — | Needs Listening + Reading + Writing first |
+
+---
+
+## Next up
+
+**Sunday 6 Dec 2026** (Saturday's 10 tests are done; Cambridge 17 complete)
+1. Cambridge 16 Tests 1–4
+2. Cambridge 15 Tests 1–4
+3. Cambridge 14 Test 1 and Test 2
+
+If no answer key is pasted, work the answers out from the transcript and note it in the Done log (as for C17 T3–T4).
+
+**Tomorrow (Mon 7 Dec):** Cambridge 14 Test 3 and Test 4, Cambridge 13 Tests 1–4, Cambridge 12 Tests 1–4.
+
+---
+
+## Definition of done: one listening test
+
+- [ ] Every "Questions X–Y" block added as a group, in book order, Q1–40 each exactly once
+- [ ] Answers **and every variant** copied from the answer key on the same day (Cambridge 20 needed four `fix:` commits afterwards)
+- [ ] Map / plan image saved in `public/assets/maps/listening/cambridge-{book}-test-{n}-part-{p}.jpg`
+- [ ] Transcript with `cues` from `scripts/align-transcript.py` (audio from R2)
+- [ ] No run of 3+ sentences sharing one cue (the `small.en` model can drop a stretch of audio, as in C18 T3 Part 1; fix those cues from the `small` model's word timings)
+- [ ] `answerQuotes` for every question, so the answer finder works
+- [ ] Page opens with no schema errors and `npm test` passes
+- [ ] One commit: `feat(listening): Cambridge {book} Test {n} questions and synced transcripts`
+- [ ] Row added to the Done log below
+
+---
+
+## Timeline
+
+### Phase 1: Listening content, Cambridge 19 → 10 (5 Dec – 8 Dec)
+
+Target: all 48 listening tests by **Tue 8 Dec**, so about 10 tests a day (five times the usual pace).
+No buffer days, so check each answer key while you add the test.
+
+- [x] **Sat 5 Dec** (10 tests): C19 Test 3, Test 4 · C18 Tests 1–4 · C17 Tests 1–4 ✅ (C17 finished on 6 Dec)
+- [ ] **Sun 6 Dec** (10 tests): C16 Tests 1–4 · C15 Tests 1–4 · C14 Test 1, Test 2
+- [ ] **Mon 7 Dec** (10 tests): C14 Test 3, Test 4 · C13 Tests 1–4 · C12 Tests 1–4
+- [ ] **Tue 8 Dec** (8 tests): C11 Tests 1–4 · C10 Tests 1–4. **Listening 48 / 48** 🎉
+
+### Phase 2: Listening wrap-up (9 – 10 Dec)
+
+- [ ] **Wed 9 Dec**: Add `answerQuotes` to C18 T1–T4, C19 T1–T4, C20 T1–T4 and C21 T4. Recheck the answer keys for C10–C17 (C18 and C19 were entered straight from the key). Open every book, submit one test per book, and check the band score and dashboard progress
+- [ ] **Thu 10 Dec**: Run `npm run lint` and `npm run build`. Delete the old Book 1 listening placeholder data (`src/app/practice/cambridge/data/book1/listening`) if it is still unreachable. Fix the "Books 1–19" text in `src/app/practice/page.tsx`, `HeroSection.tsx` and the README. Open a PR to `main`. Optional: keep highlights after a reload (`Highlighter.tsx` shortcut)
+
+### Phase 3: Reading (11 Dec – 10 Jan)
+
+- [ ] **11 – 14 Dec: Engine.** Copy the listening pattern:
+  - `data/reading/cambridge-{book}/test-{n}.json` with a zod schema and loader
+  - Passage on the left, questions on the right, reusing the resizable split view from the transcript
+  - Reuse the note, table, MCQ, checkbox and matching components; add True/False/Not Given and Yes/No/Not Given (MCQ with fixed options) and matching headings
+  - 60-minute timer, Academic reading band table, submit to the progress API with a `module` field
+  - Worked example: C21 Test 1
+- [ ] **15 Dec – 10 Jan: Content.** Two tests a day, C21 → C10, Fridays as buffers (48 tests)
+
+### Phase 4: Writing (11 – 25 Jan)
+
+- [ ] **11 – 13 Jan: Engine.** `data/writing/cambridge-{book}/test-{n}.json` holds Task 1 (prompt and chart image) and Task 2 (prompt). Add a 60-minute timer and a word count, score with the existing `/api/ai/writing-eval`, and save the result
+- [ ] **14 – 25 Jan: Content.** One book a day (8 short prompts per book), C21 → C10
+
+### Phase 5: Speaking (26 Jan – 10 Feb)
+
+- [ ] **26 – 29 Jan: Engine.** `data/speaking/…` holds Part 1 questions, the Part 2 cue card and the Part 3 discussion. Feed them into the existing Vapi session at `/speaking-practice/realtime`, and save each session and its minutes (fixes the `totalMinutesSpoken` shortcut in `api/user/analytics`)
+- [ ] **30 Jan – 10 Feb: Content.** One book a day, C21 → C10
+
+### Phase 6: Full mock tests and analytics (11 – 24 Feb)
+
+- [ ] `/mock-tests/[id]`: Listening, then Reading, then Writing (Speaking optional), with a timer for each section, resume support and a combined band report. Replace the "Coming soon" cards
+- [ ] Progress analytics page (listed as "In Development" in the README)
+
+### Phase 7: Launch hardening (25 Feb – 7 Mar)
+
+- [ ] Rate limit: move the in-memory limiter to a shared store (`src/lib/auth/rate-limit.ts`)
+- [ ] Shorten the revoked-session window (`src/lib/auth/auth.ts`)
+- [ ] Real IELTS calendar data in place of generated slots (`src/lib/ielts/calendar-events.ts`)
+- [ ] README: replace the placeholder links (live demo, Discord, docs) and the made-up stats
+
+---
+
+## Done log
+
+| Date | What | Commit |
+| --- | --- | --- |
+| 2026-11-26 | Listening module: JSON-driven Cambridge 10–21, book cards, test picker with previous band | `c05ce0e`, `077e06d` |
+| 2026-11-29 | Side-by-side transcript, answer boxes, highlighting, live synced transcript, answer finder | `8ca735a`, `1c758d6`, `7b7161f` |
+| 2026-11-29 | Listening submit + progress APIs | `da2a3fe` |
+| 2026-11-29 | C21 Test 1 | `e91eedb`, `4bfe560` |
+| 2026-11-30 | C21 Test 2, Test 3, Test 4; resizable transcript split view | `091a7fa` … `12d1129`, `b88cd13` |
+| 2026-11-30 | C20 Test 1 | `e6bde3c`, `7e06d6e` |
+| 2026-12-01 | C20 Test 2, Test 3 (map), Test 4 | `46a93eb`, `070488e`, `55c01e7` |
+| 2026-12-02 | Answer-key fixes: C20 T1–T4, C21 T2 | `8b3668b`, `ac18317`, `871b7c8`, `60a40f5`, `b90eb63` |
+| 2026-12-02 | C19 Test 1 (map) | `b0d8712` |
+| 2026-12-03 | C19 Test 2 | `5266dfd` |
+| 2026-12-05 | C19 Test 3 (answers checked against the key) | `b7a0611`, `7b4dcc8` |
+| 2026-12-05 | C19 Test 4 (answers from the key; Cambridge 19 complete) | `9fa3aa5` |
+| 2026-12-05 | C18 Test 1 (answers from the key) | `14347d2` |
+| 2026-12-05 | C18 Test 2 (map; answers from the key) | `fb07629` |
+| 2026-12-05 | C18 Test 3 (answers from the key; Part 1 cues 4–13 set by hand) | `198e4e1` |
+| 2026-12-05 | C18 Test 4 (answers from the key; Cambridge 18 complete) | `f756553` |
+| 2026-12-05 | C17 Test 1 (answers from the key; cues fixed by hand in P1, P3, P4); `## ` note headings now render | `e3375fe` |
+| 2026-12-06 | C17 Test 2 (answers from the key the user pasted; Part 3 end cues set by hand) | `af9aaeb` |
+| 2026-12-06 | C17 Test 3 (no key pasted: answers worked out from the transcript; Part 4 opening cues set by hand) | `1e128d8` |
+| 2026-12-06 | C17 Test 4 (no key pasted: answers worked out from the transcript; Cambridge 17 complete) | `7c0599c` |
