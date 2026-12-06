@@ -13,7 +13,7 @@ Last updated: **2026-12-06**
 
 | Module | Engine | Cambridge content | Notes |
 | --- | --- | --- | --- |
-| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **26 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×2 | Answer finder (`answerQuotes`) only on C21 T1–T3 and C15 T2 |
+| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **26 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×2 | Answer finder (`answerQuotes`) on C21 T1–T3, C16 T1–T4, C15 T1–T2 |
 | 📖 Reading | ❌ Placeholder questions only (`src/app/practice/cambridge/data`) | 0 / 48 | Biggest piece of work left |
 | ✍️ Writing | ⚠️ Free essay checker at `/writing-lab` (AI eval + rewrite) | 0 / 48 | No Cambridge Task 1/Task 2 prompts yet |
 | 🗣️ Speaking | ⚠️ AI examiner at `/speaking-practice` (Vapi) | 0 / 48 | No Cambridge Part 1–3 questions; minutes spoken not saved |
@@ -130,3 +130,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-06 | Fix: run-on sentences ("walking.5", "Zumba.15") split in C16 T2 and T3 transcripts | `fd6985c` |
 | 2026-12-06 | C15 Test 1 (table; answers from the key the user pasted; P1 and P3 cues fixed by hand) | `0e27ff0` |
 | 2026-12-06 | C15 Test 2 (map + table; answers from the key; `answerQuotes` for all 40; P4 opening cues set by hand) | `a9b51ff` |
+| 2026-12-06 | Answer finder (`answerQuotes`) for C16 T1–T4 and C15 T1 | `9b3b8dc` |
