@@ -13,7 +13,7 @@ Last updated: **2026-12-06**
 
 | Module | Engine | Cambridge content | Notes |
 | --- | --- | --- | --- |
-| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **26 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×2 | Answer finder (`answerQuotes`) on every test added so far |
+| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **27 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×3 | Answer finder (`answerQuotes`) on every test added so far |
 | 📖 Reading | ❌ Placeholder questions only (`src/app/practice/cambridge/data`) | 0 / 48 | Biggest piece of work left |
 | ✍️ Writing | ⚠️ Free essay checker at `/writing-lab` (AI eval + rewrite) | 0 / 48 | No Cambridge Task 1/Task 2 prompts yet |
 | 🗣️ Speaking | ⚠️ AI examiner at `/speaking-practice` (Vapi) | 0 / 48 | No Cambridge Part 1–3 questions; minutes spoken not saved |
@@ -24,7 +24,7 @@ Last updated: **2026-12-06**
 ## Next up
 
 **Sunday 6 Dec 2026** (Saturday's 10 tests are done; Cambridge 17 and 16 complete)
-1. Cambridge 15 Test 3 and Test 4 (Tests 1–2 done)
+1. Cambridge 15 Test 4 (Tests 1–3 done)
 2. Cambridge 14 Test 1 and Test 2
 
 If no answer key is pasted, work the answers out from the transcript and note it in the Done log (as for C17 T3–T4).
@@ -134,3 +134,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-06 | Fix: answer finder for C21 Test 4 (had no `answerQuotes`, so no Show answers button) | `77be153` |
 | 2026-12-06 | Answer finder (`answerQuotes`) for C17–C20 (16 tests); C20 T4 P2 run-on sentence split, its cue estimated | `effaea2` |
 | 2026-12-06 | Book card and test modal redesign (number as cover, per-test progress, band-first rows) | `733c9c1` |
+| 2026-12-06 | C15 Test 3 (answers from the key the user pasted; `answerQuotes` for all 40) | `6aa57e5` |
