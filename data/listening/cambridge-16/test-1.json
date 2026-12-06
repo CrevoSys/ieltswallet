@@ -7,42 +7,125 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 1–10. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Cambridge 16 Test 1 – demo form",
-          "content": "- Placeholder note 1: {{1}}\n- Placeholder note 2: {{2}}\n- Placeholder note 3: {{3}}\n- Placeholder note 4: {{4}}\n- Placeholder note 5: {{5}}\n- Placeholder note 6: {{6}}\n- Placeholder note 7: {{7}}\n- Placeholder note 8: {{8}}\n- Placeholder note 9: {{9}}\n- Placeholder note 10: {{10}}",
+          "instruction": "Questions 1–10\nComplete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "content": "# Children's Engineering Workshops\n## Tiny Engineers (ages 4–5)\n- Activities\n  - Create a cover for an {{1}} so they can drop it from a height without breaking it.\n  - Take part in a competition to build the tallest {{2}}.\n  - Make a {{3}} powered by a balloon.\n## Junior Engineers (ages 6–8)\n- Activities\n  - Build model cars, trucks and {{4}} and learn how to program them so they can move.\n  - Take part in a competition to build the longest {{5}} using card and wood.\n  - Create a short {{6}} with special software.\n  - Build, {{7}} and program a humanoid robot.\n- Cost for a five-week block: £50\n- Held on {{8}} from 10 am to 11 am\n## Location\n- Building 10A, {{9}} Industrial Estate, Grasford\n- Plenty of {{10}} is available.",
           "answers": {
             "1": [
-              "answer1"
+              "egg"
             ],
             "2": [
-              "answer2"
+              "tower"
             ],
             "3": [
-              "answer3"
+              "car"
             ],
             "4": [
-              "answer4"
+              "animals"
             ],
             "5": [
-              "answer5"
+              "bridge"
             ],
             "6": [
-              "answer6"
+              "movie",
+              "film"
             ],
             "7": [
-              "answer7"
+              "decorate"
             ],
             "8": [
-              "answer8"
+              "Wednesdays"
             ],
             "9": [
-              "answer9"
+              "Fradstone"
             ],
             "10": [
-              "answer10"
+              "parking"
             ]
           }
         }
+      ],
+      "transcript": "Children's Engineering Workshops\nANNOUNCER: Part 1. You will hear a man phoning to find out about some children's engineering workshops. First, you have some time to look at questions 1 to 3. Now listen carefully and answer questions 1 to 3.\nSARAH: Hello, children's engineering workshops.\nFATHER: Oh, hello. I wanted some information about the workshops in the school holidays.\nSARAH: Sure.\nFATHER: I have two daughters who are interested. The younger one's Lydia. She's 4. Do you take children as young as that?\nSARAH: Yes, our Tiny Engineers workshop is for 4 to 5 year olds.\nFATHER: What sorts of activities do they do?\nSARAH: All sorts. For example, they work together to design a special cover that goes round an egg, so that when it's inside, they can drop it from a height, and it doesn't break. Well, sometimes it does break, but that's part of the fun.\nFATHER: Right. And Lydia loves building things. Is there any opportunity for her to do that?\nSARAH: Well, they have a competition to see who can make the highest tower. You'd be amazed how high they can go.\nFATHER: Right.\nSARAH: But they're learning all the time as well as having fun. For example, one thing they do is to design and build a car that's attached to a balloon. And the force of the air in that actually powers the car, and makes it move along. They go really fast too.\nFATHER: OK, well, all this sounds perfect.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 4 to 10. Now listen and answer questions 4 to 10.\nFATHER: Now Carly, that's my older daughter, has just had her 7th birthday. So presumably she'd be in a different group.\nSARAH: Yes. She'd be in the Junior Engineers. That's for children from 6 to 8.\nFATHER: And do they do the same sorts of activities?\nSARAH: Some are the same. But a bit more advanced. So they work out how to build model vehicles, things like cars and trucks, but also how to construct animals using the same sorts of material and technique. And then they learn how they can program them and make them move.\nFATHER: So they learn a bit of coding.\nSARAH: They do. They pick it up really quickly. We're there to help if they need it, but they learn from one another too.\nFATHER: Right. And do they have competitions too?\nSARAH: Yes, with the Junior Engineers, it's to use recycled materials like card and wood. To build a bridge, and the longest one gets a prize.\nFATHER: That sounds fun, I wouldn't mind doing that myself.\nSARAH: Then they have something a bit different. Which is to think up an idea for a 5 minute movie, and then film it using special animation software. You'd be amazed what they come up with.\nFATHER: And of course that's something they can put on their phone, and take home to show all their friends.\nSARAH: Exactly. And then they also build a robot in the shape of a human, and they decorate it and program it so that it can move its arms and legs.\nFATHER: Perfect. So is it the same price as the tiny engineers?\nSARAH: It's just a bit more, £50 for the 5 weeks.\nFATHER: And are the classes on a Monday too?\nSARAH: They used to be, but we found it didn't give our staff enough time to clear up after the first workshop, so we moved them to Wednesdays. The classes are held in the morning from 10 to 11.\nFATHER: OK, that's better for me actually. And what about the location? Where exactly are the workshops held?\nSARAH: They're in building 10A. There's a big sign on the door, you can't miss it. And that's in Fradstone Industrial Estate.\nFATHER: Sorry?\nSARAH: Fradstone. That's FRADSTONE.\nFATHER: And that's in Grasford, isn't it?\nSARAH: Yes, up past the station.\nFATHER: And will I have any parking problems there?\nSARAH: No, there's always plenty available. So would you like to enroll Lydia and Carly now?\nFATHER: OK.\nSARAH: So can I have your full name?\nANNOUNCER: That is the end of part 1. You now have half a minute to check your answers to part 1.",
+      "cues": [
+        0.0,
+        0,
+        1.09,
+        8.89,
+        27.15,
+        35.19,
+        38.19,
+        39.57,
+        44.31,
+        44.93,
+        47.77,
+        49.41,
+        50.69,
+        52.95,
+        58.79,
+        61.27,
+        62.57,
+        73.97,
+        77.83,
+        78.95,
+        82.21,
+        85.05,
+        89.99,
+        92.71,
+        93.67,
+        97.71,
+        103.51,
+        109.87,
+        112.93,
+        118.81,
+        155.41,
+        162.87,
+        168.27,
+        171.59,
+        172.41,
+        175.15,
+        178.17,
+        181.07,
+        182.41,
+        184.67,
+        197.55,
+        201.65,
+        203.79,
+        204.79,
+        207.15,
+        211.61,
+        212.99,
+        215.71,
+        222.01,
+        226.59,
+        230.15,
+        232.67,
+        241.45,
+        243.75,
+        249.49,
+        250.87,
+        260.25,
+        261.57,
+        265.43,
+        269.25,
+        271.71,
+        281.61,
+        286.75,
+        289.23,
+        290.83,
+        292.77,
+        295.65,
+        298.95,
+        301.73,
+        304.19,
+        304.19,
+        313.39,
+        315.93,
+        318.33,
+        321.17,
+        323.95,
+        328.55,
+        328.55,
+        333.73,
+        336.39
       ]
     },
     {
@@ -50,27 +133,27 @@
       "groups": [
         {
           "type": "mcq",
-          "instruction": "Questions 11–20. Choose the correct letter, A, B or C.",
+          "instruction": "Questions 11–14. Choose the correct letter, A, B or C.",
           "questions": [
             {
               "id": 11,
-              "text": "Placeholder question 11",
+              "text": "Stevenson's was founded in",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A 1923.",
+                "B 1924.",
+                "C 1926."
               ],
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 12,
-              "text": "Placeholder question 12",
+              "text": "Originally, Stevenson's manufactured goods for",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A the healthcare industry.",
+                "B the automotive industry.",
+                "C the machine tools industry."
               ],
               "answer": [
                 "A"
@@ -78,102 +161,148 @@
             },
             {
               "id": 13,
-              "text": "Placeholder question 13",
+              "text": "What does the speaker say about the company premises?",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A The company has recently moved.",
+                "B The company has no plans to move.",
+                "C The company is going to move shortly."
               ],
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 14,
-              "text": "Placeholder question 14",
+              "text": "The programme for the work experience group includes",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A time to do research.",
+                "B meetings with a teacher.",
+                "C talks by staff."
               ],
               "answer": [
-                "A"
+                "C"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "type": "map",
+          "instruction": "Questions 15–20. Label the plan below.\nChoose the correct letter, A–J, next to Questions 15–20.",
+          "title": "Plan of Stevenson's site",
+          "image": "/assets/maps/listening/cambridge-16-test-1-part-2.jpg",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J"
+          ],
+          "questions": [
             {
               "id": 15,
-              "text": "Placeholder question 15",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "coffee room",
               "answer": [
-                "A"
+                "H"
               ]
             },
             {
               "id": 16,
-              "text": "Placeholder question 16",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "warehouse",
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 17,
-              "text": "Placeholder question 17",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "staff canteen",
               "answer": [
-                "A"
+                "G"
               ]
             },
             {
               "id": 18,
-              "text": "Placeholder question 18",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "meeting room",
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 19,
-              "text": "Placeholder question 19",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "human resources",
               "answer": [
-                "A"
+                "I"
               ]
             },
             {
               "id": 20,
-              "text": "Placeholder question 20",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "boardroom",
               "answer": [
                 "A"
               ]
             }
           ]
         }
+      ],
+      "transcript": "Stevenson's Metal Goods Company and Work Experience Program\nANNOUNCER: Part 2, you will hear the Managing Director of a company called Stevenson's welcoming a group of work experience students. First you have some time to look at questions 11 to 14. Now listen carefully and answer questions 11 to 14.\nJULIA SIMMONS: Good morning everyone, and welcome to Stevenson's, one of the country's major manufacturers of metal goods. Thank you for choosing us for your two weeks of work experience. My name is Julia Simmons, and since the beginning of this year, I've been the managing director. Stevenson's is quite an old company. Like me, the founder Ronald Stevenson went into the steel industry when he left school. That was in 1923. He set up this company when he finished his apprenticeship, in 1926, although he actually started making plans two years earlier, in 1924. He was a very determined young man! Stevenson's long-term plan was to manufacture components for the machine tools industry, although in fact that never came about, and for the automotive industry, that is, cars and lorries. However, there was a delay of five years before that happened. Because shortly before the company went into production, Stevenson was given the opportunity to make goods for hospitals. And other players in the health care industry, so that's what we did for the first five years. Over the years, we've expanded the premises considerably. We were lucky that the site is big enough, so moving to a new location has never been necessary. However, the layout is far from ideal for modern machinery and production methods, so we intend to carry out major refurbishment of this site over the next five years. I'd better give you some idea of what you'll be doing during your two weeks with us, so you know what to expect. Most mornings you'll have a presentation from one of the managers. To learn about their department, starting this morning with research and development. And you'll all spend some time in each department, observing what's going on and talking to people, as long as you don't stop them from doing their work altogether! In the past, a teacher from your school has come in at the end of each week to find out how the group were getting on. But your school isn't able to arrange that this year.\nANNOUNCER: Before you hear the rest of the talk, you have some time to look at questions 15 to 20. Now listen and answer questions 15 to 20.\nJULIA SIMMONS: OK, now I'll briefly help you to orientate yourselves around the site. As you can see, we're in the reception area, which we try to make attractive and welcoming to visitors. There's a corridor running left from here, and if you go along that, the door facing you at the end is the entrance to the coffee room. This looks out onto the main road on one side, and some trees on the other. And that'll be where you meet each morning. The factory is the very big room on the far side of the site. Next to it is the warehouse, which can be accessed by lorries going up the road to the turning area at the end. You can get to the warehouse by crossing to the far side of the courtyard, and then the door is on your right. Somewhere you'll be keen to find is the staff canteen. This is right next to reception. I can confidently say that the food's very good, but the view isn't. The windows on one side look onto a corridor and courtyard. Which aren't very attractive at all, and on the other onto the access road, which isn't much better. You'll be using the meeting room quite often, and you'll find it by walking along the corridor to the left of the courtyard, and continuing along it to the end. The meeting room is the last one on the right, and I'm afraid there's no natural daylight in the room. Then you'll need to know where some of the offices are. The human resources department is at the front of this building, so you head to the left along the corridor from reception. And it's the second room you come to, it looks out onto the main road. And finally the board room where you'll be meeting sometimes. That has quite a pleasant view, as it looks out onto the trees. Go along the corridor past the courtyard, right to the end. The boardroom is on the left. Next to the factory. OK, now are there any questions before we...\nANNOUNCER: That is the end of part 2. You now have half a minute to check your answers to part 2.",
+      "cues": [
+        0.0,
+        0,
+        9.67,
+        43.31,
+        51.57,
+        57.71,
+        62.47,
+        70.47,
+        73.05,
+        78.57,
+        81.57,
+        92.19,
+        96.75,
+        109.79,
+        113.65,
+        121.63,
+        129.21,
+        133.97,
+        140.91,
+        153.41,
+        161.75,
+        165.37,
+        172.53,
+        183.75,
+        191.25,
+        197.89,
+        233.75,
+        241.97,
+        247.19,
+        254.67,
+        263.53,
+        268.71,
+        272.95,
+        278.25,
+        286.07,
+        293.69,
+        297.87,
+        300.53,
+        305.57,
+        309.09,
+        317.61,
+        329.99,
+        338.23,
+        341.53,
+        349.81,
+        356.41,
+        360.31,
+        364.97,
+        368.75,
+        371.01,
+        373.89,
+        416.49,
+        416.49
       ]
     },
     {
@@ -187,89 +316,188 @@
             22
           ],
           "max": 2,
-          "text": "Which TWO placeholder statements are correct?",
+          "text": "Which TWO parts of the introductory stage to their art projects do Jess and Tom agree were useful?",
           "options": [
-            "A option",
-            "B option",
-            "C option",
-            "D option",
-            "E option"
+            "A the Bird Park visit",
+            "B the workshop sessions",
+            "C the Natural History Museum visit",
+            "D the projects done in previous years",
+            "E the handouts with research sources"
           ],
           "answer": [
-            "A",
-            "B"
+            "C",
+            "E"
+          ]
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 23 and 24. Choose TWO letters, A–E.",
+          "ids": [
+            23,
+            24
+          ],
+          "max": 2,
+          "text": "Which TWO ways do both Jess and Tom decide to change their proposals?",
+          "options": [
+            "A by giving a rationale for their action plans",
+            "B by being less specific about the outcome",
+            "C by adding a video diary presentation",
+            "D by providing a timeline and a mind map",
+            "E by making their notes more evaluative"
+          ],
+          "answer": [
+            "B",
+            "E"
           ]
         },
         {
           "type": "matching",
-          "instruction": "Questions 23–30. Choose the correct letter, A–F, next to Questions 23–30.",
+          "instruction": "Questions 25–30. Which personal meaning do the students decide to give to each of the following pictures?\nChoose the correct letter, A–H, next to Questions 25–30.",
+          "title": "Pictures",
+          "optionsTitle": "Personal meanings",
           "options": [
-            "A choice",
-            "B choice",
-            "C choice",
-            "D choice",
-            "E choice",
-            "F choice"
+            "A a childhood memory",
+            "B hope for the future",
+            "C fast movement",
+            "D a potential threat",
+            "E the power of colour",
+            "F the continuity of life",
+            "G protection of nature",
+            "H a confused attitude to nature"
           ],
           "questions": [
             {
-              "id": 23,
-              "text": "Placeholder item 23",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 24,
-              "text": "Placeholder item 24",
-              "answer": [
-                "A"
-              ]
-            },
-            {
               "id": 25,
-              "text": "Placeholder item 25",
+              "text": "Falcon (Landseer)",
               "answer": [
-                "A"
+                "D"
               ]
             },
             {
               "id": 26,
-              "text": "Placeholder item 26",
+              "text": "Fish hawk (Audubon)",
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 27,
-              "text": "Placeholder item 27",
+              "text": "Kingfisher (van Gogh)",
               "answer": [
                 "A"
               ]
             },
             {
               "id": 28,
-              "text": "Placeholder item 28",
+              "text": "Portrait of William Wells",
               "answer": [
-                "A"
+                "H"
               ]
             },
             {
               "id": 29,
-              "text": "Placeholder item 29",
+              "text": "Vairumati (Gauguin)",
               "answer": [
-                "A"
+                "F"
               ]
             },
             {
               "id": 30,
-              "text": "Placeholder item 30",
+              "text": "Portrait of Giovanni de Medici",
               "answer": [
-                "A"
+                "G"
               ]
             }
           ]
         }
+      ],
+      "transcript": "Discussing an Art Project on Birds\nANNOUNCER: Part 3, you will hear two students called Jess and Tom discussing their art projects. First, you have some time to look at questions 21 to 24. Now listen carefully and answer questions 21 to 24.\nJESS: How are you getting on with your art project, Tom?\nTOM: OK, like they gave us the theme of birds to base our project on, and I'm not really all that interested in wildlife. But I'm starting to get into it. I've pretty well finished the introductory stage.\nJESS: So have I. When they gave us all those handouts with details of books and websites to look at, I was really put off. But the more I read, the more interested I got.\nTOM: Hmm. Me too. I found I could research so many different aspects of birds in art - color, movement, texture. So I was looking forward to the bird park visit.\nJESS: What a letdown. It poured with rain, and we hardly saw a single bird. Much less use than the trip to the Natural History Museum.\nTOM: Yeah. I liked all the stuff about evolution there. The workshop sessions with Dr Fletcher were good too, especially the brainstorming sessions.\nJESS: Oh. I missed those because I was ill. I wish we could have seen the projects last year's students did.\nTOM: Hmm. I suppose they want us to do our own thing, not copy.\nJESS: Have you drafted your proposal yet?\nTOM: Yes, but I haven't handed it in. I need to amend some parts. I've realized the notes from my research are almost all just descriptions. I haven't actually evaluated anything, so I'll have to fix that.\nJESS: Oh, I didn't know we had to do that. I'll have to look at that too. Did you do a timeline for the project?\nTOM: Yes, and a mind map.\nJESS: Yeah, so did I. I quite enjoyed that. But it was hard having to explain the basis for my decisions in my action plan.\nTOM: What?\nJESS: You know, give a rationale.\nTOM: I didn't realize we had to do that. OK, I can add it now, and I've done the video diary presentation, and worked out what I want my outcome to be in the project.\nJESS: Someone told me it's best not to be too precise about your actual outcome at this stage, so you have more scope to explore your ideas later on. So I'm going to go back to my proposal to make it a bit more vague.\nTOM: Really? OK, I'll change that too then.\nANNOUNCER: Before you hear the rest of the discussion, you have some time to look at questions 25 to 30. Now listen and answer questions 25 to 30.\nTOM: One part of the project I'm unsure about is where we choose some paintings of birds, and say what they mean to us. Like, I chose a painting of a falcon by Landseer. I like it because the bird's standing there with his head turned to one side, but he seems to be staring straight at you. But I can't just say it's a bit scary, can I?\nJESS: Hmm. You could talk about the possible danger suggested by the bird's look.\nTOM: Oh, OK.\nJESS: There's a picture of a fish hawk by Audubon I like. It's swooping over the water with a fish in its talons, and with great black wings which take up most of the picture.\nTOM: So you could discuss it in relation to predators and food chains.\nJESS: Well, actually, I think I'll concentrate on the impression of rapid motion it gives.\nTOM: Right.\nJESS: Do you know that picture of a kingfisher by van Gogh? It's perching on a reed growing near a stream.\nTOM: Yes, it's got these beautiful blue and red and black shades.\nJESS: Hmm. I've actually chosen it because I saw a real kingfisher once, when I was little. I was out walking with my grandfather, and I've never forgotten it.\nTOM: Oh, so we can use a personal link?\nJESS: Sure.\nTOM: OK. There's a portrait called William Wells. I can't remember the artist, but it's a middle aged man who's just shot a bird, and his expression, and the way he's holding the bird in his hand, suggests he's not sure about what he's done. To me, it's about how ambiguous people are in the way they exploit the natural world.\nJESS: Interesting. There's Gauguin's picture Vairumati. He did it in Tahiti. It's a woman with a White Bird behind her that is eating a lizard, and what I'm interested in is what idea this bird refers to. Apparently, it's a reference to the never ending cycle of existence.\nTOM: Wow. I chose a portrait of a little boy, Giovanni de Medici. He's holding a tiny bird in one fist. I like the way he's holding it carefully, so he doesn't hurt it.\nJESS: Uh. Right.\nANNOUNCER: That is the end of part 3. You now have half a minute to check your answers to part 3.",
+      "cues": [
+        0.0,
+        0,
+        8.01,
+        32.15,
+        40.23,
+        43.59,
+        51.79,
+        54.25,
+        56.73,
+        58.49,
+        65.23,
+        68.15,
+        68.15,
+        69.39,
+        76.39,
+        79.03,
+        81.29,
+        85.91,
+        89.19,
+        90.11,
+        92.89,
+        99.03,
+        99.03,
+        101.61,
+        105.81,
+        105.81,
+        109.83,
+        112.09,
+        114.81,
+        117.37,
+        122.37,
+        126.55,
+        129.43,
+        132.05,
+        134.13,
+        136.63,
+        138.13,
+        139.99,
+        144.83,
+        145.51,
+        147.51,
+        150.97,
+        159.69,
+        169.51,
+        173.71,
+        175.07,
+        179.73,
+        223.13,
+        223.13,
+        230.69,
+        234.55,
+        242.21,
+        245.77,
+        245.77,
+        253.85,
+        253.85,
+        258.65,
+        266.89,
+        270.73,
+        276.57,
+        277.71,
+        281.31,
+        284.31,
+        289.15,
+        289.15,
+        294.95,
+        299.13,
+        302.13,
+        302.73,
+        304.13,
+        306.79,
+        319.89,
+        325.83,
+        327.41,
+        330.61,
+        332.63,
+        342.87,
+        347.11,
+        348.31,
+        352.05,
+        355.97,
+        360.23,
+        360.59,
+        364.31,
+        367.35
       ]
     },
     {
@@ -277,42 +505,90 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 31–40. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Demo lecture notes",
-          "content": "- Placeholder note 31: {{31}}\n- Placeholder note 32: {{32}}\n- Placeholder note 33: {{33}}\n- Placeholder note 34: {{34}}\n- Placeholder note 35: {{35}}\n- Placeholder note 36: {{36}}\n- Placeholder note 37: {{37}}\n- Placeholder note 38: {{38}}\n- Placeholder note 39: {{39}}\n- Placeholder note 40: {{40}}",
+          "instruction": "Questions 31–40\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "# Stoicism\nStoicism is still relevant today because of its {{31}} appeal.\n## Ancient Stoics\n- Stoicism was founded over 2,000 years ago in Greece.\n- The Stoics' ideas are surprisingly well known, despite not being intended for {{32}}.\n## Stoic principles\n- Happiness could be achieved by leading a virtuous life.\n- Controlling emotions was essential.\n- Epictetus said that external events cannot be controlled but the {{33}} people make in response can be controlled.\n- A Stoic is someone who has a different view on experiences which others would consider as {{34}}.\n## The influence of Stoicism\n- George Washington organised a {{35}} about Cato to motivate his men.\n- The French artist Delacroix was a Stoic.\n- Adam Smith's ideas on {{36}} were influenced by Stoicism.\n- Some of today's political leaders are inspired by the Stoics.\n- Cognitive Behaviour Therapy (CBT)\n  - the treatment for {{37}} is based on ideas from Stoicism\n  - people learn to base their thinking on {{38}}.\n- In business, people benefit from Stoicism by identifying obstacles as {{39}}.\n## Relevance of Stoicism\n- It requires a lot of {{40}} but Stoicism can help people to lead a good life.\n- It teaches people that having a strong character is more important than anything else.",
           "answers": {
             "31": [
-              "answer31"
+              "practical"
             ],
             "32": [
-              "answer32"
+              "publication"
             ],
             "33": [
-              "answer33"
+              "choices"
             ],
             "34": [
-              "answer34"
+              "negative"
             ],
             "35": [
-              "answer35"
+              "play"
             ],
             "36": [
-              "answer36"
+              "capitalism"
             ],
             "37": [
-              "answer37"
+              "depression"
             ],
             "38": [
-              "answer38"
+              "logic"
             ],
             "39": [
-              "answer39"
+              "opportunity"
             ],
             "40": [
-              "answer40"
+              "practice",
+              "practise"
             ]
           }
         }
+      ],
+      "transcript": "The Significance and Influence of Stoicism Throughout History\nANNOUNCER: Part 4, you will hear a professor of philosophy giving a talk on the ancient philosophy of Stoicism. First, you have some time to look at questions 31 to 40. Now listen carefully and answer questions 31 to 40.\nSPEAKER: Ancient philosophy is not just about talking or lecturing, or even reading long dense books. In fact, it is something people have used throughout history. To solve their problems and to achieve their greatest triumphs. Specifically, I am referring to Stoicism, which in my opinion is the most practical of all philosophies, and therefore the most appealing. Stoicism was founded in ancient Greece by Zeno of Citium in the early 3rd century BC, but was practiced by the likes of Epictetus. Cato, Seneca, and Marcus Aurelius. Amazingly, we still have access to these ideas, despite the fact that the most famous Stoics never wrote anything down for publication. Cato definitely didn't, Marcus Aurelius never intended his Meditations to be anything but personal, Seneca's letters were, well, letters. And Epictetus' thoughts come to us by way of a note-taking student. Stoic principles were based on the idea that its followers could have an unshakable happiness in this life, and the key to achieving this was virtue. The road to virtue in turn lay in understanding that destructive emotions like anger and jealousy are under our conscious control. They don't have to control us, because we can learn to control them. In the words of Epictetus, external events I cannot control, but the choices I make with regard to them, I do control. The modern day philosopher and writer, Nassim Nicholas Taleb, defines a Stoic as someone who has a different perspective on experiences, which most of us would see as wholly negative. A Stoic \"transforms fear into caution, pain into transformation, mistakes into initiation, and desire into undertaking\". Using this definition as a model, we can see that throughout the centuries Stoicism has been practiced in more recent history by kings. Presidents, artists, writers, and entrepreneurs. The founding fathers of the United States were inspired by the philosophy. George Washington was introduced to Stoicism by his neighbors at age 17. And later put on a play based on the life of Cato to inspire his men. Thomas Jefferson kept a copy of Seneca beside his bed. Writers and artists have also been inspired by the Stoics, Eugène Delacroix, the renowned French Romantic artist, known best for his painting Liberty Leading the People, was an ardent Stoic, referring to it as his consoling religion. The economist Adam Smith's theories on capitalism were significantly influenced by the Stoicism that he studied as a schoolboy, under a teacher who had translated Marcus Aurelius' works. Today's political leaders are no different, with many finding their inspiration from the ancient texts. Former US President Bill Clinton rereads Marcus Aurelius every single year, and many have compared former President Obama's calm leadership style to that of Cato. Wen Jiabao, the former prime minister of China, claims that Meditations is one of two books he travels with, and that he has read it more than 100 times over the course of his life. Stoicism had a profound influence on Albert Ellis, who invented cognitive behavior therapy, which is used to help people manage their problems, by changing the way that they think and behave. It's most commonly used to treat depression. The idea is that we can take control of our lives by challenging the irrational beliefs that create our faulty thinking symptoms and behaviors by using logic instead. Stoicism has also become popular in the world of business. Stoic principles can build the resilience and state of mind required to overcome setbacks, because Stoics teach turning obstacles into opportunity. A lesson every business entrepreneur needs to learn. I would argue that studying Stoicism is as relevant today as it was 2,000 years ago, thanks to its brilliant insights into how to lead a good life. At the very root of the thinking, there is a very simple way of living. Control what you can, and accept what you can't. This is not as easy as it sounds, and will require considerable practice. It can take a lifetime to master. The Stoics also believed the most important foundation for a good and happy life is not money, fame, power or pleasure, but having a disciplined and principled character. Something which seems to resonate with many people today.\nANNOUNCER: That is the end of part 4. You now have one minute to check your answers to part 4.",
+      "cues": [
+        0.0,
+        0,
+        9.21,
+        63.23,
+        71.67,
+        79.83,
+        84.05,
+        90.13,
+        101.87,
+        112.17,
+        116.29,
+        126.03,
+        137.01,
+        143.65,
+        155.27,
+        166.55,
+        173.31,
+        183.39,
+        198.57,
+        211.77,
+        222.53,
+        231.65,
+        236.83,
+        241.69,
+        248.41,
+        253.81,
+        272.43,
+        287.73,
+        294.59,
+        308.37,
+        322.15,
+        335.69,
+        339.59,
+        352.67,
+        357.33,
+        367.83,
+        372.27,
+        385.21,
+        390.83,
+        395.27,
+        400.35,
+        404.25,
+        419.19,
+        456.65,
+        456.65
       ]
     }
   ]
