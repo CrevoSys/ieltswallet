@@ -13,7 +13,7 @@ Last updated: **2026-12-06**
 
 | Module | Engine | Cambridge content | Notes |
 | --- | --- | --- | --- |
-| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **26 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×2 | Answer finder (`answerQuotes`) on C21 T1–T3, C16 T1–T4, C15 T1–T2 |
+| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **26 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×2 | Answer finder (`answerQuotes`) on C21, C16, C15 T1–T2 |
 | 📖 Reading | ❌ Placeholder questions only (`src/app/practice/cambridge/data`) | 0 / 48 | Biggest piece of work left |
 | ✍️ Writing | ⚠️ Free essay checker at `/writing-lab` (AI eval + rewrite) | 0 / 48 | No Cambridge Task 1/Task 2 prompts yet |
 | 🗣️ Speaking | ⚠️ AI examiner at `/speaking-practice` (Vapi) | 0 / 48 | No Cambridge Part 1–3 questions; minutes spoken not saved |
@@ -61,7 +61,7 @@ No buffer days, so check each answer key while you add the test.
 
 ### Phase 2: Listening wrap-up (9 – 10 Dec)
 
-- [ ] **Wed 9 Dec**: Add `answerQuotes` to C18 T1–T4, C19 T1–T4, C20 T1–T4 and C21 T4. Recheck the answer keys for C10–C17 (C18 and C19 were entered straight from the key). Open every book, submit one test per book, and check the band score and dashboard progress
+- [ ] **Wed 9 Dec**: Add `answerQuotes` to C18 T1–T4, C19 T1–T4, C20 T1–T4. Recheck the answer keys for C10–C17 (C18 and C19 were entered straight from the key). Open every book, submit one test per book, and check the band score and dashboard progress
 - [ ] **Thu 10 Dec**: Run `npm run lint` and `npm run build`. Delete the old Book 1 listening placeholder data (`src/app/practice/cambridge/data/book1/listening`) if it is still unreachable. Fix the "Books 1–19" text in `src/app/practice/page.tsx`, `HeroSection.tsx` and the README. Open a PR to `main`. Optional: keep highlights after a reload (`Highlighter.tsx` shortcut)
 
 ### Phase 3: Reading (11 Dec – 10 Jan)
@@ -131,3 +131,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-06 | C15 Test 1 (table; answers from the key the user pasted; P1 and P3 cues fixed by hand) | `0e27ff0` |
 | 2026-12-06 | C15 Test 2 (map + table; answers from the key; `answerQuotes` for all 40; P4 opening cues set by hand) | `a9b51ff` |
 | 2026-12-06 | Answer finder (`answerQuotes`) for C16 T1–T4 and C15 T1 | `9b3b8dc` |
+| 2026-12-06 | Fix: answer finder for C21 Test 4 (had no `answerQuotes`, so no Show answers button) | `77be153` |
