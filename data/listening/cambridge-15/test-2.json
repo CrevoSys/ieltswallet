@@ -6,43 +6,184 @@
       "part": 1,
       "groups": [
         {
-          "type": "note-completion",
-          "instruction": "Questions 1–10. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Cambridge 15 Test 2 – demo form",
-          "content": "- Placeholder note 1: {{1}}\n- Placeholder note 2: {{2}}\n- Placeholder note 3: {{3}}\n- Placeholder note 4: {{4}}\n- Placeholder note 5: {{5}}\n- Placeholder note 6: {{6}}\n- Placeholder note 7: {{7}}\n- Placeholder note 8: {{8}}\n- Placeholder note 9: {{9}}\n- Placeholder note 10: {{10}}",
+          "type": "table-completion",
+          "instruction": "Questions 1–4\nComplete the table below.\nWrite ONE WORD ONLY for each answer.",
+          "title": "Festival information",
+          "columns": [
+            "Date",
+            "Type of event",
+            "Details"
+          ],
+          "rows": [
+            [
+              "17th",
+              "a concert",
+              "performers from Canada"
+            ],
+            [
+              "18th",
+              "a ballet",
+              "company called {{1}}"
+            ],
+            [
+              "19th–20th (afternoon)",
+              "a play",
+              "type of play: a comedy called Jemima has had a good {{2}}"
+            ],
+            [
+              "20th (evening)",
+              "a {{3}} show",
+              "show is called {{4}}"
+            ]
+          ],
           "answers": {
             "1": [
-              "answer1"
+              "Eustatis"
             ],
             "2": [
-              "answer2"
+              "review"
             ],
             "3": [
-              "answer3"
+              "dance"
             ],
             "4": [
-              "answer4"
-            ],
+              "Chat"
+            ]
+          }
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 5–10\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "## Workshops\n- Making {{5}} food\n- (children only) Making {{6}}\n- (adults only) Making toys from {{7}} using various tools\n## Outdoor activities\n- Swimming in the {{8}}\n- Walking in the woods, led by an expert on {{9}}\n\nSee the festival organiser's {{10}} for more information",
+          "answers": {
             "5": [
-              "answer5"
+              "healthy"
             ],
             "6": [
-              "answer6"
+              "posters"
             ],
             "7": [
-              "answer7"
+              "wood"
             ],
             "8": [
-              "answer8"
+              "lake"
             ],
             "9": [
-              "answer9"
+              "insects"
             ],
             "10": [
-              "answer10"
+              "blog"
             ]
           }
         }
+      ],
+      "transcript": "Festival information\nANNOUNCER: Part 1. You will hear a woman calling a tourist information office to ask about a festival. First, you have some time to look at questions 1 to 4. Now listen carefully and answer questions 1 to 4.\nTIM: Good morning, you're through to the tourist information office. Tim speaking. How can I help you?\nJEAN: Oh, hello. Could you give me some information about next month's festival, please? My family and I will be staying in the town that week.\nTIM: Of course. Well, it starts with a concert on the afternoon of the 17th.\nJEAN: Oh, I heard about that. The orchestra and singers come from the USA, don't they?\nTIM: They're from Canada. They're very popular over there. They're going to perform a number of well-known pieces that will appeal to children as well as adults.\nJEAN: That sounds good. My whole family are interested in music.\nTIM: The next day, the 18th, there's a performance by a ballet company called Eustatis.\nJEAN: Sorry?\nTIM: The name is spelled EUSTATIS. They appeared in last year's festival and went down very well. Again, their program is designed for all ages.\nJEAN: Good, I expect we'll go to that. I hope there's going to be a play during the festival. A comedy ideally.\nTIM: You're in luck. On the 19th and 20th, a local amateur group are performing one written by a member of the group. It's called Jemima. That'll be on in the town hall. They've already performed it 2 or 3 times. I haven't seen it myself, but the review in the local paper was very good.\nJEAN: And is it suitable for children?\nTIM: Yes, in fact, it's aimed more at children than at adults, so both performances are in the afternoon.\nJEAN: And what about dance? Will there be any performances?\nTIM: Yes, also on the 20th, but in the evening. A professional company is putting on a show of modern pieces. With electronic music by young composers. The show is about how people communicate or fail to communicate with each other, so it's got the rather strange name. Chat.\nJEAN: I suppose that's because that's something we do both face to face and online.\nTIM: That's right.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 5 to 10. Listen and answer questions 5 to 10.\nTIM: Now, there are also some workshops and other activities. They'll all take place at least once every day, so everyone who wants to take part will have a chance.\nJEAN: Good, we're particularly interested in cookery. You don't happen to have a cookery workshop, do you?\nTIM: We certainly do. It's going to focus on how to make food part of a healthy lifestyle. And it'll show that even sweet things like cakes can contain much less sugar than they usually do.\nJEAN: Hmm. That might be worth going to. We're trying to encourage our children to cook.\nTIM: Another workshop is just for children, and that's on creating posters. To reflect the history of the town. The aim is to make children aware of how both the town and people's lives have changed over the centuries. The results will be exhibited in the community center. Then, the other workshop is in toy making, and that's for adults only.\nJEAN: Oh. Why is that?\nTIM: Because it involves carpentry. Participants will be making toys out of wood, so there'll be a lot of sharp chisels and other tools around.\nJEAN: It makes sense to keep children away from it.\nTIM: Exactly. Now let me tell you about some of the outdoor activities. Uh. There'll be supervised wild swimming.\nJEAN: Wild swimming. What's that?\nTIM: It just means swimming in natural waters, rather than a swimming pool.\nJEAN: Oh, OK. In a lake, for instance?\nTIM: Yes. There's a beautiful one just outside the town, and that'll be the venue for the swimming. There'll be lifeguards on duty, so it's suitable for all ages. And finally, there'll be a walk in some nearby woods every day. The leader is an expert on insects. He'll show some that live in the woods, and how important they are for the environment. So, there are going to be all sorts of different things to do during the festival.\nJEAN: There certainly are.\nTIM: If you'd like to read about how the preparations for the festival are going. The festival organizer is keeping a blog. Just search online for the festival website, and you'll find it.\nJEAN: Well, thank you very much for all the information.\nTIM: You're welcome.\nJEAN: Goodbye. Goodbye.\nANNOUNCER: That is the end of part 1. You now have one minute to check your answers to part 1.",
+      "answerQuotes": {
+        "1": "The name is spelled EUSTATIS",
+        "2": "the review in the local paper was very good",
+        "3": "And what about dance",
+        "4": "Chat",
+        "5": "how to make food part of a healthy lifestyle",
+        "6": "that's on creating posters",
+        "7": "making toys out of wood",
+        "8": "In a lake, for instance",
+        "9": "The leader is an expert on insects",
+        "10": "The festival organizer is keeping a blog"
+      },
+      "cues": [
+        0.0,
+        0,
+        2.15,
+        9.03,
+        32.99,
+        40.31,
+        44.41,
+        45.29,
+        46.63,
+        47.91,
+        52.05,
+        55.11,
+        56.73,
+        61.35,
+        63.03,
+        66.37,
+        68.41,
+        71.21,
+        77.11,
+        78.41,
+        81.19,
+        87.91,
+        89.29,
+        96.85,
+        100.89,
+        104.55,
+        107.37,
+        111.13,
+        112.65,
+        113.51,
+        121.19,
+        123.25,
+        125.99,
+        128.41,
+        133.89,
+        136.57,
+        144.33,
+        146.73,
+        148.97,
+        152.39,
+        155.77,
+        160.57,
+        168.73,
+        169.69,
+        175.59,
+        179.51,
+        216.27,
+        222.93,
+        226.53,
+        233.05,
+        237.07,
+        240.35,
+        241.93,
+        246.91,
+        254.55,
+        254.55,
+        256.95,
+        260.39,
+        264.97,
+        268.29,
+        276.55,
+        280.19,
+        286.49,
+        286.75,
+        287.91,
+        290.85,
+        298.59,
+        301.61,
+        302.73,
+        307.17,
+        307.17,
+        309.71,
+        311.53,
+        312.67,
+        317.79,
+        319.09,
+        320.73,
+        321.69,
+        327.27,
+        332.05,
+        337.41,
+        341.25,
+        346.23,
+        351.13,
+        352.85,
+        357.05,
+        359.99,
+        365.23,
+        368.39,
+        369.39,
+        370.47,
+        373.33,
+        376.85
       ]
     },
     {
@@ -50,27 +191,28 @@
       "groups": [
         {
           "type": "mcq",
-          "instruction": "Questions 11–20. Choose the correct letter, A, B or C.",
+          "instruction": "Questions 11–14. Choose the correct letter, A, B or C.",
+          "title": "Minster Park",
           "questions": [
             {
               "id": 11,
-              "text": "Placeholder question 11",
+              "text": "The park was originally established",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A as an amenity provided by the city council.",
+                "B as land belonging to a private house.",
+                "C as a shared area set up by the local community."
               ],
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 12,
-              "text": "Placeholder question 12",
+              "text": "Why is there a statue of Diane Gosforth in the park?",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A She was a resident who helped to lead a campaign.",
+                "B She was a council member responsible for giving the public access.",
+                "C She was a senior worker at the park for many years."
               ],
               "answer": [
                 "A"
@@ -78,102 +220,153 @@
             },
             {
               "id": 13,
-              "text": "Placeholder question 13",
+              "text": "During the First World War, the park was mainly used for",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A exercises by troops.",
+                "B growing vegetables.",
+                "C public meetings."
               ],
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 14,
-              "text": "Placeholder question 14",
+              "text": "When did the physical transformation of the park begin?",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A 2013",
+                "B 2015",
+                "C 2016"
               ],
               "answer": [
-                "A"
+                "C"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "type": "map",
+          "instruction": "Questions 15–20. Label the map below.\nChoose the correct letter, A–I, next to Questions 15–20.",
+          "image": "/assets/maps/listening/cambridge-15-test-2-part-2.jpg",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I"
+          ],
+          "questions": [
             {
               "id": 15,
-              "text": "Placeholder question 15",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "statue of Diane Gosforth",
               "answer": [
-                "A"
+                "E"
               ]
             },
             {
               "id": 16,
-              "text": "Placeholder question 16",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "wooden sculptures",
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 17,
-              "text": "Placeholder question 17",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "playground",
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 18,
-              "text": "Placeholder question 18",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "maze",
               "answer": [
                 "A"
               ]
             },
             {
               "id": 19,
-              "text": "Placeholder question 19",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "tennis courts",
               "answer": [
-                "A"
+                "G"
               ]
             },
             {
               "id": 20,
-              "text": "Placeholder question 20",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "fitness area",
               "answer": [
-                "A"
+                "D"
               ]
             }
           ]
         }
+      ],
+      "transcript": "Minster Park\nANNOUNCER: Part 2. You will hear part of a talk to a gardening club about a local park. First, you have some time to look at questions 11 to 14. Now listen carefully and answer questions 11 to 14.\nWOMAN: I'm very pleased to welcome this evening's guest speaker, Mark Logan, who's going to tell us about the recent transformation of Minster Park. Over to you, Mark.\nMARK: Thank you. I'm sure you're all familiar with Minster Park. It's been a feature of the city for well over a century, and has been the responsibility of the city council for most of that time. What perhaps isn't so well known is the origin of the park. Unlike many public parks that started in private ownership, as the garden of a large house for instance, Minster was some waste land, which people living nearby started planting with flowers in 1892. It was unclear who actually owned the land. And this wasn't settled until 20 years later, when the council took possession of it. You may have noticed the statue near one of the entrances. It's of Diane Gosforth, who played a key role in the history of the park. Once the council had become the legal owner, it planned to sell the land for housing. Many local people wanted it to remain a place that everyone could go to, to enjoy the fresh air and natural environment. Remember, the park is in a densely populated residential area. Diane Gosforth was one of those people, and she organized petitions and demonstrations, which eventually made the council change its mind about the future of the land. Soon after this, the First World War broke out, in 1914, and most of the park was dug up and planted with vegetables, which were sold locally, at one stage, the army considered taking it over for troop exercises, and got as far as contacting the city council, then decided the park was too small to be of use. There were occasional public meetings during the war, in an area that had been retained as grass. After the war, the park was turned back more or less to how it had been before 1914 and continued almost unchanged until recently. Plans for transforming it were drawn up at various times, most recently in 2013, though they were revised in 2015 before any work had started. The changes finally got going in 2016 and were finished on schedule last year.\nANNOUNCER: Before you hear the rest of the talk, you have some time to look at questions 15 to 20. Now listen and answer questions 15 to 20.\nMARK: OK, let me tell you about some of the changes that have been made, and some things that have been retained. If you look at this map. You'll see the familiar outline of the park, with the river forming the northern boundary, and a gate in each of the other three walls. The statue of Diane Gosforth has been moved. It used to be close to the south gate, but it's now immediately to the north of the lily pond, almost in the center of the park, which makes it much more visible. There's a new area of wooden sculptures, which are on the river bank, where the path from the east gate makes a sharp bend. There are two areas that are particularly intended for children. The playground has been enlarged and improved, and that's between the river and the path that leads from the pond to the river. Then there's a new maze, a circular series of paths separated by low hedges. That's near the west gate. You go north from there towards the river. And then turn left to reach it. There have been tennis courts in the park for many years, and they've been doubled from four to eight. They're still in the south-west corner of the park. Where there's a right-angle bend in the path. Uh. Something else I'd like to mention is the new fitness area. This is right next to the lily pond, on the same side as the west gate. Now, as you're all gardeners, I'm sure you'll like to hear about the plants that have been chosen for the park.\nANNOUNCER: That is the end of part 2. You now have 30 seconds to check your answers to part 2.",
+      "answerQuotes": {
+        "11": "people living nearby started planting with flowers in 1892",
+        "12": "she organized petitions and demonstrations",
+        "13": "most of the park was dug up and planted with vegetables",
+        "14": "The changes finally got going in 2016",
+        "15": "it's now immediately to the north of the lily pond",
+        "16": "where the path from the east gate makes a sharp bend",
+        "17": "between the river and the path that leads from the pond to the river",
+        "18": "And then turn left to reach it",
+        "19": "They're still in the south-west corner of the park",
+        "20": "right next to the lily pond, on the same side as the west gate"
+      },
+      "cues": [
+        0.0,
+        0,
+        0.75,
+        8.51,
+        11.37,
+        50.33,
+        60.41,
+        62.09,
+        63.51,
+        67.41,
+        76.47,
+        82.29,
+        100.25,
+        103.71,
+        110.27,
+        115.25,
+        121.33,
+        127.83,
+        136.51,
+        142.65,
+        156.47,
+        182.91,
+        190.65,
+        203.35,
+        216.67,
+        226.67,
+        262.33,
+        271.53,
+        278.39,
+        280.55,
+        291.27,
+        295.75,
+        308.33,
+        317.93,
+        322.61,
+        333.09,
+        339.95,
+        342.83,
+        345.47,
+        349.23,
+        357.65,
+        360.69,
+        364.57,
+        364.57,
+        369.17,
+        374.95,
+        385.47,
+        388.79
       ]
     },
     {
@@ -187,89 +380,211 @@
             22
           ],
           "max": 2,
-          "text": "Which TWO placeholder statements are correct?",
+          "text": "Which TWO groups of people is the display primarily intended for?",
           "options": [
-            "A option",
-            "B option",
-            "C option",
-            "D option",
-            "E option"
+            "A students from the English department",
+            "B residents of the local area",
+            "C the university's teaching staff",
+            "D potential new students",
+            "E students from other departments"
           ],
           "answer": [
-            "A",
-            "B"
+            "B",
+            "D"
+          ]
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 23 and 24. Choose TWO letters, A–E.",
+          "ids": [
+            23,
+            24
+          ],
+          "max": 2,
+          "text": "What are Cathy and Graham's TWO reasons for choosing the novelist Charles Dickens?",
+          "options": [
+            "A His speeches inspired others to try to improve society.",
+            "B He used his publications to draw attention to social problems.",
+            "C His novels are well-known now.",
+            "D He was consulted on a number of social issues.",
+            "E His reputation has changed in recent times."
+          ],
+          "answer": [
+            "B",
+            "C"
           ]
         },
         {
           "type": "matching",
-          "instruction": "Questions 23–30. Choose the correct letter, A–F, next to Questions 23–30.",
+          "instruction": "Questions 25–30. What topic do Cathy and Graham choose to illustrate with each novel?\nChoose the correct letter, A–H, next to Questions 25–30.",
+          "title": "Novels by Dickens",
+          "optionsTitle": "Topics",
           "options": [
-            "A choice",
-            "B choice",
-            "C choice",
-            "D choice",
-            "E choice",
-            "F choice"
+            "A poverty",
+            "B education",
+            "C Dickens's travels",
+            "D entertainment",
+            "E crime and the law",
+            "F wealth",
+            "G medicine",
+            "H a woman's life"
           ],
           "questions": [
             {
-              "id": 23,
-              "text": "Placeholder item 23",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 24,
-              "text": "Placeholder item 24",
-              "answer": [
-                "A"
-              ]
-            },
-            {
               "id": 25,
-              "text": "Placeholder item 25",
+              "text": "The Pickwick Papers",
               "answer": [
-                "A"
+                "G"
               ]
             },
             {
               "id": 26,
-              "text": "Placeholder item 26",
+              "text": "Oliver Twist",
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 27,
-              "text": "Placeholder item 27",
+              "text": "Nicholas Nickleby",
               "answer": [
-                "A"
+                "D"
               ]
             },
             {
               "id": 28,
-              "text": "Placeholder item 28",
+              "text": "Martin Chuzzlewit",
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 29,
-              "text": "Placeholder item 29",
+              "text": "Bleak House",
               "answer": [
-                "A"
+                "H"
               ]
             },
             {
               "id": 30,
-              "text": "Placeholder item 30",
+              "text": "Little Dorrit",
               "answer": [
-                "A"
+                "F"
               ]
             }
           ]
         }
+      ],
+      "transcript": "Cathy & Graham novels\nANNOUNCER: Part 3. You will hear two students of English called Cathy and Graham planning a display on 19th century British life and literature for a university event. You have some time to look at questions 21 to 24. Now listen carefully and answer questions 21 to 24.\nCATHY: OK, Graham, so let's check we both know what we're supposed to be doing.\nGRAHAM: OK.\nCATHY: So for the university's open day, we have to plan a display on British life and literature in the mid 19th century.\nGRAHAM: That's right. But we'll have some people to help us find the materials and set it up, remember? For the moment, we just need to plan it.\nCATHY: Good. So have you gathered who's expected to come and see the display? Is it for the people studying English or students from other departments? I'm not clear about it.\nGRAHAM: Nor me. That was how it used to be, but it didn't attract many people so this year it's going to be part of an open day to raise the university's profile. It'll be publicized in the city to encourage people to come and find out something of what goes on here. And it's included in the information that's sent to people who are considering applying to study here next year.\nCATHY: Presumably some current students and lecturers will come.\nGRAHAM: I would imagine so. But we've been told to concentrate on the other categories of people.\nCATHY: Right. We don't have to cover the whole range of 19th century literature, do we?\nGRAHAM: No, it's entirely up to us. I suggest just using Charles Dickens.\nCATHY: That's a good idea. Most people have heard of him and have probably read some of his novels or seen films based on them. Hmm. So that's a good lead-in to life in his time.\nGRAHAM: Exactly. And his novels show the awful conditions that most people had to live in, don't they? He wanted to shock people into doing something about it.\nCATHY: Did he do any campaigning other than writing?\nGRAHAM: Yes, he campaigned for education and other social reforms and gave talks, but I'm inclined to ignore that and focus on the novels.\nCATHY: Yes, I agree.\nANNOUNCER: Before you hear the rest of the discussion, you have some time to look at questions 25 to 30. Now listen and answer questions 25 to 30.\nCATHY: OK, so now should we think about a topic linked to each novel?\nGRAHAM: Yes, I've printed out a list of Dickens's novels in the order they were published. In the hope you'd agree to focus on him.\nCATHY: Ha ha ha, you're lucky. I did agree. Ha ha. Let's have a look. Uh. OK, the first was the Pickwick Papers. Published in 1836 it was very successful when it came out, wasn't it? And was adapted for the theatre straight away.\nGRAHAM: There's an interesting point though. That there's a character who keeps falling asleep, and that medical condition was named after the book, Pickwickian syndrome.\nCATHY: Oh, so why don't we use that as the topic? And include some quotations from the novel.\nGRAHAM: Right, next is Oliver Twist. Hmm. There's a lot in the novel about poverty, but maybe something less obvious.\nCATHY: Well, Oliver is taught how to steal, isn't he? We could use that to illustrate the fact that very few children went to school, particularly not poor children, so they learned in other ways. Hmm.\nGRAHAM: Good idea. What's next?\nCATHY: Maybe Nicholas Nickleby. Actually he taught in a really cruel school, didn't he?\nGRAHAM: That's right. But there's also the company of touring actors that Nicholas joins. We could do something on theaters and other amusements of the time. We don't want only the bad things, do we? OK, what about Martin Chuzzlewit? He goes to the USA, doesn't he?\nCATHY: Yes, and Dickens himself had been there a year before. And drew on his experience there in the novel.\nGRAHAM: I wonder though, the main theme is selfishness, so we could do something on social justice. Hmm. No, too general. Let's keep to your idea. I think it would work well.\nCATHY: He wrote Bleak House next, that's my favorite of his novels.\nGRAHAM: Yes, mine too. Oh, his satire of the legal system is pretty powerful.\nCATHY: That's true, but think about Esther the heroine. As a child, she lives with someone she doesn't know is her aunt, who treats her very badly. Then she's very happy living with her guardian, and he puts her in charge of the household, and at the end she gets married, and her guardian gives her and her husband a house, where of course they're very happy.\nGRAHAM: Yes, I like that.\nCATHY: What should we take next? Uh. Little Dorrit, old Mr Dorrit has been in a debtor's prison for years.\nGRAHAM: So was Dickens's father, wasn't he?\nCATHY: That's right.\nGRAHAM: What about focusing on the part when Mr Dorrit inherits a fortune? And he starts pretending he's always been rich.\nCATHY: Ha ha, good idea.\nGRAHAM: Ha ha, OK. So next we need to think about what materials we want to illustrate each issue. That's going to be quite hard.\nANNOUNCER: That is the end of part 3. You now have 30 seconds to check your answers to part 3.",
+      "answerQuotes": {
+        "21": "It'll be publicized in the city",
+        "22": "sent to people who are considering applying to study here next year",
+        "23": "He wanted to shock people into doing something about it",
+        "24": "Most people have heard of him",
+        "25": "that medical condition was named after the book",
+        "26": "very few children went to school",
+        "27": "We could do something on theaters and other amusements of the time",
+        "28": "Dickens himself had been there a year before",
+        "29": "think about Esther the heroine",
+        "30": "when Mr Dorrit inherits a fortune"
+      },
+      "cues": [
+        0.0,
+        0,
+        2.51,
+        14.77,
+        38.61,
+        46.95,
+        51.19,
+        52.09,
+        60.11,
+        60.85,
+        65.63,
+        68.01,
+        69.01,
+        72.99,
+        77.61,
+        79.01,
+        80.25,
+        90.17,
+        96.67,
+        103.63,
+        106.95,
+        108.63,
+        112.05,
+        113.57,
+        117.81,
+        120.43,
+        123.61,
+        125.23,
+        131.75,
+        131.75,
+        135.03,
+        135.93,
+        140.65,
+        144.07,
+        147.23,
+        157.03,
+        161.25,
+        201.55,
+        201.55,
+        210.63,
+        215.65,
+        218.87,
+        219.59,
+        221.17,
+        221.17,
+        223.55,
+        223.55,
+        226.87,
+        232.97,
+        236.23,
+        237.87,
+        246.07,
+        249.21,
+        252.11,
+        255.55,
+        255.55,
+        261.49,
+        265.45,
+        273.87,
+        273.87,
+        276.17,
+        277.67,
+        280.05,
+        283.75,
+        285.27,
+        290.27,
+        295.45,
+        298.09,
+        301.77,
+        304.05,
+        307.91,
+        311.57,
+        320.11,
+        320.11,
+        321.91,
+        323.69,
+        325.79,
+        329.69,
+        331.35,
+        334.55,
+        337.19,
+        343.51,
+        355.87,
+        357.83,
+        360.53,
+        360.53,
+        365.17,
+        368.11,
+        369.39,
+        373.47,
+        376.69,
+        378.27,
+        379.47,
+        384.69,
+        389.15,
+        392.17
       ]
     },
     {
@@ -277,42 +592,100 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 31–40. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Demo lecture notes",
-          "content": "- Placeholder note 31: {{31}}\n- Placeholder note 32: {{32}}\n- Placeholder note 33: {{33}}\n- Placeholder note 34: {{34}}\n- Placeholder note 35: {{35}}\n- Placeholder note 36: {{36}}\n- Placeholder note 37: {{37}}\n- Placeholder note 38: {{38}}\n- Placeholder note 39: {{39}}\n- Placeholder note 40: {{40}}",
+          "instruction": "Questions 31–40\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "# Agricultural programme in Mozambique\n## How the programme was organised\n- It focused on a dry and arid region in Chicualacuala district, near the Limpopo River.\n- People depended on the forest to provide charcoal as a source of income.\n- {{31}} was seen as the main priority to ensure the supply of water.\n- Most of the work organised by farmers' associations was done by {{32}}.\n- Fenced areas were created to keep animals away from crops.\n### The programme provided\n- {{33}} for the fences\n- {{34}} for suitable crops\n- water pumps.\n### The farmers provided\n- labour\n- {{35}} for the fences on their land.\n## Further developments\n- The marketing of produce was sometimes difficult due to lack of {{36}}.\n- Training was therefore provided in methods of food {{37}}.\n- Farmers made special places where {{38}} could be kept.\n- Local people later suggested keeping {{39}}.\n## Evaluation and lessons learned\n- Agricultural production increased, improving incomes and food security.\n- Enough time must be allowed, particularly for the {{40}} phase of the programme.",
           "answers": {
             "31": [
-              "answer31"
+              "Irrigation"
             ],
             "32": [
-              "answer32"
+              "women"
             ],
             "33": [
-              "answer33"
+              "wire",
+              "wires"
             ],
             "34": [
-              "answer34"
+              "seed",
+              "seeds"
             ],
             "35": [
-              "answer35"
+              "posts"
             ],
             "36": [
-              "answer36"
+              "transport"
             ],
             "37": [
-              "answer37"
+              "preservation"
             ],
             "38": [
-              "answer38"
+              "fish",
+              "fishes"
             ],
             "39": [
-              "answer39"
+              "bees"
             ],
             "40": [
-              "answer40"
+              "design"
             ]
           }
         }
+      ],
+      "transcript": "Agricultural programme in Mozambique\nANNOUNCER: Part 4. You will hear part of a presentation about an agricultural program in the country of Mozambique. First, you have some time to look at questions 31 to 40. Now listen carefully and answer questions 31 to 40.\nSPEAKER: I'm going to report on a case study of a program which has been set up to help rural populations in Mozambique, a largely agricultural country in Southeast Africa. The program worked with three communities in Chicualacuala district near the Limpopo River. This is a dry and arid region with unpredictable rainfall. Because of this, people in the area were unable to support themselves through agriculture, and instead they used the forest, as a means of providing themselves with an income, mainly by selling charcoal. However, this was not a sustainable way of living in the long term, as they were rapidly using up this resource. To support agriculture in this dry region, the program focused primarily on making use of existing water resources from the Limpopo River, by setting up systems of irrigation, which would provide a dependable water supply for crops and animals. The program worked closely with the district government in order to find the best way of implementing this. The region already had one farmers' association, and it was decided to set up two more of these. These associations planned and carried out activities, including water management, livestock breeding and agriculture. And it was notable that in general, women formed the majority of the workforce. It was decided that in order to keep the crops safe from animals, both wild and domestic, special areas should be fenced off. Where the crops could be grown. The community was responsible for creating these fences, but the program provided the necessary wire for making them. Once the area had been fenced off, it could be cultivated. The land was dug, so that vegetables and cereals appropriate to the climate could be grown, and the program provided the necessary seeds for this. The program also provided pumps, so that water could be brought from the river in pipes to the fields. However, the labor was all provided by local people, and they also provided and put up the posts that supported the fences around the fields. Once the program had been set up, its development was monitored carefully. The farmers were able to grow enough produce, not just for their own needs, but also to sell. However, getting the produce to places where it could be marketed was sometimes a problem, as the farmers did not have access to transport. And this resulted in large amounts of produce, especially vegetables, being spoiled. This problem was discussed with the farmers' associations, and it was decided that in order to prevent food from being spoiled. The farmers needed to learn techniques for its preservation. There was also an additional initiative that had not been originally planned, but which became a central feature of the program. This was when farmers started to dig holes for tanks in the fenced-off areas, and to fill these with water, and use them for breeding fish, an important source of protein. After a time, another suggestion was made by local people, which hadn't been part of the program's original proposal. But which was also adopted later on. They decided to try setting up colonies of bees, which would provide honey, both for their own consumption and to sell. So what lessons can be learned from this program? First of all, it tells us that in dry, arid regions, if there is access to a reliable source of water, there is great potential for the development of agriculture. In Chicualacuala, there was a marked improvement in agricultural production, which improved food security and benefited local people by providing them with both food and income. However, it's important to set realistic timelines for each phase of the program, especially for its design. As mistakes made at this stage may be hard to correct later on. The program demonstrates that sustainable development is possible in areas where there is...\nANNOUNCER: That is the end of part 4. You now have one minute to check your answers to part 4.",
+      "answerQuotes": {
+        "31": "by setting up systems of irrigation",
+        "32": "women formed the majority of the workforce",
+        "33": "the program provided the necessary wire for making them",
+        "34": "the program provided the necessary seeds for this",
+        "35": "they also provided and put up the posts that supported the fences",
+        "36": "the farmers did not have access to transport",
+        "37": "The farmers needed to learn techniques for its preservation",
+        "38": "use them for breeding fish",
+        "39": "They decided to try setting up colonies of bees",
+        "40": "especially for its design"
+      },
+      "cues": [
+        0.0,
+        0,
+        0,
+        9.81,
+        64.11,
+        72.21,
+        86.89,
+        94.01,
+        102.09,
+        119.05,
+        131.13,
+        153.85,
+        163.29,
+        173.37,
+        183.37,
+        193.05,
+        203.97,
+        207.39,
+        218.41,
+        224.63,
+        238.17,
+        248.31,
+        266.21,
+        273.97,
+        282.93,
+        294.47,
+        304.11,
+        314.35,
+        321.25,
+        332.59,
+        349.65,
+        359.27,
+        363.77,
+        377.31,
+        382.45,
+        397.77,
+        414.45,
+        425.39,
+        432.67,
+        444.26,
+        447.49
       ]
     }
   ]

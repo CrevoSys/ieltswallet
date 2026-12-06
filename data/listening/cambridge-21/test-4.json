@@ -123,7 +123,19 @@
         311.93,
         316.77,
         319.33
-      ]
+      ],
+      "answerQuotes": {
+        "1": "It's LEIGH",
+        "2": "I'm on my motorbike today",
+        "3": "I've just been to the hairdresser",
+        "4": "on my way to buy a suit",
+        "5": "pick up my laptop",
+        "6": "If I'm free on a Monday",
+        "7": "there are too many of them",
+        "8": "only one place that sells books",
+        "9": "my favorite thing is the plants",
+        "10": "I can't see any advantage in having it there"
+      }
     },
     {
       "part": 2,
@@ -291,7 +303,19 @@
         389.87,
         394.43,
         397.71
-      ]
+      ],
+      "answerQuotes": {
+        "11": "we used that again last year",
+        "12": "we also sponsored the innovative Business Connections Zone",
+        "13": "The scheme is available to every member of your organization",
+        "14": "As well as grocery chains",
+        "15": "in a remarkably short time",
+        "16": "He also makes regular donations to organizations",
+        "17": "about business practices in different cultures",
+        "18": "passionate about helping people gain employment",
+        "19": "the need for flexibility to cope with new directions",
+        "20": "obstacles in people's own lives"
+      }
     },
     {
       "part": 3,
@@ -485,7 +509,19 @@
         350.89,
         350.89,
         355.01
-      ]
+      ],
+      "answerQuotes": {
+        "21": "support our points by referring to specific cases",
+        "22": "your suggestion about intergenerational living might be more interesting",
+        "23": "the solution is to design multi-storey apartment blocks",
+        "24": "it would greatly improve how you feel if you live in an urban high-rise",
+        "25": "That's often how new ideas get generated",
+        "26": "Like when children leave school and start working",
+        "27": "People might worry about conditions which aren't serious at all",
+        "28": "Much better for the planet",
+        "29": "It wouldn't be so good for people like that",
+        "30": "a great way for older people to get to know one another"
+      }
     },
     {
       "part": 4,
@@ -579,7 +615,19 @@
         356.61,
         361.97,
         365.45
-      ]
+      ],
+      "answerQuotes": {
+        "31": "having their routine disturbed",
+        "32": "nearly a hundred trials",
+        "33": "the chosen music had a calming quality",
+        "34": "what are known as music pillows",
+        "35": "they had no feelings of anxiety",
+        "36": "didn't need as much medication to ease their pain",
+        "37": "the positive effects were greater when patients were awake",
+        "38": "it worked on patients by distraction",
+        "39": "recordings taken from nature",
+        "40": "the most appropriate volume"
+      }
     }
   ]
 }

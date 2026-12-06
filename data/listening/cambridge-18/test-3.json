@@ -163,7 +163,19 @@
         362.49,
         366.51,
         369.23
-      ]
+      ],
+      "answerQuotes": {
+        "1": "It's 52 Marrowfield Street.",
+        "2": "I usually do that, but this time well, I was talking to a relative the other day, and he suggested it.",
+        "3": "Well, I also like to socialize with other photographers.",
+        "4": "It's £30 a year for full membership, or £20 a year if you're an associate.",
+        "5": "Well, the theme was entitled \"Domestic life\".",
+        "6": "Yes, the instructions were to capture the clouds as well.",
+        "7": "So the timing wasn't right.",
+        "8": "And then the third competition I entered was called Animal Magic.",
+        "9": "There had to be some movement in the scene.",
+        "10": "I got a great shot of a fox in the end, but I took it at night, and well, I suspected that it was a bit dark, which is what I was told."
+      }
     },
     {
       "part": 2,
@@ -349,7 +361,19 @@
         421.87,
         430.59,
         433.17
-      ]
+      ],
+      "answerQuotes": {
+        "11": "And that's why I always say you should never consume mushrooms picked by friends or neighbors.",
+        "12": "The other thing to avoid is mushrooms growing beside busy roads for obvious reasons, but nothing beats the taste of freshly picked mushrooms.",
+        "13": "Finally, just because deer or squirrels eat a particular mushroom, doesn't mean that you can.",
+        "14": "Some edible mushrooms are bright red for example.",
+        "15": "There are usually a range of habitats where mushrooms grow, such as playing fields and wooded areas, but you need to be there first thing in the morning.",
+        "16": "If possible, you should go with a group led by an expert.",
+        "17": "Collect only enough for your own needs.",
+        "18": "But the biggest problem is that so many new houses have been built in this area in the last 10 years, and more water is being taken from rivers and reservoirs.",
+        "19": "They'll be fine for a couple of days, but it's best to cook them as soon as possible.",
+        "20": "They're great in so many dishes, stir fries, risottos, pasta."
+      }
     },
     {
       "part": 3,
@@ -519,7 +543,19 @@
         310.79,
         354.57,
         354.57
-      ]
+      ],
+      "answerQuotes": {
+        "21": "And ultimately, they didn't achieve anything.",
+        "22": "I can see why the Luddites felt so threatened.",
+        "23": "Perhaps in the long term, but not in the foreseeable future.",
+        "24": "For example, I can't see how people are about to have more leisure time, when all the evidence shows people are spending longer than ever at work.",
+        "25": "You might think all the technological innovations would have put them out of a job, but in fact there are more of them than ever.",
+        "26": "Yeah, because people's earning power has gone up, so they can afford to spend more on personal services like that.",
+        "27": "Yes, really boring compared to these days, when they're given much more responsibility and higher status.",
+        "28": "Now it's less than 0.2% (nought point two percent).",
+        "29": "They barely existed in the 19th century, as people's lifespan was so much shorter, but now of course this sector will see huge growth.",
+        "30": "They've been in decline since ATMs were introduced in the 80s, and technology will certainly make most of the jobs they do now redundant, I think."
+      }
     },
     {
       "part": 4,
@@ -609,7 +645,19 @@
         372.14,
         377.3,
         380.4
-      ]
+      ],
+      "answerQuotes": {
+        "31": "And we'd also have to develop the technical systems to enable us to prevent such accidents, but unfortunately, at present, we don't actually have a Space Traffic Management system that works.",
+        "32": "Well, for one thing, satellites are relatively cheap these days.",
+        "33": "But whole constellations consisting of thousands of them designed to work together, so space is getting more crowded every day.",
+        "34": "But in spite of this, one thing you may be surprised to learn is that you can launch a satellite into space, and once it's out there, it doesn't have to send back any information to Earth to allow its identification.",
+        "35": "When it comes to the safety of satellites, at present we don't have anything like enough proper ways of tracking them.",
+        "36": "For example, a satellite may be designed for military purposes.",
+        "37": "Details are needed about the object itself, as well as about its location at a particular time.",
+        "38": "That can constantly follow something moving so fast, so all that the scientists can do is to put forward a prediction concerning where the satellite is heading next.",
+        "39": "And that will involve creating a single database on which it can be entered, as we continue to push forward new developments, congestion of the space environment is only going to increase.",
+        "40": "But it's also essential that this system is one that establishes trust in the people that use it, both nationally and at a global level."
+      }
     }
   ]
 }
