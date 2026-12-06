@@ -7,42 +7,120 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 1–10. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Cambridge 16 Test 2 – demo form",
-          "content": "- Placeholder note 1: {{1}}\n- Placeholder note 2: {{2}}\n- Placeholder note 3: {{3}}\n- Placeholder note 4: {{4}}\n- Placeholder note 5: {{5}}\n- Placeholder note 6: {{6}}\n- Placeholder note 7: {{7}}\n- Placeholder note 8: {{8}}\n- Placeholder note 9: {{9}}\n- Placeholder note 10: {{10}}",
+          "instruction": "Questions 1–10\nComplete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "content": "# Copying photos to digital format\n## Name of company: Picturerep\n## Requirements\n- Maximum size of photos is 30 cm, minimum size 4 cm.\n- Photos must not be in a {{1}} or an album.\n## Cost\n- The cost for 360 photos is £{{2}} (including one disk).\n- Before the completed order is sent, {{3}} is required.\n## Services included in the price\n- Photos can be placed in a folder, e.g. with the name {{4}}.\n- The {{5}} and contrast can be improved if necessary.\n- Photos which are very fragile will be scanned by {{6}}.\n## Special restore service (costs extra)\n- It may be possible to remove an object from a photo, or change the {{7}}.\n- A photo which is not correctly in {{8}} cannot be fixed.\n## Other information\n- Orders are completed within {{9}}.\n- Send the photos in a box (not {{10}}).",
           "answers": {
             "1": [
-              "answer1"
+              "frame"
             ],
             "2": [
-              "answer2"
+              "195"
             ],
             "3": [
-              "answer3"
+              "payment"
             ],
             "4": [
-              "answer4"
+              "Grandparents"
             ],
             "5": [
-              "answer5"
+              "colour",
+              "color"
             ],
             "6": [
-              "answer6"
+              "hand"
             ],
             "7": [
-              "answer7"
+              "background"
             ],
             "8": [
-              "answer8"
+              "focus"
             ],
             "9": [
-              "answer9"
+              "10 days",
+              "ten days"
             ],
             "10": [
-              "answer10"
+              "plastic"
             ]
           }
         }
+      ],
+      "transcript": "Picture Conversion Service\nANNOUNCER: Part 1. You will hear a woman phoning a company that converts old photographs to digital format. First, you have some time to look at questions 1 to 3. Now listen carefully and answer questions 1 to 3.\nEMPLOYEE: Hello, Picturerep. Can I help you?\nWOMAN: Oh, hi. I saw your advertisement about copying pictures to disk, and I'd like a bit more information about what you do.\nEMPLOYEE: Sure, what would you like to know?\nWOMAN: Well, I've got a box full of old family photos that's been up in the attic for years. Some of them must be 50 or 60 years old. And I'd like to get them converted to digital format.\nEMPLOYEE: Sure, we can do that for you.\nWOMAN: Right, and what about size? The photos are all sorts of sizes. Are there any restrictions?\nEMPLOYEE: Well, the maximum size of photo we can do with our normal service is 30 centimeters, and each picture must be at least 4 cm. That's the minimum we can cope with.\nWOMAN: Oh, that should be fine. And some of them are in a frame. Should I take them out before I send them?\nEMPLOYEE: Yes, please. We can't copy them otherwise, and also the photos must all be separate, they mustn't be stuck into an album.\nWOMAN: OK, that's not a problem. So, can you give me an idea of how much this will cost? I've got about 360 photos, I think.\nEMPLOYEE: We charge £195 for 300 to 400 photos for the basic service.\nWOMAN: OK, and does that include the disk?\nEMPLOYEE: Yes, one disk, but you can get extra ones for £5 each.\nWOMAN: That's good. So, do I need to pay when I send you the photos?\nEMPLOYEE: No, we won't need anything until we've actually copied the pictures. Then we'll let you know how much it is, and once we've received the payment, we'll send the parcel off to you.\nWOMAN: Right.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 4 to 10. Now listen and answer questions 4 to 10.\nEMPLOYEE: Is there anything else you'd like to ask about our services?\nWOMAN: Yes, I've roughly sorted out the photos into groups according to what they're about. So, can you keep them in those groups when you copy them?\nEMPLOYEE: Sure, we'll save each group in a different folder on the disk, and if you like, you can suggest a name for each folder.\nWOMAN: So, I could have one called 'Grandparents' for instance?\nEMPLOYEE: Exactly.\nWOMAN: And do you do anything besides scan the photos? Like, can you make any improvements?\nEMPLOYEE: Yes, in the standard service, each photo is checked, and we can sometimes touch up the color a bit, or improve the contrast, that can make a big difference.\nWOMAN: OK, and some of the photos are actually quite fragile. They won't get damaged in the process, will they?\nEMPLOYEE: No, if any look particularly fragile, we'd do them by hand. We do realize how precious these old photos can be.\nWOMAN: Sure.\nEMPLOYEE: And another thing is we can make changes to a photo if you want, so, if you want to remove an object from a photo, or maybe alter the background, we can do that.\nWOMAN: Really? I might be interested in that. I'll have a look through the photos and see. Oh, and talking of fixing photos. I've got a few that aren't properly in focus. Can you do anything to make that better?\nEMPLOYEE: No, I'm afraid that's one thing we can't do.\nWOMAN: OK.\nEMPLOYEE: Any other information I can give you?\nWOMAN: Er... oh, how long will it all take?\nEMPLOYEE: We aim to get the copying done in 10 days.\nWOMAN: Fine. Right, well, I'll get the photos packed up in a box and post them off to you.\nEMPLOYEE: Right, if you've got a strong cardboard box, that's best. We've found that plastic ones sometimes break in the post.\nWOMAN: OK. Right, thanks for your help. Bye.\nEMPLOYEE: Bye.\nANNOUNCER: That is the end of part 1. You now have half a minute to check your answers to part 1.",
+      "cues": [
+        0.0,
+        0,
+        2.69,
+        9.57,
+        27.95,
+        35.97,
+        37.33,
+        37.81,
+        39.53,
+        47.57,
+        49.85,
+        56.71,
+        60.05,
+        63.67,
+        65.33,
+        69.11,
+        72.29,
+        74.59,
+        84.15,
+        86.19,
+        87.77,
+        90.49,
+        92.79,
+        94.29,
+        101.53,
+        103.83,
+        108.05,
+        112.45,
+        119.49,
+        122.83,
+        127.99,
+        129.27,
+        132.85,
+        137.57,
+        144.23,
+        147.61,
+        184.59,
+        191.71,
+        195.45,
+        202.37,
+        206.27,
+        214.03,
+        218.51,
+        219.97,
+        224.57,
+        227.27,
+        238.37,
+        242.89,
+        245.43,
+        250.79,
+        254.31,
+        255.37,
+        266.93,
+        267.99,
+        270.69,
+        273.67,
+        276.95,
+        280.17,
+        282.91,
+        286.27,
+        287.33,
+        290.71,
+        291.27,
+        293.97,
+        296.57,
+        298.37,
+        303.95,
+        308.03,
+        311.99,
+        313.59,
+        315.97,
+        316.91,
+        320.47,
+        323.11
       ]
     },
     {
@@ -50,39 +128,39 @@
       "groups": [
         {
           "type": "mcq",
-          "instruction": "Questions 11–20. Choose the correct letter, A, B or C.",
+          "instruction": "Questions 11–15. Choose the correct letter, A, B or C.",
           "questions": [
             {
               "id": 11,
-              "text": "Placeholder question 11",
+              "text": "Dartfield House school used to be",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A a tourist information centre.",
+                "B a private home.",
+                "C a local council building."
               ],
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 12,
-              "text": "Placeholder question 12",
+              "text": "What is planned with regard to the lower school?",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A All buildings on the main site will be improved.",
+                "B The lower school site will be used for new homes.",
+                "C Additional school buildings will be constructed on the lower school site."
               ],
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 13,
-              "text": "Placeholder question 13",
+              "text": "The catering has been changed because of",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A long queuing times.",
+                "B changes to the school timetable.",
+                "C dissatisfaction with the menus."
               ],
               "answer": [
                 "A"
@@ -90,11 +168,11 @@
             },
             {
               "id": 14,
-              "text": "Placeholder question 14",
+              "text": "Parents are asked to",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A help their children to decide in advance which serving point to use.",
+                "B make sure their children have enough money for food.",
+                "C advise their children on healthy food to eat."
               ],
               "answer": [
                 "A"
@@ -102,174 +180,297 @@
             },
             {
               "id": 15,
-              "text": "Placeholder question 15",
+              "text": "What does the speaker say about the existing canteen?",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A Food will still be served there.",
+                "B Only staff will have access to it.",
+                "C Pupils can take their food into it."
               ],
               "answer": [
-                "A"
+                "C"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 16–18. What comment does the speaker make about each of the following serving points in the Food Hall?\nChoose the correct letter, A–D, next to Questions 16–18.",
+          "title": "Food available at serving points in Food Hall",
+          "optionsTitle": "Comments",
+          "options": [
+            "A pupils help to plan menus",
+            "B only vegetarian food",
+            "C different food every week",
+            "D daily change in menu"
+          ],
+          "questions": [
             {
               "id": 16,
-              "text": "Placeholder question 16",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "World Adventures",
               "answer": [
-                "A"
+                "D"
               ]
             },
             {
               "id": 17,
-              "text": "Placeholder question 17",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Street Life",
               "answer": [
                 "A"
               ]
             },
             {
               "id": 18,
-              "text": "Placeholder question 18",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Speedy Italian",
               "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 19,
-              "text": "Placeholder question 19",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 20,
-              "text": "Placeholder question 20",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
+                "B"
               ]
             }
           ]
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 19 and 20. Choose TWO letters, A–E.",
+          "ids": [
+            19,
+            20
+          ],
+          "max": 2,
+          "text": "Which TWO optional after-school lessons are new?",
+          "options": [
+            "A swimming",
+            "B piano",
+            "C acting",
+            "D cycling",
+            "E theatre sound and lighting"
+          ],
+          "answer": [
+            "B",
+            "C"
+          ]
         }
+      ],
+      "transcript": "Updates on School Developments and Facilities\nANNOUNCER: Part 2, you will hear a head teacher talking to parents of pupils about changes at the school. First, you have some time to look at questions 11 to 15. Now listen carefully and answer questions 11 to 15.\nSPEAKER: Good morning, and thank you for coming here today. I'd like to bring you up to date with changes in the school that will affect your children. As you know, the school buildings date from various times, some from the 1970s, some from the last five years, and of course, Dartfield House is over a century old. It was commissioned by a businessman, Neville Richards, and intended as his family home, but he died before it was completed. His heir chose to sell it to the local council, who turned it into offices. A later plan to convert it into a tourist information center didn't come about through lack of money, and instead it formed the nucleus of this school when it opened 40 years ago. The school has grown as the local population has increased, and I can now give you some news about the lower school site, which is separated from the main site by a road. Planning permission has been granted for development of both sites. The lower school will move to new buildings that will be constructed on the main site. Developers will construct houses on the existing lower school site. Work on the new school buildings should start within the next few months. A more imminent change concerns the catering facilities and the canteen. The canteen is always very busy throughout the lunch period. In fact, it's often full to capacity, because a lot of our pupils like the food that's on offer there, but there's only one serving point. So most pupils have to wait a considerable time to be served. This is obviously unsatisfactory, as they may have hardly finished their lunch, before afternoon lessons start. So we've had a new Food Hall built, and this will come into use next week. It'll have several serving areas, and I'll give you more details about those in a minute. But one thing we ask you to do to help in the smooth running of the Food Hall, is to discuss with your children each morning which type of food they want to eat that day, so they can go straight to the relevant serving point. There won't be any junk food, everything on offer will be healthy, and there's no change to the current system of paying for lunches by topping up your child's electronic payment card online. You may be wondering what will happen to the old canteen. We'll still have tables and chairs in there, and pupils can eat food from the Food Hall or lunch they've brought from home. Eventually, we may use part of the canteen for storage, but first, we'll see how many pupils go in there at lunchtime.\nANNOUNCER: Before you hear the rest of the talk, you have some time to look at questions 16 to 20. Now listen and answer questions 16 to 20.\nSPEAKER: OK, back to the serving points in the Food Hall, which will all have side dishes, desserts, and drinks on sale, as well as main courses. One serving point we call World Adventures. This will serve a different country's cuisine each day, maybe Chinese one day. And Lebanese the next. The menus will be planned for a week at a time, so pupils will know what's going to be available, the whole of that week. Street Life is also international, with food from three particular cultures. We'll ask pupils to make suggestions, so perhaps sometimes there'll be food from Thailand, Ethiopia and Mexico, and then one of them will be replaced by Jamaican food for a week or two. The speedy Italian serving point will cater particularly for the many pupils who don't eat meat or fish. They can be sure that all the food served there is suitable for them. There'll be plenty of variety, so they shouldn't get bored with the food. OK, that's all on the new Food Hall. Now after-school lessons. These are very popular with pupils, particularly swimming. In fact, there's a waiting list for lessons. Cycling is another favorite. And I'm delighted that dozens of pupils make use of the chance to learn to ride in off-road conditions. It means that more and more cycle to and from school every day. As you know, we have a well-equipped performance center, and we're going to start drama classes in there too. Pupils will be able to join in just for fun. Or work up to taking part in a play. We hope to put on at least one a year. We already teach a number of pupils to use the sound and lighting systems in the center, and a former pupil has given a magnificent grand piano to the school. So a few pupils will be able to learn at the school, instead of going to the local college, as many of them do at the moment.\nANNOUNCER: That is the end of part 2. You now have half a minute to check your answers to part 2.",
+      "cues": [
+        0.0,
+        0,
+        8.01,
+        46.27,
+        54.25,
+        58.11,
+        64.39,
+        77.89,
+        87.65,
+        93.31,
+        107.23,
+        120.67,
+        125.21,
+        132.19,
+        136.98,
+        143.53,
+        149.49,
+        153.95,
+        163.53,
+        169.23,
+        177.37,
+        184.45,
+        190.14,
+        205.87,
+        220.03,
+        223.97,
+        232.51,
+        243.95,
+        274.65,
+        282.69,
+        293.99,
+        298.01,
+        304.07,
+        306.47,
+        316.41,
+        323.09,
+        339.27,
+        347.47,
+        352.57,
+        359.09,
+        362.13,
+        364.75,
+        369.17,
+        373.31,
+        374.71,
+        382.75,
+        387.39,
+        395.23,
+        397.81,
+        401.59,
+        405.11,
+        415.51,
+        426.65,
+        429.67
       ]
     },
     {
       "part": 3,
       "groups": [
         {
-          "type": "checkbox",
-          "instruction": "Questions 21 and 22. Choose TWO letters, A–E.",
-          "ids": [
-            21,
-            22
-          ],
-          "max": 2,
-          "text": "Which TWO placeholder statements are correct?",
-          "options": [
-            "A option",
-            "B option",
-            "C option",
-            "D option",
-            "E option"
-          ],
-          "answer": [
-            "A",
-            "B"
-          ]
-        },
-        {
-          "type": "matching",
-          "instruction": "Questions 23–30. Choose the correct letter, A–F, next to Questions 23–30.",
-          "options": [
-            "A choice",
-            "B choice",
-            "C choice",
-            "D choice",
-            "E choice",
-            "F choice"
-          ],
+          "type": "mcq",
+          "instruction": "Questions 21–24. Choose the correct letter, A, B or C.",
+          "title": "Assignment on sleep and dreams",
           "questions": [
             {
-              "id": 23,
-              "text": "Placeholder item 23",
+              "id": 21,
+              "text": "Luke read that one reason why we often forget dreams is that",
+              "options": [
+                "A our memories cannot cope with too much information.",
+                "B we might otherwise be confused about what is real.",
+                "C we do not think they are important."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 22,
+              "text": "What do Luke and Susie agree about dreams predicting the future?",
+              "options": [
+                "A It may just be due to chance.",
+                "B It only happens with certain types of event.",
+                "C It happens more often than some people think."
+              ],
               "answer": [
                 "A"
+              ]
+            },
+            {
+              "id": 23,
+              "text": "Susie says that a study on pre-school children having a short nap in the day",
+              "options": [
+                "A had controversial results.",
+                "B used faulty research methodology.",
+                "C failed to reach any clear conclusions."
+              ],
+              "answer": [
+                "C"
               ]
             },
             {
               "id": 24,
-              "text": "Placeholder item 24",
+              "text": "In their last assignment, both students had problems with",
+              "options": [
+                "A statistical analysis.",
+                "B making an action plan.",
+                "C self-assessment."
+              ],
               "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 25,
-              "text": "Placeholder item 25",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 26,
-              "text": "Placeholder item 26",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 27,
-              "text": "Placeholder item 27",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 28,
-              "text": "Placeholder item 28",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 29,
-              "text": "Placeholder item 29",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 30,
-              "text": "Placeholder item 30",
-              "answer": [
-                "A"
+                "C"
               ]
             }
           ]
+        },
+        {
+          "type": "note-completion",
+          "flowchart": true,
+          "instruction": "Questions 25–30\nComplete the flowchart below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "# Assignment plan\n## Decide on research question:\n- Is there a relationship between hours of sleep and number of dreams?\n\n## Decide on sample:\n- Twelve students from the {{25}} department\n\n## Decide on methodology:\n- Self-reporting\n\n## Decide on procedure:\n- Answers on {{26}}\n\n- Check ethical guidelines for working with {{27}}\n- Ensure that risk is assessed and {{28}} is kept to a minimum\n\n- Analyse the results\n- Calculate the correlation and make a {{29}}\n\n{{30}} the research",
+          "answers": {
+            "25": [
+              "history"
+            ],
+            "26": [
+              "paper"
+            ],
+            "27": [
+              "humans"
+            ],
+            "28": [
+              "stress"
+            ],
+            "29": [
+              "graph"
+            ],
+            "30": [
+              "evaluate"
+            ]
+          }
         }
+      ],
+      "transcript": "Planning a Psychology Assignment on Sleep and Dreams\nANNOUNCER: Part 3, you will hear two psychology students called Luke and Susie discussing their assignment on sleep and dreams. First, you have some time to look at questions 21 to 24. Now listen carefully and answer questions 21 to 24.\nSUSIE: So, Luke, for our next psychology assignment, we have to do something on sleep and dreams.\nLUKE: Right. I've just read an article suggesting why we tend to forget most of our dreams soon after we wake up. I mean most of my dreams aren't that interesting anyway, but what it said was that if we remembered everything, we might get mixed up about what actually happened. And what we dreamed, so it's a sort of protection. I hadn't heard that idea before. I'd always assumed that it was just that we didn't have room in our memories for all that stuff.\nSUSIE: Me too. What do you think about the idea that our dreams may predict the future?\nLUKE: It's a belief that you get all over the world.\nSUSIE: Yeah, lots of people have a story of it happening to them. But the explanation I've read is that for each dream that comes true, we have thousands that don't. But we don't notice those, we don't even remember them. We just remember the ones where something in the real world, like a view or an action happens to trigger a dream memory.\nLUKE: Right. So it's just a coincidence really.\nSUSIE: Hmm.\nLUKE: Something else I read about is what they call segmented sleeping. That's a theory that hundreds of years ago, people used to get up in the middle of the night, and have a chat or something to eat. Then go back to bed. So I tried it myself.\nSUSIE: Why?\nLUKE: Well, it's meant to make you more creative. I don't know why, but I gave it up after a week, it just didn't fit in with my lifestyle.\nSUSIE: But most preschool children have a short sleep in the day, don't they? There was an experiment some students did here last term. To see at what age kids should stop having naps, but they didn't really find an answer. They spent a lot of time working out the most appropriate methodology, but the results didn't seem to show any obvious patterns.\nLUKE: Right. Anyway, let's think about our assignment. Last time, I had problems with the final stage. Where we had to describe and justify how successful we thought we'd been. I struggled a bit with the action plan too.\nSUSIE: I was OK with the planning, but I got marked down for the self assessment as well. And I had big problems with the statistical stuff. That's where I really lost marks.\nLUKE: Right.\nANNOUNCER: Before you hear the rest of the discussion, you have some time to look at questions 25 to 30. Now listen and answer questions 25 to 30.\nSUSIE: So, shall we plan what we have to do for this assignment?\nLUKE: OK.\nSUSIE: First we have to decide on our research question. So, how about 'Is there a relationship between hours of sleep and number of dreams? '\nLUKE: OK, then we need to think about who we'll do the study on. About 12 people.\nSUSIE: Right. And shall we use other psychology students?\nLUKE: Let's use people from a different department. What about history?\nSUSIE: Yes, they might have interesting dreams, or literature students.\nLUKE: I don't really know any.\nSUSIE: OK, forget that idea. Then we have to think about our methodology. So we could use observation, but that doesn't seem appropriate.\nLUKE: No, it needs to be self reporting, I think. And we could ask them to answer questions online.\nSUSIE: But in this case, paper might be better, as they'll be doing it straight after they wake up, in fact, while they're still half-asleep.\nLUKE: Right. And we'll have to check the ethical guidelines for this sort of research.\nSUSIE: Mm, because our experiment involves humans, so there are special regulations.\nLUKE: Yes. I had a look at those for another assignment I did. There's a whole section on risk assessment, and another section on making sure they aren't put under any unnecessary stress.\nSUSIE: Let's hope they don't have any bad dreams.\nLUKE: Yeah.\nSUSIE: Then when we've collected all our data, we have to analyze it and calculate the correlation between our two variables. That's time sleeping and number of dreams, and then present our results visually in a graph.\nLUKE: Right, and the final thing is to think about our research and evaluate it. So that seems quite straightforward.\nSUSIE: Yeah, so now let's get started...\nANNOUNCER: That is the end of part 3. You now have half a minute to check your answers to part 3.",
+      "cues": [
+        0.0,
+        0,
+        10.07,
+        12.57,
+        52.43,
+        59.07,
+        60.59,
+        67.59,
+        77.61,
+        82.37,
+        84.61,
+        90.07,
+        91.75,
+        96.17,
+        98.87,
+        103.03,
+        109.83,
+        113.81,
+        122.31,
+        123.49,
+        127.35,
+        127.35,
+        131.69,
+        139.47,
+        141.07,
+        142.71,
+        143.75,
+        146.57,
+        152.71,
+        157.81,
+        161.31,
+        167.99,
+        175.47,
+        176.71,
+        179.99,
+        183.43,
+        188.29,
+        191.05,
+        197.01,
+        200.49,
+        202.67,
+        206.65,
+        242.53,
+        250.33,
+        255.53,
+        255.53,
+        259.29,
+        269.07,
+        269.07,
+        272.62,
+        274.56,
+        275.9,
+        279.22,
+        282.9,
+        284.46,
+        289.96,
+        292.58,
+        294.18,
+        297.52,
+        302.38,
+        306.74,
+        310.02,
+        319.98,
+        321.28,
+        326.04,
+        331.84,
+        332.9,
+        336.66,
+        345.1,
+        348.14,
+        349.52,
+        358.62,
+        366.18,
+        371.46,
+        373.84,
+        379.18,
+        382.16
       ]
     },
     {
@@ -277,42 +478,97 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 31–40. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Demo lecture notes",
-          "content": "- Placeholder note 31: {{31}}\n- Placeholder note 32: {{32}}\n- Placeholder note 33: {{33}}\n- Placeholder note 34: {{34}}\n- Placeholder note 35: {{35}}\n- Placeholder note 36: {{36}}\n- Placeholder note 37: {{37}}\n- Placeholder note 38: {{38}}\n- Placeholder note 39: {{39}}\n- Placeholder note 40: {{40}}",
+          "instruction": "Questions 31–40\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "# Health benefits of dance\n## Recent findings:\n- All forms of dance produce various hormones associated with feelings of happiness.\n- Dancing with others has a more positive impact than dancing alone.\n- An experiment on university students suggested that dance increases {{31}}.\n- For those with mental illness, dance could be used as a form of {{32}}.\n## Benefits of dance for older people:\n- accessible for people with low levels of {{33}}\n- reduces the risk of heart disease\n- better {{34}} reduces the risk of accidents\n- improves {{35}} function by making it work faster\n- improves participants' general well-being\n- gives people more {{36}} to take exercise\n- can lessen the feeling of {{37}}, very common in older people\n## Benefits of Zumba:\n- A study at The University of Wisconsin showed that doing Zumba for 40 minutes uses up as many {{38}} as other quite intense forms of exercise.\n- The American Journal of Health Behavior study showed that:\n  - women suffering from {{39}} benefited from doing Zumba.\n  - Zumba became a {{40}} for the participants.",
           "answers": {
             "31": [
-              "answer31"
+              "creativity"
             ],
             "32": [
-              "answer32"
+              "therapy"
             ],
             "33": [
-              "answer33"
+              "fitness"
             ],
             "34": [
-              "answer34"
+              "balance"
             ],
             "35": [
-              "answer35"
+              "brain"
             ],
             "36": [
-              "answer36"
+              "motivation"
             ],
             "37": [
-              "answer37"
+              "isolation"
             ],
             "38": [
-              "answer38"
+              "calories"
             ],
             "39": [
-              "answer39"
+              "obesity"
             ],
             "40": [
-              "answer40"
+              "habit"
             ]
           }
         }
+      ],
+      "transcript": "Health Benefits of Dance\nANNOUNCER: Part 4, you will hear a sport Science student giving a presentation on the health benefits of dance. First, you have some time to look at questions 31 to 40. Now listen carefully and answer questions 31 to 40.\nSPEAKER: Dancing is something that humans do when they want to have a good time. It's a universal response to music found in all cultures. But what's only been discovered recently, is that dancing not only makes us feel good, it's also extremely good for our health. Dancing, like other forms of exercise, releases hormones. Such as dopamine, which make us feel relaxed and happy, and it also reduces feelings of stress or anxiety. Dancing is also a sociable activity, which is another reason it makes us feel good. One study compared people's enjoyment of dancing at home, in front of a video. With dancing in a group in a studio. The people dancing in a group reported feeling happier, whereas those dancing alone did not. In another experiment, university researchers at York and Sheffield took a group of students and sent each of them into a lab where music was played for five minutes. Each had to choose from three options, to sit and listen quietly to the music, to cycle on an exercise bike while they listened. Or to get up and dance. All were given cognitive tasks to perform before and after. The result showed that those who chose to dance showed much more creativity. When doing problem solving tasks. Doctor Lovatt, at the University of Hertfordshire, believes dance could be a very useful way to help people suffering from mental health problems. He thinks dance should be prescribed as therapy to help people overcome issues such as depression. It's well established that dance is a good way of encouraging adolescent girls to take exercise, but what about older people? Studies have shown that there are enormous benefits for people in their 60s and beyond. One of the great things about dance is that there are no barriers to participation. Anyone can have a go, even those whose standard of fitness is quite low. Dance can be especially beneficial for older adults who can't run or do more intense workouts, or for those who don't want to. One 2015 study found that even a gentle dance workout helps to promote a healthy heart. And there's plenty of evidence which suggests that dancing lowers the risk of falls. Which could result in a broken hip for example, by helping people to improve their balance. There are some less obvious benefits of dance for older people too. One thing I hadn't realized before researching this topic was that dance isn't just a physical challenge. It also requires a lot of concentration, because you need to remember different steps and routines. For older people, this kind of activity is especially important. Because it forces their brain to process things more quickly, and to retain more information. Current research also shows that dance promotes a general sense of well-being in older participants, which can last up to a week after a class. Participants report feeling less tired, and having greater motivation to be more active, and do daily activities such as gardening. Or walking to the shops or a park. Ballroom or country dancing, both popular with older people, have to be done in groups. They require collaboration, and often involve touching a dance partner. All of which encourages interaction on the dance floor. This helps to develop new relationships, and can reduce older people's sense of isolation. Which is a huge problem in many countries. I also looked at the benefits of Zumba.15 million people in 180 countries now regularly take a Zumba class. An aerobic workout based on Latin American dance moves, John Porcari, a professor of exercise and sport science at the University of Wisconsin, analyzed a group of women who were Zumba regulars, and found that a class lasting 40 minutes burns about 370 calories. This is similar to moderately intense exercises like step aerobics or kickboxing. A study in the American Journal of Health Behavior showed that when women with obesity did Zumba three times a week for 16 weeks. They lost an average of 1.2 kilos, and lowered their percentage of body fat by 1%. More importantly, the women enjoyed the class so much. That they made it a habit, and continued to attend classes at least once a week, very unusual for an aerobic exercise program. Dance is never going to compete with high intensity workouts when it comes to physical fitness gains, but its popularity is likely to keep on rising. Because it's such a fun way to keep fit.\nANNOUNCER: That is the end of part 4. You now have one minute to check your answers to part 4.",
+      "cues": [
+        0.0,
+        0,
+        8.51,
+        62.71,
+        70.93,
+        75.83,
+        80.27,
+        90.65,
+        95.59,
+        105.73,
+        112.65,
+        118.25,
+        121.95,
+        130.15,
+        143.05,
+        153.81,
+        156.65,
+        162.39,
+        168.87,
+        174.03,
+        183.87,
+        195.57,
+        206.51,
+        212.33,
+        218.57,
+        225.69,
+        236.17,
+        245.35,
+        251.47,
+        259.51,
+        265.53,
+        273.55,
+        281.23,
+        286.01,
+        294.87,
+        307.01,
+        316.49,
+        320.93,
+        328.05,
+        333.59,
+        338.01,
+        345.07,
+        348.69,
+        360.03,
+        384.03,
+        392.05,
+        402.61,
+        410.23,
+        414.69,
+        427.65,
+        438.35,
+        444.85,
+        446.89
       ]
     }
   ]
