@@ -13,7 +13,7 @@ Last updated: **2026-12-07**
 
 | Module | Engine | Cambridge content | Notes |
 | --- | --- | --- | --- |
-| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **28 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×4 | Answer finder (`answerQuotes`) on every test added so far |
+| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **29 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×4, C14 ×1 | Answer finder (`answerQuotes`) on every test added so far |
 | 📖 Reading | ❌ Placeholder questions only (`src/app/practice/cambridge/data`) | 0 / 48 | Biggest piece of work left |
 | ✍️ Writing | ⚠️ Free essay checker at `/writing-lab` (AI eval + rewrite) | 0 / 48 | No Cambridge Task 1/Task 2 prompts yet |
 | 🗣️ Speaking | ⚠️ AI examiner at `/speaking-practice` (Vapi) | 0 / 48 | No Cambridge Part 1–3 questions; minutes spoken not saved |
@@ -24,7 +24,7 @@ Last updated: **2026-12-07**
 ## Next up
 
 **Monday 7 Dec 2026** (Cambridge 15 complete; C14 T1–T2 carried over from Sunday)
-1. Cambridge 14 Tests 1–4
+1. Cambridge 14 Tests 2–4 (Test 1 done)
 2. Cambridge 13 Tests 1–4
 3. Cambridge 12 Tests 1–4
 
@@ -137,3 +137,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-06 | Book card and test modal redesign (number as cover, per-test progress, band-first rows) | `733c9c1` |
 | 2026-12-06 | C15 Test 3 (answers from the key the user pasted; `answerQuotes` for all 40) | `6aa57e5` |
 | 2026-12-07 | C15 Test 4 (map; no key pasted: answers worked out from the transcript; Cambridge 15 complete) | `104cd79` |
+| 2026-12-07 | C14 Test 1 (form; answers from the key the user pasted; P4 opening cues set by hand) | `41a81d2` |
