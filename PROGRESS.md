@@ -142,3 +142,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-07 | C14 Test 4 (notes, matching ×3, checkbox ×2, MCQ; answers from the key the user pasted; Cambridge 14 complete) | `d258e9b` |
 | 2026-12-07 | Flowchart steps can place the letter dropdown mid-sentence with `{{id}}` | `ddf847d` |
 | 2026-12-07 | C13 Test 1 (table, map, flowchart; answers from the key the user pasted) | `01c51b1` |
+| 2026-12-07 | Flowcharts can end with a box that has no question (`flowchartEnd`); added to C13 T1 | `3bffe4e` |
