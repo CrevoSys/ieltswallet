@@ -41,6 +41,14 @@ export default function Matching({ group, ...p }: QuestionProps<MatchingGroup>) 
               </Fragment>
             );
           })}
+          {group.flowchartEnd && (
+            <>
+              <div aria-hidden className="py-2 text-center text-lg leading-none">
+                ↓
+              </div>
+              <div className="border border-foreground/80 px-4 py-4">{group.flowchartEnd}</div>
+            </>
+          )}
         </div>
       ) : (
         <ol className="space-y-2">

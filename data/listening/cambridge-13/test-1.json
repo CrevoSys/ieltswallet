@@ -419,6 +419,7 @@
           "instruction": "Questions 26–30. Complete the flowchart below.\nChoose the correct letter, A–H, next to Questions 26–30.",
           "title": "Stages in the experiment",
           "flowchart": true,
+          "flowchartEnd": "Investigate the findings.",
           "options": [
             "A container",
             "B soil",

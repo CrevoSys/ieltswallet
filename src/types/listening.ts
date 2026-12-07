@@ -57,6 +57,8 @@ export const MatchingSchema = z.object({
   optionsTitle: z.string().optional(),
   /** Draw the questions as boxed steps joined by arrows, under the title. */
   flowchart: z.boolean().optional(),
+  /** A last flowchart box with no question, e.g. "Investigate the findings." */
+  flowchartEnd: z.string().optional(),
   options: letters,
   questions: lettersQuestions,
 });
