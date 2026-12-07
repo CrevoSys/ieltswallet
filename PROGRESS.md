@@ -144,3 +144,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-07 | C13 Test 1 (table, map, flowchart; answers from the key the user pasted) | `01c51b1` |
 | 2026-12-07 | Flowcharts can end with a box that has no question (`flowchartEnd`); added to C13 T1 | `3bffe4e` |
 | 2026-12-07 | C13 Test 2 (notes, MCQ, checkbox ×2, matching; answers from the key the user pasted; P2 and P4 opening cues set by hand) | `906112a` |
+| 2026-12-07 | Fix C14 Test 2 Part 4 opening cues (shared one time; set by hand) | `9491d35` |
