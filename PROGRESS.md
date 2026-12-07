@@ -13,7 +13,7 @@ Last updated: **2026-12-07**
 
 | Module | Engine | Cambridge content | Notes |
 | --- | --- | --- | --- |
-| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **31 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×4, C14 ×3 | Answer finder (`answerQuotes`) on every test added so far |
+| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **32 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×4, C14 ×4 | Answer finder (`answerQuotes`) on every test added so far |
 | 📖 Reading | ❌ Placeholder questions only (`src/app/practice/cambridge/data`) | 0 / 48 | Biggest piece of work left |
 | ✍️ Writing | ⚠️ Free essay checker at `/writing-lab` (AI eval + rewrite) | 0 / 48 | No Cambridge Task 1/Task 2 prompts yet |
 | 🗣️ Speaking | ⚠️ AI examiner at `/speaking-practice` (Vapi) | 0 / 48 | No Cambridge Part 1–3 questions; minutes spoken not saved |
@@ -23,10 +23,9 @@ Last updated: **2026-12-07**
 
 ## Next up
 
-**Monday 7 Dec 2026** (Sunday's plan finished; C14 T1–T3 done)
-1. Cambridge 14 Test 4
-2. Cambridge 13 Tests 1–4
-3. Cambridge 12 Tests 1–4
+**Monday 7 Dec 2026** (Cambridge 14 complete)
+1. Cambridge 13 Tests 1–4
+2. Cambridge 12 Tests 1–4
 
 If no answer key is pasted, work the answers out from the transcript and note it in the Done log (as for C17 T3–T4).
 
@@ -140,3 +139,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-07 | C14 Test 1 (form; answers from the key the user pasted; P4 opening cues set by hand) | `41a81d2` |
 | 2026-12-07 | C14 Test 2 (notes + castle plan; answers from the key the user pasted) | `53c5811` |
 | 2026-12-07 | C14 Test 3 (notes, checkbox ×2, matching ×2; answers from the key the user pasted) | `d6ced6f` |
+| 2026-12-07 | C14 Test 4 (notes, matching ×3, checkbox ×2, MCQ; answers from the key the user pasted; Cambridge 14 complete) | `d258e9b` |
