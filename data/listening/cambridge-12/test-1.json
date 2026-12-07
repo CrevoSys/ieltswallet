@@ -7,42 +7,154 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 1–10. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Cambridge 12 Test 1 – demo form",
-          "content": "- Placeholder note 1: {{1}}\n- Placeholder note 2: {{2}}\n- Placeholder note 3: {{3}}\n- Placeholder note 4: {{4}}\n- Placeholder note 5: {{5}}\n- Placeholder note 6: {{6}}\n- Placeholder note 7: {{7}}\n- Placeholder note 8: {{8}}\n- Placeholder note 9: {{9}}\n- Placeholder note 10: {{10}}",
+          "instruction": "Questions 1–10\nComplete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "content": "# FAMILY EXCURSIONS\n### Cruise on a lake\n- Example: Travel on an old steamship\n- Can take photos of the {{1}} that surround the lake\n### Farm visit\n- Children can help feed the sheep\n- Visit can include a 40-minute ride on a {{2}}\n- Visitors can walk in the farm's {{3}} by the lake\n- {{4}} is available at extra cost\n### Cycling trips\n- Cyclists explore the Back Road\n- A {{5}} is provided\n- Only suitable for cyclists who have some {{6}}\n  - Bikes can be hired from {{7}} (near the Cruise Ship Terminal)\n- Cyclists need:\n  - a repair kit\n  - food and drink\n  - a {{8}} (can be hired)\n- There are no {{9}} or accommodation in the area\n### Cost\n- Total cost for whole family of cruise and farm visit: ${{10}}",
           "answers": {
             "1": [
-              "answer1"
+              "mountains"
             ],
             "2": [
-              "answer2"
+              "horse"
             ],
             "3": [
-              "answer3"
+              "garden",
+              "gardens"
             ],
             "4": [
-              "answer4"
+              "lunch"
             ],
             "5": [
-              "answer5"
+              "map"
             ],
             "6": [
-              "answer6"
+              "experience"
             ],
             "7": [
-              "answer7"
+              "Ratchesons"
             ],
             "8": [
-              "answer8"
+              "helmet"
             ],
             "9": [
-              "answer9"
+              "shops"
             ],
             "10": [
-              "answer10"
+              "267"
             ]
           }
         }
+      ],
+      "transcript": "Family Excursions\nANNOUNCER: Section 1. You will hear a man inquiring in a tourist center about activities suitable for families. First, you have some time to look at questions 1 to 4. You will see that there is an example that has been done for you. On this occasion only, the conversation relating to this will be played first.\nTC EMPLOYEE: Hi. Can I help you?\nVISITOR: I'd like to find out if you have any excursions suitable for families.\nTC EMPLOYEE: Sure. How about taking your family for a cruise? We have a steamship that takes passengers out several times a day. It's over 100 years old.\nANNOUNCER: The cruise takes place on a steamship. So, steamship has been written in the space. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Listen carefully, and answer questions 1 to 4.\nTC EMPLOYEE: Hi. Can I help you?\nVISITOR: I'd like to find out if you have any excursions suitable for families.\nTC EMPLOYEE: Sure. How about taking your family for a cruise? We have a steamship that takes passengers out several times a day. It's over 100 years old.\nVISITOR: That sounds interesting. How long is the trip?\nTC EMPLOYEE: About an hour and a half. And don't forget to take pictures of the mountains. They're all around you when you're on the boat, and they look fantastic.\nVISITOR: OK, and I assume there's a cafe or something on board?\nTC EMPLOYEE: Sure. How old are your children?\nVISITOR: Uh. My daughter's fifteen, and my son's 7.\nTC EMPLOYEE: Right. Well, there are various things you can do once you've crossed the lake to make a day of it. One thing that's very popular is a visit to the country farm. You're met off the boat by the farmer, and he'll take you to the holding pens where the sheep are kept. Children love feeling them.\nVISITOR: My son would love that. He really likes animals.\nTC EMPLOYEE: Well, there's also a 40-minute trek round the farm on a horse, if he wants.\nVISITOR: Do you think he'd manage it? He hasn't done that before.\nTC EMPLOYEE: Sure, it's suitable for complete beginners.\nVISITOR: Ah, good.\nTC EMPLOYEE: And again visitors are welcome to explore the farm on their own, as long as they take care to close gates and so on. There are some very beautiful gardens along the side of the lake, which also belong to the farm. They'll be just at their best now. You could easily spend an hour or two there.\nVISITOR: OK, well, that all sounds good. And can we get lunch there?\nTC EMPLOYEE: You can, and it's very good, though it's not included in the basic cost. You pay when you get there.\nVISITOR: Right.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 5 to 10. Now listen and answer questions 5 to 10.\nVISITOR: So, is there anything else to do over on that side of the lake?\nTC EMPLOYEE: Well, what you can do is take a bike over on the ship, and then go on a cycling trip. There's a trail there called the Back Road. You could easily spend three or four hours exploring it, and the scenery's wonderful. They'll give you a map when you get your ticket for the cruise, there's no extra charge.\nVISITOR: What's the trail like in terms of difficulty?\nTC EMPLOYEE: Quite challenging in places, it wouldn't be suitable for your 7 year old, it needs someone who's got a bit more experience.\nVISITOR: Hmm, well my daughter loves cycling, and so do I. So maybe the two of us could go, and my wife and son could stay on the farm. That might work out quite well, uh, but we don't have bikes here. Is there somewhere we could rent them?\nTC EMPLOYEE: Yes, there's a place here in the city. It's called Ratchesons.\nVISITOR: I'll just make a note of that. Uh. How do you spell it?\nTC EMPLOYEE: RATCHESONS. It's just by the cruise ship terminal.\nVISITOR: OK.\nTC EMPLOYEE: You'd also need to pick up a repair kit for the bike from there to take along with you, and you'd need to take along a snack and some water. It would be best to get those in the city.\nVISITOR: Fine, that shouldn't be a problem. And I assume I can rent a helmet from the bike place.\nTC EMPLOYEE: Sure, you should definitely get that. It's a great ride, but you want to be well prepared, because it's very remote. You won't see any shops round there or anywhere to stay, so you need to get back in time for the last boat.\nVISITOR: Yeah. Uh. So what sort of prices are we looking at here?\nTC EMPLOYEE: Let's see, that would be one adult and one child for the cruise with Farm tour. That's 117 dollars, and an adult and a child for the cruise only, so that's $214 altogether. Oh, wait a minute. How old did you say your daughter was?\nVISITOR: 15.\nTC EMPLOYEE: Then I'm afraid it's $267, because she has to pay the adult fare, which is $75, instead of the child fare, which is $22 sorry about that.\nVISITOR: That's OK. Er, so how do...\nANNOUNCER: That is the end of section 1. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "don't forget to take pictures of the mountains",
+        "2": "there's also a 40-minute trek round the farm on a horse",
+        "3": "There are some very beautiful gardens along the side of the lake",
+        "4": "And can we get lunch there?",
+        "5": "They'll give you a map when you get your ticket for the cruise",
+        "6": "it needs someone who's got a bit more experience",
+        "7": "It's called Ratchesons",
+        "8": "I assume I can rent a helmet from the bike place",
+        "9": "You won't see any shops round there or anywhere to stay",
+        "10": "Then I'm afraid it's $267"
+      },
+      "cues": [
+        0.0,
+        0,
+        2.99,
+        12.57,
+        36.99,
+        42.47,
+        51.17,
+        52.21,
+        53.55,
+        57.77,
+        59.53,
+        62.07,
+        65.85,
+        70.47,
+        74.15,
+        79.17,
+        82.09,
+        91.35,
+        98.31,
+        99.27,
+        100.47,
+        105.79,
+        106.57,
+        109.11,
+        112.77,
+        114.19,
+        115.99,
+        117.79,
+        119.35,
+        121.73,
+        126.11,
+        129.33,
+        130.15,
+        131.91,
+        131.91,
+        135.39,
+        136.17,
+        140.07,
+        144.93,
+        150.21,
+        151.77,
+        153.21,
+        155.39,
+        159.83,
+        162.07,
+        164.17,
+        166.87,
+        167.55,
+        174.97,
+        180.15,
+        181.93,
+        185.01,
+        187.55,
+        189.51,
+        194.07,
+        195.19,
+        198.79,
+        235.75,
+        243.37,
+        247.19,
+        251.51,
+        254.93,
+        260.69,
+        265.47,
+        268.87,
+        276.51,
+        280.89,
+        286.69,
+        291.65,
+        295.19,
+        297.99,
+        300.09,
+        302.19,
+        302.19,
+        310.67,
+        310.67,
+        314.43,
+        314.43,
+        322.57,
+        324.81,
+        327.25,
+        330.33,
+        333.49,
+        337.57,
+        343.67,
+        344.41,
+        344.41,
+        348.07,
+        353.65,
+        363.15,
+        364.65,
+        367.09,
+        367.09,
+        379.53,
+        380.85,
+        380.85,
+        380.85
       ]
     },
     {
@@ -50,15 +162,16 @@
       "groups": [
         {
           "type": "mcq",
-          "instruction": "Questions 11–20. Choose the correct letter, A, B or C.",
+          "instruction": "Questions 11–14. Choose the correct letter, A, B or C.",
+          "title": "Talk to new kitchen assistants",
           "questions": [
             {
               "id": 11,
-              "text": "Placeholder question 11",
+              "text": "According to the manager, what do most people like about the job of kitchen assistant?",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A the variety of work",
+                "B the friendly atmosphere",
+                "C the opportunities for promotion"
               ],
               "answer": [
                 "A"
@@ -66,11 +179,11 @@
             },
             {
               "id": 12,
-              "text": "Placeholder question 12",
+              "text": "The manager is concerned about some of the new staff's",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A jewellery.",
+                "B hair styles.",
+                "C shoes."
               ],
               "answer": [
                 "A"
@@ -78,198 +191,324 @@
             },
             {
               "id": 13,
-              "text": "Placeholder question 13",
+              "text": "The manager says that the day is likely to be busy for kitchen staff because",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A it is a public holiday.",
+                "B the head chef is absent.",
+                "C the restaurant is almost fully booked."
               ],
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 14,
-              "text": "Placeholder question 14",
+              "text": "Only kitchen staff who are 18 or older are allowed to use",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A the waste disposal unit.",
+                "B the electric mixer.",
+                "C the meat slicer."
               ],
               "answer": [
-                "A"
+                "C"
               ]
-            },
-            {
-              "id": 15,
-              "text": "Placeholder question 15",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 16,
-              "text": "Placeholder question 16",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 15 and 16. Choose TWO letters, A–E.",
+          "ids": [
+            15,
+            16
+          ],
+          "max": 2,
+          "text": "According to the manager, which TWO things can make the job of kitchen assistant stressful?",
+          "options": [
+            "A They have to follow orders immediately.",
+            "B The kitchen gets very hot.",
+            "C They may not be able to take a break.",
+            "D They have to do overtime.",
+            "E The work is physically demanding."
+          ],
+          "answer": [
+            "A",
+            "E"
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 17–20. What is the responsibility of each of the following restaurant staff?\nChoose the correct letter, A–F, next to Questions 17–20.",
+          "title": "Restaurant staff",
+          "optionsTitle": "Responsibilities",
+          "options": [
+            "A training courses",
+            "B food stocks",
+            "C first aid",
+            "D breakages",
+            "E staff discounts",
+            "F timetables"
+          ],
+          "questions": [
             {
               "id": 17,
-              "text": "Placeholder question 17",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Joy Parkins",
               "answer": [
-                "A"
+                "F"
               ]
             },
             {
               "id": 18,
-              "text": "Placeholder question 18",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "David Field",
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 19,
-              "text": "Placeholder question 19",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Dexter Wills",
               "answer": [
-                "A"
+                "D"
               ]
             },
             {
               "id": 20,
-              "text": "Placeholder question 20",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Mike Smith",
               "answer": [
-                "A"
+                "B"
               ]
             }
           ]
         }
+      ],
+      "transcript": "Talk to new kitchen assistants\nANNOUNCER: Section 2. You will hear a restaurant manager talking to a small group of new staff who are starting work as kitchen assistants in a restaurant. First, you have some time to look at questions 11 to 16. Listen carefully and answer questions 11 to 16.\nJOY PARKINS: Good morning everyone. My name's Joy Parkins, and I'm the restaurant manager. And I understand that none of you've had any previous experience as kitchen assistants. Well, you might be feeling a bit nervous now, but most of our kitchen assistants say they enjoy the work. OK, they might get shouted at sometimes, but it's nothing personal. And they're pleased that they have so many different things to do, which means they never get bored. And I'll tell you straight away that if you do well, we might think about moving you up and giving you some more responsibility. Right, well, you've all shown up on time, which is an excellent start. Now I'm glad to see none of you have unsuitable footwear, so that's good. You need to be careful as the floors can get very wet and slippery. Those of you with long hair have got it well out of the way, but some of you'll need to remove your rings and bracelets, just put them somewhere safe for today. And remember to leave them at home tomorrow, as they can be a safety hazard. Now it's going to be a busy day for you all today. We don't have any tables free for this evening. And only a few for lunch. Fortunately, we've got our head chef back. He was away on holiday all last week, which meant the other chefs had extra work. Now I'll tell you a bit more about the job in a minute, but first some general regulations for all of you, whatever your age. There's some equipment you mustn't use until you've been properly trained, like the waste disposal system for example, for health and safety reasons. Then I think there are two of you here who are under 18. That's Emma and Jake, isn't it? Right, so for you two the meat slicer is out of bounds, and of course none of you are allowed to use the electric mixer until you've been shown how it works. Now, you may have heard that this can be a stressful job, and I have to say that can be true. You'll be working an 8-hour day for the first week. Though you'll have the chance to do overtime after that as well, if you want to. But however long the hours are, you'll get a break in the middle. What you will find is that you're on your feet all day long, lifting and carrying. So, if you're not fit now, you soon will be. You'll find you don't have much chance to take it easy, when someone tells you to do something, you need to do it straight away. But at least we do have a very efficient air conditioning system, compared with some kitchens.\nANNOUNCER: Before you hear the rest of the talk, you have some time to look at questions 17 to 20. Now listen and answer questions 17 to 20.\nJOY PARKINS: Now, let me tell you about some of the people you need to know. So, as I said, I'm Joy Parkins, and I decide who does what during the day and how long they work for. I'll be trying to get you to work with as many different people in the kitchen as possible, so that you learn while you're on the job. One person whose name you must remember is David Field. If you injure yourself at all, even if it's really minor, you must report to him, and he'll make sure the incident is recorded. And you get the appropriate treatment. He's trained to give basic treatment to staff himself, or he'll send you off somewhere else if necessary. Then there's Dexter Wills. He's the person you need to see, if you smash a plate or something like that. Don't just leave it and hope no one will notice. It's really important to get things noted and replaced, or there could be problems later. And finally, there's Mike Smith. He's the member of staff who takes care of all the stores of perishables. So, if you notice we're getting low in flour or sugar or something, make sure you let him know, so he can put in an order. OK, now the next thing...\nANNOUNCER: That is the end of Section 2. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "they're pleased that they have so many different things to do, which means they never get bored",
+        "12": "some of you'll need to remove your rings and bracelets",
+        "13": "We don't have any tables free for this evening",
+        "14": "so for you two the meat slicer is out of bounds",
+        "15": "when someone tells you to do something, you need to do it straight away",
+        "16": "you're on your feet all day long, lifting and carrying",
+        "17": "I decide who does what during the day and how long they work for",
+        "18": "He's trained to give basic treatment to staff himself",
+        "19": "He's the person you need to see, if you smash a plate or something like that",
+        "20": "He's the member of staff who takes care of all the stores of perishables"
+      },
+      "cues": [
+        0.0,
+        0,
+        3.01,
+        14.13,
+        59.95,
+        68.07,
+        70.33,
+        74.81,
+        80.59,
+        88.07,
+        91.97,
+        97.71,
+        107.21,
+        112.61,
+        118.45,
+        123.31,
+        133.53,
+        138.99,
+        143.15,
+        145.87,
+        149.25,
+        152.23,
+        157.55,
+        167.81,
+        178.79,
+        183.19,
+        186.37,
+        198.81,
+        207.07,
+        210.67,
+        215.95,
+        220.93,
+        226.07,
+        229.97,
+        237.29,
+        246.39,
+        273.17,
+        280.69,
+        284.77,
+        293.03,
+        301.19,
+        306.21,
+        313.99,
+        317.27,
+        324.23,
+        326.45,
+        331.49,
+        334.05,
+        340.95,
+        343.45,
+        347.95,
+        358.63,
+        363.23,
+        367.07
       ]
     },
     {
       "part": 3,
       "groups": [
         {
-          "type": "checkbox",
-          "instruction": "Questions 21 and 22. Choose TWO letters, A–E.",
-          "ids": [
-            21,
-            22
-          ],
-          "max": 2,
-          "text": "Which TWO placeholder statements are correct?",
-          "options": [
-            "A option",
-            "B option",
-            "C option",
-            "D option",
-            "E option"
-          ],
-          "answer": [
-            "A",
-            "B"
-          ]
-        },
-        {
-          "type": "matching",
-          "instruction": "Questions 23–30. Choose the correct letter, A–F, next to Questions 23–30.",
-          "options": [
-            "A choice",
-            "B choice",
-            "C choice",
-            "D choice",
-            "E choice",
-            "F choice"
-          ],
+          "type": "mcq",
+          "instruction": "Questions 21–23. Choose the correct letter, A, B or C.",
+          "title": "Paper on Public Libraries",
           "questions": [
             {
+              "id": 21,
+              "text": "What will be the main topic of Trudie and Stewart's paper?",
+              "options": [
+                "A how public library services are organised in different countries",
+                "B how changes in society are reflected in public libraries",
+                "C how the funding of public libraries has changed"
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 22,
+              "text": "They agree that one disadvantage of free digitalised books is that",
+              "options": [
+                "A they may take a long time to read.",
+                "B they can be difficult to read.",
+                "C they are generally old."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
               "id": 23,
-              "text": "Placeholder item 23",
+              "text": "Stewart expects that in the future libraries will",
+              "options": [
+                "A maintain their traditional function.",
+                "B become centres for local communities.",
+                "C no longer contain any books."
+              ],
               "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 24,
-              "text": "Placeholder item 24",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 25,
-              "text": "Placeholder item 25",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 26,
-              "text": "Placeholder item 26",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 27,
-              "text": "Placeholder item 27",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 28,
-              "text": "Placeholder item 28",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 29,
-              "text": "Placeholder item 29",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 30,
-              "text": "Placeholder item 30",
-              "answer": [
-                "A"
+                "C"
               ]
             }
           ]
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 24–30\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "# Study of local library: possible questions\n- whether it has a {{24}} of its own\n- its policy regarding noise of various kinds\n- how it's affected by laws regarding all aspects of {{25}}\n- how the design needs to take the {{26}} of customers into account\n- what {{27}} is required in case of accidents\n- why a famous person's {{28}} is located in the library\n- whether it has a {{29}} of local organisations\n- how it's different from a library in a {{30}}",
+          "answers": {
+            "24": [
+              "budget"
+            ],
+            "25": [
+              "employment"
+            ],
+            "26": [
+              "safety"
+            ],
+            "27": [
+              "insurance"
+            ],
+            "28": [
+              "diary"
+            ],
+            "29": [
+              "database"
+            ],
+            "30": [
+              "museum"
+            ]
+          }
         }
+      ],
+      "transcript": "Paper on Public Libraries\nANNOUNCER: Section 3. You will hear two students called Trudie and Stewart, who are both studying to be librarians, discussing a paper that they are going to write together. First, you have some time to look at questions 21 to 23. Now listen carefully and answer questions 21 to 23.\nTRUDIE: OK, Stewart, we need to start planning our paper on public libraries. Have you thought of an angle yet?\nSTEWART: Well, there's so much we could look into, how libraries have changed over the centuries, for instance, or how different countries organize them, what do you think, Trudie?\nTRUDIE: Maybe we should concentrate on this country and try to relate the changes in libraries to external developments, like the fact that far more people can read than a century ago, and that the local population may speak lots of different languages.\nSTEWART: We could include something about changes in the source of funding too.\nTRUDIE: Yes, but remember we're only supposed to write a short paper, so it's probably best if we don't go into funding in any detail.\nSTEWART: Right, well, shall we just brainstorm a few ideas to get started?\nTRUDIE: OK, we obviously need to look at the impact of new technology, particularly the internet. Now that lots of books have been digitalized, people can access them from their own computers at home.\nSTEWART: And if everyone did that, libraries would be obsolete.\nTRUDIE: Yes.\nSTEWART: But the digitalized books that are available online for free are mostly out of copyright, aren't they? And copyright in this country lasts for 70 years after the author dies. So you won't find the latest best-seller or up-to-date information.\nTRUDIE: That's an important point. Anyway, I find it hard to concentrate when I'm reading a long text on a screen. I'd much rather read a physical book, and it takes longer to read on a screen.\nSTEWART: Oh, I prefer it. I suppose it's just a personal preference.\nTRUDIE: Hmm, I expect libraries will go on evolving in the next few years. Some have already become centers where community activities take place. Like local clubs meeting there, I think that'll become even more common.\nSTEWART: I'd like to think so, and that they'll still be serving their traditional function, but I'm not so sure. There are financial implications after all. What I'm afraid will happen is that books and magazines will all disappear, and there'll just be rows and rows of computers. They won't look anything like the libraries we're used to.\nTRUDIE: Well, we'll see.\nANNOUNCER: Before you hear the rest of the discussion, you have some time to look at questions 24 to 30. Now listen and answer questions 24 to 30.\nTRUDIE: I've just had an idea. Why don't we make an in-depth study of our local public library as background to our paper?\nSTEWART: Yes, that'd be interesting, and raise all sorts of issues. Let's make a list of possible things we could ask about, then work out some sort of structure. For instance, um, we could interview some of the staff, and find out whether the library has its own budget, or if that's controlled by the local council.\nTRUDIE: And what their policies are. I know they don't allow food, but I'd love to find out what types of noise they ban. There always seems to be a lot of talking, but never music. Hmm, I don't know if that's a policy or it just happens.\nSTEWART: Ah. I've often wondered. Then there are things like how the library is affected by employment laws. I suppose there are rules about working hours, facilities for staff and so on.\nTRUDIE: Right. Then there are other issues relating to the design of the building and how customers use it, like what measures does the library take to ensure their safety? They'd need floor coverings that aren't slippery, and emergency exits for instance. Oh, and another thing, there's the question of the kind of insurance the library needs to have, in case anyone gets injured.\nSTEWART: Yes, that's something else to find out. You know something I've often wondered.\nTRUDIE: What's that?\nSTEWART: Well, you know they've got an archive of local newspapers going back years. Well, next to it, they've got the diary of a well known politician from the late 19th century. I wonder why it's there. Do you know what his connection was with this area?\nTRUDIE: No idea. Let's add it to our list of things to find out. Oh, I've just thought - you know people might ask in the library about local organizations, like sports clubs? Hmm. Well, I wonder if they keep a database, or whether they just look online.\nSTEWART: Right. I quite fancy finding out what the differences are between a library that's open to the public and one that's part of a museum, for example. They must be very different.\nTRUDIE: Hmm, then something else I'd like to know is...\nANNOUNCER: That is the end of Section 3. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "21": "try to relate the changes in libraries to external developments",
+        "22": "But the digitalized books that are available online for free are mostly out of copyright, aren't they?",
+        "23": "What I'm afraid will happen is that books and magazines will all disappear, and there'll just be rows and rows of computers",
+        "24": "find out whether the library has its own budget",
+        "25": "how the library is affected by employment laws",
+        "26": "what measures does the library take to ensure their safety?",
+        "27": "the kind of insurance the library needs to have, in case anyone gets injured",
+        "28": "they've got the diary of a well known politician from the late 19th century",
+        "29": "I wonder if they keep a database",
+        "30": "one that's part of a museum"
+      },
+      "cues": [
+        0.0,
+        0,
+        2.87,
+        15.01,
+        44.81,
+        53.41,
+        57.59,
+        60.21,
+        70.53,
+        84.31,
+        89.03,
+        95.63,
+        100.93,
+        106.87,
+        111.23,
+        114.65,
+        115.81,
+        122.35,
+        127.09,
+        131.57,
+        133.77,
+        137.75,
+        143.01,
+        144.81,
+        147.37,
+        151.47,
+        155.07,
+        159.25,
+        165.67,
+        167.83,
+        175.33,
+        177.99,
+        223.73,
+        223.73,
+        231.37,
+        233.69,
+        237.87,
+        242.71,
+        248.17,
+        256.61,
+        258.21,
+        263.01,
+        265.57,
+        268.89,
+        268.89,
+        271.03,
+        276.83,
+        281.01,
+        281.91,
+        290.31,
+        294.41,
+        301.87,
+        304.17,
+        305.97,
+        306.93,
+        311.09,
+        316.91,
+        318.89,
+        321.75,
+        323.13,
+        326.25,
+        332.99,
+        332.99,
+        337.27,
+        338.17,
+        345.93,
+        347.81,
+        352.41,
+        356.27
       ]
     },
     {
@@ -277,42 +516,130 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 31–40. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Demo lecture notes",
-          "content": "- Placeholder note 31: {{31}}\n- Placeholder note 32: {{32}}\n- Placeholder note 33: {{33}}\n- Placeholder note 34: {{34}}\n- Placeholder note 35: {{35}}\n- Placeholder note 36: {{36}}\n- Placeholder note 37: {{37}}\n- Placeholder note 38: {{38}}\n- Placeholder note 39: {{39}}\n- Placeholder note 40: {{40}}",
+          "instruction": "Questions 31–40\nComplete the notes below.\nWrite NO MORE THAN TWO WORDS for each answer.",
+          "content": "# Four business values\n- Many business values can result in {{31}}.\n- Senior managers need to understand and deal with the potential {{32}} that may result.\n### Collaboration\n- During a training course, the speaker was in a team that had to build a {{33}}.\n- Other teams experienced {{34}} from trying to collaborate.\n- The speaker's team won because they reduced collaboration.\n- Sales of a {{35}} were poor because of collaboration.\n### Industriousness\n- Hard work may be a bad use of various company {{36}}.\n- The word 'lazy' in this context refers to people who avoid doing tasks that are {{37}}.\n### Creativity\n- An advertising campaign for a {{38}} was memorable but failed to boost sales.\n- Creativity should be used as a response to a particular {{39}}.\n### Excellence\n- According to one study, on average, pioneers had a {{40}} that was far higher than that of followers.\n- Companies that always aim at excellence may miss opportunities.",
           "answers": {
             "31": [
-              "answer31"
+              "damage"
             ],
             "32": [
-              "answer32"
+              "side effects"
             ],
             "33": [
-              "answer33"
+              "bridge"
             ],
             "34": [
-              "answer34"
+              "confusion"
             ],
             "35": [
-              "answer35"
+              "smartphone"
             ],
             "36": [
-              "answer36"
+              "resources"
             ],
             "37": [
-              "answer37"
+              "unnecessary",
+              "not necessary"
             ],
             "38": [
-              "answer38"
+              "chocolate bar"
             ],
             "39": [
-              "answer39"
+              "problem"
             ],
             "40": [
-              "answer40"
+              "market share"
             ]
           }
         }
+      ],
+      "transcript": "Four business values\nANNOUNCER: Section 4. You will hear part of a lecture for business students about business values. You have some time to look at questions 31 to 40. Now listen carefully and answer questions 31 to 40.\nSPEAKER: In public discussion of business, we take certain values for granted. Today, I'm going to talk about four of them. Collaboration, hard work, creativity, and excellence. Uh. Most people would say they're all good things. I'm going to suggest that's an over-simple view. The trouble with these values is that they're theoretical concepts removed from the reality of day-to-day business, uh, pursue values by all means. But be prepared for what may happen as a result. They can actually cause damage, which is not at all the intention. Business leaders generally try to do the right thing, but all too often the right thing backfires. If those leaders adopt values without understanding and managing the side effects that arise. The values can easily get in the way of what's actually intended. OK, so the first value I'm going to discuss is collaboration. Uh. Let me give you an example, on a management training course I once attended. We were put into groups, and had to construct a bridge across a stream, using building blocks that we were given. The rule was that everyone in the team had to move at least one building block during the construction. This was intended to encourage teamwork, but it was really a job best done by one person. The other teams tried to collaborate on building the structure, and descended into confusion with everyone getting in each other's way. Our team leader solved the challenge brilliantly. She simply asked everyone in the team to move a piece a few centimeters to comply with the rule, and then let the person in the team with an aptitude for puzzles like this build it alone. We finished before any other team. My point is that the task wasn't really suited to team working, so why make it one? Teamwork can also lead to inconsistency, a common cause of poor sales. In the case of a smartphone that a certain company launched. One director wanted to target the business market, and another demanded it was aimed at consumers. The company wanted both directors to be involved. So gave the product a consumer-friendly name, but marketed it to companies. The result was that it met the needs of neither group. It would have been better to let one director or the other have his way, not both. Now industriousness or hard work. It's easy to mock people who say they work hard. Uh. After all, a hamster running around in a wheel is working hard, and getting nowhere. Of course, hard work is valuable, but only when properly targeted, otherwise it wastes the resources that companies value most, time and energy. And that's bad for the organization. There's a management model that groups people according to four criteria, clever, hard-working, stupid, and lazy. Here, lazy means having a rational determination not to carry out unnecessary tasks. It doesn't mean trying to avoid work altogether. Most people display two of these characteristics, and the most valuable people are those who are both clever and lazy. They possess intellectual clarity. And they don't rush into making decisions. They come up with solutions to save the time and energy spent by the stupid and hard-working group. Instead of throwing more man hours at a problem, the clever and lazy group looks for a more effective solution. Next, we come to creativity. This often works well, creating an attention grabbing TV commercial for example, might lead to increased sales. But it isn't always a good thing. Some advertising campaigns are remembered for their creativity without having any effect on sales. This happened a few years ago with the launch of a chocolate bar. Subsequent research showed that plenty of consumers remembered the adverts, but had no idea what was being advertised. The trouble is that the creator derives pleasure from coming up with the idea. And wrongly assumes the audience for the campaign will share that feeling. A company that brings out thousands of new products may seem more creative than a company that only has a few, but it may be too creative. And make smaller profits. Creativity needs to be targeted to solve a problem that the company has identified. Just coming up with more and more novel products isn't necessarily a good thing. And finally, excellence. We all know companies that claim they strive for excellence, but it takes a long time to achieve excellence. In business, being first with a product is more profitable than having the best product. A major study of company performance compared pioneers - that is, companies bringing out the first version of a particular product - with followers, the companies that copied and improved on that product. The study found that the pioneers commanded an average market share of 29 percent, while the followers achieved less than half that. Only 13 percent, even though their product might have been better. Insisting on excellence in everything we do is time consuming, wastes energy, and leads to losing out on opportunities. Sometimes, second-rate work is more worthwhile than excellence.'Make sure it's excellent' sounds like a good approach to business. But the just get started approach is likely to be more successful.\nANNOUNCER: That is the end of Section 4. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "31": "They can actually cause damage",
+        "32": "without understanding and managing the side effects that arise",
+        "33": "had to construct a bridge across a stream",
+        "34": "descended into confusion",
+        "35": "In the case of a smartphone that a certain company launched",
+        "36": "otherwise it wastes the resources that companies value most",
+        "37": "a rational determination not to carry out unnecessary tasks",
+        "38": "This happened a few years ago with the launch of a chocolate bar",
+        "39": "Creativity needs to be targeted to solve a problem that the company has identified",
+        "40": "the pioneers commanded an average market share of 29 percent"
+      },
+      "cues": [
+        0.0,
+        0,
+        3.27,
+        11.29,
+        64.87,
+        73.45,
+        79.35,
+        82.55,
+        88.2,
+        88.39,
+        92.15,
+        96.17,
+        106.73,
+        110.13,
+        115.13,
+        121.83,
+        128.89,
+        134.53,
+        138.67,
+        138.67,
+        145.81,
+        153.45,
+        160.71,
+        167.41,
+        176.95,
+        180.27,
+        192.47,
+        195.53,
+        203.63,
+        210.33,
+        214.55,
+        221.8,
+        225.37,
+        232.01,
+        236.03,
+        247.41,
+        251.97,
+        255.65,
+        255.65,
+        262.21,
+        272.59,
+        276.07,
+        286.25,
+        292.81,
+        296.05,
+        305.59,
+        307.89,
+        311.57,
+        318.47,
+        327.17,
+        330.21,
+        339.33,
+        342.77,
+        348.77,
+        353.79,
+        361.57,
+        366.01,
+        372.37,
+        382.63,
+        385.69,
+        391.93,
+        398.51,
+        401.81,
+        409.77,
+        416.69,
+        432.19,
+        442.35,
+        448.47,
+        458.31,
+        463.61,
+        468.13,
+        476.23,
+        479.87
       ]
     }
   ]
