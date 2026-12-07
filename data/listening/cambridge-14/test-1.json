@@ -7,269 +7,548 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 1–10. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Cambridge 14 Test 1 – demo form",
-          "content": "- Placeholder note 1: {{1}}\n- Placeholder note 2: {{2}}\n- Placeholder note 3: {{3}}\n- Placeholder note 4: {{4}}\n- Placeholder note 5: {{5}}\n- Placeholder note 6: {{6}}\n- Placeholder note 7: {{7}}\n- Placeholder note 8: {{8}}\n- Placeholder note 9: {{9}}\n- Placeholder note 10: {{10}}",
+          "instruction": "Questions 1–10\nComplete the form below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "content": "# CRIME REPORT FORM\n- Type of crime: theft\n### Personal information\n- Example: Name: Louise Taylor\n- Nationality: {{1}}\n- Date of birth: 14 December 1977\n- Occupation: interior designer\n- Reason for visit: business (to buy antique {{2}})\n- Length of stay: two months\n- Current address: {{3}} Apartments (No 15)\n### Details of theft\n- Items stolen:\n  - a wallet containing approximately £{{4}}\n  - a {{5}}\n- Date of theft: {{6}}\n### Possible time and place of theft\n- Location: outside the {{7}} at about 4 pm\n- Details of suspect:\n  - some boys asked for the {{8}} then ran off\n  - one had a T-shirt with a picture of a tiger\n  - he was about 12, slim build with {{9}} hair\n### Crime reference number allocated\n- {{10}}",
           "answers": {
             "1": [
-              "answer1"
+              "Canadian"
             ],
             "2": [
-              "answer2"
+              "furniture"
             ],
             "3": [
-              "answer3"
+              "Park"
             ],
             "4": [
-              "answer4"
+              "250",
+              "250 sterling"
             ],
             "5": [
-              "answer5"
+              "phone"
             ],
             "6": [
-              "answer6"
+              "10 September",
+              "10th September",
+              "September 10th",
+              "September 10"
             ],
             "7": [
-              "answer7"
+              "museum"
             ],
             "8": [
-              "answer8"
+              "time"
             ],
             "9": [
-              "answer9"
+              "blond",
+              "blonde"
             ],
             "10": [
-              "answer10"
+              "8795482361"
             ]
           }
         }
+      ],
+      "transcript": "Crime Report Form\nANNOUNCER: Section 1. You will hear a woman reporting a theft to an officer in a police station. First, you have some time to look at questions 1 to 3. You will see that there is an example that has been done for you. On this occasion only, the conversation relating to this will be played first.\nOFFICER: Good morning. Uh. What can I do for you?\nLOUISE: I want to report a theft. I had some things stolen out of my bag yesterday.\nOFFICER: I'm sorry to hear that. Right, so I'll need to take a few details. Can I start with your name?\nLOUISE: Louise Taylor.\nANNOUNCER: The woman's name is Louise Taylor. So Taylor has been written in the space. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Listen carefully and answer questions 1 to 3.\nOFFICER: Good morning. Uh. What can I do for you?\nLOUISE: I want to report a theft. I had some things stolen out of my bag yesterday.\nOFFICER: I'm sorry to hear that. Right, so I'll need to take a few details. Can I start with your name?\nLOUISE: Louise Taylor.\nOFFICER: OK, thank you. And are you resident in the UK?\nLOUISE: No, I'm actually Canadian, though my mother was British.\nOFFICER: And your date of birth?\nLOUISE: December 14th, 1977.\nOFFICER: So you're just visiting this country?\nLOUISE: That's right. I come over most summers on business. I'm an interior designer, and I come over to buy old furniture, antiques you know. There are some really lovely things around here. But you need to get out to the small towns. I've had a really good trip this year, until this happened.\nOFFICER: OK, so you've been here quite a while?\nLOUISE: Yes. I'm here for 2 months, I go back next week.\nOFFICER: So, may I ask where you're staying now?\nLOUISE: Well, at present, I've got a place at Park Apartments, that's on King Street. I was staying at the Riverside Apartments on the same street, but the apartment there was only available for six weeks, so I had to find another one.\nOFFICER: OK. And the apartment Number?\nLOUISE: Fifteen.\nOFFICER: Right.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 4 to 10. Now listen and answer questions 4 to 10.\nOFFICER: Now, I need to take some details of the theft. So, you said you had some things stolen out of your bag.\nLOUISE: That's right.\nOFFICER: And were you actually carrying the bag when the theft took place?\nLOUISE: Yes. I really can't understand it. I had my backpack on, and I went into a supermarket to buy a few things, and when I opened it up, my wallet wasn't there.\nOFFICER: And what did your wallet have in it?\nLOUISE: Well, fortunately, I don't keep my credit cards in that wallet. I keep them with my passport in an inside compartment in my backpack. But there was quite a bit of cash there, about £250 Sterling I should think. I withdrew £300 from my account yesterday. But I did a bit of shopping, so I must have already spent about £50 of that.\nOFFICER: OK.\nLOUISE: At first I thought, oh, I must have left the wallet back in the apartment. But then I realized my phone had gone as well. It was only a week old, and that's when I realized I'd been robbed. Anyway, at least they didn't take the keys to my rental car.\nOFFICER: Yes. So you say the theft occurred yesterday?\nLOUISE: Yes.\nOFFICER: So that was September the 10th, and do you have any idea at all of where or when the things might possibly have been stolen?\nLOUISE: Well, at first I couldn't believe it, because the bag had been on my back ever since I left the apartment after lunch. It's just a small backpack. But I generally use it when I'm traveling, because it seems safer than a handbag. Anyway, I met up with a friend, and we spent a couple of hours in the museum. But I do remember that as we were leaving there, at about 4 o'clock, a group of young boys ran up to us, and they were really crowding round us. And they were asking us what time it was, then all of a sudden, they ran off.\nOFFICER: Can you remember anything about them?\nLOUISE: The one who did most of the talking. Was wearing a T-shirt with a picture of something. Ah. Let's see, a tiger.\nOFFICER: Right, any idea of how old he might have been?\nLOUISE: Around 12 years old.\nOFFICER: And can you remember anything else about his appearance?\nLOUISE: Not much, he was quite thin.\nOFFICER: Color of hair?\nLOUISE: I do remember that, he was blonde. All the others were dark haired.\nOFFICER: And any details of the others?\nLOUISE: Not really. They came and went so quickly.\nOFFICER: Right. So what I'm going to do now is give you a crime reference number, so you can contact your insurance company. So, this is 10 digits, 8795482361.\nLOUISE: Thank you. So, should I contact the...\nANNOUNCER: That is the end of section 1. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "No, I'm actually Canadian",
+        "2": "I come over to buy old furniture",
+        "3": "I've got a place at Park Apartments",
+        "4": "about £250 Sterling I should think",
+        "5": "my phone had gone as well",
+        "6": "So that was September the 10th",
+        "7": "we spent a couple of hours in the museum",
+        "8": "they were asking us what time it was",
+        "9": "he was blonde",
+        "10": "8795482361"
+      },
+      "cues": [
+        0.0,
+        0.67,
+        3.45,
+        11.11,
+        30.59,
+        35.79,
+        44.85,
+        45.99,
+        45.99,
+        47.53,
+        49.55,
+        52.83,
+        54.91,
+        57.69,
+        60.43,
+        64.49,
+        68.43,
+        73.21,
+        75.93,
+        84.25,
+        91.37,
+        92.67,
+        92.67,
+        94.49,
+        96.37,
+        99.59,
+        101.67,
+        105.19,
+        106.83,
+        108.73,
+        109.87,
+        111.59,
+        116.51,
+        118.25,
+        121.49,
+        123.97,
+        124.99,
+        127.37,
+        133.59,
+        136.23,
+        138.63,
+        143.77,
+        145.99,
+        146.47,
+        150.29,
+        153.31,
+        159.31,
+        169.71,
+        169.71,
+        171.47,
+        172.43,
+        175.59,
+        223.63,
+        223.63,
+        228.61,
+        233.27,
+        234.69,
+        238.79,
+        239.61,
+        242.11,
+        251.23,
+        253.39,
+        258.43,
+        263.05,
+        270.43,
+        274.55,
+        280.95,
+        280.95,
+        286.69,
+        290.09,
+        295.49,
+        299.49,
+        300.15,
+        303.37,
+        303.65,
+        314.61,
+        322.31,
+        324.39,
+        329.65,
+        336.61,
+        347.33,
+        353.35,
+        355.61,
+        358.75,
+        362.79,
+        363.69,
+        367.07,
+        370.89,
+        373.47,
+        377.53,
+        381.35,
+        381.83,
+        385.83,
+        388.57,
+        390.95,
+        392.59,
+        395.07,
+        396.17,
+        403.33,
+        413.09,
+        414.31,
+        454.79,
+        454.79
       ]
     },
     {
       "part": 2,
       "groups": [
         {
-          "type": "mcq",
-          "instruction": "Questions 11–20. Choose the correct letter, A, B or C.",
+          "type": "checkbox",
+          "instruction": "Questions 11 and 12. Choose TWO letters, A–E.",
+          "ids": [
+            11,
+            12
+          ],
+          "max": 2,
+          "text": "Which TWO pieces of advice for the first week of an apprenticeship does the manager give?",
+          "options": [
+            "A get to know colleagues",
+            "B learn from any mistakes",
+            "C ask lots of questions",
+            "D react positively to feedback",
+            "E enjoy new challenges"
+          ],
+          "answer": [
+            "A",
+            "C"
+          ]
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 13 and 14. Choose TWO letters, A–E.",
+          "ids": [
+            13,
+            14
+          ],
+          "max": 2,
+          "text": "Which TWO things does the manager say mentors can help with?",
+          "options": [
+            "A confidence-building",
+            "B making career plans",
+            "C completing difficult tasks",
+            "D making a weekly timetable",
+            "E reviewing progress"
+          ],
+          "answer": [
+            "B",
+            "E"
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 15–20. What does the manager say about each of the following aspects of the company policy for apprentices?\nChoose the correct letter, A–C, next to Questions 15–20.",
+          "title": "Company policy for apprentices",
+          "options": [
+            "A It is encouraged.",
+            "B There are some restrictions.",
+            "C It is against the rules."
+          ],
           "questions": [
             {
-              "id": 11,
-              "text": "Placeholder question 11",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 12,
-              "text": "Placeholder question 12",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 13,
-              "text": "Placeholder question 13",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 14,
-              "text": "Placeholder question 14",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
               "id": 15,
-              "text": "Placeholder question 15",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Using the internet",
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 16,
-              "text": "Placeholder question 16",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Flexible working",
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 17,
-              "text": "Placeholder question 17",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Booking holidays",
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 18,
-              "text": "Placeholder question 18",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Working overtime",
               "answer": [
                 "A"
               ]
             },
             {
               "id": 19,
-              "text": "Placeholder question 19",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Wearing trainers",
               "answer": [
                 "A"
               ]
             },
             {
               "id": 20,
-              "text": "Placeholder question 20",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Bringing food to work",
               "answer": [
-                "A"
+                "C"
               ]
             }
           ]
         }
+      ],
+      "transcript": "Induction talk for new apprentices\nANNOUNCER: Section 2. You will hear a manager giving a welcome talk to a group of apprentices who are starting their training at the company. First, you have some time to look at questions 11 to 14. Now listen carefully and answer questions 11 to 14.\nJANET: Good morning everyone. My name's Janet Parker, and I'm the Human Resources manager. We're very happy to welcome you to your new apprenticeship. I hope that the next 6 months will be a positive and enjoyable experience for you. I'd like to start with some general advice about being an apprentice. Most of you have very little or no experience of working for a big organization, and the first week or so may be quite challenging. There will be a lot of new information to take in, but don't worry too much about trying to remember everything. The important thing is to check with someone if you're not sure what to do. You'll find your supervisor is very approachable, and won't mind explaining things or helping you out. You're here to learn, so make the most of that opportunity. You'll be spending time in different departments during your first week, so make an effort to talk to as many people as possible about their work. You'll make some new friends and find out lots of useful information. As well as having a supervisor, you'll each be assigned a mentor. This person will be someone who's recently completed an apprenticeship, and you'll meet with them on a weekly basis. Their role is to provide help and support throughout your apprenticeship. Of course, this doesn't mean they'll actually do any of your work for you. Instead, they'll be asking you about what goals you've achieved so far, as well as helping you to identify any areas for improvement. You can also discuss your more long-term ambitions with them as well.\nANNOUNCER: Before you hear the rest of the talk, you have some time to look at questions 15 to 20. Now listen and answer questions 15 to 20.\nJANET: Now, I just want to run through a few company policies for our apprenticeship scheme with you. Most importantly, the internet. As part of your job, you'll be doing some research online, so obviously you'll have unlimited access for that, but please don't use it for personal use. You'll have your own phones for that. Some of you have already asked me about flexible working. After your probationary 3 month period, some of you will be eligible for this. But it will depend on which department you're in, and what your personal circumstances are. So please don't assume you'll automatically be permitted to do this. I want to make sure there's no confusion about our holiday policy. Apart from any statutory public holidays, we ask that you don't book any holidays until after your 6 month apprenticeship has finished. Time off should only be taken if you are unwell. Please speak to your supervisor if this is going to be a problem. You'll be expected to work a 40 hour week, but there may be opportunities to do overtime during busy periods. Although you're not required to do this, it can be a valuable experience. So we advise you to take it up if possible. Obviously, we understand that people do have commitments outside work, so don't worry if there are times when you are unavailable. As you know, we don't have a formal dress code here. You may wear casual clothes as long as they are practical, and the only restriction for shoes we have is on high heels for health and safety reasons. Comfortable shoes like trainers are preferable. There's a heavily subsidized canteen on site, where you can get hot meals or salads cheaply. Snacks and drinks are also provided. So we've decided to introduce a no packed lunch policy. This is partly to encourage healthy eating at work, and partly to stop people from eating at their workstation, which is unhygienic. OK, moving on to ...\nANNOUNCER: That is the end of section 2. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "make an effort to talk to as many people as possible about their work",
+        "12": "The important thing is to check with someone if you're not sure what to do",
+        "13": "You can also discuss your more long-term ambitions with them as well",
+        "14": "they'll be asking you about what goals you've achieved so far",
+        "15": "please don't use it for personal use",
+        "16": "So please don't assume you'll automatically be permitted to do this",
+        "17": "we ask that you don't book any holidays until after your 6 month apprenticeship has finished",
+        "18": "So we advise you to take it up if possible",
+        "19": "Comfortable shoes like trainers are preferable",
+        "20": "we've decided to introduce a no packed lunch policy"
+      },
+      "cues": [
+        0.0,
+        1.35,
+        4.15,
+        13.75,
+        37.99,
+        47.01,
+        49.21,
+        54.43,
+        58.63,
+        65.09,
+        70.57,
+        80.95,
+        89.01,
+        94.41,
+        102.53,
+        107.35,
+        117.87,
+        123.23,
+        129.01,
+        137.43,
+        142.69,
+        147.13,
+        157.11,
+        164.21,
+        200.89,
+        209.25,
+        215.33,
+        218.47,
+        230.75,
+        234.03,
+        238.49,
+        243.63,
+        250.21,
+        256.51,
+        261.43,
+        271.73,
+        275.45,
+        280.67,
+        289.65,
+        294.21,
+        298.83,
+        308.53,
+        312.37,
+        323.95,
+        327.91,
+        335.63,
+        337.57,
+        343.29,
+        358.71,
+        358.71,
+        362.55
       ]
     },
     {
       "part": 3,
       "groups": [
         {
-          "type": "checkbox",
-          "instruction": "Questions 21 and 22. Choose TWO letters, A–E.",
-          "ids": [
-            21,
-            22
-          ],
-          "max": 2,
-          "text": "Which TWO placeholder statements are correct?",
-          "options": [
-            "A option",
-            "B option",
-            "C option",
-            "D option",
-            "E option"
-          ],
-          "answer": [
-            "A",
-            "B"
-          ]
-        },
-        {
-          "type": "matching",
-          "instruction": "Questions 23–30. Choose the correct letter, A–F, next to Questions 23–30.",
-          "options": [
-            "A choice",
-            "B choice",
-            "C choice",
-            "D choice",
-            "E choice",
-            "F choice"
-          ],
+          "type": "mcq",
+          "instruction": "Questions 21–25. Choose the correct letter, A, B or C.",
+          "title": "Cities built by the sea",
           "questions": [
             {
-              "id": 23,
-              "text": "Placeholder item 23",
+              "id": 21,
+              "text": "Carla and Rob were surprised to learn that coastal cities",
+              "options": [
+                "A contain nearly half the world's population.",
+                "B include most of the world's largest cities.",
+                "C are growing twice as fast as other cities."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 22,
+              "text": "According to Rob, building coastal cities near to rivers",
+              "options": [
+                "A may bring pollution to the cities.",
+                "B may reduce the land available for agriculture.",
+                "C may mean the countryside is spoiled by industry."
+              ],
               "answer": [
                 "A"
+              ]
+            },
+            {
+              "id": 23,
+              "text": "What mistake was made when building water drainage channels in Miami in the 1950s?",
+              "options": [
+                "A There were not enough of them.",
+                "B They were made of unsuitable materials.",
+                "C They did not allow for the effects of climate change."
+              ],
+              "answer": [
+                "C"
               ]
             },
             {
               "id": 24,
-              "text": "Placeholder item 24",
+              "text": "What do Rob and Carla think that the authorities in Miami should do immediately?",
+              "options": [
+                "A take measures to restore ecosystems",
+                "B pay for a new flood prevention system",
+                "C stop disposing of waste materials into the ocean"
+              ],
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 25,
-              "text": "Placeholder item 25",
+              "text": "What do they agree should be the priority for international action?",
+              "options": [
+                "A greater coordination of activities",
+                "B more sharing of information",
+                "C agreement on shared policies"
+              ],
               "answer": [
                 "A"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 26–30. What decision do the students make about each of the following parts of their presentation?\nChoose the correct letter, A–G, next to Questions 26–30.",
+          "title": "Parts of the presentation",
+          "optionsTitle": "Decisions",
+          "options": [
+            "A use visuals",
+            "B keep it short",
+            "C involve other students",
+            "D check the information is accurate",
+            "E provide a handout",
+            "F focus on one example",
+            "G do online research"
+          ],
+          "questions": [
             {
               "id": 26,
-              "text": "Placeholder item 26",
+              "text": "Historical background",
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 27,
-              "text": "Placeholder item 27",
+              "text": "Geographical factors",
               "answer": [
                 "A"
               ]
             },
             {
               "id": 28,
-              "text": "Placeholder item 28",
+              "text": "Past mistakes",
               "answer": [
-                "A"
+                "F"
               ]
             },
             {
               "id": 29,
-              "text": "Placeholder item 29",
+              "text": "Future risks",
               "answer": [
-                "A"
+                "G"
               ]
             },
             {
               "id": 30,
-              "text": "Placeholder item 30",
+              "text": "International implications",
               "answer": [
-                "A"
+                "C"
               ]
             }
           ]
         }
+      ],
+      "transcript": "Cities built by the sea\nANNOUNCER: Section 3. You will hear two urban planning students called Carla and Rob discussing their presentation on cities built by the Sea, following instructions from their tutor. First, you have some time to look at questions 21 to 25. Now listen carefully and answer questions 21 to 25.\nTUTOR: OK, so what I'd like you to do now is to talk to your partner about your presentations on urban planning. You should have done most of the reading now, so I'd like you to share your ideas. And talk about the structure of your presentation and what you need to do next.\nCARLA: OK, Rob, I'm glad we chose quite a specific topic, cities built next to the sea. It made it much easier to find relevant information.\nROB: Yeah, and cities are growing so quickly. I mean we know that more than half the world's population lives in cities now.\nCARLA: Yeah, though that's all cities, not just ones on the coast, but most of the biggest cities are actually built by the sea. I'd not realized that before.\nROB: Nor me. And what's more, a lot of them are built at places where rivers come out into the sea, but apparently this can be a problem.\nCARLA: Why?\nROB: Well, as the city expands, agriculture and industry tend to spread further inland along the rivers. And so agriculture moves even further inland up the river. That's not necessarily a problem, except it means more and more pollutants are discharged into the rivers.\nCARLA: So these are brought downstream to the cities.\nROB: Right. Did you read that article about Miami on the east coast of the USA?\nCARLA: No.\nROB: Well, apparently back in the 1950s, they built channels to drain away the water in case of flooding.\nCARLA: Sounds sensible.\nROB: Yeah, they spent quite a lot of money on them, but what they didn't take into account was global warming. So they built the drainage channels too close to sea level, and now sea levels are rising, they're more or less useless. If there's a lot of rain, the water can't run away. There's nowhere for it to go. The whole design was faulty.\nCARLA: So, what are the authorities doing about it now?\nROB: I don't know. I did read that they're aiming to stop disposing of waste water into the ocean over the next 10 years.\nCARLA: But that won't help with flood prevention now, will it?\nROB: No, really, they just need to find the money for something to replace the drainage channels, in order to protect against flooding now. But in the long term, they need to consider the whole ecosystem.\nCARLA: Right. Really though, coastal cities can't deal with their problems on their own, can they? I mean, they've got to start acting together at an international level, instead of just doing their own thing.\nROB: Absolutely. The thing is, everyone knows what the problems are, and environmentalists have a pretty good idea of what we should be doing about them. So they should be able to work together to some extent. But it's going to be a long time before countries come to a decision on what principles they're prepared to abide by.\nCARLA: Yeah, if they ever do.\nANNOUNCER: Before you hear the rest of the discussion, you have some time to look at questions 26 to 30. Now listen and answer questions 26 to 30.\nCARLA: So, I think we've probably got enough for our presentation. It's only 15 minutes.\nROB: OK, so I suppose we'll begin with some general historical background about why coastal cities were established. But we don't want to spend too long on that, the other students will already know a bit about it. It's all to do with communications and so on.\nCARLA: Yes, we should mention some geographical factors, uh, things like wetlands and river estuaries and coastal erosion and so on. We could have some maps of different cities with these features marked, on a handout you mean?\nROB: Or some slides everyone can see.\nCARLA: Yeah, that'd be better.\nROB: It'd be good to go into past mistakes in a bit more detail. Did you read that case study of the problems there were in New Orleans with flooding a few years ago?\nCARLA: Yes. Uh. We could use that as the basis for that part of the talk. I don't think the other students will have read it, but they'll remember hearing about the flooding at the time.\nROB: Hmm, OK. So that's probably enough background.\nCARLA: So, then we'll go on to talk about what action's being taken to deal with the problems of coastal cities.\nROB: OK. What else do we need to talk about? Maybe something on future risks, looking more at the long term, if populations continue to grow.\nCARLA: Yeah, we'll need to do a bit of work there. I haven't got much information, have you?\nROB: No, we'll need to look at some websites, shouldn't take too long.\nCARLA: OK, and I think we should end by talking about international implications. Maybe we could ask people in the audience. We've got people from quite a lot of different places.\nROB: That would be interesting if we have time. Yes, so now should we go on?\nANNOUNCER: That is the end of Section 3. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "21": "most of the biggest cities are actually built by the sea",
+        "22": "more and more pollutants are discharged into the rivers",
+        "23": "what they didn't take into account was global warming",
+        "24": "they just need to find the money for something to replace the drainage channels",
+        "25": "they've got to start acting together at an international level",
+        "26": "But we don't want to spend too long on that",
+        "27": "Or some slides everyone can see",
+        "28": "We could use that as the basis for that part of the talk",
+        "29": "we'll need to look at some websites",
+        "30": "Maybe we could ask people in the audience"
+      },
+      "cues": [
+        0.0,
+        0.71,
+        3.77,
+        15.45,
+        67.69,
+        67.69,
+        74.41,
+        78.97,
+        85.81,
+        91.89,
+        95.01,
+        98.19,
+        103.01,
+        111.09,
+        112.97,
+        114.03,
+        120.95,
+        121.81,
+        128.59,
+        132.71,
+        139.05,
+        142.59,
+        143.81,
+        147.85,
+        148.51,
+        154.73,
+        155.91,
+        162.39,
+        169.09,
+        172.39,
+        173.93,
+        175.57,
+        179.65,
+        180.79,
+        186.27,
+        189.65,
+        197.63,
+        201.19,
+        202.59,
+        207.93,
+        214.43,
+        215.65,
+        222.95,
+        226.65,
+        232.31,
+        237.51,
+        269.29,
+        277.55,
+        280.93,
+        283.23,
+        289.99,
+        295.51,
+        298.33,
+        308.09,
+        314.01,
+        316.23,
+        318.21,
+        322.15,
+        327.43,
+        328.09,
+        328.09,
+        332.23,
+        339.37,
+        339.37,
+        342.33,
+        349.71,
+        349.71,
+        352.33,
+        358.01,
+        361.21,
+        364.37,
+        369.05,
+        374.55,
+        377.17,
+        380.07,
+        381.91,
+        387.31,
+        390.97
       ]
     },
     {
@@ -277,42 +556,105 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 31–40. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Demo lecture notes",
-          "content": "- Placeholder note 31: {{31}}\n- Placeholder note 32: {{32}}\n- Placeholder note 33: {{33}}\n- Placeholder note 34: {{34}}\n- Placeholder note 35: {{35}}\n- Placeholder note 36: {{36}}\n- Placeholder note 37: {{37}}\n- Placeholder note 38: {{38}}\n- Placeholder note 39: {{39}}\n- Placeholder note 40: {{40}}",
+          "instruction": "Questions 31–40\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "# Marine renewable energy (ocean energy)\n### Introduction\n- More energy required because of growth in population and {{31}}\n- What's needed:\n  - renewable energy sources\n  - methods that won't create pollution\n### Wave energy\n- Advantage: waves provide a {{32}} source of renewable energy\n- Electricity can be generated using offshore or onshore systems\n- Onshore systems may use a reservoir\n- Problems:\n  - waves can move in any {{33}}\n  - movement of sand, etc. on the {{34}} of the ocean may be affected\n### Tidal energy\n- Tides are more {{35}} than waves\n- Planned tidal lagoon in Wales:\n  - will be created in a {{36}} at Swansea\n  - breakwater (dam) containing 16 turbines\n  - rising tide forces water through turbines, generating electricity\n  - stored water is released through {{37}}, driving the turbines in the reverse direction\n- Advantages:\n  - not dependent on weather\n  - no {{38}} is required to make it work\n  - likely to create a number of {{39}}\n- Problem:\n  - may harm fish and birds, e.g. by affecting {{40}} and building up silt\n### Ocean thermal energy conversion\n- Uses a difference in temperature between the surface and lower levels\n- Water brought to the surface in a pipe",
           "answers": {
             "31": [
-              "answer31"
+              "industry"
             ],
             "32": [
-              "answer32"
+              "constant"
             ],
             "33": [
-              "answer33"
+              "direction"
             ],
             "34": [
-              "answer34"
+              "floor"
             ],
             "35": [
-              "answer35"
+              "predictable"
             ],
             "36": [
-              "answer36"
+              "bay"
             ],
             "37": [
-              "answer37"
+              "gates"
             ],
             "38": [
-              "answer38"
+              "fuel"
             ],
             "39": [
-              "answer39"
+              "jobs"
             ],
             "40": [
-              "answer40"
+              "migration"
             ]
           }
         }
+      ],
+      "transcript": "Marine Renewable Energy (Ocean Energy)\nANNOUNCER: Section 4. You will hear part of a lecture on renewable energy that uses the power of the sea. First, you have some time to look at questions 31 to 40. Now listen carefully and answer questions 31 to 40.\nSPEAKER: Producing enough energy to meet our needs has become a serious problem. Demand is rising rapidly, because of the world's increasing population. And expanding industry. Burning fossil fuels like gas, coal and oil, seriously damages the environment, and they'll eventually run out. For a number of years now, scientists have been working out how we can derive energy from renewable sources such as the sun and wind. Without causing pollution. Today, I'll outline marine renewable energy, also called ocean energy, which harnesses the movement of the oceans. Marine renewable energy can be divided into three main categories, wave energy, tidal energy, and ocean thermal energy conversion. And I'll say a few words about each one. First, wave energy. Numerous devices have been invented to harvest wave energy with names such as Wave Dragon. The Penguin and Mighty Whale, and research is going on to try and come up with a really efficient method. This form of energy has plenty of potential. As the source is constant, and there's no danger of waves coming to a standstill. Electricity can be generated using onshore systems, using a reservoir or offshore systems. But the problem with ocean waves is that they're erratic, with the wind making them travel in every direction. This adds to the difficulty of creating efficient technology. Ideally, all the waves would travel smoothly and regularly along the same straight line. Another drawback is that sand and other sediment on the ocean floor might be stopped from flowing normally, which can lead to environmental problems. The second category of marine energy that I'll mention is tidal energy. One major advantage of using the tide, rather than waves as a source of energy is that it's predictable. We know the exact times of high and low tides for years to come. For tidal energy to be effective, the difference between high and low tides needs to be at least 5 meters, and this occurs naturally in only about 40 places on earth. But the right conditions can be created by constructing a tidal lagoon, an area of seawater, separated from the sea. One current plan is to create a tidal lagoon on the coast of Wales. This will be an area of water within a bay at Swansea. Sheltered by a U-shaped breakwater or dam built out from the coast, the breakwater will contain 16 hydro turbines. And as the tide rises, water rushes through the breakwater, activating the turbines, which turn a generator to produce electricity. Then, for three hours as the tide goes out, the water is held back within the breakwater, increasing the difference in water level until it's several meters higher within the lagoon, than in the open sea. Then, in order to release the stored water, gates in the breakwater are opened, it pours powerfully out of the lagoon, driving the turbines in the breakwater in the opposite direction, and again generating thousands of megawatts of electricity. As there are two high tides a day, this lagoon scheme would generate electricity four times a day, every day, for a total of around 14 hours in every 24. And enough electricity for over 150,000 homes. This system has quite a lot in its favor, unlike solar and wind energy, it doesn't depend on the weather. The turbines are operated without the need for fuel. So it doesn't create any greenhouse gas emissions, and very little maintenance is needed. It's estimated that electricity generated in this way will be relatively cheap, and that manufacturing the components would create more than 2,000 jobs, a big boost to the local economy. On the other hand, there are fears that lagoons might harm both fish and birds, for example by disturbing migration patterns. And causing a buildup of silt, affecting local ecosystems. There are other forms of tidal energy, but I'll go on to the third category of marine energy: ocean thermal energy conversion. This depends on there being a big difference in temperature between surface water and the water a couple of kilometers below the surface, and this occurs in tropical coastal areas. The idea is to bring cold water up to the surface using a submerged pipe. The concept dates back to 1881, when...\nANNOUNCER: That is the end of section 4. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "31": "And expanding industry",
+        "32": "As the source is constant",
+        "33": "travel in every direction",
+        "34": "sediment on the ocean floor",
+        "35": "it's predictable",
+        "36": "an area of water within a bay at Swansea",
+        "37": "gates in the breakwater are opened",
+        "38": "without the need for fuel",
+        "39": "would create more than 2,000 jobs",
+        "40": "by disturbing migration patterns"
+      },
+      "cues": [
+        0.0,
+        0.61,
+        3.29,
+        11.41,
+        65.55,
+        74.65,
+        80.15,
+        84.75,
+        87.05,
+        97.65,
+        107.17,
+        109.13,
+        121.15,
+        133.61,
+        137.13,
+        141.11,
+        147.67,
+        156.45,
+        159.69,
+        167.27,
+        176.35,
+        185.07,
+        191.01,
+        198.51,
+        214.07,
+        220.43,
+        228.89,
+        235.37,
+        251.15,
+        261.91,
+        268.07,
+        272.59,
+        284.45,
+        294.85,
+        310.09,
+        329.25,
+        343.25,
+        349.69,
+        357.77,
+        361.09,
+        367.27,
+        381.05,
+        390.89,
+        396.31,
+        407.39,
+        421.49,
+        428.21,
+        434.91,
+        438.81
       ]
     }
   ]
