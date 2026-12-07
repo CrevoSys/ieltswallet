@@ -6,43 +6,162 @@
       "part": 1,
       "groups": [
         {
-          "type": "note-completion",
-          "instruction": "Questions 1–10. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Cambridge 13 Test 1 – demo form",
-          "content": "- Placeholder note 1: {{1}}\n- Placeholder note 2: {{2}}\n- Placeholder note 3: {{3}}\n- Placeholder note 4: {{4}}\n- Placeholder note 5: {{5}}\n- Placeholder note 6: {{6}}\n- Placeholder note 7: {{7}}\n- Placeholder note 8: {{8}}\n- Placeholder note 9: {{9}}\n- Placeholder note 10: {{10}}",
+          "type": "table-completion",
+          "instruction": "Questions 1–10\nComplete the table below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "title": "COOKERY CLASSES",
+          "columns": [
+            "Cookery Class",
+            "Focus",
+            "Other Information"
+          ],
+          "rows": [
+            [
+              "Example: The Food Studio",
+              "how to {{1}} and cook with seasonal products",
+              "• small classes\n• also offers {{2}} classes\n• clients who return get a {{3}} discount"
+            ],
+            [
+              "Bond's Cookery School",
+              "food that is {{4}}",
+              "• includes recipes to strengthen your {{5}}\n• they have a free {{6}} every Thursday"
+            ],
+            [
+              "The {{7}} Centre",
+              "mainly {{8}} food",
+              "• located near the {{9}}\n• a special course in skills with a {{10}} is sometimes available"
+            ]
+          ],
           "answers": {
             "1": [
-              "answer1"
+              "choose"
             ],
             "2": [
-              "answer2"
+              "private"
             ],
             "3": [
-              "answer3"
+              "20 percent",
+              "twenty percent",
+              "20%",
+              "20 per cent",
+              "twenty per cent"
             ],
             "4": [
-              "answer4"
+              "healthy"
             ],
             "5": [
-              "answer5"
+              "bones"
             ],
             "6": [
-              "answer6"
+              "lecture"
             ],
             "7": [
-              "answer7"
+              "Arretsa"
             ],
             "8": [
-              "answer8"
+              "vegetarian"
             ],
             "9": [
-              "answer9"
+              "market"
             ],
             "10": [
-              "answer10"
+              "knife"
             ]
           }
         }
+      ],
+      "transcript": "Cookery Classes\nANNOUNCER: Section 1. You will hear a telephone conversation between a woman who wants to attend a cookery class, and an official at a tourist information center. First, you have some time to look at questions 1 to 6. You will see that there is an example that has been done for you. On this occasion only, the conversation relating to this will be played first.\nOFFICIAL: Hello, Tourist Information Center. Mike speaking. How can I help you?\nWOMAN: Oh, hi. I wanted to find out about cookery classes. I believe there are some one-day classes for tourists.\nOFFICIAL: Well, they're open to everyone, but tourists are always welcome. OK, let me give you some details of what's available. There are several classes, one very popular one is at the Food Studio.\nANNOUNCER: The first cooking class is at the Food Studio, so studio has been written in the space. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Listen carefully, and answer questions 1 to 6.\nOFFICIAL: Hello, Tourist Information Center. Mike speaking. How can I help you?\nWOMAN: Oh, hi. I wanted to find out about cookery classes. I believe there are some one-day classes for tourists.\nOFFICIAL: Well, they're open to everyone, but tourists are always welcome. OK, let me give you some details of what's available. There are several classes, one very popular one is at the Food Studio. OK, they focus on seasonal products, and as well as teaching you how to cook them, they also show you how to choose them.\nWOMAN: Right, that sounds good. How big are the classes?\nOFFICIAL: I'm not sure exactly, but they'll be quite small.\nWOMAN: And could I get a private lesson there?\nOFFICIAL: I think so. Let me check. Yes, they do offer those. Though in fact most of the people who attend the classes find it's a nice way of getting to know one another.\nWOMAN: I suppose it must be, yes.\nOFFICIAL: And this company has a special deal for clients, where they offer a discount of 20 percent, if you return for a further class.\nWOMAN: OK, but you said there were several classes.\nOFFICIAL: That's right. Another one you might be interested in is Bond's Cookery School. They're quite new. They just opened 6 months ago, but I've heard good things about them. They concentrate on teaching you to prepare healthy food, and they have quite a lot of specialist staff.\nWOMAN: So is that food for people on a diet, and things like that? I don't know if I'd be interested in that.\nOFFICIAL: Well, I don't think they particularly focus on low calorie diets or weight loss. It's more to do with recipes that look at specific needs, like including ingredients that will help build up your bones and make them stronger, that sort of thing.\nWOMAN: I see. Well, I might be interested, I'm not sure. Do they have a website I could check?\nOFFICIAL: Yes, just key in the name of the school, it'll come up. And if you want to know more about them, every Thursday evening they have a lecture at the school. It's free, and you don't need to book or anything, just turn up at 7:30. And that might give you an idea of whether you want to go to an actual class.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at question 7 to 10. Now listen and answer questions 7 to 10.\nOFFICIAL: OK, there's one more place you might be interested in. That's got a rather strange name. It's called The Arretsa Center. That's spelled ARRETSA. OK, they've got a very good reputation. They do a bit of meat and fish cookery, but they mostly specialize in vegetarian dishes.\nWOMAN: Right. That's certainly an area I'd like to learn more about. I've got lots of friends who don't eat meat. In fact, I think I might have seen that school today. Is it just by the market?\nOFFICIAL: That's right. So they don't have any problem getting their ingredients. They're right next door. And they also offer a special two-hour course in how to use a knife. They cover all the different skills, buying them, sharpening, chopping techniques. It gets booked up quickly though, so you'd need to check it was available.\nWOMAN: Right, well, thank you very much. I'll go and check that out.\nANNOUNCER: That is the end of section 1. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "they also show you how to choose them",
+        "2": "Yes, they do offer those",
+        "3": "they offer a discount of 20 percent, if you return for a further class",
+        "4": "They concentrate on teaching you to prepare healthy food",
+        "5": "help build up your bones and make them stronger",
+        "6": "every Thursday evening they have a lecture at the school",
+        "7": "It's called The Arretsa Center",
+        "8": "they mostly specialize in vegetarian dishes",
+        "9": "Is it just by the market",
+        "10": "a special two-hour course in how to use a knife"
+      },
+      "cues": [
+        0.0,
+        0.89,
+        3.35,
+        14.85,
+        49.13,
+        53.83,
+        62.59,
+        65.17,
+        65.97,
+        67.37,
+        68.61,
+        71.53,
+        74.83,
+        79.31,
+        82.05,
+        89.47,
+        98.05,
+        100.53,
+        108.91,
+        116.29,
+        118.83,
+        119.67,
+        121.05,
+        122.29,
+        125.21,
+        128.55,
+        133.01,
+        134.83,
+        141.73,
+        148.23,
+        149.99,
+        151.77,
+        155.03,
+        157.45,
+        158.65,
+        160.29,
+        162.31,
+        168.25,
+        170.09,
+        178.13,
+        180.45,
+        181.89,
+        185.13,
+        186.29,
+        189.33,
+        197.03,
+        200.89,
+        203.33,
+        208.63,
+        218.23,
+        219.59,
+        223.17,
+        225.53,
+        229.51,
+        234.23,
+        238.71,
+        245.01,
+        271.83,
+        279.43,
+        282.35,
+        284.69,
+        288.11,
+        293.69,
+        296.91,
+        303.05,
+        303.67,
+        307.29,
+        309.97,
+        313.29,
+        315.13,
+        316.37,
+        319.11,
+        320.51,
+        325.69,
+        330.87,
+        334.87,
+        337.11,
+        341.07,
+        344.47
       ]
     },
     {
@@ -50,226 +169,391 @@
       "groups": [
         {
           "type": "mcq",
-          "instruction": "Questions 11–20. Choose the correct letter, A, B or C.",
+          "instruction": "Questions 11–13. Choose the correct letter, A, B or C.",
+          "title": "Traffic Changes in Granford",
           "questions": [
             {
               "id": 11,
-              "text": "Placeholder question 11",
+              "text": "Why are changes needed to traffic systems in Granford?",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A The number of traffic accidents has risen.",
+                "B The amount of traffic on the roads has increased.",
+                "C The types of vehicles on the roads have changed."
               ],
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 12,
-              "text": "Placeholder question 12",
+              "text": "In a survey, local residents particularly complained about",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A dangerous driving by parents.",
+                "B pollution from trucks and lorries.",
+                "C inconvenience from parked cars."
               ],
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 13,
-              "text": "Placeholder question 13",
+              "text": "According to the speaker, one problem with the new regulations will be",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A raising money to pay for them.",
+                "B finding a way to make people follow them.",
+                "C getting the support of the police."
               ],
               "answer": [
-                "A"
+                "B"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "type": "map",
+          "instruction": "Questions 14–20. Label the map below.\nChoose the correct letter, A–I, next to Questions 14–20.",
+          "image": "/assets/maps/listening/cambridge-13-test-1-part-2.jpg",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I"
+          ],
+          "questions": [
             {
               "id": 14,
-              "text": "Placeholder question 14",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "New traffic lights",
               "answer": [
-                "A"
+                "E"
               ]
             },
             {
               "id": 15,
-              "text": "Placeholder question 15",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Pedestrian crossing",
               "answer": [
-                "A"
+                "D"
               ]
             },
             {
               "id": 16,
-              "text": "Placeholder question 16",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Parking allowed",
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 17,
-              "text": "Placeholder question 17",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "New 'No Parking' sign",
               "answer": [
-                "A"
+                "G"
               ]
             },
             {
               "id": 18,
-              "text": "Placeholder question 18",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "New disabled parking spaces",
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 19,
-              "text": "Placeholder question 19",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Widened pavement",
               "answer": [
-                "A"
+                "H"
               ]
             },
             {
               "id": 20,
-              "text": "Placeholder question 20",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Lorry loading/unloading restrictions",
               "answer": [
-                "A"
+                "I"
               ]
             }
           ]
         }
+      ],
+      "transcript": "Traffic changes in Granford\nANNOUNCER: Section 2. You will hear the chairman of the Highways Committee of Granford speaking to members of the public about proposed changes to traffic and parking in the area. First, you have some time to look at questions 11 to 13. Now listen carefully, and answer questions 11 to 13.\nPHIL SUTTON: Good evening everyone. My name is Phil Sutton, and I'm chairman of the Highways Committee. We've called this meeting to inform members of the public about the new regulations for traffic and parking we're proposing for Granford. I'll start by summarizing these changes before we open the meeting to questions. So, why do we need to make these changes to traffic systems in Granford? Well, we're very aware that traffic is becoming an increasing problem. It's been especially noticeable with the increase in heavy traffic while they've been building the new hospital. But it's the overall rise in the volume of traffic of all kinds that's concerning us. To date, there's not been any increase in traffic accidents. But that's not something we want to see happen, obviously. Uh. We recently carried out a survey of local residents, and their responses were interesting. People were very concerned about the lack of visibility on some roads due to cars parked along the sides of the roads, we'd expected complaints about the congestion near the school, when parents are dropping off their children or picking them up. But this wasn't top of the list, and nor were noise and fumes from trucks and lorries, though they were mentioned by some people. We think these new traffic regulations would make a lot of difference, but we still have a long way to go. We've managed to keep our proposals within budget, just. So they can be covered by the Council, but of course it's no good introducing new regulations if we don't have a way of making sure that everyone obeys them. And that's an area we're still working on with the help of representatives from the police force.\nANNOUNCER: Before you hear the rest of the talk, you have some time to look at questions 14 to 20. Now listen and answer questions 14 to 20.\nPHIL SUTTON: OK, so this slide shows a map of the central area of Granford, with the High Street in the middle and School Road on the right. Now we already have a set of traffic lights in the High Street at the junction with Station Road, but we're planning to have another set at the other end at the School Road junction. To regulate the flow of traffic along the High Street. We've decided we definitely need a pedestrian crossing. We considered putting this on School Road just outside the school. But in the end, we decided that could lead to a lot of traffic congestion. So we decided to locate it on the High Street, crossing the road in front of the supermarket. That's a very busy area, so it should help things there. We are proposing some changes to parking. At present, parking isn't allowed on the High Street outside the library. But we are going to change that and allow parking there, but not at the other end of the High Street near School Road. There'll be a new no parking sign on School Road. Just by the entrance to the school, forbidding parking for 25 meters. This should improve visibility for drivers and pedestrians, especially on the bend just to the north of the school. As far as disabled drivers are concerned, at present, they have parking outside the supermarket, but lorries also use those spaces, so we've got two new disabled parking spaces on the side road. Up towards the bank. It's not ideal, but probably better than the present arrangement. We also plan to widen the pavement on School Road. We think we can manage to get an extra half-meter on the bend just before you get to the school on the same side of the road. Finally, we've introduced new restrictions on loading and unloading for the supermarket, so lorries will only be allowed to stop there before 8 am. That's the supermarket on School Road. We kept to the existing arrangements with the High Street supermarket. OK, so that's about it. Now, would anyone...\nANNOUNCER: That is the end of section 2. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "it's the overall rise in the volume of traffic of all kinds that's concerning us",
+        "12": "People were very concerned about the lack of visibility on some roads due to cars parked along the sides of the roads",
+        "13": "it's no good introducing new regulations if we don't have a way of making sure that everyone obeys them",
+        "14": "we're planning to have another set at the other end at the School Road junction",
+        "15": "So we decided to locate it on the High Street, crossing the road in front of the supermarket",
+        "16": "But we are going to change that and allow parking there",
+        "17": "There'll be a new no parking sign on School Road",
+        "18": "Up towards the bank",
+        "19": "We think we can manage to get an extra half-meter on the bend just before you get to the school",
+        "20": "That's the supermarket on School Road"
+      },
+      "cues": [
+        0.0,
+        0,
+        0.93,
+        13.93,
+        42.87,
+        51.63,
+        53.37,
+        57.19,
+        67.67,
+        74.27,
+        79.63,
+        85.49,
+        92.19,
+        98.55,
+        102.63,
+        106.43,
+        106.43,
+        113.55,
+        128.87,
+        138.89,
+        146.99,
+        150.27,
+        161.07,
+        209.77,
+        209.77,
+        219.03,
+        228.53,
+        240.09,
+        244.41,
+        249.25,
+        253.49,
+        257.91,
+        264.47,
+        268.79,
+        272.37,
+        277.79,
+        285.57,
+        289.11,
+        294.65,
+        303.07,
+        317.17,
+        319.27,
+        324.09,
+        328.55,
+        335.97,
+        346.97,
+        349.99,
+        354.95,
+        397.91,
+        397.91,
+        397.91
       ]
     },
     {
       "part": 3,
       "groups": [
         {
-          "type": "checkbox",
-          "instruction": "Questions 21 and 22. Choose TWO letters, A–E.",
-          "ids": [
-            21,
-            22
-          ],
-          "max": 2,
-          "text": "Which TWO placeholder statements are correct?",
-          "options": [
-            "A option",
-            "B option",
-            "C option",
-            "D option",
-            "E option"
-          ],
-          "answer": [
-            "A",
-            "B"
-          ]
-        },
-        {
-          "type": "matching",
-          "instruction": "Questions 23–30. Choose the correct letter, A–F, next to Questions 23–30.",
-          "options": [
-            "A choice",
-            "B choice",
-            "C choice",
-            "D choice",
-            "E choice",
-            "F choice"
-          ],
+          "type": "mcq",
+          "instruction": "Questions 21–25. Choose the correct letter, A, B or C.",
           "questions": [
             {
-              "id": 23,
-              "text": "Placeholder item 23",
+              "id": 21,
+              "text": "Why is Jack interested in investigating seed germination?",
+              "options": [
+                "A He may do a module on a related topic later on.",
+                "B He wants to have a career in plant science.",
+                "C He is thinking of choosing this topic for his dissertation."
+              ],
               "answer": [
                 "A"
+              ]
+            },
+            {
+              "id": 22,
+              "text": "Jack and Emma agree the main advantage of their present experiment is that it can be",
+              "options": [
+                "A described very easily.",
+                "B carried out inside the laboratory.",
+                "C completed in the time available."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 23,
+              "text": "What do they decide to check with their tutor?",
+              "options": [
+                "A whether their aim is appropriate",
+                "B whether anyone else has chosen this topic",
+                "C whether the assignment contributes to their final grade"
+              ],
+              "answer": [
+                "B"
               ]
             },
             {
               "id": 24,
-              "text": "Placeholder item 24",
+              "text": "They agree that Graves' book on seed germination is disappointing because",
+              "options": [
+                "A it fails to cover recent advances in seed science.",
+                "B the content is irrelevant for them.",
+                "C its focus is very theoretical."
+              ],
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 25,
-              "text": "Placeholder item 25",
+              "text": "What does Jack say about the article on seed germination by Lee Hall?",
+              "options": [
+                "A The diagrams of plant development are useful.",
+                "B The analysis of seed germination statistics is thorough.",
+                "C The findings on seed germination after fires are surprising."
+              ],
               "answer": [
-                "A"
+                "B"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 26–30. Complete the flowchart below.\nChoose the correct letter, A–H, next to Questions 26–30.",
+          "title": "Stages in the experiment",
+          "flowchart": true,
+          "options": [
+            "A container",
+            "B soil",
+            "C weight",
+            "D condition",
+            "E height",
+            "F colour",
+            "G types",
+            "H depths"
+          ],
+          "questions": [
             {
               "id": 26,
-              "text": "Placeholder item 26",
+              "text": "Select seeds of different {{26}} and sizes.",
               "answer": [
-                "A"
+                "G"
               ]
             },
             {
               "id": 27,
-              "text": "Placeholder item 27",
+              "text": "Measure and record the {{27}} and size of each one.",
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 28,
-              "text": "Placeholder item 28",
+              "text": "Decide on the {{28}} to be used.",
               "answer": [
-                "A"
+                "H"
               ]
             },
             {
               "id": 29,
-              "text": "Placeholder item 29",
+              "text": "Use a different {{29}} for each seed and label it.",
               "answer": [
                 "A"
               ]
             },
             {
               "id": 30,
-              "text": "Placeholder item 30",
+              "text": "After about 3 weeks, record the plant's {{30}}.",
               "answer": [
-                "A"
+                "E"
               ]
             }
           ]
         }
+      ],
+      "transcript": "Jack seed germination\nANNOUNCER: Section 3. You will hear two biology students called Emma and Jack discussing an experiment they are going to do together. First, you have some time to look at questions 21 to 25. Now listen carefully and answer questions 21 to 25.\nEMMA: We've got to choose a topic for our experiment, haven't we, Jack? Were you thinking of something to do with seeds?\nJACK: Hmm, that's right. I thought we could look at seed germination, how a seed begins to grow.\nEMMA: OK, any particular reason? I know you're hoping to work in plant science eventually.\nJACK: Yeah, but practically everything we do is going to feed into that. No, there's an optional module on seed structure and function in the 3rd year that I might do, so I thought it might be useful for that. If I choose that option, I don't have to do a dissertation module.\nEMMA: Good idea.\nJACK: Hmm, well I thought for this experiment, we could look at the relationship between seed size and the way the seeds are planted. So we could plant different sized seeds in different ways and see which grow best.\nEMMA: OK, we'd need to allow time for the seeds to come up.\nJACK: That should be fine if we start now. A lot of the other possible experiments need quite a bit longer.\nEMMA: So that would make it a good one to choose. And I don't suppose it needs much equipment. We're not doing chemical analysis or anything, though that's not really an issue. We've got plenty of equipment in the laboratory.\nJACK: Yeah, we need to have a word with the tutor if we're going to go ahead with it though. I'm sure our aim's OK, it's not very ambitious, but the assignment's only 10% of our final mark, isn't it? But we need to be sure we're the only ones doing it.\nEMMA: Yeah, it's only 5% actually, but it would be a bit boring if everyone was doing it.\nJACK: Did you read that book on seed germination on our reading list?\nEMMA: The one by Graves? Hmm, I looked through it for my last experiment, though it wasn't all that relevant there. It would be for this experiment though, I found it quite hard to follow, lots about the theory which I hadn't expected.\nJACK: Yes, I'd been hoping for something more practical. It does include references to the recent findings on genetically modified seeds, though.\nEMMA: Yes, that was interesting.\nJACK: I read an article about seed germination by Lee Hall.\nEMMA: About seeds that lie in the ground for ages and only germinate after a fire.\nJACK: Hmm, that's the one. I knew a bit about it already, but not about this research. His analysis of figures comparing the times of the fires and the proportion of seeds that germinated was done in a lot of detail, very impressive.\nEMMA: Was that the article with the illustrations of early stages of plant development? They were very clear.\nJACK: I think those diagrams were in another article.\nANNOUNCER: Before you hear the rest of the discussion, you have some time to look at questions 26 to 30. Now listen and answer questions 26 to 30.\nEMMA: Anyway, shall we have a look at the procedure for our experiment? We'll need to get going with it quite soon.\nJACK: Right. So the first thing we have to do is find our seeds. I think vegetable seeds would be best, and obviously they mustn't all be the same size. So how many sorts do we need? About four different ones.\nEMMA: I think that would be enough. There'll be quite a large number of seeds for each one.\nJACK: Then for each seed, we need to find out how much it weighs. And also measure its dimensions, and we need to keep a careful record of all that.\nEMMA: That'll be quite time consuming, and we also need to decide how deep we're going to plant the seeds. Right on the surface a few millimeters down, or several centimeters.\nJACK: OK, so then we get planting. Do you think we can plant several seeds together in the same plant pot?\nEMMA: No, I think we need a different one for each seed.\nJACK: Hmm, right, and we'll need to label them. We can use different colored labels. Then we wait for the seeds to germinate. I reckon that'll be about 3 weeks, depending on what the weather's like. Then we see if our plants have come up. And write down how tall they've grown.\nEMMA: Then all we have to do is look at our numbers and see if there's any relation between them.\nJACK: That's right. So then we...\nANNOUNCER: That is the end of Section 3. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "21": "there's an optional module on seed structure and function in the 3rd year that I might do",
+        "22": "A lot of the other possible experiments need quite a bit longer",
+        "23": "But we need to be sure we're the only ones doing it",
+        "24": "lots about the theory which I hadn't expected",
+        "25": "was done in a lot of detail, very impressive",
+        "26": "So how many sorts do we need",
+        "27": "we need to find out how much it weighs",
+        "28": "we also need to decide how deep we're going to plant the seeds",
+        "29": "No, I think we need a different one for each seed",
+        "30": "And write down how tall they've grown"
+      },
+      "cues": [
+        0.0,
+        0,
+        2.55,
+        11.23,
+        50.45,
+        59.85,
+        64.17,
+        66.93,
+        68.57,
+        75.21,
+        77.07,
+        80.01,
+        85.45,
+        95.53,
+        100.75,
+        101.35,
+        111.09,
+        118.73,
+        122.21,
+        125.19,
+        129.07,
+        133.13,
+        136.43,
+        142.23,
+        145.19,
+        149.95,
+        160.67,
+        164.89,
+        172.03,
+        175.87,
+        178.75,
+        184.13,
+        192.59,
+        196.75,
+        202.43,
+        205.09,
+        209.57,
+        214.75,
+        216.29,
+        221.37,
+        232.85,
+        238.41,
+        240.11,
+        274.41,
+        277.33,
+        285.31,
+        289.65,
+        292.37,
+        293.19,
+        297.91,
+        305.13,
+        308.17,
+        309.85,
+        312.57,
+        315.77,
+        319.87,
+        327.15,
+        333.55,
+        340.03,
+        342.45,
+        347.55,
+        351.67,
+        355.35,
+        358.05,
+        360.35,
+        366.75,
+        368.83,
+        372.15,
+        377.43,
+        382.37,
+        382.37,
+        385.75
       ]
     },
     {
@@ -277,42 +561,108 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 31–40. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Demo lecture notes",
-          "content": "- Placeholder note 31: {{31}}\n- Placeholder note 32: {{32}}\n- Placeholder note 33: {{33}}\n- Placeholder note 34: {{34}}\n- Placeholder note 35: {{35}}\n- Placeholder note 36: {{36}}\n- Placeholder note 37: {{37}}\n- Placeholder note 38: {{38}}\n- Placeholder note 39: {{39}}\n- Placeholder note 40: {{40}}",
+          "instruction": "Questions 31–40\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "# Effects of urban environments on animals\n### Introduction\n- Recent urban developments represent massive environmental changes. It was previously thought that only a few animals were suitable for city life, e.g.\n  - the {{31}} – because of its general adaptability\n  - the pigeon – because walls of city buildings are similar to {{32}}\n- In fact, many urban animals are adapting with unusual {{33}}.\n### Recent research\n- Emilie Snell-Rood studied small urbanised mammal specimens from museums in Minnesota.\n  - She found the size of their {{34}} had increased.\n  - She suggests this may be due to the need to locate new sources of {{35}} and to deal with new dangers.\n- Catarina Miranda focused on the {{36}} of urban and rural blackbirds.\n  - She found urban birds were often braver, but were afraid of situations that were {{37}}.\n- Jonathan Atwell studies how animals respond to urban environments.\n  - He found that some animals respond to {{38}} by producing lower levels of hormones.\n- Sarah Partan's team found urban squirrels use their {{39}} to help them communicate.\n### Long-term possibilities\n- Species of animals may develop which are unique to cities. However, some changes may not be {{40}}.",
           "answers": {
             "31": [
-              "answer31"
+              "crow"
             ],
             "32": [
-              "answer32"
+              "cliffs"
             ],
             "33": [
-              "answer33"
+              "speed"
             ],
             "34": [
-              "answer34"
+              "brain",
+              "brains"
             ],
             "35": [
-              "answer35"
+              "food"
             ],
             "36": [
-              "answer36"
+              "behaviour",
+              "behaviours",
+              "behavior",
+              "behaviors"
             ],
             "37": [
-              "answer37"
+              "new"
             ],
             "38": [
-              "answer38"
+              "stress"
             ],
             "39": [
-              "answer39"
+              "tail",
+              "tails"
             ],
             "40": [
-              "answer40"
+              "permanent"
             ]
           }
         }
+      ],
+      "transcript": "Effect of urban environments on animals\nANNOUNCER: Section 4. You will hear part of a lecture on an environmental studies course about recent research on how animals are adapting to urban environments. You have some time to look at questions 31 to 40. Now listen carefully, and answer questions 31 to 40.\nSPEAKER: Hi. Today we're going to be looking at animals in urban environments, and I'm going to be telling you about some research on how they're affected by these environments. Now, in evolutionary terms, urban environments represent huge upheavals, the sorts of massive changes that usually happen over millions of years. And we used to think that only a few species could adapt to this new environment. One species which is well known as being highly adaptable is the crow. And there have been various studies about how they manage to learn new skills. Another successful species is the pigeon. Because they're able to perch on ledges on the walls of city buildings, just like they once perched on cliffs by the sea, but in fact we're now finding that these early immigrants were just the start of a more general movement of animals into cities. And of adaptation by these animals to city life. And one thing that researchers are finding especially interesting is the speed with which they're doing this. We're not talking about gradual evolution here. These animals are changing fast. Let me tell you about some of the studies that have been carried out in this area. So, in the University of Minnesota, a biologist called Emilie Snell-Rood. And her colleagues looked at specimens of urbanized small mammals such as mice and gophers that had been collected in Minnesota, and that are now kept in museums there. And she looked at specimens that had been collected over the last hundred years, which is a very short time in evolutionary terms. And she found that during that time, these small mammals had experienced a jump in brain size when compared to rural mammals. Now we can't be sure this means they're more intelligent. But since the sizes of other parts of the body didn't change, it does suggest that something cognitive was going on. And Snell-Rood thinks that this change might reflect the cognitive demands of adjusting to city life. Having to look in different places to find food for example, and coping with a whole new set of dangers. Then over in Germany at the Max Planck Institute, there's another biologist called Catarina Miranda, who's done some experiments with blackbirds living in urban and rural areas. She's been looking not at their anatomy, but at their behavior. So as you might expect, she's found that the urban blackbirds tend to be quite bold. They're prepared to face up to a lot of threats that would frighten away their country counterparts, but there's one type of situation that does seem to frighten the urban blackbirds. And that's anything new, anything they haven't experienced before. And if you think about it, that's quite sensible for a bird living in the city. Jonathan Atwell in Indiana University is looking at how a range of animals respond to urban environments. He's found that when they're under stress, their endocrine systems react by reducing the amount of hormones such as corticosterone into their blood. It's a sensible-seeming adaptation. A rat that gets scared every time a subway train rolls past won't be very successful. There's just one more study I'd like to mention, which is by Sarah Partan and her team. And they've been looking at how squirrels communicate in an urban environment. And they found that a routine part of their communication is carried out by waving their tails. You do also see this in the country, but it's much more prevalent in cities. Possibly because it's effective in a noisy environment. So what are the long-term implications of this? One possibility is that we may see completely new species developing in cities, but on the other hand, it's possible that not all of these adaptations will be permanent. Once the animals got accustomed to its new environment, it may no longer need the features it's developed. So now we've had a look...\nANNOUNCER: That is the end of Section 4. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "31": "One species which is well known as being highly adaptable is the crow",
+        "32": "just like they once perched on cliffs by the sea",
+        "33": "the speed with which they're doing this",
+        "34": "these small mammals had experienced a jump in brain size",
+        "35": "Having to look in different places to find food for example",
+        "36": "She's been looking not at their anatomy, but at their behavior",
+        "37": "And that's anything new, anything they haven't experienced before",
+        "38": "when they're under stress",
+        "39": "carried out by waving their tails",
+        "40": "not all of these adaptations will be permanent"
+      },
+      "cues": [
+        0.0,
+        0,
+        0.95,
+        14.25,
+        67.51,
+        76.05,
+        77.07,
+        88.51,
+        100.71,
+        106.85,
+        112.75,
+        118.13,
+        121.29,
+        139.39,
+        143.15,
+        150.97,
+        154.35,
+        158.49,
+        163.79,
+        169.27,
+        182.85,
+        191.49,
+        200.53,
+        204.31,
+        213.31,
+        220.61,
+        228.49,
+        242.21,
+        247.27,
+        253.51,
+        264.31,
+        270.01,
+        279.21,
+        287.43,
+        296.95,
+        299.57,
+        307.25,
+        313.53,
+        318.31,
+        325.73,
+        331.47,
+        335.99,
+        340.33,
+        353.57,
+        360.99,
+        360.99,
+        360.99
       ]
     }
   ]
