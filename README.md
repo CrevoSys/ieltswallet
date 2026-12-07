@@ -389,7 +389,7 @@ The day-by-day plan, the "done" checklist for each test, and a log of every comm
 | Phase | Dates (est.) | Status |
 | --- | --- | --- |
 | Core platform, auth, payments, dashboard, AI writing and speaking tools | to Nov 2026 | ✅ Done |
-| 1. Listening content, Cambridge 10–21 (48 tests) | 5 – 8 Dec 2026 | 🔄 33 / 48 (C21, C20, C19, C18, C17, C16, C15, C14, C13 T1) |
+| 1. Listening content, Cambridge 10–21 (48 tests) | 5 – 8 Dec 2026 | 🔄 34 / 48 (C21, C20, C19, C18, C17, C16, C15, C14, C13 T1–T2) |
 | 2. Listening wrap-up: QA, cleanup, PR | 9 – 10 Dec | ⏳ |
 | 3. Reading: engine and Cambridge 10–21 | 11 Dec – 10 Jan 2027 | ⏳ |
 | 4. Writing: Cambridge Task 1 and 2 with AI scoring | 11 – 25 Jan | ⏳ |
