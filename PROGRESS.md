@@ -13,7 +13,7 @@ Last updated: **2026-12-07**
 
 | Module | Engine | Cambridge content | Notes |
 | --- | --- | --- | --- |
-| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **39 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×4, C14 ×4, C13 ×4, C12 ×3 | Answer finder (`answerQuotes`) on every test added so far |
+| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **40 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×4, C14 ×4, C13 ×4, C12 ×4 | Answer finder (`answerQuotes`) on every test added so far |
 | 📖 Reading | ❌ Placeholder questions only (`src/app/practice/cambridge/data`) | 0 / 48 | Biggest piece of work left |
 | ✍️ Writing | ⚠️ Free essay checker at `/writing-lab` (AI eval + rewrite) | 0 / 48 | No Cambridge Task 1/Task 2 prompts yet |
 | 🗣️ Speaking | ⚠️ AI examiner at `/speaking-practice` (Vapi) | 0 / 48 | No Cambridge Part 1–3 questions; minutes spoken not saved |
@@ -23,12 +23,12 @@ Last updated: **2026-12-07**
 
 ## Next up
 
-**Thursday 10 Dec 2026** (C12 T1–T3 done)
-1. Cambridge 12 Test 4
+**Next session** (Cambridge 12 complete)
+1. Cambridge 11 Tests 1–4
 
 If no answer key is pasted, work the answers out from the transcript and note it in the Done log (as for C17 T3–T4).
 
-**After that:** Cambridge 11 Tests 1–4, Cambridge 10 Tests 1–4.
+**After that:** Cambridge 10 Tests 1–4. **Listening 48 / 48** 🎉
 
 ---
 
@@ -55,7 +55,7 @@ No buffer days, so check each answer key while you add the test.
 
 - [x] **Sat 5 Dec** (10 tests): C19 Test 3, Test 4 · C18 Tests 1–4 · C17 Tests 1–4 ✅ (C17 finished on 6 Dec)
 - [x] **Sun 6 Dec** (10 tests): C16 Tests 1–4 · C15 Tests 1–4 · C14 Test 1, Test 2
-- [ ] **Mon 7 Dec** (10 tests): C14 Test 3, Test 4 · C13 Tests 1–4 · C12 Tests 1–4
+- [x] **Mon 7 Dec** (10 tests): C14 Test 3, Test 4 · C13 Tests 1–4 · C12 Tests 1–4 ✅ (C12 finished on 10 Dec)
 - [ ] **Tue 8 Dec** (8 tests): C11 Tests 1–4 · C10 Tests 1–4. **Listening 48 / 48** 🎉
 
 ### Phase 2: Listening wrap-up (9 – 10 Dec)
@@ -149,3 +149,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-07 | C12 Test 1 (notes, MCQ ×2, checkbox, matching; answers from the key the user pasted; P4 opening cues set by hand) | `db228b2` |
 | 2026-12-10 | C12 Test 2 (notes, MCQ ×2, matching, flowchart matching; answers from the key the user pasted; P4 opening cues set by hand) | `a42b74c` |
 | 2026-12-10 | C12 Test 3 (notes, checkbox ×2, MCQ ×2, table, flowchart matching; answers from the key the user pasted; Q22/Q23 split into two flowchart steps) | `91179a3` |
+| 2026-12-10 | C12 Test 4 (notes, MCQ, map, table, matching ×2; answers from the key the user pasted; map image added) | `d236a38` |
