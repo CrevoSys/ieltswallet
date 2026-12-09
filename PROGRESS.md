@@ -13,7 +13,7 @@ Last updated: **2026-12-07**
 
 | Module | Engine | Cambridge content | Notes |
 | --- | --- | --- | --- |
-| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **37 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×4, C14 ×4, C13 ×4, C12 ×1 | Answer finder (`answerQuotes`) on every test added so far |
+| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **38 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×4, C14 ×4, C13 ×4, C12 ×2 | Answer finder (`answerQuotes`) on every test added so far |
 | 📖 Reading | ❌ Placeholder questions only (`src/app/practice/cambridge/data`) | 0 / 48 | Biggest piece of work left |
 | ✍️ Writing | ⚠️ Free essay checker at `/writing-lab` (AI eval + rewrite) | 0 / 48 | No Cambridge Task 1/Task 2 prompts yet |
 | 🗣️ Speaking | ⚠️ AI examiner at `/speaking-practice` (Vapi) | 0 / 48 | No Cambridge Part 1–3 questions; minutes spoken not saved |
@@ -23,12 +23,12 @@ Last updated: **2026-12-07**
 
 ## Next up
 
-**Monday 7 Dec 2026** (Cambridge 14 and 13 complete; C12 T1 done)
-1. Cambridge 12 Tests 2–4
+**Thursday 10 Dec 2026** (C12 T1–T2 done)
+1. Cambridge 12 Tests 3–4
 
 If no answer key is pasted, work the answers out from the transcript and note it in the Done log (as for C17 T3–T4).
 
-**Tomorrow (Tue 8 Dec):** Cambridge 11 Tests 1–4, Cambridge 10 Tests 1–4.
+**After that:** Cambridge 11 Tests 1–4, Cambridge 10 Tests 1–4.
 
 ---
 
@@ -147,3 +147,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-07 | C13 Test 3 (notes, matching ×2, checkbox ×2, MCQ; answers from the key the user pasted; no hand-fixed cues needed) | `74967e9` |
 | 2026-12-07 | C13 Test 4 (notes, MCQ ×2, matching, checkbox ×2; answers from the key the user pasted; P4 opening cues set by hand; Cambridge 13 complete) | `cb5104f` |
 | 2026-12-07 | C12 Test 1 (notes, MCQ ×2, checkbox, matching; answers from the key the user pasted; P4 opening cues set by hand) | `db228b2` |
+| 2026-12-10 | C12 Test 2 (notes, MCQ ×2, matching, flowchart matching; answers from the key the user pasted; P4 opening cues set by hand) | `a42b74c` |
