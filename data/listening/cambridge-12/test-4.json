@@ -7,42 +7,151 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 1–10. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Cambridge 12 Test 4 – demo form",
-          "content": "- Placeholder note 1: {{1}}\n- Placeholder note 2: {{2}}\n- Placeholder note 3: {{3}}\n- Placeholder note 4: {{4}}\n- Placeholder note 5: {{5}}\n- Placeholder note 6: {{6}}\n- Placeholder note 7: {{7}}\n- Placeholder note 8: {{8}}\n- Placeholder note 9: {{9}}\n- Placeholder note 10: {{10}}",
+          "instruction": "Questions 1–10\nComplete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "content": "# Cycle tour leader: Applicant enquiry\n- Example: Name: Margaret Smith\n### About the applicant:\n- wants a {{1}} job\n- will soon start work as a {{2}}\n- has led cycle trips in {{3}}\n- interested in being a leader of a cycling trip for families\n- is currently doing voluntary work with members of a {{4}} club\n- available for five months from the 1st of {{5}}\n- can't eat {{6}}\n### Contact details:\n- address: 27 {{7}} Place, Dumfries\n- postcode: {{8}}\n### Interview:\n- interview at 2.30 pm on {{9}}\n- will plan a short {{10}} about being a tour guide",
           "answers": {
             "1": [
-              "answer1"
+              "temporary"
             ],
             "2": [
-              "answer2"
+              "doctor"
             ],
             "3": [
-              "answer3"
+              "Africa"
             ],
             "4": [
-              "answer4"
+              "youth"
             ],
             "5": [
-              "answer5"
+              "May"
             ],
             "6": [
-              "answer6"
+              "cheese"
             ],
             "7": [
-              "answer7"
+              "Arbuthnot"
             ],
             "8": [
-              "answer8"
+              "DG7 4PH",
+              "DG74PH"
             ],
             "9": [
-              "answer9"
+              "Tuesday"
             ],
             "10": [
-              "answer10"
+              "talk",
+              "presentation"
             ]
           }
         }
+      ],
+      "transcript": "Cycle tour leader\nANNOUNCER: Section 1. You will hear a telephone conversation between a woman who is looking for a job and a man from a company that organizes cycling holidays. First, you have some time to look at questions 1 to 6. You will see that there is an example that has been done for you. On this occasion only, the conversation relating to this will be played first.\nBOB: Hello, Pembroke Cycling Holidays, Bob speaking.\nMARGARET: Oh, hello. I've seen your advert for people to lead cycle trips. Are you the right person to speak to?\nBOB: Yes, I am. Could I have your name please?\nMARGARET: It's Margaret Smith.\nANNOUNCER: The woman's surname is Smith. So, Smith has been written in the space. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Listen carefully and answer questions 1 to 6.\nBOB: Hello, Pembroke Cycling Holidays, Bob speaking.\nMARGARET: Oh, hello. I've seen your advert for people to lead cycle trips. Are you the right person to speak to?\nBOB: Yes, I am. Could I have your name please?\nMARGARET: It's Margaret Smith.\nBOB: Are you looking for a permanent job, Margaret?\nMARGARET: No, temporary. I've got a permanent job starting in a few months' time. And I want to do something else until then.\nBOB: What work do you do?\nMARGARET: This will probably sound crazy. I used to be a lawyer, and then I made a complete career change, and I'm going to be a doctor. I've just finished my training.\nBOB: Right, and have you had any experience of leading cycle trips?\nMARGARET: Yes, I've led several bike tours in Africa. The trip to India that I had arranged to lead next month has now been canceled. So when I saw you were advertising for tour leaders, I decided to apply.\nBOB: OK. Now we normally have 2 or 3 leaders on a trip, depending on the size of the group. Some tours are for very experienced cyclists, but we've got a tour coming up soon in Spain. Which is proving so popular, we need an additional leader. It's a cycling holiday for families, would that suit you?\nMARGARET: It certainly would. I enjoy working with children. And I probably need some more experience before I go on a really challenging trip.\nBOB: That tour includes several teenagers. Have you worked with that age group before?\nMARGARET: Yes, I'm a volunteer worker in a youth club, where I help people to improve their cycling skills. Before that, I helped out in a cycling club where I taught beginners.\nBOB: Well, that's great. Now the trip I mentioned is just for a fortnight, but there might be the possibility of leading other tours after that. Would that fit in with your plans?\nMARGARET: That would be fine. I'll be free for five months. My job is due to start on October the second, and I'm available from May the 1st until late September.\nBOB: Good, now is there anything I need to know about the food you eat? We usually have one or two people in the group who don't eat meat, or have some sort of food allergy. So we're always very careful about that.\nMARGARET: Yes, I'm allergic to cheese. Would that be a problem?\nBOB: No, as long as we have enough notice, we can deal with that.\nMARGARET: That's great.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 7 to 10. Now listen and answer questions 7 to 10.\nMARGARET: It sounds really interesting. Would you like me to fill in an application form?\nBOB: Yes, please. Where should I post it to?\nMARGARET: Could you send it to 27 Arbuthnot Place - ARBUTHNOT - Place, Dumfries.\nBOB: And what's the postcode please?\nMARGARET: DG7 4PH.\nBOB: Was that P papa or B bravo?\nMARGARET: P papa.\nBOB: Got that, if you could return the application form by Friday this week, we can interview you on Tuesday next week, say 2:30 would that be possible for you?\nMARGARET: Yes, it's fine. You're quite a long way from where I live, so I'll drive over on Monday. Should I bring anything to the interview?\nBOB: We'll have your application form of course. But we'll need to see any certificates you've got that are relevant in cycling, first aid or whatever.\nMARGARET: OK.\nBOB: And at the interview, we'd like to find out about your experience of being a tour guide. So, could you prepare a 10 minute talk about that please? You don't need slides or any complicated equipment, just some notes.\nMARGARET: Right. I'll start thinking about that straight away.\nBOB: Good. Well, we'll look forward to receiving your application form, and we'll contact you to confirm the interview.\nMARGARET: Thanks very much.\nBOB: Thank you, Margaret. Goodbye.\nMARGARET: Bye.\nANNOUNCER: That is the end of section 1. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "No, temporary",
+        "2": "I'm going to be a doctor",
+        "3": "I've led several bike tours in Africa",
+        "4": "I'm a volunteer worker in a youth club",
+        "5": "I'm available from May the 1st until late September",
+        "6": "I'm allergic to cheese",
+        "7": "27 Arbuthnot Place - ARBUTHNOT - Place, Dumfries",
+        "8": "DG7 4PH",
+        "9": "we can interview you on Tuesday next week",
+        "10": "could you prepare a 10 minute talk about that please?"
+      },
+      "cues": [
+        0.0,
+        0,
+        3.17,
+        14.95,
+        49.57,
+        55.19,
+        65.41,
+        68.97,
+        70.17,
+        74.39,
+        76.53,
+        77.79,
+        79.31,
+        83.97,
+        87.77,
+        93.27,
+        96.45,
+        105.47,
+        112.79,
+        117.09,
+        118.23,
+        122.39,
+        124.55,
+        125.79,
+        127.33,
+        129.21,
+        131.81,
+        133.37,
+        136.33,
+        139.01,
+        141.29,
+        143.41,
+        149.41,
+        151.61,
+        156.09,
+        159.81,
+        165.17,
+        171.07,
+        171.07,
+        176.43,
+        182.77,
+        186.35,
+        189.51,
+        191.01,
+        192.73,
+        198.81,
+        201.23,
+        203.45,
+        210.15,
+        214.23,
+        215.77,
+        223.33,
+        225.17,
+        226.67,
+        228.91,
+        236.71,
+        241.13,
+        246.73,
+        249.31,
+        252.15,
+        253.03,
+        257.23,
+        261.35,
+        287.65,
+        294.91,
+        297.15,
+        299.85,
+        301.25,
+        302.93,
+        315.47,
+        321.43,
+        321.43,
+        324.63,
+        325.65,
+        337.49,
+        338.79,
+        343.07,
+        345.35,
+        348.01,
+        354.79,
+        354.79,
+        360.43,
+        364.45,
+        369.69,
+        370.39,
+        372.69,
+        373.75,
+        379.25,
+        380.47,
+        381.49,
+        382.27,
+        385.65,
+        389.03
       ]
     },
     {
@@ -50,15 +159,16 @@
       "groups": [
         {
           "type": "mcq",
-          "instruction": "Questions 11–20. Choose the correct letter, A, B or C.",
+          "instruction": "Questions 11–14. Choose the correct letter, A, B or C.",
+          "title": "Visiting the Sheepmarket area",
           "questions": [
             {
               "id": 11,
-              "text": "Placeholder question 11",
+              "text": "Which is the most rapidly-growing group of residents in the Sheepmarket area?",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A young professional people",
+                "B students from the university",
+                "C employees in the local market"
               ],
               "answer": [
                 "A"
@@ -66,210 +176,368 @@
             },
             {
               "id": 12,
-              "text": "Placeholder question 12",
+              "text": "The speaker recommends the side streets in the Sheepmarket for their",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A international restaurants.",
+                "B historical buildings.",
+                "C arts and crafts."
               ],
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 13,
-              "text": "Placeholder question 13",
+              "text": "Clothes designed by entrants for the Young Fashion competition must",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A be modelled by the designers themselves.",
+                "B be inspired by aspects of contemporary culture.",
+                "C be made from locally produced materials."
               ],
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 14,
-              "text": "Placeholder question 14",
+              "text": "Car parking is free in some car parks if you",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A stay for less than an hour.",
+                "B buy something in the shops.",
+                "C park in the evenings or at weekends."
               ],
               "answer": [
-                "A"
+                "B"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "type": "map",
+          "instruction": "Questions 15–20. Label the map below.\nChoose the correct letter, A–I, next to Questions 15–20.",
+          "title": "Art and History in the Sheepmarket",
+          "image": "/assets/maps/listening/cambridge-12-test-4-part-2.jpg",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I"
+          ],
+          "questions": [
             {
               "id": 15,
-              "text": "Placeholder question 15",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "The Reynolds House",
               "answer": [
-                "A"
+                "H"
               ]
             },
             {
               "id": 16,
-              "text": "Placeholder question 16",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "The Thumb",
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 17,
-              "text": "Placeholder question 17",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "The Museum",
               "answer": [
-                "A"
+                "F"
               ]
             },
             {
               "id": 18,
-              "text": "Placeholder question 18",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "The Contemporary Art Gallery",
               "answer": [
-                "A"
+                "G"
               ]
             },
             {
               "id": 19,
-              "text": "Placeholder question 19",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "The Warner Gallery",
               "answer": [
-                "A"
+                "I"
               ]
             },
             {
               "id": 20,
-              "text": "Placeholder question 20",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Nucleus",
               "answer": [
-                "A"
+                "B"
               ]
             }
           ]
         }
+      ],
+      "transcript": "Visiting the Sheepmarket area\nANNOUNCER: Section 2. You will hear a podcast about an area called the Sheepmarket in a New Zealand city. First, you have some time to look at questions 11 to 14. Now listen carefully and answer questions 11 to 14.\nSPEAKER: Welcome to this podcast about the Sheepmarket, which is one of the oldest parts of the city. As its name suggests, there was originally a market here where farmers brought their sheep. But now it's been redeveloped into a buzzing vibrant area of the city, which is also home to one of the city's fastest growing communities. The nearby university has always meant the area's popular with students who come in to enjoy the lively nightlife. But now graduates embarking on careers in the world of fashion and design are buying up the new apartments recently built here to replace the small houses where the market workers used to live. The narrow old side streets are great places for finding original pictures, jewelry, and ceramics which won't break the bank, as well as local produce like fruit and vegetables. There's also lots of pavement cafes where you can have a coffee and watch tourists from all over the world go by. The oldest buildings in the area are on the main streets, including the city's first department store. Built in the 1880s, which is still open today. The Sheepmarket is a center for fashion, and there's a policy of encouraging new young designers. The Young Fashion competition is open to local young people who are passionate about fashion. This year, they've been asked to design an outfit based on ideas from the music and technology that's part of their everyday life, using both natural and man-made fibers. The garments will be judged by a panel of experts and fashion designers, and the winning entries will be modeled at a special gala evening. Parking at the Sheepmarket is easy. There are plenty of pay and display car parking spaces on the roadsides, which are fine if you just want to stay for an hour or two. But if you want to spend the day there, it's better to park in one of the four underground car parks. It's not expensive, and if you can present a receipt from one of the local stores, you'll not be charged at all. After 6 pm, many of the car parks have a flat rate which varies, but it is usually very reasonable.\nANNOUNCER: Before you hear the rest of the podcast, you have some time to look at questions 15 to 20. Now listen and answer questions 15 to 20.\nSPEAKER: The Sheepmarket is one of the main centers for art and history in the whole of the country. If you look at our map, you'll see some of the main attractions there. Most visitors start from Crawley Road at the bottom of the map. The Reynolds House is one of the oldest houses in the city, and is open to the public. It's on the north side of Crawley Road, next to the footpath that leads to the public gardens. The area is particularly interesting for its unusual sculptures. The Thumb is just what its name suggests, but it's about 10 meters high. You'll see it on Hill Road. Across the road from the bank. The museum's got a particularly fine collection of New Zealand landscapes. It's on the east side of the Sheepmarket on City Road. It's on the other side of the road from the public gardens, immediately facing the junction with Hill Road. The contemporary art gallery is on a little road that leads off Station Square, not far from the public gardens. The road ends at the gallery, it doesn't go anywhere else. That's open every day except Mondays. The Warner Gallery specializes in 19th century art. It's on City Road, near the junction with Crawley Road, on the same side of the road as the public gardens. It's open on weekdays from 9 to 5, and entry is free. Finally, if you're interested in purchasing high quality artwork, the place to go is Nucleus. You need to go from Crawley Road, up through Station Square, and east along Hill Road. Until you get to a small winding road turning off. Go up there, and it's on your right. If you get to City Road, you've gone too far.\nANNOUNCER: That is the end of section 2. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "graduates embarking on careers in the world of fashion and design are buying up the new apartments",
+        "12": "great places for finding original pictures, jewelry, and ceramics",
+        "13": "based on ideas from the music and technology that's part of their everyday life",
+        "14": "if you can present a receipt from one of the local stores, you'll not be charged at all",
+        "15": "It's on the north side of Crawley Road, next to the footpath that leads to the public gardens",
+        "16": "Across the road from the bank",
+        "17": "It's on the other side of the road from the public gardens, immediately facing the junction with Hill Road",
+        "18": "The road ends at the gallery, it doesn't go anywhere else",
+        "19": "It's on City Road, near the junction with Crawley Road, on the same side of the road as the public gardens",
+        "20": "Go up there, and it's on your right"
+      },
+      "cues": [
+        0.0,
+        0,
+        3.13,
+        10.85,
+        44.77,
+        53.57,
+        59.27,
+        63.95,
+        72.11,
+        77.91,
+        89.97,
+        100.51,
+        106.37,
+        112.19,
+        116.19,
+        122.49,
+        127.91,
+        137.87,
+        145.65,
+        147.83,
+        153.87,
+        158.77,
+        165.73,
+        210.49,
+        210.49,
+        218.63,
+        223.81,
+        227.45,
+        231.13,
+        236.07,
+        242.37,
+        246.43,
+        251.31,
+        253.13,
+        255.79,
+        260.09,
+        264.17,
+        270.63,
+        277.73,
+        281.37,
+        285.01,
+        289.05,
+        295.03,
+        301.07,
+        307.35,
+        312.69,
+        316.19,
+        318.59,
+        324.13,
+        327.93
       ]
     },
     {
       "part": 3,
       "groups": [
         {
-          "type": "checkbox",
-          "instruction": "Questions 21 and 22. Choose TWO letters, A–E.",
-          "ids": [
-            21,
-            22
+          "type": "table-completion",
+          "instruction": "Questions 21–24\nComplete the table below.\nWrite ONE WORD ONLY for each answer.",
+          "title": "Presentation on film adaptations of Shakespeare's plays",
+          "columns": [
+            "Stages of presentation",
+            "Work still to be done"
           ],
-          "max": 2,
-          "text": "Which TWO placeholder statements are correct?",
-          "options": [
-            "A option",
-            "B option",
-            "C option",
-            "D option",
-            "E option"
+          "rows": [
+            [
+              "Introduce Giannetti's book containing a {{21}} of adaptations",
+              "Organise notes"
+            ],
+            [
+              "Ask class to suggest the {{22}} adaptations",
+              "No further work needed"
+            ],
+            [
+              "Present Rachel Malchow's ideas",
+              "Prepare some {{23}}"
+            ],
+            [
+              "Discuss relationship between adaptations and {{24}} at the time of making the film",
+              "No further work needed"
+            ]
           ],
-          "answer": [
-            "A",
-            "B"
-          ]
+          "answers": {
+            "21": [
+              "classification"
+            ],
+            "22": [
+              "worst"
+            ],
+            "23": [
+              "slides"
+            ],
+            "24": [
+              "issues"
+            ]
+          }
         },
         {
           "type": "matching",
-          "instruction": "Questions 23–30. Choose the correct letter, A–F, next to Questions 23–30.",
+          "instruction": "Questions 25–30. What do the speakers say about each of the following films?\nChoose the correct letter, A–G, next to Questions 25–30.",
+          "title": "Films",
+          "optionsTitle": "Comments",
           "options": [
-            "A choice",
-            "B choice",
-            "C choice",
-            "D choice",
-            "E choice",
-            "F choice"
+            "A clearly shows the historical period",
+            "B contains only parts of the play",
+            "C is too similar to another kind of film",
+            "D turned out to be unpopular with audiences",
+            "E presents the play in a different period from the original",
+            "F sets the original in a different country",
+            "G incorporates a variety of art forms"
           ],
           "questions": [
             {
-              "id": 23,
-              "text": "Placeholder item 23",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 24,
-              "text": "Placeholder item 24",
-              "answer": [
-                "A"
-              ]
-            },
-            {
               "id": 25,
-              "text": "Placeholder item 25",
+              "text": "\"Ran\"",
               "answer": [
-                "A"
+                "F"
               ]
             },
             {
               "id": 26,
-              "text": "Placeholder item 26",
+              "text": "\"Much Ado About Nothing\"",
               "answer": [
                 "A"
               ]
             },
             {
               "id": 27,
-              "text": "Placeholder item 27",
+              "text": "\"Romeo & Juliet\"",
               "answer": [
-                "A"
+                "E"
               ]
             },
             {
               "id": 28,
-              "text": "Placeholder item 28",
+              "text": "\"Hamlet\"",
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 29,
-              "text": "Placeholder item 29",
+              "text": "\"Prospero's Books\"",
               "answer": [
-                "A"
+                "G"
               ]
             },
             {
               "id": 30,
-              "text": "Placeholder item 30",
+              "text": "\"Looking for Richard\"",
               "answer": [
-                "A"
+                "B"
               ]
             }
           ]
         }
+      ],
+      "transcript": "Film adaptations of Shakespeare's plays\nANNOUNCER: Section 3. You will hear two students, Katie and Joe discussing a presentation in their Film Studies course. First, you have some time to look at questions 21 to 24. Listen carefully, and answer questions 21 to 24.\nKATIE: Joe, you know I'm giving a presentation in our film studies class next week.\nJOE: Yes.\nKATIE: Well, could we discuss it? I could do with getting someone else's opinion.\nJOE: Of course, Katie. What are you going to talk about?\nKATIE: It's about film adaptations of Shakespeare's plays. I've got very interested in all the different approaches that film directors take.\nJOE: Uh huh.\nKATIE: So I thought I'd start with Giannetti, who's a professor of film and literature, and in one of his books, he came up with a straightforward classification of film adaptations based on how faithful they are to the original plays and novels.\nJOE: Right.\nKATIE: I've already made some notes on that, so I just need to sort those out before the presentation. I thought that next, I'd ask the class to come up with the worst examples of Shakespeare adaptations that they've seen. And to say why, that should be more fun than having their favorite versions.\nJOE: Yes, I can certainly think of a couple.\nKATIE: Hmm. Right, next, I want to talk about Rachel Malchow. I came across something on the internet about her work on film adaptations. And I was thinking of showing some film clips to illustrate her ideas.\nJOE: Will you have enough time though, both to prepare and during the presentation? After all, I doubt if you'll be able to find all the clips you want.\nKATIE: Hmm. Perhaps you're right. OK, well, I'd better do some slides instead. Saying how various films relate to what she says, that should encourage discussion.\nJOE: Hmm.\nKATIE: Next, I want to say something about how plays may be chosen for adaptation. Because they're concerned with issues of the time when the film is made.\nJOE: You mean things like patriotism, or the role of governments?\nKATIE: Exactly. It's quite tricky, but I've got a few ideas I'd like to discuss.\nANNOUNCER: Before you hear the rest of the discussion, you have some time to look at questions 25 to 30. Now listen and answer questions 25 to 30.\nKATIE: And finally, I want to talk about a few adaptations that I think illustrate a range of approaches, and make some comments on them. Do you know the Japanese film Ran?\nJOE: I haven't seen it. It was based on Shakespeare's King Lear, wasn't it?\nKATIE: That's right. It was a very loose adaptation, using the same situation and story, but moving it to 16th century Japan. Instead of 16th century Britain. So, for example, the king's daughters become sons, because in Japanese culture at that time women couldn't succeed to the throne.\nJOE: OK, I hope you're going to talk about the 1993 film of Much Ado About Nothing. I think that's one of the best Shakespeare films. It really brings the play to life, doesn't it?\nKATIE: Yes, I agree. And I think filming it in Italy, where the play is set, makes you see what life was like at the time of the play.\nJOE: Absolutely, right, what's next?\nKATIE: Uh. Next, I thought Romeo and Juliet, the 1996 film, which moves the action into the present day.\nJOE: Yes. It worked really well, I thought, changing the two feuding families in the original to two competing business empires, even though they're speaking in the English of the original play.\nKATIE: You'd expect it would sound really bizarre, but I found I soon got used to it.\nJOE: Me too.\nKATIE: Then I thought I'd include a real Hollywood film. One that's intended to appeal to a mass commercial audience.\nJOE: There must be quite a number of those.\nKATIE: Yes, but I've picked the 1996 film of Hamlet. It included every line of the text, but it's more like a typical action hero movie. There are loads of special effects, but no unifying interpretation of the play.\nJOE: All show and no substance.\nKATIE: Exactly. Then there's Prospero's Books, based on The Tempest. That was really innovative from a stylistic point of view.\nJOE: Didn't it include dance and singing and animation as well as live actors?\nKATIE: Yes, it did. I also want to mention Looking for Richard. Did you ever see it?\nJOE: No, but I've read about it. It was a blend of a documentary with a few scenes from Richard III, wasn't it?\nKATIE: That's right. It's more a way of looking into how people nowadays connect with the playwright. The play is really just the starting point, and that'll be where I finish.\nJOE: Well, it sounds as though it'll be very interesting.\nANNOUNCER: That is the end of Section 3. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "21": "he came up with a straightforward classification of film adaptations",
+        "22": "I'd ask the class to come up with the worst examples of Shakespeare adaptations",
+        "23": "I'd better do some slides instead",
+        "24": "they're concerned with issues of the time when the film is made",
+        "25": "moving it to 16th century Japan",
+        "26": "makes you see what life was like at the time of the play",
+        "27": "which moves the action into the present day",
+        "28": "it's more like a typical action hero movie",
+        "29": "Didn't it include dance and singing and animation as well as live actors?",
+        "30": "It was a blend of a documentary with a few scenes from Richard III"
+      },
+      "cues": [
+        0.0,
+        0,
+        2.91,
+        11.63,
+        37.43,
+        45.15,
+        51.37,
+        52.23,
+        54.49,
+        56.91,
+        58.83,
+        61.11,
+        65.73,
+        72.33,
+        72.33,
+        92.49,
+        92.49,
+        100.39,
+        110.17,
+        116.13,
+        119.73,
+        119.73,
+        125.19,
+        131.21,
+        137.01,
+        142.59,
+        147.11,
+        147.11,
+        150.51,
+        154.71,
+        160.87,
+        163.05,
+        169.17,
+        174.79,
+        178.67,
+        180.27,
+        188.41,
+        193.75,
+        232.83,
+        245.15,
+        248.19,
+        250.01,
+        253.65,
+        254.97,
+        264.69,
+        268.29,
+        280.11,
+        285.85,
+        289.43,
+        292.13,
+        294.21,
+        302.27,
+        305.67,
+        305.67,
+        314.37,
+        315.19,
+        328.81,
+        334.93,
+        336.29,
+        340.89,
+        345.51,
+        347.47,
+        353.81,
+        361.41,
+        367.51,
+        369.39,
+        371.39,
+        376.19,
+        380.45,
+        385.77,
+        387.37,
+        391.07,
+        392.95,
+        395.39,
+        400.77,
+        401.91,
+        407.87,
+        413.71,
+        419.55,
+        423.25
       ]
     },
     {
@@ -277,42 +545,113 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 31–40. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Demo lecture notes",
-          "content": "- Placeholder note 31: {{31}}\n- Placeholder note 32: {{32}}\n- Placeholder note 33: {{33}}\n- Placeholder note 34: {{34}}\n- Placeholder note 35: {{35}}\n- Placeholder note 36: {{36}}\n- Placeholder note 37: {{37}}\n- Placeholder note 38: {{38}}\n- Placeholder note 39: {{39}}\n- Placeholder note 40: {{40}}",
+          "instruction": "Questions 31–40\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "# Noise in Cities\nPast research focused on noise level (measured in decibels) and people's responses.\n### Noise 'maps'\n- show that the highest noise levels are usually found on roads\n- do not show other sources of noise, e.g. when windows are open or people's neighbours are in their {{31}}\n- ignore variations in people's perceptions of noise\n- have made people realize that the noise is a {{32}} issue that must be dealt with\n### Problems caused by noise\n- sleep disturbance\n- increase in amount of stress\n- effect on the {{33}} of schoolchildren\n### Different types of noise\n- Some noises can be considered pleasant e.g. the sound of a {{34}} in a town\n- To investigate this, researchers may use methods from {{35}} sciences e.g. questionnaires\n### What people want\n- Plenty of activity in urban environments which are {{36}}, but also allow people to relax\n- But architects and town planners\n  - do not get much {{37}} in acoustics\n  - regard sound as the responsibility of engineers\n### Understanding sound as an art form\n- We need to know\n  - how sound relates to {{38}}\n  - what can be learnt from psychology about the effects of sound\n  - whether physics can help us understand the {{39}} of sound\n- Virtual reality programs\n  - advantage: predict the effect of buildings\n  - current disadvantage: they are {{40}}",
           "answers": {
             "31": [
-              "answer31"
+              "garden",
+              "gardens"
             ],
             "32": [
-              "answer32"
+              "political"
             ],
             "33": [
-              "answer33"
+              "work",
+              "study"
             ],
             "34": [
-              "answer34"
+              "fountain"
             ],
             "35": [
-              "answer35"
+              "social"
             ],
             "36": [
-              "answer36"
+              "lively"
             ],
             "37": [
-              "answer37"
+              "training"
             ],
             "38": [
-              "answer38"
+              "culture"
             ],
             "39": [
-              "answer39"
+              "nature"
             ],
             "40": [
-              "answer40"
+              "silent"
             ]
           }
         }
+      ],
+      "transcript": "Noise in cities\nANNOUNCER: Section 4. You will hear part of a lecture about noise in cities. First, you have some time to look at questions 31 to 40. Now listen carefully and answer questions 31 to 40.\nSPEAKER: This lecture will be about the science of acoustics, the study of sound in relation to urban environments such as cities. As an acoustic engineer myself I think this is an area where we're likely to see great changes. In the past, researching urban soundscapes was simple. We measured levels of sound in decibels. So I used to take my sound meter, and I measured the noise somewhere. And then I might ask a sample of people to say at what level the sound became annoying. With data like this, acoustic engineers have been able to build up what we call noise maps, maps of the sound environment, but actually these aren't a lot of use. What they do show is that the highest noise levels are generally on roads. Well, that's not really very surprising. But there's quite a lot going on that these maps don't show, because they can't capture the complex way that sound varies over time. So they ignore important issues such as the noise someone might hear from the open windows or gardens of their neighbors, and this sort of noise can be quite significant in summer. We don't have any databases on this sort of information. As well as that, these records of sound levels take no account of the fact that people vary in their perceptions of noise. So someone like me with years of working in acoustics might be very different from you in that regard, but anyway, even though these noise maps are fairly crude, they've been useful in providing information and raising awareness that noise matters. We need to deal with it, and so it's a political matter. And that's important. We need rules and regulations, because noise can cause all sorts of problems. Those of you who are city dwellers know that things go on 24 hours a day, so city dwellers often suffer from interrupted sleep. It's also known that noise can lead to a rise in levels of stress. Due to physical changes in the body, affecting the composition of the blood. And there are other problems as well, for instance, if school children don't have a quiet place to study. Their work will suffer. Now one problem with decibel measurement is that it doesn't differentiate between different types of noise. Some types of sounds that most people would probably think of as nice and relaxing. Might well score quite highly in decibel levels. Think of the sound made by a fountain in a town square, for example. That's not necessarily something that we'd want to control or reduce. So maybe researchers should consider these sorts of sounds in urban design. This is going to be tricky, because just measuring decibel levels isn't going to help us here. Instead, many researchers are using social science techniques, studying people's emotional response to sound by using questionnaires and so on. So what exactly do people want to hear in an urban environment? Some recent interdisciplinary research has come out with results that at first sight seem contradictory. A city needs to have a sense of activity, so it needs to be lively, with sounds like the clack of high heels on a pavement, or the hiss of a coffee machine. But these mustn't be too intrusive, because at the same time, we need to be able to relax. One of the major problems in achieving this will be getting architects and town planners to use the research, apart from studying the basics of acoustics. These people receive very little training in this area, but in fact, they should be regarding sound as an opportunity to add to the experience of urban living. Whereas at present, they tend to see it as something to be avoided or reduced as far as possible, or something that's just a job for engineers, like the street drainage system. What's needed is for noise in cities to be regarded as an aesthetic quality, as something that has the qualities of an art form. If we acknowledge this, then we urgently need to know what governs it, and how designers can work with it. We need to develop a complex understanding of many factors. What is the relationship between sound and culture? What can we learn from disciplines such as psychology about the way that sound interacts with human development and social relationships? And the way that sound affects our thoughts and feelings. Can we learn anything from physics about the nature of sound itself? Today's powerful technologies can also help us. To show us their ideas, and help us to imagine the effect their buildings will have, architects and town planners already use virtual reality - but these programs are silent. In the future, such programs could use realistic sounds, meaning that soundscapes could be explored before being built. So hopefully, using the best technology we can lay our hands on, the city of the future will be a pleasure to the ears as well as the eyes.\nANNOUNCER: That is the end of Section 4. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "31": "the noise someone might hear from the open windows or gardens of their neighbors",
+        "32": "it's a political matter",
+        "33": "Their work will suffer",
+        "34": "Think of the sound made by a fountain in a town square",
+        "35": "many researchers are using social science techniques",
+        "36": "so it needs to be lively",
+        "37": "These people receive very little training in this area",
+        "38": "What is the relationship between sound and culture?",
+        "39": "Can we learn anything from physics about the nature of sound itself?",
+        "40": "but these programs are silent"
+      },
+      "cues": [
+        0.0,
+        0,
+        2.65,
+        8.89,
+        63.51,
+        72.19,
+        81.73,
+        88.15,
+        93.49,
+        96.69,
+        102.01,
+        109.31,
+        122.23,
+        128.07,
+        131.69,
+        140.89,
+        153.73,
+        158.23,
+        166.31,
+        184.31,
+        189.09,
+        190.75,
+        197.79,
+        206.85,
+        210.59,
+        216.15,
+        222.89,
+        225.89,
+        232.95,
+        237.49,
+        241.05,
+        246.45,
+        251.49,
+        256.87,
+        263.28,
+        277.37,
+        282.61,
+        289.41,
+        300.11,
+        307.83,
+        317.91,
+        328.13,
+        339.25,
+        348.23,
+        355.75,
+        360.43,
+        363.77,
+        373.37,
+        377.49,
+        382.85,
+        386.49,
+        398.71,
+        407.07,
+        420.13,
+        423.67
       ]
     }
   ]
