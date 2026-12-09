@@ -7,193 +7,183 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 1–10. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Cambridge 11 Test 2 – demo form",
-          "content": "- Placeholder note 1: {{1}}\n- Placeholder note 2: {{2}}\n- Placeholder note 3: {{3}}\n- Placeholder note 4: {{4}}\n- Placeholder note 5: {{5}}\n- Placeholder note 6: {{6}}\n- Placeholder note 7: {{7}}\n- Placeholder note 8: {{8}}\n- Placeholder note 9: {{9}}\n- Placeholder note 10: {{10}}",
+          "instruction": "Questions 1–10\nComplete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "content": "# Enquiry about joining Youth Council\n- Example: Name: Roger Brown\n- Age: 18\n- Currently staying in a {{1}} during the week\n- Postal address: 17, {{2}} Street, Stamford, Lincs\n- Postcode: {{3}}\n- Occupation: student and part-time job as a {{4}}\n- Studying {{5}} (major subject) and history (minor subject)\n- Hobbies: does a lot of {{6}}, and is interested in the {{7}}\n- On Youth Council, wants to work with young people who are {{8}}\n- Will come to talk to the Elections Officer next Monday at {{9}} pm\n- Mobile number: {{10}}",
           "answers": {
             "1": [
-              "answer1"
+              "hostel"
             ],
             "2": [
-              "answer2"
+              "Buckleigh"
             ],
             "3": [
-              "answer3"
+              "PE9 7QT",
+              "PE97QT"
             ],
             "4": [
-              "answer4"
+              "waiter"
             ],
             "5": [
-              "answer5"
+              "politics"
             ],
             "6": [
-              "answer6"
+              "cycling"
             ],
             "7": [
-              "answer7"
+              "cinema"
             ],
             "8": [
-              "answer8"
+              "disabled"
             ],
             "9": [
-              "answer9"
+              "4.30",
+              "4:30"
             ],
             "10": [
-              "answer10"
+              "07788136711"
             ]
           }
         }
+      ],
+      "transcript": "Enquiry about joining Youth Council\nANNOUNCER: Section 1. You will hear a young man phoning a town's youth council. First, you have some time to look at questions 1 to 5. You will see that there is an example that has been done for you. On this occasion only, the conversation relating to this will be played first.\nCAROLINE: Good morning, Youth Council, Caroline speaking.\nROGER: Oh, hello. I'm interested in standing for election to the Youth Council, and I was told to give you a call.\nCAROLINE: That's good. Could I have your name please?\nROGER: Yes, it's Roger Brown.\nCAROLINE: Thank you.\nANNOUNCER: The young man's name is Roger Brown. So Brown has been written in the space. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Listen carefully, and answer questions 1 to 5.\nCAROLINE: Good morning, Youth Council, Caroline speaking.\nROGER: Oh, hello. I'm interested in standing for election to the Youth Council, and I was told to give you a call.\nCAROLINE: That's good. Could I have your name please?\nROGER: Yes, it's Roger Brown.\nCAROLINE: Thank you. I'm Caroline, the Youth Council administrator. So do you know much about what the Council does, Roger?\nROGER: I've talked to Stephanie. I think she's the chair of the Council.\nCAROLINE: That's right.\nROGER: And she told me a lot about it. How it's a way for young people to discuss local issues, for example. And make suggestions to the town council. That's what made me interested.\nCAROLINE: Fine, well let me take down some of your details. Uh. First of all, how old are you? You know the Council is for young people aged from 13 to 18.\nROGER: I've just turned 18.\nCAROLINE: And where do you live, Roger?\nROGER: Uh. Well, that's a bit complicated. At the moment, I'm looking for a flat to rent here, so I'm in a hostel from Monday to Friday. I go back to my parents' place at the weekend.\nCAROLINE: OK, so where's the best place to send you some information about the Council?\nROGER: Oh, to my parents' address please. That's 17, Buckleigh Street - BUCKLEIGH. Street, Stamford, Lincolnshire, though you don't really need the county.\nCAROLINE: Oh, I know Stamford. It's a lovely town. And what's the postcode?\nROGER: P, e, nine, seven, q, t.\nCAROLINE: Right, thank you. Uh. So are you working here, or are you a student?\nROGER: I started studying at the university a couple of weeks ago, and I've got a part-time job for a few hours a week.\nCAROLINE: What do you do?\nROGER: Well, I've done several different things. I've just finished a short-term contract as a courier, and now I'm working as a waiter in one of the big hotels.\nCAROLINE: Uh huh. That can't leave you much time for studying.\nROGER: Oh, it's not too bad. I manage to fit it all in.\nCAROLINE: What are you studying?\nROGER: My ambition is to go into Parliament eventually, so my major subject is politics. That's partly why I think the Youth Council is important, and want to be a part of it.\nCAROLINE: And I suppose you're also taking a minor subject, aren't you? I know a lot of people study economics too.\nROGER: I chose history, to be honest, I'm not finding it as interesting as I expected.\nANNOUNCER: Before you hear the rest of the phone call, you have some time to look at questions 6 to 10. Now listen and answer questions 6 to 10.\nCAROLINE: OK, so with your studying and your part-time job, do you have time for any other interests or hobbies?\nROGER: Well, I spend quite a lot of time cycling. Both around town to get to university and to work, and also long distance from here to London for instance.\nCAROLINE: That's pretty impressive, anything else?\nROGER: For relaxation, I'm also keen on the cinema. I used to go at least once a week, but I can't manage to go so often now.\nCAROLINE: Right, are you sure you'll have enough time for the Youth Council?\nROGER: Yes, I've worked out that I can afford to reduce my hours at work, and that will make the time.\nCAROLINE: So, is there any particular aspect of the Youth Council's work that appeals to you, Roger?\nROGER: Well, my sister is blind, so I'm particularly interested in working with disabled young people to try and improve the quality of their lives.\nCAROLINE: That's great. Well, the best way to get involved is to be nominated by some people who you know.\nROGER: Right. Can you tell me how to set about organizing that?\nCAROLINE: You should talk to Jeffrey, our Elections Officer. I can arrange a meeting in the Council office with him if you like.\nROGER: Yes, please.\nCAROLINE: He'll be here next Monday, if that suits you.\nROGER: That's the 14th, isn't it? Yes, I can manage late afternoon.\nCAROLINE: Would you like to suggest a time? He generally leaves around 5:30.\nROGER: Well, would 4:30 be OK? My last class finishes at 4, so I'd have plenty of time to get to your office.\nCAROLINE: Right, that's fine. Oh, and could I have a phone number we can contact you on?\nROGER: Yes, my mobile number is 07788136711.\nCAROLINE: Thank you. Well, we'll look forward to seeing you next week.\nROGER: Thanks very much. Goodbye.\nCAROLINE: Bye.\nANNOUNCER: That is the end of section 1. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "so I'm in a hostel from Monday to Friday",
+        "2": "That's 17, Buckleigh Street - BUCKLEIGH",
+        "3": "P, e, nine, seven, q, t",
+        "4": "now I'm working as a waiter in one of the big hotels",
+        "5": "my major subject is politics",
+        "6": "I spend quite a lot of time cycling",
+        "7": "I'm also keen on the cinema",
+        "8": "I'm particularly interested in working with disabled young people",
+        "9": "would 4:30 be OK?",
+        "10": "my mobile number is 07788136711"
+      },
+      "cues": [
+        0.0,
+        0,
+        2.51,
+        8.81,
+        38.15,
+        44.11,
+        53.49,
+        56.01,
+        57.71,
+        63.39,
+        64.31,
+        66.33,
+        68.57,
+        73.11,
+        75.99,
+        81.07,
+        84.27,
+        92.53,
+        100.45,
+        103.49,
+        105.19,
+        110.85,
+        111.81,
+        113.79,
+        116.09,
+        117.49,
+        120.85,
+        124.31,
+        126.07,
+        128.31,
+        129.81,
+        131.93,
+        136.03,
+        138.75,
+        140.79,
+        144.73,
+        144.73,
+        147.31,
+        151.73,
+        153.69,
+        156.11,
+        156.11,
+        158.59,
+        165.37,
+        169.23,
+        172.69,
+        175.95,
+        184.95,
+        191.67,
+        193.49,
+        195.33,
+        197.19,
+        200.99,
+        203.55,
+        203.55,
+        207.19,
+        213.93,
+        215.01,
+        217.33,
+        224.43,
+        225.29,
+        227.13,
+        229.19,
+        230.89,
+        232.43,
+        238.37,
+        243.55,
+        247.31,
+        250.33,
+        258.57,
+        290.63,
+        300.03,
+        305.89,
+        309.73,
+        316.63,
+        319.85,
+        323.53,
+        328.17,
+        331.87,
+        337.93,
+        343.05,
+        353.63,
+        354.95,
+        359.61,
+        361.03,
+        363.85,
+        367.43,
+        371.15,
+        372.39,
+        376.11,
+        378.27,
+        381.39,
+        383.61,
+        386.63,
+        389.65,
+        394.81,
+        396.59,
+        400.21,
+        409.01,
+        410.25,
+        413.11,
+        414.45,
+        415.37,
+        418.91,
+        422.45
       ]
     },
     {
       "part": 2,
       "groups": [
         {
-          "type": "mcq",
-          "instruction": "Questions 11–20. Choose the correct letter, A, B or C.",
-          "questions": [
-            {
-              "id": 11,
-              "text": "Placeholder question 11",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 12,
-              "text": "Placeholder question 12",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 13,
-              "text": "Placeholder question 13",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 14,
-              "text": "Placeholder question 14",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 15,
-              "text": "Placeholder question 15",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 16,
-              "text": "Placeholder question 16",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 17,
-              "text": "Placeholder question 17",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 18,
-              "text": "Placeholder question 18",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 19,
-              "text": "Placeholder question 19",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 20,
-              "text": "Placeholder question 20",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "part": 3,
-      "groups": [
-        {
           "type": "checkbox",
-          "instruction": "Questions 21 and 22. Choose TWO letters, A–E.",
+          "instruction": "Questions 11 and 12. Choose TWO letters, A–E.",
           "ids": [
-            21,
-            22
+            11,
+            12
           ],
           "max": 2,
-          "text": "Which TWO placeholder statements are correct?",
+          "text": "Which TWO changes have been made so far during the refurbishment of the theatre?",
           "options": [
-            "A option",
-            "B option",
-            "C option",
-            "D option",
-            "E option"
+            "A Some rooms now have a different use.",
+            "B A different type of seating has been installed.",
+            "C An elevator has been installed.",
+            "D The outside of the building has been repaired.",
+            "E Extra seats have been added."
           ],
           "answer": [
             "A",
@@ -201,75 +191,401 @@
           ]
         },
         {
-          "type": "matching",
-          "instruction": "Questions 23–30. Choose the correct letter, A–F, next to Questions 23–30.",
+          "type": "checkbox",
+          "instruction": "Questions 13 and 14. Choose TWO letters, A–E.",
+          "ids": [
+            13,
+            14
+          ],
+          "max": 2,
+          "text": "Which TWO facilities does the theatre currently offer to the public?",
           "options": [
-            "A choice",
-            "B choice",
-            "C choice",
-            "D choice",
-            "E choice",
-            "F choice"
+            "A rooms for hire",
+            "B backstage tours",
+            "C hire of costumes",
+            "D a bookshop",
+            "E a café"
+          ],
+          "answer": [
+            "B",
+            "D"
+          ]
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 15 and 16. Choose TWO letters, A–E.",
+          "ids": [
+            15,
+            16
+          ],
+          "max": 2,
+          "text": "Which TWO workshops does the theatre currently offer?",
+          "options": [
+            "A sound",
+            "B acting",
+            "C making puppets",
+            "D make-up",
+            "E lighting"
+          ],
+          "answer": [
+            "C",
+            "E"
+          ]
+        },
+        {
+          "type": "map",
+          "instruction": "Questions 17–20. Label the plan below.\nChoose the correct letter, A–G, next to Questions 17–20.",
+          "title": "Ground floor plan of theatre",
+          "image": "/assets/maps/listening/cambridge-11-test-2-part-2.jpg",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G"
           ],
           "questions": [
             {
-              "id": 23,
-              "text": "Placeholder item 23",
+              "id": 17,
+              "text": "box office",
               "answer": [
-                "A"
+                "G"
               ]
             },
             {
-              "id": 24,
-              "text": "Placeholder item 24",
+              "id": 18,
+              "text": "theatre manager's office",
               "answer": [
-                "A"
+                "D"
               ]
             },
             {
-              "id": 25,
-              "text": "Placeholder item 25",
+              "id": 19,
+              "text": "lighting box",
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
-              "id": 26,
-              "text": "Placeholder item 26",
+              "id": 20,
+              "text": "artistic director's office",
               "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 27,
-              "text": "Placeholder item 27",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 28,
-              "text": "Placeholder item 28",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 29,
-              "text": "Placeholder item 29",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 30,
-              "text": "Placeholder item 30",
-              "answer": [
-                "A"
+                "F"
               ]
             }
           ]
         }
+      ],
+      "transcript": "New staff at the theatre\nANNOUNCER: Section 2. You will hear a woman who works in a theater talking to two new staff members on their first day of work. First, you have some time to look at questions 11 to 16. Now listen carefully and answer questions 11 to 16.\nJODY: Hi, great to see you. I'm Jody, and I'll be looking after both of you for the first month you're working here at the Amersham Theater. I'll tell you something about the theater now, then take you to meet two of the other staff. It's an old building, and it's been modernized several times. In fact, as you can see, we're carrying out a major refurbishment at the moment. The interior has just been repainted, and we're about to start on the exterior of the building. That'll be a big job. The work's running over budget. So we've had to postpone installing an elevator. I hope you're happy running up and down stairs. When the theater was built, people were generally slimmer and shorter than now. And the seats were very close together. We've replaced them with larger seats with more legroom. This means fewer seats in total. But we've taken the opportunity to install seats that can easily be moved to create different acting spaces. We've also turned a few storerooms over to other purposes like using them for meetings. We try hard to involve members of the public in the theater. One way is by organizing backstage tours, so people can be shown round the building. And learn how a theater operates. These are proving very popular. What we're finding is that people want to have lunch or a cup of coffee while they're here. So we're looking into the possibility of opening a café in due course. We have a bookshop, which specializes in books about drama, and that attracts plenty of customers. Then there are two large rooms that will be decorated next month, and they'll be available for hire, for conferences and private functions such as parties. We're also considering hiring out costumes to amateur drama clubs. Now I want to tell you about our workshops. We recently started a program of workshops that anyone can join. Eventually, we intend to run courses in acting. But we're waiting until we've got the right people in place as trainers. That's proving more difficult than we'd expected. There's a big demand to learn about the technical side of putting on a production, and our lighting workshop has already started with great success. We're going to start one on sound next month. A number of people have inquired about workshops on makeup, and that's something we're considering for the future. A surprise success is the workshop on making puppets. We happen to have someone working here, who does it as a hobby, and she offered to run a workshop. It was so popular, we're now running them every month.\nANNOUNCER: Before you hear the rest of the talk, you have some time to look at questions 17 to 20. Now listen and answer questions 17 to 20.\nJODY: Now, a word about the layout of the building. The auditorium, stage and dressing rooms for the actors are all below ground level. Here on the ground floor, we have most of the rooms that the public doesn't see. The majority are internal, so they have windows in the roof to light them. Standing here in the foyer, you're probably wondering why the box office isn't here, where the public would expect to find it. Well, you might have noticed it on your way in. Although it's part of this building, it's next door, with a separate entrance from the road. For the theater manager's office, you go across the foyer, and through the double doors, turn right, and it's the room at the end of the corridor. With the door on the left. The lighting box is where the computerized stage lighting is operated, and it's at the back of the building. When you're through the double doors. Turn left, turn right at the water cooler, and right again at the end. It's the second room along that corridor. The lighting box has a window into the auditorium, which of course is below us. The artistic director's office is through the double doors, turn right, and it's the first room you come to on the right-hand side. And finally, for the moment, the room where I'll take you next, the relaxation room. So, if you'd like to come with me.\nANNOUNCER: That is the end of Section 2. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "We've also turned a few storerooms over to other purposes like using them for meetings",
+        "12": "we've taken the opportunity to install seats that can easily be moved to create different acting spaces",
+        "13": "One way is by organizing backstage tours, so people can be shown round the building",
+        "14": "We have a bookshop, which specializes in books about drama",
+        "15": "A surprise success is the workshop on making puppets",
+        "16": "our lighting workshop has already started with great success",
+        "17": "it's next door, with a separate entrance from the road",
+        "18": "turn right, and it's the room at the end of the corridor",
+        "19": "It's the second room along that corridor",
+        "20": "it's the first room you come to on the right-hand side"
+      },
+      "cues": [
+        0.0,
+        0,
+        2.95,
+        12.91,
+        48.07,
+        57.93,
+        60.49,
+        68.07,
+        74.99,
+        79.57,
+        85.97,
+        92.47,
+        94.87,
+        96.83,
+        100.45,
+        104.03,
+        109.09,
+        112.53,
+        116.87,
+        119.75,
+        127.51,
+        134.89,
+        139.31,
+        145.13,
+        148.03,
+        151.23,
+        156.75,
+        162.68,
+        170.44,
+        181.16,
+        187.18,
+        191.04,
+        196.12,
+        199.62,
+        204.7,
+        208.6,
+        218.52,
+        222.44,
+        229.6,
+        233.98,
+        240.32,
+        247.18,
+        274.38,
+        282.58,
+        286.54,
+        292.94,
+        298.36,
+        304.72,
+        313.6,
+        317.14,
+        323.26,
+        334.2,
+        337.2,
+        345.64,
+        348.04,
+        354.92,
+        358.44,
+        365.0,
+        375.5,
+        382.54,
+        388.02,
+        391.44
+      ]
+    },
+    {
+      "part": 3,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 21–26. Choose the correct letter, A, B or C.",
+          "title": "Rocky Bay field trip",
+          "questions": [
+            {
+              "id": 21,
+              "text": "What do the students agree should be included in their aims?",
+              "options": [
+                "A factors affecting where organisms live",
+                "B the need to preserve endangered species",
+                "C techniques for classifying different organisms"
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 22,
+              "text": "What equipment did they forget to take on the Field Trip?",
+              "options": [
+                "A string",
+                "B a compass",
+                "C a ruler"
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 23,
+              "text": "In Helen's procedure section, Colin suggests a change in",
+              "options": [
+                "A the order in which information is given.",
+                "B the way the information is divided up.",
+                "C the amount of information provided."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 24,
+              "text": "What do they say about the method they used to measure wave speed?",
+              "options": [
+                "A It provided accurate results.",
+                "B It was simple to carry out.",
+                "C It required special equipment."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 25,
+              "text": "What mistake did Helen make when first drawing the map?",
+              "options": [
+                "A She chose the wrong scale.",
+                "B She stood in the wrong place.",
+                "C She did it at the wrong time."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 26,
+              "text": "What do they decide to do next with their map?",
+              "options": [
+                "A scan it onto a computer",
+                "B check it using photographs",
+                "C add information from the internet"
+              ],
+              "answer": [
+                "B"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 27 and 28. Choose TWO letters, A–E.",
+          "ids": [
+            27,
+            28
+          ],
+          "max": 2,
+          "text": "Which TWO problems affecting organisms in the splash zone are mentioned?",
+          "options": [
+            "A lack of water",
+            "B strong winds",
+            "C lack of food",
+            "D high temperatures",
+            "E large waves"
+          ],
+          "answer": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 29 and 30. Choose TWO letters, A–E.",
+          "ids": [
+            29,
+            30
+          ],
+          "max": 2,
+          "text": "Which TWO reasons for possible error will they include in their report?",
+          "options": [
+            "A inaccurate records of the habitat of organisms",
+            "B influence on behaviour of organisms by observer",
+            "C incorrect identification of some organisms",
+            "D making generalisations from a small sample",
+            "E missing some organisms when counting"
+          ],
+          "answer": [
+            "C",
+            "E"
+          ]
+        }
+      ],
+      "transcript": "Rocky Bay field trip\nANNOUNCER: Section 3. You will hear two biology students called Helen and Colin talking about the report they're writing on their recent field trip to a seaside area called Rocky Bay. First, you have some time to look at questions 21 to 26. Now listen carefully, and answer questions 21 to 26.\nHELEN: I've brought my notes on our biology field trip to Rocky Bay, Colin. So we can work on our report on the research we did together.\nCOLIN: OK, I've got mine too. Let's look at the aims of the trip first.\nHELEN: Right, what did you have?\nCOLIN: I just put something about getting experience of the different sorts of procedures used on a field trip, but we need something about what causes different organisms to choose particular habitats.\nHELEN: I agree. And something about finding out how to protect organisms in danger of dying out?\nCOLIN: In our aims? But we weren't really looking at that.\nHELEN: I suppose not. OK, now there's the list of equipment we all had to bring on the field trip. What did they tell us to bring a ruler for?\nCOLIN: It was something about measuring the slope of the shore. But of course we didn't need it, because we were measuring wind direction, and we'd brought the compass for that.\nHELEN: But not the piece of string to hold up in the air. Didn't Mr Blake make a fuss about us leaving that behind?\nCOLIN: Yeah. He does go on. Anyway, it was easy to get one from another of the students.\nHELEN: Now, the next section's the procedure, I sent you the draft of that.\nCOLIN: Yeah. It was clear, but I don't think we need all these details of what time we left and what time we got back, and how we divided up the different research tasks.\nHELEN: OK. I'll look at that again.\nCOLIN: Then we have to describe our method of investigation in detail. So let's begin with how we measured wave speed. I was surprised how straightforward that was.\nHELEN: I'd expected us to have some sort of high-tech device, not just stand there and count the number of waves per minute. Not very precise, but I suppose it was good enough. But the way we measured the amount of salt was interesting, in the water from the rock pools. Yeah, oh, I wanted to check the chemicals we used in the lab when we analyze those samples. Uh. Was it potassium chromate and silver nitrate?\nCOLIN: That's right.\nHELEN: OK, and we need the map of the seashore. You just left that to me. I had to do it while the tide was low. Well, that was OK, but the place I started it from was down on the beach. Then I realized I should have gone up higher to get better visibility. So I had to start all over again, but at least I'd got the squared paper, or I'd have had problems drawing it all to scale.\nCOLIN: Yeah, it looks good. We could get a map of the region off the internet and see if we need to make any changes.\nHELEN: Hmm, I had a look, but I couldn't find anything. But you took some pictures, didn't you?\nCOLIN: Yeah, I'll email you them if you want.\nHELEN: OK, I'll make my amendments using those, then I can scan it into our report. Great.\nANNOUNCER: Before you hear the rest of the discussion, you have some time to look at questions 27 to 30. Now listen and answer questions 27 to 30.\nHELEN: Now, when we get to our findings, I thought we could divide them up into the different zones we identified on the shore, and the problems organisms face in each zone. So for the highest area...\nCOLIN: The splash zone.\nHELEN: Yeah, we found mostly those tiny shellfish that have strong hard shells that act as protection.\nCOLIN: But not from other organisms that might eat them. Predators.\nHELEN: No, that's not the main danger for them, but the shells prevent them from drying out, because they're in the open air for most of the time.\nCOLIN: Right. And since they're exposed they need to be able to find some sort of shelter or cover themselves up, so they don't get too hot. Then in the middle and lower zones nearer the sea, we need to discuss the effects of wave action.\nHELEN: Yes, and how organisms develop structures to prevent themselves from being swept away. Or even destroyed by being smashed against the rocks.\nCOLIN: Hmm. I haven't done anything on the geological changes. I don't know what to put for that.\nHELEN: Hmm. No, we weren't concentrating on that. Maybe we need to find some websites.\nCOLIN: Good idea. I've got the lecture notes from Mr Blake's geology course, but they're too general. But we could ask him which books on our reading list might be most helpful.\nHELEN: Right. OK, now, I did a draft of the section of sources of possible error in our research. But I don't know if you agree, uh, for example, the size of the sample, and whether it's big enough to make any general conclusions from. But I thought actually we did have quite a big sample.\nCOLIN: We did. And our general method of observation seemed quite reliable, but we might not be all that accurate as far as the actual numbers go.\nHELEN: Yeah, we might have missed some organisms, if they were hiding under a rock for example. I wasn't sure about the way we described their habitats. I decided it was probably OK.\nCOLIN: Yeah, and the descriptions we gave of the smaller organisms, they weren't very detailed, but they were adequate in this context. I'm not sure we identified all the species correctly though.\nHELEN: OK, we'd better mention that. Now, how are we going to...\nANNOUNCER: That is the end of section 3. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "21": "we need something about what causes different organisms to choose particular habitats",
+        "22": "But not the piece of string to hold up in the air",
+        "23": "I don't think we need all these details of what time we left and what time we got back",
+        "24": "I was surprised how straightforward that was",
+        "25": "I realized I should have gone up higher to get better visibility",
+        "26": "I'll make my amendments using those",
+        "27": "the shells prevent them from drying out",
+        "28": "so they don't get too hot",
+        "29": "I'm not sure we identified all the species correctly though",
+        "30": "we might have missed some organisms, if they were hiding under a rock for example"
+      },
+      "cues": [
+        0.0,
+        0,
+        1.53,
+        16.95,
+        52.55,
+        62.53,
+        66.71,
+        70.77,
+        72.81,
+        75.49,
+        77.47,
+        89.67,
+        90.75,
+        95.99,
+        97.93,
+        99.63,
+        101.39,
+        106.65,
+        109.15,
+        112.67,
+        118.55,
+        122.19,
+        125.91,
+        126.57,
+        128.25,
+        131.77,
+        136.55,
+        137.77,
+        148.83,
+        149.81,
+        152.07,
+        157.13,
+        160.31,
+        163.13,
+        170.65,
+        174.31,
+        179.45,
+        185.43,
+        185.43,
+        188.65,
+        189.13,
+        193.19,
+        195.73,
+        198.59,
+        203.77,
+        207.09,
+        214.79,
+        217.09,
+        222.01,
+        225.31,
+        227.55,
+        230.25,
+        236.23,
+        239.93,
+        267.09,
+        275.29,
+        286.87,
+        288.57,
+        289.79,
+        296.17,
+        299.07,
+        299.63,
+        307.55,
+        308.43,
+        316.09,
+        322.19,
+        327.09,
+        330.27,
+        330.27,
+        333.51,
+        336.01,
+        336.01,
+        339.35,
+        341.89,
+        343.33,
+        349.05,
+        353.03,
+        354.07,
+        359.93,
+        368.71,
+        371.99,
+        373.03,
+        381.27,
+        386.75,
+        390.17,
+        393.57,
+        402.23,
+        405.65,
+        408.65,
+        413.49,
+        416.85
       ]
     },
     {
@@ -277,42 +593,110 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 31–40. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Demo lecture notes",
-          "content": "- Placeholder note 31: {{31}}\n- Placeholder note 32: {{32}}\n- Placeholder note 33: {{33}}\n- Placeholder note 34: {{34}}\n- Placeholder note 35: {{35}}\n- Placeholder note 36: {{36}}\n- Placeholder note 37: {{37}}\n- Placeholder note 38: {{38}}\n- Placeholder note 39: {{39}}\n- Placeholder note 40: {{40}}",
+          "instruction": "Questions 31–40\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "# Designing a public building: the Taylor Concert Hall\n### Introduction: The designer of a public building may need to consider the building's\n- function\n- physical and {{31}} context\n- symbolic meaning\n### Location and concept of the Concert Hall\n- On the site of a disused {{32}}\n- Beside a {{33}}\n- The design is based on the concept of a mystery\n### Building design\n- It's approached by a {{34}} for pedestrians\n- The building is the shape of a {{35}}\n- One exterior wall acts as a large {{36}}\n- In the auditorium:\n  - The floor is built on huge pads made of {{37}}\n  - the walls are made of local wood and are {{38}} in shape\n  - ceiling panels and {{39}} on walls allow adjustment of acoustics\n### Evaluation\n- Some critics say the {{40}} style of the building is inappropriate",
           "answers": {
             "31": [
-              "answer31"
+              "social"
             ],
             "32": [
-              "answer32"
+              "factory"
             ],
             "33": [
-              "answer33"
+              "canal"
             ],
             "34": [
-              "answer34"
+              "bridge"
             ],
             "35": [
-              "answer35"
+              "box"
             ],
             "36": [
-              "answer36"
+              "screen"
             ],
             "37": [
-              "answer37"
+              "rubber"
             ],
             "38": [
-              "answer38"
+              "curved"
             ],
             "39": [
-              "answer39"
+              "curtains"
             ],
             "40": [
-              "answer40"
+              "international"
             ]
           }
         }
+      ],
+      "transcript": "Designing a public building: the Taylor Concert Hall\nANNOUNCER: Section 4. You will hear part of a lecture to students of architecture about the design of a public building. First, you have some time to look at questions 31 to 40. Now listen carefully and answer questions 31 to 40.\nSPEAKER: We've been discussing the factors the architect has to consider when designing domestic buildings. I'm going to move on now to consider the design of public buildings. And I'll illustrate this by referring to the new Taylor Concert Hall that's recently been completed here in the city. So, as with a domestic building. When designing a public building, an architect needs to consider the function of the building. Uh. For example, is it to be used primarily for entertainment? Or for education, or for administration. The second thing the architect needs to think about is the context of the building. This includes its physical location obviously, but it also includes the social meaning of the building. How it relates to the people it's built for. And finally, for important public buildings, the architect may also be looking for a central symbolic idea on which to base the design. A sort of metaphor for the building, and the way in which it is used. Let's look at the new Taylor Concert Hall in relation to these ideas. The location chosen was a site in a rundown district that has been ignored in previous redevelopment plans. It was occupied by a factory that had been empty for some years. The whole area was some distance from the high-rise office blocks of the central business district and shopping center. But it was only 1 km from the ring road. The site itself was bordered to the north by a canal, which had once been used by boats bringing in raw materials when the area was used for manufacturing. The architect chosen for the project was Tom Harrison. He found the main design challenge was the location of the site, in an area that had no neighboring buildings of any importance. To reflect the fact that the significance of the building in this quite run-down location was as yet unknown, he decided to create a building centered around the idea of a mystery. Something whose meaning still has to be discovered. So, how was this reflected in the design of the building? Well, Harrison decided to create pedestrian access to the building. And to make use of the presence of water on the site. As people approach the entrance, they therefore have to cross over a bridge. He wanted to give people a feeling of suspense. As they see the building first from a distance, and then close up. And the initial impression he wanted to create from the shape of the building as a whole was that of a box. The first side that people see, the southern wall, is just a high flat wall, uninterrupted by any windows. Ha, this might sound off-putting. But it supports Harrison's concept of the building, that the person approaching is intrigued, and wonders what will be inside. And this flat wall also has another purpose. At night time, projectors are switched on, and it functions as a huge screen onto which images are projected. The auditorium itself seats 1500 people. The floor's supported by 10 massive pads. These are constructed from rubber, and so are able to absorb any vibrations from outside. And prevent them from affecting the auditorium. The walls are made of several layers of honey colored wood, all sourced from local beech trees. In order to improve the acoustic properties of the auditorium and to amplify the sound, they are not straight, they are curved. The acoustics are also adjustable. According to the size of orchestra and the type of music being played, in order to achieve this, there are nine movable panels in the ceiling above the orchestra. Which are all individually motorized, and the walls also have curtains, which can be opened or closed to change the acoustics. The reaction of the public to the new building has generally been positive. However, the evaluation of some critics has been less enthusiastic. In spite of Harrison's efforts to use local materials, they criticize the style of the design as being international, rather than local, and say it doesn't reflect features of the landscape or society for which it is built.\nANNOUNCER: That is the end of Section 4. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "31": "it also includes the social meaning of the building",
+        "32": "It was occupied by a factory that had been empty for some years",
+        "33": "The site itself was bordered to the north by a canal",
+        "34": "they therefore have to cross over a bridge",
+        "35": "the shape of the building as a whole was that of a box",
+        "36": "it functions as a huge screen onto which images are projected",
+        "37": "These are constructed from rubber",
+        "38": "they are not straight, they are curved",
+        "39": "the walls also have curtains",
+        "40": "they criticize the style of the design as being international"
+      },
+      "cues": [
+        0.0,
+        0,
+        2.91,
+        12.21,
+        91.65,
+        91.65,
+        99.43,
+        104.01,
+        112.65,
+        115.89,
+        122.33,
+        122.33,
+        127.01,
+        131.01,
+        136.33,
+        144.51,
+        148.03,
+        158.13,
+        163.49,
+        168.99,
+        176.21,
+        180.91,
+        188.23,
+        191.15,
+        203.25,
+        207.17,
+        215.83,
+        229.47,
+        233.41,
+        238.17,
+        242.59,
+        247.29,
+        252.55,
+        254.87,
+        259.37,
+        266.91,
+        275.23,
+        277.21,
+        286.11,
+        290.13,
+        302.07,
+        306.55,
+        309.45,
+        315.55,
+        319.53,
+        326.51,
+        335.39,
+        337.27,
+        347.73,
+        358.47,
+        362.51,
+        369.01,
+        392.71,
+        392.71
       ]
     }
   ]
