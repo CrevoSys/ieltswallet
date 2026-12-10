@@ -9,7 +9,8 @@
     "test:db": "node scripts/test-db.mjs",
     "lint": "eslint",
     "test": "node --test 'src/lib/**/*.test.ts'",
-    "listening:demo": "node scripts/generate-demo-data.ts"
+    "listening:demo": "node scripts/generate-demo-data.ts",
+    "reading:demo": "node scripts/generate-reading-demo.ts"
   },
   "dependencies": {
     "@auth/mongodb-adapter": "^3.11.1",

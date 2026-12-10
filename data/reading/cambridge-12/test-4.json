@@ -1,0 +1,425 @@
+{
+  "book": 12,
+  "test": 4,
+  "parts": [
+    {
+      "part": 1,
+      "title": "Cambridge 12 Test 4 – demo passage 1",
+      "passage": "A Placeholder paragraph A of reading passage 1. Replace with the real text.\n\nB Placeholder paragraph B of reading passage 1. Replace with the real text.\n\nC Placeholder paragraph C of reading passage 1. Replace with the real text.\n\nD Placeholder paragraph D of reading passage 1. Replace with the real text.\n\nE Placeholder paragraph E of reading passage 1. Replace with the real text.",
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 1–7. Do the following statements agree with the information given in the passage?\nChoose TRUE, FALSE or NOT GIVEN.",
+          "questions": [
+            {
+              "id": 1,
+              "text": "Placeholder statement 1",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "answer": [
+                "TRUE"
+              ]
+            },
+            {
+              "id": 2,
+              "text": "Placeholder statement 2",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "answer": [
+                "TRUE"
+              ]
+            },
+            {
+              "id": 3,
+              "text": "Placeholder statement 3",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "answer": [
+                "TRUE"
+              ]
+            },
+            {
+              "id": 4,
+              "text": "Placeholder statement 4",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "answer": [
+                "TRUE"
+              ]
+            },
+            {
+              "id": 5,
+              "text": "Placeholder statement 5",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "answer": [
+                "TRUE"
+              ]
+            },
+            {
+              "id": 6,
+              "text": "Placeholder statement 6",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "answer": [
+                "TRUE"
+              ]
+            },
+            {
+              "id": 7,
+              "text": "Placeholder statement 7",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "answer": [
+                "TRUE"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 8–13. Complete the notes below.\nChoose ONE WORD ONLY from the passage for each answer.",
+          "content": "- Placeholder note 8: {{8}}\n- Placeholder note 9: {{9}}\n- Placeholder note 10: {{10}}\n- Placeholder note 11: {{11}}\n- Placeholder note 12: {{12}}\n- Placeholder note 13: {{13}}",
+          "answers": {
+            "8": [
+              "answer8"
+            ],
+            "9": [
+              "answer9"
+            ],
+            "10": [
+              "answer10"
+            ],
+            "11": [
+              "answer11"
+            ],
+            "12": [
+              "answer12"
+            ],
+            "13": [
+              "answer13"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "Cambridge 12 Test 4 – demo passage 2",
+      "passage": "A Placeholder paragraph A of reading passage 2. Replace with the real text.\n\nB Placeholder paragraph B of reading passage 2. Replace with the real text.\n\nC Placeholder paragraph C of reading passage 2. Replace with the real text.\n\nD Placeholder paragraph D of reading passage 2. Replace with the real text.\n\nE Placeholder paragraph E of reading passage 2. Replace with the real text.",
+      "groups": [
+        {
+          "type": "matching",
+          "instruction": "Questions 14–18. Choose the correct heading for each paragraph from the list of headings below.",
+          "options": [
+            "i first heading",
+            "ii second heading",
+            "iii third heading",
+            "iv fourth heading",
+            "v fifth heading",
+            "vi sixth heading",
+            "vii seventh heading"
+          ],
+          "questions": [
+            {
+              "id": 14,
+              "text": "Paragraph A",
+              "answer": [
+                "i"
+              ]
+            },
+            {
+              "id": 15,
+              "text": "Paragraph B",
+              "answer": [
+                "i"
+              ]
+            },
+            {
+              "id": 16,
+              "text": "Paragraph C",
+              "answer": [
+                "i"
+              ]
+            },
+            {
+              "id": 17,
+              "text": "Paragraph D",
+              "answer": [
+                "i"
+              ]
+            },
+            {
+              "id": 18,
+              "text": "Paragraph E",
+              "answer": [
+                "i"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "instruction": "Questions 19–22. Choose the correct letter, A, B, C or D.",
+          "questions": [
+            {
+              "id": 19,
+              "text": "Placeholder question 19",
+              "options": [
+                "A first option",
+                "B second option",
+                "C third option",
+                "D fourth option"
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 20,
+              "text": "Placeholder question 20",
+              "options": [
+                "A first option",
+                "B second option",
+                "C third option",
+                "D fourth option"
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 21,
+              "text": "Placeholder question 21",
+              "options": [
+                "A first option",
+                "B second option",
+                "C third option",
+                "D fourth option"
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 22,
+              "text": "Placeholder question 22",
+              "options": [
+                "A first option",
+                "B second option",
+                "C third option",
+                "D fourth option"
+              ],
+              "answer": [
+                "A"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 23–26. Complete the notes below.\nChoose ONE WORD ONLY from the passage for each answer.",
+          "content": "- Placeholder note 23: {{23}}\n- Placeholder note 24: {{24}}\n- Placeholder note 25: {{25}}\n- Placeholder note 26: {{26}}",
+          "answers": {
+            "23": [
+              "answer23"
+            ],
+            "24": [
+              "answer24"
+            ],
+            "25": [
+              "answer25"
+            ],
+            "26": [
+              "answer26"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "Cambridge 12 Test 4 – demo passage 3",
+      "passage": "A Placeholder paragraph A of reading passage 3. Replace with the real text.\n\nB Placeholder paragraph B of reading passage 3. Replace with the real text.\n\nC Placeholder paragraph C of reading passage 3. Replace with the real text.\n\nD Placeholder paragraph D of reading passage 3. Replace with the real text.\n\nE Placeholder paragraph E of reading passage 3. Replace with the real text.",
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 27–31. Choose the correct letter, A, B, C or D.",
+          "questions": [
+            {
+              "id": 27,
+              "text": "Placeholder question 27",
+              "options": [
+                "A first option",
+                "B second option",
+                "C third option",
+                "D fourth option"
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 28,
+              "text": "Placeholder question 28",
+              "options": [
+                "A first option",
+                "B second option",
+                "C third option",
+                "D fourth option"
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 29,
+              "text": "Placeholder question 29",
+              "options": [
+                "A first option",
+                "B second option",
+                "C third option",
+                "D fourth option"
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 30,
+              "text": "Placeholder question 30",
+              "options": [
+                "A first option",
+                "B second option",
+                "C third option",
+                "D fourth option"
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 31,
+              "text": "Placeholder question 31",
+              "options": [
+                "A first option",
+                "B second option",
+                "C third option",
+                "D fourth option"
+              ],
+              "answer": [
+                "A"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "instruction": "Questions 32–36. Do the following statements agree with the information given in the passage?\nChoose TRUE, FALSE or NOT GIVEN.",
+          "questions": [
+            {
+              "id": 32,
+              "text": "Placeholder statement 32",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "answer": [
+                "TRUE"
+              ]
+            },
+            {
+              "id": 33,
+              "text": "Placeholder statement 33",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "answer": [
+                "TRUE"
+              ]
+            },
+            {
+              "id": 34,
+              "text": "Placeholder statement 34",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "answer": [
+                "TRUE"
+              ]
+            },
+            {
+              "id": 35,
+              "text": "Placeholder statement 35",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "answer": [
+                "TRUE"
+              ]
+            },
+            {
+              "id": 36,
+              "text": "Placeholder statement 36",
+              "options": [
+                "TRUE",
+                "FALSE",
+                "NOT GIVEN"
+              ],
+              "answer": [
+                "TRUE"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 37–40. Complete the notes below.\nChoose ONE WORD ONLY from the passage for each answer.",
+          "content": "- Placeholder note 37: {{37}}\n- Placeholder note 38: {{38}}\n- Placeholder note 39: {{39}}\n- Placeholder note 40: {{40}}",
+          "answers": {
+            "37": [
+              "answer37"
+            ],
+            "38": [
+              "answer38"
+            ],
+            "39": [
+              "answer39"
+            ],
+            "40": [
+              "answer40"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
