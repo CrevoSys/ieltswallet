@@ -13,6 +13,7 @@ import {
   Clock,
   Package,
   NotebookPen,
+  Headphones,
   LogOut,
   Settings,
   ShieldCheck,
@@ -91,7 +92,14 @@ const Navbar = () => {
     { icon: LayoutDashboard, label: "Dashboard", href: "/dashboard" },
     { icon: Clock, label: "Mock Tests", href: "/mock-tests" },
     { icon: BookOpen, label: "Materials", href: "/materials" },
-    { icon: NotebookPen, label: "Practice", href: "/practice" },
+    {
+      label: "Practice",
+      icon: "",
+      children: [
+        { label: "Listening", href: "/listening", icon: Headphones, description: "Cambridge 10–21 listening tests" },
+        { label: "Reading", href: "/reading", icon: NotebookPen, description: "Cambridge 10–21 reading tests" },
+      ]
+    },
     {
       label: "More",
       icon: "",

@@ -72,7 +72,7 @@ const MODULES: ModuleCard[] = [
     cardBg: "bg-[#EEFAF3] dark:bg-emerald-950/30",
     badgeBg: "bg-primary/90 text-white border-primary/40",
     buttonClass: "bg-gradient-primary hover:bg-gradient-primary-hover text-white shadow-primary/30",
-    href: "/practice/cambridge",
+    href: "/reading",
   },
   {
     id: "writing",

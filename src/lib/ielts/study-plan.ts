@@ -18,8 +18,8 @@ export interface PlanDay {
 const MODULES: Module[] = ["listening", "reading", "writing", "speaking"];
 
 const TASKS: Record<Module, { href: string; minutes: number; practice: string; baseline: string }> = {
-  listening: { href: "/practice/cambridge", minutes: 40, practice: "Cambridge Listening test + review mistakes", baseline: "Take a baseline Cambridge Listening test" },
-  reading: { href: "/practice/cambridge", minutes: 60, practice: "Cambridge Reading test + review mistakes", baseline: "Take a baseline Cambridge Reading test" },
+  listening: { href: "/listening", minutes: 40, practice: "Cambridge Listening test + review mistakes", baseline: "Take a baseline Cambridge Listening test" },
+  reading: { href: "/reading", minutes: 60, practice: "Cambridge Reading test + review mistakes", baseline: "Take a baseline Cambridge Reading test" },
   writing: { href: "/writing-lab", minutes: 45, practice: "Write a Task 2 essay, get AI band score & rewrite", baseline: "Write your first essay for an AI band score" },
   speaking: { href: "/speaking-practice/agent", minutes: 20, practice: "Full speaking mock with the AI examiner", baseline: "Do a baseline speaking mock with the AI examiner" },
 };
@@ -65,7 +65,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 /** Onboarding "How long can you study?" choices → plan length in weeks. */
 const DURATION_WEEKS: Record<string, number> = { "1 month": 4, "3 months": 13, "6 months": 26, "1 year": 52 };
 
-const BOOKS = 19;
+const BOOKS = [21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10]; // newest first
 const TESTS_PER_BOOK = 4;
 
 export type Phase = "Foundation" | "Practice" | "Mock & review";
@@ -86,12 +86,12 @@ export interface StoredPlanDay {
 export const addDays = (iso: string, n: number) =>
   new Date(Date.parse(`${iso}T00:00:00Z`) + n * DAY_MS).toISOString().slice(0, 10);
 
-/** Every Cambridge test for a module in book order, untaken ones first. `done` holds "book3/listening/test2" keys. */
+/** Every Cambridge test for a module, newest book first, untaken ones first. `done` holds "cambridge-21/listening/test-2" keys (TestResult ids). */
 function testQueue(mod: Module, done: Set<string>) {
   const all: { book: number; test: number }[] = [];
-  for (let book = 1; book <= BOOKS; book++)
+  for (const book of BOOKS)
     for (let test = 1; test <= TESTS_PER_BOOK; test++) all.push({ book, test });
-  const isDone = (t: { book: number; test: number }) => done.has(`book${t.book}/${mod}/test${t.test}`);
+  const isDone = (t: { book: number; test: number }) => done.has(`cambridge-${t.book}/${mod}/test-${t.test}`);
   return [...all.filter((t) => !isDone(t)), ...all.filter(isDone)];
 }
 
@@ -137,7 +137,8 @@ export function buildFullPlan(
         title: `Cambridge ${book} · ${cap(d.module)} Test ${test}`,
         detail: d.detail,
         minutes: d.minutes,
-        href: `/practice/cambridge/book${book}/${d.module}/test${test}`,
+        // Writing and speaking have no per-test pages yet.
+        href: d.module === "listening" || d.module === "reading" ? `/${d.module}/${book}/${test}` : TASKS[d.module].href,
       });
     });
   }

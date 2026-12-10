@@ -77,12 +77,12 @@ export function getMonthEvents(year: number, month: number, examDate?: string | 
   // Partial (single-module) tests, rotating modules.
   [5, 12, 19, 26].filter((d) => d <= days).forEach((d, i) => {
     const mod = PARTIAL_MODULES[(i + month) % 4];
-    const book = ((month + i) % 19) + 1;
+    const book = 10 + ((month + i) % 12); // Cambridge 10–21
     const test = (i % 4) + 1;
     events.push({
       id: `partial-${year}-${month}-${d}`, kind: "partial", date: isoDay(year, month, d), time: "7:00 PM",
       title: `${mod[0].toUpperCase()}${mod.slice(1)} partial test`, detail: `Cambridge ${book} · Test ${test}`,
-      href: `/practice/cambridge/book${book}/${mod}/test${test}`,
+      href: mod === "listening" || mod === "reading" ? `/${mod}/${book}/${test}` : mod === "writing" ? "/writing-lab" : "/speaking-practice",
     });
   });
 
