@@ -13,7 +13,7 @@ Last updated: **2026-12-10**
 
 | Module | Engine | Cambridge content | Notes |
 | --- | --- | --- | --- |
-| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **47 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×4, C14 ×4, C13 ×4, C12 ×4, C11 ×4, C10 ×3 | Answer finder (`answerQuotes`) on every test added so far |
+| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **48 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×4, C14 ×4, C13 ×4, C12 ×4, C11 ×4, C10 ×4 | Answer finder (`answerQuotes`) on every test added so far |
 | 📖 Reading | ❌ Placeholder questions only (`src/app/practice/cambridge/data`) | 0 / 48 | Biggest piece of work left |
 | ✍️ Writing | ⚠️ Free essay checker at `/writing-lab` (AI eval + rewrite) | 0 / 48 | No Cambridge Task 1/Task 2 prompts yet |
 | 🗣️ Speaking | ⚠️ AI examiner at `/speaking-practice` (Vapi) | 0 / 48 | No Cambridge Part 1–3 questions; minutes spoken not saved |
@@ -23,12 +23,13 @@ Last updated: **2026-12-10**
 
 ## Next up
 
-**Next session** (Cambridge 10 Tests 1–3 done)
-1. Cambridge 10 Test 4
+**Next session** (Listening 48 / 48 🎉, Phase 1 done)
+1. Phase 2 QA: recheck the answer keys for C10–C17, open every book, submit one test per book, check the band score and dashboard progress
+2. `npm run lint` and `npm run build`; delete the old Book 1 listening placeholder data if still unreachable
+3. Fix the "Books 1–19" text (`src/app/practice/page.tsx`, `HeroSection.tsx`, README)
+4. Open a PR from `listening` to `main`
 
-If no answer key is pasted, work the answers out from the transcript and note it in the Done log (as for C17 T3–T4).
-
-**After that:** **Listening 48 / 48** 🎉 — tick Tue 8 Dec.
+**After that:** Phase 3, the Reading engine (11 Dec).
 
 ---
 
@@ -56,7 +57,7 @@ No buffer days, so check each answer key while you add the test.
 - [x] **Sat 5 Dec** (10 tests): C19 Test 3, Test 4 · C18 Tests 1–4 · C17 Tests 1–4 ✅ (C17 finished on 6 Dec)
 - [x] **Sun 6 Dec** (10 tests): C16 Tests 1–4 · C15 Tests 1–4 · C14 Test 1, Test 2
 - [x] **Mon 7 Dec** (10 tests): C14 Test 3, Test 4 · C13 Tests 1–4 · C12 Tests 1–4 ✅ (C12 finished on 10 Dec)
-- [ ] **Tue 8 Dec** (8 tests): C11 Tests 1–4 · C10 Tests 1–4. **Listening 48 / 48** 🎉
+- [x] **Tue 8 Dec** (8 tests): C11 Tests 1–4 · C10 Tests 1–4. **Listening 48 / 48** 🎉 ✅ (finished on 10 Dec)
 
 ### Phase 2: Listening wrap-up (9 – 10 Dec)
 
@@ -157,3 +158,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-10 | C10 Test 1 (notes, table, checkbox, notes, MCQ, notes ×2; answers from the key the user pasted; P1 postcode cues set by hand) | `245a992` |
 | 2026-12-10 | C10 Test 2 (notes, MCQ, matching, checkbox ×2, MCQ, notes; answers from the key the user pasted; no hand-fixed cues needed) | `541a145` |
 | 2026-12-10 | C10 Test 3 (notes, checkbox, MCQ, matching ×2, MCQ, notes; answers from the key the user pasted; no hand-fixed cues needed) | `21fec81` |
+| 2026-12-10 | C10 Test 4 (notes, table ×2, MCQ ×2, checkbox ×2, matching, notes; answers from the key the user pasted; no hand-fixed cues needed; **Listening 48 / 48**) | `a32fe0c` |
