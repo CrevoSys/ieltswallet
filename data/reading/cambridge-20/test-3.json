@@ -5,20 +5,15 @@
     {
       "part": 1,
       "title": "Cambridge 20 Test 3 – demo passage 1",
-      "passage": "A Placeholder paragraph A of reading passage 1. Replace with the real text.\n\nB Placeholder paragraph B of reading passage 1. Replace with the real text.\n\nC Placeholder paragraph C of reading passage 1. Replace with the real text.\n\nD Placeholder paragraph D of reading passage 1. Replace with the real text.\n\nE Placeholder paragraph E of reading passage 1. Replace with the real text.",
+      "passage": "A\n\nPlaceholder paragraph A of reading passage 1. Replace with the real text.\n\nB\n\nPlaceholder paragraph B of reading passage 1. Replace with the real text.\n\nC\n\nPlaceholder paragraph C of reading passage 1. Replace with the real text.\n\nD\n\nPlaceholder paragraph D of reading passage 1. Replace with the real text.\n\nE\n\nPlaceholder paragraph E of reading passage 1. Replace with the real text.",
       "groups": [
         {
-          "type": "mcq",
+          "type": "tfng",
           "instruction": "Questions 1–7. Do the following statements agree with the information given in the passage?\nChoose TRUE, FALSE or NOT GIVEN.",
           "questions": [
             {
               "id": 1,
               "text": "Placeholder statement 1",
-              "options": [
-                "TRUE",
-                "FALSE",
-                "NOT GIVEN"
-              ],
               "answer": [
                 "TRUE"
               ]
@@ -26,11 +21,6 @@
             {
               "id": 2,
               "text": "Placeholder statement 2",
-              "options": [
-                "TRUE",
-                "FALSE",
-                "NOT GIVEN"
-              ],
               "answer": [
                 "TRUE"
               ]
@@ -38,11 +28,6 @@
             {
               "id": 3,
               "text": "Placeholder statement 3",
-              "options": [
-                "TRUE",
-                "FALSE",
-                "NOT GIVEN"
-              ],
               "answer": [
                 "TRUE"
               ]
@@ -50,11 +35,6 @@
             {
               "id": 4,
               "text": "Placeholder statement 4",
-              "options": [
-                "TRUE",
-                "FALSE",
-                "NOT GIVEN"
-              ],
               "answer": [
                 "TRUE"
               ]
@@ -62,11 +42,6 @@
             {
               "id": 5,
               "text": "Placeholder statement 5",
-              "options": [
-                "TRUE",
-                "FALSE",
-                "NOT GIVEN"
-              ],
               "answer": [
                 "TRUE"
               ]
@@ -74,11 +49,6 @@
             {
               "id": 6,
               "text": "Placeholder statement 6",
-              "options": [
-                "TRUE",
-                "FALSE",
-                "NOT GIVEN"
-              ],
               "answer": [
                 "TRUE"
               ]
@@ -86,11 +56,6 @@
             {
               "id": 7,
               "text": "Placeholder statement 7",
-              "options": [
-                "TRUE",
-                "FALSE",
-                "NOT GIVEN"
-              ],
               "answer": [
                 "TRUE"
               ]
@@ -127,54 +92,55 @@
     {
       "part": 2,
       "title": "Cambridge 20 Test 3 – demo passage 2",
-      "passage": "A Placeholder paragraph A of reading passage 2. Replace with the real text.\n\nB Placeholder paragraph B of reading passage 2. Replace with the real text.\n\nC Placeholder paragraph C of reading passage 2. Replace with the real text.\n\nD Placeholder paragraph D of reading passage 2. Replace with the real text.\n\nE Placeholder paragraph E of reading passage 2. Replace with the real text.",
+      "passage": "A\n\nPlaceholder paragraph A of reading passage 2. Replace with the real text.\n\nB\n\nPlaceholder paragraph B of reading passage 2. Replace with the real text.\n\nC\n\nPlaceholder paragraph C of reading passage 2. Replace with the real text.\n\nD\n\nPlaceholder paragraph D of reading passage 2. Replace with the real text.\n\nE\n\nPlaceholder paragraph E of reading passage 2. Replace with the real text.",
       "groups": [
         {
           "type": "matching",
           "instruction": "Questions 14–18. Choose the correct heading for each paragraph from the list of headings below.",
+          "optionsTitle": "List of Headings",
           "options": [
-            "i first heading",
-            "ii second heading",
-            "iii third heading",
-            "iv fourth heading",
-            "v fifth heading",
-            "vi sixth heading",
-            "vii seventh heading"
+            "A first heading",
+            "B second heading",
+            "C third heading",
+            "D fourth heading",
+            "E fifth heading",
+            "F sixth heading",
+            "G seventh heading"
           ],
           "questions": [
             {
               "id": 14,
               "text": "Paragraph A",
               "answer": [
-                "i"
+                "A"
               ]
             },
             {
               "id": 15,
               "text": "Paragraph B",
               "answer": [
-                "i"
+                "A"
               ]
             },
             {
               "id": 16,
               "text": "Paragraph C",
               "answer": [
-                "i"
+                "A"
               ]
             },
             {
               "id": 17,
               "text": "Paragraph D",
               "answer": [
-                "i"
+                "A"
               ]
             },
             {
               "id": 18,
               "text": "Paragraph E",
               "answer": [
-                "i"
+                "A"
               ]
             }
           ]
@@ -261,7 +227,7 @@
     {
       "part": 3,
       "title": "Cambridge 20 Test 3 – demo passage 3",
-      "passage": "A Placeholder paragraph A of reading passage 3. Replace with the real text.\n\nB Placeholder paragraph B of reading passage 3. Replace with the real text.\n\nC Placeholder paragraph C of reading passage 3. Replace with the real text.\n\nD Placeholder paragraph D of reading passage 3. Replace with the real text.\n\nE Placeholder paragraph E of reading passage 3. Replace with the real text.",
+      "passage": "A\n\nPlaceholder paragraph A of reading passage 3. Replace with the real text.\n\nB\n\nPlaceholder paragraph B of reading passage 3. Replace with the real text.\n\nC\n\nPlaceholder paragraph C of reading passage 3. Replace with the real text.\n\nD\n\nPlaceholder paragraph D of reading passage 3. Replace with the real text.\n\nE\n\nPlaceholder paragraph E of reading passage 3. Replace with the real text.",
       "groups": [
         {
           "type": "mcq",
@@ -335,17 +301,12 @@
           ]
         },
         {
-          "type": "mcq",
+          "type": "tfng",
           "instruction": "Questions 32–36. Do the following statements agree with the information given in the passage?\nChoose TRUE, FALSE or NOT GIVEN.",
           "questions": [
             {
               "id": 32,
               "text": "Placeholder statement 32",
-              "options": [
-                "TRUE",
-                "FALSE",
-                "NOT GIVEN"
-              ],
               "answer": [
                 "TRUE"
               ]
@@ -353,11 +314,6 @@
             {
               "id": 33,
               "text": "Placeholder statement 33",
-              "options": [
-                "TRUE",
-                "FALSE",
-                "NOT GIVEN"
-              ],
               "answer": [
                 "TRUE"
               ]
@@ -365,11 +321,6 @@
             {
               "id": 34,
               "text": "Placeholder statement 34",
-              "options": [
-                "TRUE",
-                "FALSE",
-                "NOT GIVEN"
-              ],
               "answer": [
                 "TRUE"
               ]
@@ -377,11 +328,6 @@
             {
               "id": 35,
               "text": "Placeholder statement 35",
-              "options": [
-                "TRUE",
-                "FALSE",
-                "NOT GIVEN"
-              ],
               "answer": [
                 "TRUE"
               ]
@@ -389,11 +335,6 @@
             {
               "id": 36,
               "text": "Placeholder statement 36",
-              "options": [
-                "TRUE",
-                "FALSE",
-                "NOT GIVEN"
-              ],
               "answer": [
                 "TRUE"
               ]

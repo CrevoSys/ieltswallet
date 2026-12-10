@@ -1,5 +1,5 @@
 // Answer checking + band conversion. Runs in the browser; no runtime imports so `node --test` can load it.
-import type { Answers, Group, ListeningTest } from "@/types/listening";
+import type { Answers, Group } from "@/types/listening";
 
 /** Case-insensitive, trimmed, inner spaces collapsed, trailing full stop ignored. */
 export const normalize = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ").replace(/\.+$/, "").trim();
@@ -30,6 +30,7 @@ function gradeGroup(g: Group, answers: Answers): QuestionResult[] {
     case "mcq":
     case "matching":
     case "map":
+    case "tfng":
       return (g as Extract<Group, { questions: unknown }>).questions.map((q) => one(q.id, q.answer));
     case "checkbox": {
       // "Choose TWO letters": one mark per correct letter, any order; the first `hits` ids get the marks.
@@ -45,13 +46,14 @@ function gradeGroup(g: Group, answers: Answers): QuestionResult[] {
   }
 }
 
-export function grade(test: ListeningTest, answers: Answers) {
+/** Grades listening or reading: only the groups matter. Pass READING_BANDS for a reading test. */
+export function grade(test: { parts: { groups: Group[] }[] }, answers: Answers, bands = BANDS) {
   const results = test.parts
     .flatMap((p) => p.groups)
     .flatMap((g) => gradeGroup(g, answers))
     .sort((a, b) => a.id - b.id);
   const score = results.filter((r) => r.right).length;
-  return { score, band: bandFromScore(score), results };
+  return { score, band: bandFromScore(score, bands), results };
 }
 
 // Standard IELTS Listening raw score (0–40) → band: [minimum correct, band], highest first.
@@ -60,10 +62,18 @@ const BANDS: [number, number][] = [
   [16, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5], [2, 2], [1, 1],
 ];
 
-export const bandFromScore = (score: number) => BANDS.find(([min]) => score >= min)?.[1] ?? 0;
+// Academic Reading raw score (0–40) → band.
+export const READING_BANDS: [number, number][] = [
+  [39, 9], [37, 8.5], [35, 8], [33, 7.5], [30, 7], [27, 6.5], [23, 6], [19, 5.5],
+  [15, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5], [2, 2], [1, 1],
+];
+
+export const bandFromScore = (score: number, bands = BANDS) => bands.find(([min]) => score >= min)?.[1] ?? 0;
+
+export type Module = "listening" | "reading";
 
 /** localStorage key holding a test's last submitted result: { score, band }. */
-export const lastResultKey = (book: number, test: number) => `listening:cambridge-${book}:test-${test}:last`;
+export const lastResultKey = (book: number, test: number, module: Module = "listening") => `${module}:cambridge-${book}:test-${test}:last`;
 
 /** Book → test → latest saved result. A book is complete when all four tests have one. */
 export type BookProgress = Record<number, Record<number, { score: number; band: number }>>;

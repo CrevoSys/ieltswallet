@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Headphones, Play } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Headphones, Play } from "lucide-react";
 import { BOOKS, TESTS } from "@/types/listening";
-import { lastResultKey, type BookProgress } from "@/lib/ielts/listening";
+import { lastResultKey, type BookProgress, type Module } from "@/lib/ielts/listening";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
@@ -13,9 +13,9 @@ const LATEST = Math.max(...BOOKS);
 type Last = { score: number; band: number };
 
 // Written by the test page on submit.
-function readLast(book: number, test: number): Last | null {
+function readLast(book: number, test: number, module: Module): Last | null {
   try {
-    const v = JSON.parse(localStorage.getItem(lastResultKey(book, test)) ?? "null") as Last | null;
+    const v = JSON.parse(localStorage.getItem(lastResultKey(book, test, module)) ?? "null") as Last | null;
     return v && typeof v.band === "number" && typeof v.score === "number" ? v : null;
   } catch {
     return null;
@@ -23,7 +23,8 @@ function readLast(book: number, test: number): Last | null {
 }
 
 // Cambridge 21 → 10, three per row. Clicking a book opens a modal with its four tests and each test's last band.
-export default function BookPicker() {
+export default function BookPicker({ module = "listening" }: { module?: Module }) {
+  const Icon = module === "reading" ? BookOpen : Headphones;
   const [book, setBook] = useState<number | null>(null);
   const [progress, setProgress] = useState<BookProgress>({});
 
@@ -32,11 +33,11 @@ export default function BookPicker() {
     const local: BookProgress = {};
     for (const b of BOOKS)
       for (const t of TESTS) {
-        const last = readLast(b, t);
+        const last = readLast(b, t, module);
         if (last) (local[b] ??= {})[t] = last;
       }
     setProgress(local);
-    fetch("/api/listening/progress")
+    fetch(`/api/listening/progress?module=${module}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((d: { progress?: BookProgress } | null) => {
         const server = d?.progress;
@@ -48,7 +49,7 @@ export default function BookPicker() {
         });
       })
       .catch(() => {});
-  }, []);
+  }, [module]);
   const doneIn = (b: number) => Object.keys(progress[b] ?? {}).length;
 
   return (
@@ -83,7 +84,7 @@ export default function BookPicker() {
 
               <span className="mt-8 block text-lg font-bold leading-snug text-foreground">Cambridge IELTS {b}</span>
               <span className="mt-0.5 flex items-center gap-1.5 text-sm text-muted-foreground">
-                <Headphones aria-hidden className="h-3.5 w-3.5 shrink-0" />4 listening tests, 40 questions each
+                <Icon aria-hidden className="h-3.5 w-3.5 shrink-0" />4 {module} tests, 40 questions each
               </span>
 
               <span className="mt-5 flex items-center gap-3 border-t border-border pt-4">
@@ -123,7 +124,7 @@ export default function BookPicker() {
                 </span>
                 <div className="min-w-0">
                   <DialogTitle className="text-xl font-bold leading-snug">Cambridge IELTS {book}</DialogTitle>
-                  <DialogDescription className="mt-1">Each test has 4 parts and 40 questions, about 30 minutes.</DialogDescription>
+                  <DialogDescription className="mt-1">{module === "reading" ? "Each test has 3 passages and 40 questions, 60 minutes." : "Each test has 4 parts and 40 questions, about 30 minutes."}</DialogDescription>
                 </div>
               </div>
 
@@ -134,7 +135,7 @@ export default function BookPicker() {
                   return (
                     <li key={t}>
                       <Link
-                        href={`/listening/${book}/${t}`}
+                        href={`/${module}/${book}/${t}`}
                         aria-label={`Start Cambridge ${book} Test ${t}${last ? `, last band ${last.band.toFixed(1)}` : ""}`}
                         className={cn(
                           "group/t flex items-center gap-4 px-6 py-4",

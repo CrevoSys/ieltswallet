@@ -1,6 +1,6 @@
 /**
  * Writes placeholder reading tests to data/reading/cambridge-{10..21}/test-{1..4}.json.
- * Same group shapes as listening (note-completion, mcq, matching); each part adds a `title` and `passage`.
+ * Schema: src/types/reading.ts (listening groups plus "tfng"; each part adds `title` and `passage`).
  * Existing files are kept so real tests survive; pass --force to overwrite.
  *
  *   npm run reading:demo
@@ -11,17 +11,12 @@ const force = process.argv.includes("--force");
 const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 
 const passage = (n: number) =>
-  ["A", "B", "C", "D", "E"].map((p) => `${p} Placeholder paragraph ${p} of reading passage ${n}. Replace with the real text.`).join("\n\n");
+  ["A", "B", "C", "D", "E"].map((p) => `${p}\n\nPlaceholder paragraph ${p} of reading passage ${n}. Replace with the real text.`).join("\n\n");
 
 const tfng = (from: number, to: number) => ({
-  type: "mcq",
+  type: "tfng",
   instruction: `Questions ${from}–${to}. Do the following statements agree with the information given in the passage?\nChoose TRUE, FALSE or NOT GIVEN.`,
-  questions: range(from, to).map((id) => ({
-    id,
-    text: `Placeholder statement ${id}`,
-    options: ["TRUE", "FALSE", "NOT GIVEN"],
-    answer: ["TRUE"],
-  })),
+  questions: range(from, to).map((id) => ({ id, text: `Placeholder statement ${id}`, answer: ["TRUE"] })),
 });
 
 const notes = (from: number, to: number) => ({
@@ -34,8 +29,9 @@ const notes = (from: number, to: number) => ({
 const headings = (from: number, to: number) => ({
   type: "matching",
   instruction: `Questions ${from}–${to}. Choose the correct heading for each paragraph from the list of headings below.`,
-  options: ["i first heading", "ii second heading", "iii third heading", "iv fourth heading", "v fifth heading", "vi sixth heading", "vii seventh heading"],
-  questions: range(from, to).map((id, i) => ({ id, text: `Paragraph ${"ABCDE"[i]}`, answer: ["i"] })),
+  optionsTitle: "List of Headings",
+  options: ["A first heading", "B second heading", "C third heading", "D fourth heading", "E fifth heading", "F sixth heading", "G seventh heading"],
+  questions: range(from, to).map((id, i) => ({ id, text: `Paragraph ${"ABCDE"[i]}`, answer: ["A"] })),
 });
 
 const mcq = (from: number, to: number) => ({

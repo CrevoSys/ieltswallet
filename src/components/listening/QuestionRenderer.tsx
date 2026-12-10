@@ -6,6 +6,7 @@ import Mcq from "./questions/Mcq";
 import Checkbox from "./questions/Checkbox";
 import Matching from "./questions/Matching";
 import MapQuestion from "./questions/Map";
+import Tfng from "./questions/Tfng";
 import type { SetAnswer } from "./questions/shared";
 
 // Add a question type: write the component, add it here and to BY_TYPE in types/listening.ts.
@@ -16,6 +17,7 @@ const COMPONENTS: { [T in KnownGroup["type"]]: ComponentType<{ group: Extract<Kn
   checkbox: Checkbox,
   matching: Matching,
   map: MapQuestion,
+  tfng: Tfng,
 };
 
 /** "Questions 1–6. Complete…" → bold "Questions 1–6", italic rest with CAPITALISED word limits in bold. */
