@@ -6,174 +6,376 @@
       "part": 1,
       "groups": [
         {
-          "type": "note-completion",
-          "instruction": "Questions 1–10. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Cambridge 11 Test 4 – demo form",
-          "content": "- Placeholder note 1: {{1}}\n- Placeholder note 2: {{2}}\n- Placeholder note 3: {{3}}\n- Placeholder note 4: {{4}}\n- Placeholder note 5: {{5}}\n- Placeholder note 6: {{6}}\n- Placeholder note 7: {{7}}\n- Placeholder note 8: {{8}}\n- Placeholder note 9: {{9}}\n- Placeholder note 10: {{10}}",
+          "type": "table-completion",
+          "instruction": "Questions 1–7\nComplete the table below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "title": "Stretton Festival",
+          "columns": [
+            "Event",
+            "Cost",
+            "Venue",
+            "Notes"
+          ],
+          "rows": [
+            [
+              "Jazz band",
+              "Tickets available for £15 (example)",
+              "The {{1}} school",
+              "Also appearing: Carolyn Hart (plays the {{2}})"
+            ],
+            [
+              "Duck races",
+              "£1 per duck",
+              "Start behind the {{3}}",
+              "Prize: tickets for {{4}} held at the end of the festival. Ducks can be bought in the {{5}}"
+            ],
+            [
+              "Flower show",
+              "Free",
+              "{{6}} Hall",
+              "Prizes presented at 5 pm by a well-known {{7}}"
+            ]
+          ],
           "answers": {
             "1": [
-              "answer1"
+              "secondary"
             ],
             "2": [
-              "answer2"
+              "flute"
             ],
             "3": [
-              "answer3"
+              "cinema"
             ],
             "4": [
-              "answer4"
+              "concert"
             ],
             "5": [
-              "answer5"
+              "market"
             ],
             "6": [
-              "answer6"
+              "Bythwaite"
             ],
             "7": [
-              "answer7"
-            ],
-            "8": [
-              "answer8"
-            ],
-            "9": [
-              "answer9"
-            ],
-            "10": [
-              "answer10"
+              "actor"
             ]
           }
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 8–10. Who is each play suitable for?\nChoose the correct letter, A–C, next to Questions 8–10.",
+          "title": "Plays",
+          "options": [
+            "A mainly for children",
+            "B mainly for adults",
+            "C suitable for people of all ages"
+          ],
+          "questions": [
+            {
+              "id": 8,
+              "text": "The Mystery of Muldoon",
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 9,
+              "text": "Fire and Flood",
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 10,
+              "text": "Silly Sailor",
+              "answer": [
+                "C"
+              ]
+            }
+          ]
         }
+      ],
+      "transcript": "ANNOUNCER: Section 1. You will hear a woman telephoning for information about a festival. First, you have some time to look at questions 1 to 7. You will see that there is an example that has been done for you. On this occasion only, the conversation relating to this will be played first.\nROB: Good morning, Stretton Festival box office. How can I help you?\nMELANIE: Oh, hello. My family and I are on holiday in the area, and we've seen some posters about the festival this week. Could you tell me about some of the events, please?\nROB: Of course.\nMELANIE: Uh. First of all, are there still tickets available for the jazz band on Saturday?\nROB: There are, but only £15. The £12 seats have all been sold.\nANNOUNCER: The man says that tickets are available for 15 pounds, so 15 has been written in the space. Now, we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Listen carefully and answer questions 1 to 7.\nROB: Good morning, Stretton Festival box office. How can I help you?\nMELANIE: Oh, hello. My family and I are on holiday in the area, and we've seen some posters about the festival this week. Could you tell me about some of the events, please?\nROB: Of course.\nMELANIE: Uh. First of all, are there still tickets available for the jazz band on Saturday?\nROB: There are, but only £15. The £12 seats have all been sold.\nMELANIE: OK, and the venue is the school, isn't it?\nROB: Yes, that's right. The secondary school. Make sure you don't go to the primary school by mistake. And there's an additional performer who isn't mentioned on the posters. Carolyn Hart is going to play with the band.\nMELANIE: Oh, I think I've heard her on the radio. Doesn't she play the oboe or flute or something?\nROB: Yes, the flute. She usually plays with symphony orchestras, and apparently this is her first time with a jazz band.\nMELANIE: Well, I'd certainly like to hear her. Then the next thing I want to ask about is the duck races. I saw a poster beside a river. What are they exactly?\nROB: Well, you buy a yellow plastic duck, or as many as you like. They're a pound each, and you write your name on each one. There'll be several races, depending on the number of ducks taking part. And John Stevens, a champion swimmer who lives locally, is going to start the races. All the ducks will be launched into the river at the back of the cinema. Then they'll float along the river for 500 meters, as far as the railway bridge.\nMELANIE: And are there any prizes?\nROB: Yes, the first duck in each race to arrive at the finishing line wins its owner free tickets for the concert on the last night of the festival.\nMELANIE: You said you can buy a duck. I'm sure my children will both want one.\nROB: They're on sale at a stall in the market. You can't miss it. It's got an enormous sign showing a couple of ducks.\nMELANIE: OK, I'll go there this afternoon. I remember walking past there yesterday. Now, uh, could you tell me something about the flower show, please?\nROB: Well, admission is free. And the show is being held in Bythwaite Hall.\nMELANIE: Sorry, how do you spell that?\nROB: BYTHWAITE. Bythwaite.\nMELANIE: Is it easy to find? I'm not very familiar with the town yet.\nROB: Oh, you won't have any problem. It's right in the center of Stretton. It's the only old building in the town, so it's easy to recognize.\nMELANIE: I know it. I presume it's open all day.\nROB: Yes, but if you'd like to see the prizes being awarded for the best flowers, you'll need to be there at 5 o'clock. The prizes are being given by a famous actor. Kevin Shapeless, he lives nearby and gets involved in a lot of community events.\nMELANIE: Gosh, I've seen him on TV. I'll definitely go to the prize-giving.\nROB: Right.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 8 to 10. Now listen and answer questions 8 to 10.\nMELANIE: I've seen a list of plays that are being performed this week, and I'd like to know which are suitable for my children, and which ones my husband and I might go to.\nROB: How old are your children?\nMELANIE: 5 and 7. What about 'The Mystery of Muldoon'?\nROB: That's aimed at 5 to 10 year olds.\nMELANIE: So, if I take my children, I can expect them to enjoy it more than I do.\nROB: I think so. If you'd like something for yourself and your husband and leave your children with a babysitter, you might like to see 'Fire and Flood'. It's about events that really happened in Stretton 200 years ago, and children might find it rather frightening.\nMELANIE: Oh, thanks for the warning. And finally, what about 'Silly Sailor'?\nROB: That's a comedy, and it's for young and old. In fact, it won an award in the Stretton Drama Festival a couple of months ago.\nMELANIE: OK, well, goodbye, and thanks for all the information. I'm looking forward to the festival.\nROB: Goodbye.\nANNOUNCER: That is the end of section 1. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "The secondary school",
+        "2": "Yes, the flute",
+        "3": "All the ducks will be launched into the river at the back of the cinema",
+        "4": "wins its owner free tickets for the concert on the last night of the festival",
+        "5": "They're on sale at a stall in the market",
+        "6": "the show is being held in Bythwaite Hall",
+        "7": "The prizes are being given by a famous actor",
+        "8": "That's aimed at 5 to 10 year olds",
+        "9": "you might like to see 'Fire and Flood'",
+        "10": "it's for young and old"
+      },
+      "cues": [
+        0,
+        2.95,
+        9.67,
+        49.71,
+        54.87,
+        64.43,
+        67.65,
+        69.11,
+        70.19,
+        77.25,
+        79.55,
+        82.17,
+        82.17,
+        86.83,
+        90.55,
+        96.55,
+        106.55,
+        108.71,
+        117.29,
+        124.59,
+        127.89,
+        129.33,
+        130.43,
+        136.81,
+        140.45,
+        141.91,
+        141.91,
+        147.07,
+        150.45,
+        153.77,
+        157.53,
+        158.97,
+        160.65,
+        163.63,
+        169.17,
+        171.97,
+        174.15,
+        177.39,
+        178.81,
+        184.91,
+        187.43,
+        190.57,
+        193.13,
+        195.37,
+        200.39,
+        204.63,
+        209.55,
+        216.11,
+        219.51,
+        225.35,
+        227.13,
+        236.95,
+        238.81,
+        241.11,
+        243.63,
+        244.91,
+        248.77,
+        250.85,
+        253.37,
+        257.47,
+        259.45,
+        263.29,
+        272.69,
+        272.69,
+        273.67,
+        275.77,
+        278.47,
+        280.49,
+        283.17,
+        287.67,
+        288.75,
+        290.85,
+        297.51,
+        301.81,
+        307.01,
+        308.89,
+        311.09,
+        314.83,
+        337.11,
+        345.23,
+        354.27,
+        355.95,
+        356.53,
+        359.65,
+        362.11,
+        366.11,
+        367.65,
+        376.13,
+        382.67,
+        384.81,
+        388.09,
+        391.51,
+        397.35,
+        399.85,
+        401.69,
+        405.43,
+        408.97
       ]
     },
     {
       "part": 2,
       "groups": [
         {
-          "type": "mcq",
-          "instruction": "Questions 11–20. Choose the correct letter, A, B or C.",
+          "type": "matching",
+          "instruction": "Questions 11–16. What does the speaker say about each of the following collections?\nChoose the correct letter, A–G, next to Questions 11–16.",
+          "title": "Collections",
+          "optionsTitle": "Comments",
+          "options": [
+            "A was given by one person",
+            "B was recently publicised in the media",
+            "C includes some items given by members of the public",
+            "D includes some items given by the artists",
+            "E includes the most popular exhibits in the museum",
+            "F is the largest of its kind in the country",
+            "G has had some of its contents relocated"
+          ],
           "questions": [
             {
               "id": 11,
-              "text": "Placeholder question 11",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "20th- and 21st-century paintings",
               "answer": [
-                "A"
+                "E"
               ]
             },
             {
               "id": 12,
-              "text": "Placeholder question 12",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "19th-century paintings",
               "answer": [
-                "A"
+                "D"
               ]
             },
             {
               "id": 13,
-              "text": "Placeholder question 13",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Sculptures",
               "answer": [
-                "A"
+                "G"
               ]
             },
             {
               "id": 14,
-              "text": "Placeholder question 14",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "'Around the world' exhibition",
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 15,
-              "text": "Placeholder question 15",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Coins",
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 16,
-              "text": "Placeholder question 16",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 17,
-              "text": "Placeholder question 17",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 18,
-              "text": "Placeholder question 18",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 19,
-              "text": "Placeholder question 19",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 20,
-              "text": "Placeholder question 20",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Porcelain and glass",
               "answer": [
                 "A"
               ]
             }
           ]
+        },
+        {
+          "type": "map",
+          "instruction": "Questions 17–20. Label the plan below.\nChoose the correct letter, A–H, next to Questions 17–20.",
+          "title": "Basement of museum",
+          "image": "/assets/maps/listening/cambridge-11-test-4-part-2.jpg",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H"
+          ],
+          "questions": [
+            {
+              "id": 17,
+              "text": "restaurant",
+              "answer": [
+                "F"
+              ]
+            },
+            {
+              "id": 18,
+              "text": "café",
+              "answer": [
+                "H"
+              ]
+            },
+            {
+              "id": 19,
+              "text": "baby-changing facilities",
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 20,
+              "text": "cloakroom",
+              "answer": [
+                "B"
+              ]
+            }
+          ]
         }
+      ],
+      "transcript": "ANNOUNCER: Section 2. You will hear a guide at an art museum talking to a group of visitors. First, you have some time to look at questions 11 to 16. Now listen carefully and answer questions 11 to 16.\nGREG: Good morning, and welcome to the museum - one with a remarkable range of exhibits, which I'm sure you'll enjoy. My name is Greg, and I'll tell you about the various collections as we go around. But before we go, let me just give you a taste of what we have here. Well, for one thing, we have a fine collection of 20th and 21st century paintings, many by very well-known artists. I'm sure you'll recognize several of the paintings. This is the gallery that attracts the largest number of visitors, so it's best to go in early in the day before the crowds arrive. Then there are the 19th century paintings. The museum was opened in the middle of that century, and several of the artists each donated one work to get the museum started, as it were. So they're of special interest to us. We feel closer to them than to other works. The Sculpture Gallery has a number of fine exhibits, but I'm afraid it's currently closed for refurbishment. You'll need to come back next year to see it properly, but a number of the sculptures have been moved to other parts of the museum. Around the world is a temporary exhibition. You've probably seen something about it on TV or in the newspapers. It's created a great deal of interest because it presents objects from every continent and many countries. And provides information about their social context, why they were made, who for, and so on. Then there's the collection of coins. This is what you might call a focused specialist collection. Because all the coins come from this country and were produced between 2,000 and 1,000 years ago, and many of them were discovered by ordinary people digging their gardens and donated to the museum. All our porcelain and glass were left to the museum by its founder when he died in 1878, and in the terms of his will, we're not allowed to add anything to that collection. He believed it was perfect in itself, and we don't see any reason to disagree.\nANNOUNCER: Before you hear the rest of the talk, you have some time to look at questions 17 to 20. Now listen and answer questions 17 to 20.\nGREG: OK, that was something about the collections, and now here's some more practical information, in case you need it. Most of the museum facilities are downstairs in the basement. So you go down the stairs here. When you reach the bottom of the stairs, you'll find yourself in a sitting area, with comfortable chairs and sofas, where you can have a rest before continuing your exploration of the museum. We have a very good restaurant which serves excellent food all day, in a relaxing atmosphere. To reach it, when you get to the bottom of the stairs, go straight ahead. To the far side of the sitting area, then turn right into the corridor. You'll see the door of the restaurant facing you. If you just want a snack, or if you'd like to eat somewhere with facilities for children, we also have a cafe. When you reach the bottom of the stairs, you'll need to go straight ahead. Turn right into the corridor, and the cafe is immediately on the right. And talking about children, there are baby changing facilities downstairs. Cross the sitting area, continue straight ahead along the corridor on the left. And you and your baby will find the facilities on the left-hand side. The cloakroom where you should leave coats, umbrellas and any large bags is on the left-hand side of the sitting area. It's through the last door before you come to the corridor. There are toilets on every floor, but in the basement, they're the first rooms on the left when you get down there. OK, now if you've got anything to leave in the cloakroom, please do that now, and then we'll start our tour.\nANNOUNCER: That is the end of section 2. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "This is the gallery that attracts the largest number of visitors",
+        "12": "several of the artists each donated one work to get the museum started",
+        "13": "a number of the sculptures have been moved to other parts of the museum",
+        "14": "You've probably seen something about it on TV or in the newspapers",
+        "15": "many of them were discovered by ordinary people digging their gardens and donated to the museum",
+        "16": "All our porcelain and glass were left to the museum by its founder",
+        "17": "You'll see the door of the restaurant facing you",
+        "18": "Turn right into the corridor, and the cafe is immediately on the right",
+        "19": "And you and your baby will find the facilities on the left-hand side",
+        "20": "It's through the last door before you come to the corridor"
+      },
+      "cues": [
+        0,
+        2.97,
+        10.03,
+        44.97,
+        54.69,
+        61.85,
+        66.43,
+        71.11,
+        77.81,
+        80.51,
+        87.97,
+        90.71,
+        98.89,
+        101.33,
+        104.13,
+        110.47,
+        117.75,
+        120.93,
+        124.75,
+        130.87,
+        138.39,
+        140.73,
+        143.79,
+        157.83,
+        167.97,
+        175.75,
+        202.71,
+        212.01,
+        218.99,
+        222.77,
+        225.55,
+        236.59,
+        242.55,
+        246.79,
+        252.55,
+        256.31,
+        262.85,
+        267.47,
+        273.63,
+        278.47,
+        283.89,
+        288.65,
+        297.27,
+        301.59,
+        309.85,
+        318.35,
+        322.01
       ]
     },
     {
@@ -187,13 +389,34 @@
             22
           ],
           "max": 2,
-          "text": "Which TWO placeholder statements are correct?",
+          "text": "Which TWO characteristics were shared by the subjects of Joanna's psychology study?",
           "options": [
-            "A option",
-            "B option",
-            "C option",
-            "D option",
-            "E option"
+            "A They had all won prizes for their music.",
+            "B They had all made music recordings.",
+            "C They were all under 27 years old.",
+            "D They had all toured internationally.",
+            "E They all played a string instrument."
+          ],
+          "answer": [
+            "B",
+            "D"
+          ]
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 23 and 24. Choose TWO letters, A–E.",
+          "ids": [
+            23,
+            24
+          ],
+          "max": 2,
+          "text": "Which TWO points does Joanna make about her use of telephone interviews?",
+          "options": [
+            "A It meant rich data could be collected.",
+            "B It allowed the involvement of top performers.",
+            "C It led to a stressful atmosphere at times.",
+            "D It meant interview times had to be limited.",
+            "E It caused some technical problems."
           ],
           "answer": [
             "A",
@@ -201,75 +424,169 @@
           ]
         },
         {
-          "type": "matching",
-          "instruction": "Questions 23–30. Choose the correct letter, A–F, next to Questions 23–30.",
-          "options": [
-            "A choice",
-            "B choice",
-            "C choice",
-            "D choice",
-            "E choice",
-            "F choice"
+          "type": "checkbox",
+          "instruction": "Questions 25 and 26. Choose TWO letters, A–E.",
+          "ids": [
+            25,
+            26
           ],
+          "max": 2,
+          "text": "Which TWO topics did Joanna originally intend to investigate in her research?",
+          "options": [
+            "A regulations concerning concert dress",
+            "B audience reactions to the dress of performers",
+            "C changes in performer attitudes to concert dress",
+            "D how choice of dress relates to performer roles",
+            "E links between musical instrument and dress choice"
+          ],
+          "answer": [
+            "B",
+            "E"
+          ]
+        },
+        {
+          "type": "mcq",
+          "instruction": "Questions 27–30. Choose the correct letter, A, B or C.",
           "questions": [
             {
-              "id": 23,
-              "text": "Placeholder item 23",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 24,
-              "text": "Placeholder item 24",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 25,
-              "text": "Placeholder item 25",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 26,
-              "text": "Placeholder item 26",
-              "answer": [
-                "A"
-              ]
-            },
-            {
               "id": 27,
-              "text": "Placeholder item 27",
+              "text": "Joanna concentrated on women performers because",
+              "options": [
+                "A women are more influenced by fashion.",
+                "B women's dress has led to more controversy.",
+                "C women's code of dress is less strict than men's."
+              ],
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 28,
-              "text": "Placeholder item 28",
+              "text": "Mike Frost's article suggests that in popular music, women's dress is affected by",
+              "options": [
+                "A their wish to be taken seriously.",
+                "B their tendency to copy each other.",
+                "C their reaction to the masculine nature of the music."
+              ],
               "answer": [
                 "A"
               ]
             },
             {
               "id": 29,
-              "text": "Placeholder item 29",
+              "text": "What did Joanna's subjects say about the audience at a performance?",
+              "options": [
+                "A The musicians' choice of clothing is linked to respect for the audience.",
+                "B The clothing should not distract the audience from the music.",
+                "C The audience should make the effort to dress appropriately."
+              ],
               "answer": [
                 "A"
               ]
             },
             {
               "id": 30,
-              "text": "Placeholder item 30",
+              "text": "According to the speakers, musicians could learn from sports scientists about",
+              "options": [
+                "A the importance of clothing for physical freedom.",
+                "B the part played by clothing in improving performance.",
+                "C the way clothing may protect against physical injury."
+              ],
               "answer": [
-                "A"
+                "C"
               ]
             }
           ]
         }
+      ],
+      "transcript": "ANNOUNCER: Section 3, you will hear a student called Joanna talking to her new supervisor about some research she has done on psychology and music. First, you have some time to look at questions 21 to 26. Now listen carefully and answer questions 21 to 26.\nSUPERVISOR: Hi, Joanna. Good to meet you. Now, before we discuss your new research project, I'd like to hear something about the psychology study you did last year for your master's degree. So, uh, how did you choose your subjects for that?\nJOANNA: Well, I had six subjects, all professional musicians, and all female. Three were violinists, and there was also a cello player, and a pianist, and a flute player. They were all very highly regarded in the music world, and they'd done quite extensive tours in different continents. And quite a few had won prizes and competitions as well.\nSUPERVISOR: And they were quite young, weren't they?\nJOANNA: Yes, between 25 and 29. Um. The mean was 27.8. I wasn't specifically looking for artists who'd produced recordings, but this is something that's just taken for granted these days, and they all had.\nSUPERVISOR: Right. Now, you collected your data through telephone interviews, didn't you?\nJOANNA: Yes. I realized if I was going to interview leading musicians, it would only be possible over the phone, because they're so busy. I recorded them using a telephone recording adapter. I'd been worried about the quality, but it worked out all right. I managed at least a 30-minute interview with each subject, sometimes longer.\nSUPERVISOR: Did doing it on the phone make it more stressful?\nJOANNA: I'd thought it might... Um. It was all quite informal though, and in fact they seemed very keen to talk. I don't think using the phone meant I got less rich data, rather the opposite in fact.\nSUPERVISOR: Interesting. And you were looking at how performers dress for concert performances.\nJOANNA: That's right. Uh. My research investigated the way players see their role as a musician, and how this is linked to the type of clothing they decide to wear. But that focus didn't emerge immediately. Uh. When I started, I was more interested in trying to investigate the impact of what was worn on those listening, and also whether someone like a violinist might adopt a different style of clothing from say someone playing the flute or the trumpet.\nSUPERVISOR: It's interesting that the choice of dress is up to the individual, isn't it?\nJOANNA: Yes, you'd expect there to be rules about it in orchestras, but that's quite rare.\nANNOUNCER: Before you hear the rest of the discussion, you have some time to look at questions 27 to 30. Now listen and answer questions 27 to 30.\nSUPERVISOR: You only had women performers in your study. Was that because male musicians are less worried about fashion?\nJOANNA: I think a lot of the men are very much influenced by fashion. But in social terms, the choices they have are more limited. They'd really upset audiences if they strayed away from quite narrow boundaries.\nSUPERVISOR: Popular music has quite different expectations. Uh. Did you read Mike Frost's article about the dress of women performers in popular music?\nJOANNA: No.\nSUPERVISOR: Well, he points out that a lot of female singers and musicians in popular music tend to dress down in performances. And wear less feminine clothes, um, like jeans instead of skirts. Uh. And he suggests this is because otherwise they'd just be discounted as trivial.\nJOANNA: But you could argue they're just wearing what's practical. I mean a pop music concert is usually a pretty energetic affair.\nSUPERVISOR: Yes, uh, he doesn't make that point, but I think you're probably right. I was interested by the effect of the audience at a musical performance when it came to the choice of dress.\nJOANNA: The subjects I interviewed felt this was really important. It's all to do with what we understand by performance as a public event. They believed the audience had certain expectations. And it was up to them as performers to fulfill these expectations to show a kind of esteem.\nSUPERVISOR: They weren't afraid of looking as if they'd made an effort to look good.\nJOANNA: I think in the past the audience would have had those expectations of one another too, but that's not really the case now, not in the UK anyway.\nSUPERVISOR: No.\nJOANNA: And I also got interested in what sports scientists are doing too with regard to clothing.\nSUPERVISOR: Musicians are quite vulnerable physically, aren't they? Because the movements they carry out are very intensive and repetitive. So, I'd imagine some features of sports clothing could safeguard the players from the potentially dangerous effects of this sort of thing.\nJOANNA: Yes, but musicians don't really consider it. They avoid clothing that obviously restricts their movements, but that's as far as they go.\nSUPERVISOR: Anyway, coming back to your own research, do you have any idea where you're going from here?\nJOANNA: I was thinking of doing a study using an audience including...\nANNOUNCER: That is the end of section 3. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "21": "this is something that's just taken for granted these days, and they all had",
+        "22": "they'd done quite extensive tours in different continents",
+        "23": "I don't think using the phone meant I got less rich data, rather the opposite in fact",
+        "24": "if I was going to interview leading musicians, it would only be possible over the phone",
+        "25": "I was more interested in trying to investigate the impact of what was worn on those listening",
+        "26": "whether someone like a violinist might adopt a different style of clothing",
+        "27": "But in social terms, the choices they have are more limited",
+        "28": "otherwise they'd just be discounted as trivial",
+        "29": "it was up to them as performers to fulfill these expectations to show a kind of esteem",
+        "30": "some features of sports clothing could safeguard the players"
+      },
+      "cues": [
+        0,
+        14.19,
+        49.55,
+        59.63,
+        60.87,
+        62.33,
+        72.13,
+        75.13,
+        82.45,
+        90.13,
+        95.77,
+        99.33,
+        102.33,
+        106.01,
+        106.01,
+        109.43,
+        118.17,
+        119.19,
+        123.23,
+        124.75,
+        132.45,
+        136.43,
+        141.05,
+        147.63,
+        151.15,
+        153.15,
+        153.15,
+        158.99,
+        165.09,
+        166.27,
+        170.45,
+        172.73,
+        172.73,
+        181.89,
+        185.01,
+        185.01,
+        201.03,
+        205.55,
+        240.89,
+        240.89,
+        249.65,
+        253.67,
+        257.95,
+        261.31,
+        265.77,
+        272.49,
+        275.73,
+        275.73,
+        280.55,
+        281.25,
+        287.15,
+        293.27,
+        293.27,
+        297.03,
+        300.47,
+        304.57,
+        308.67,
+        314.75,
+        318.43,
+        322.37,
+        326.23,
+        334.07,
+        337.97,
+        347.17,
+        347.45,
+        354.51,
+        358.01,
+        362.43,
+        370.57,
+        374.87,
+        380.85,
+        386.03,
+        386.03,
+        386.03
       ]
     },
     {
@@ -277,42 +594,107 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 31–40. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Demo lecture notes",
-          "content": "- Placeholder note 31: {{31}}\n- Placeholder note 32: {{32}}\n- Placeholder note 33: {{33}}\n- Placeholder note 34: {{34}}\n- Placeholder note 35: {{35}}\n- Placeholder note 36: {{36}}\n- Placeholder note 37: {{37}}\n- Placeholder note 38: {{38}}\n- Placeholder note 39: {{39}}\n- Placeholder note 40: {{40}}",
+          "instruction": "Questions 31–40\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "# The use of soil to reduce carbon dioxide (CO₂) in the atmosphere\n### Rattan Lal:\n- Claims that 13% of CO₂ in the atmosphere could be absorbed by agricultural soils\n- Erosion is more likely in soil that is {{31}}\n- Lal found soil in Africa that was very {{32}}\n- It was suggested that carbon from soil was entering the atmosphere\n### Soil and carbon:\n- plants turn CO₂ from the air into carbon-based substances such as {{33}}\n- some CO₂ moves from the {{34}} of plants to microbes in the soil\n- carbon was lost from the soil when agriculture was invented\n### Regenerative agriculture:\n- uses established practices to make sure soil remains fertile and {{35}}\n- e.g. through year-round planting and increasing the {{36}} of plants that are grown\n### California study:\n- taking place on a big {{37}} farm\n- uses compost made from waste from agriculture and {{38}}\n### Australia study:\n- aims to increase soil carbon by using {{39}} that are always green\n### Future developments may include:\n- reducing the amount of fertilizer used in farming\n- giving farmers {{40}} for carbon storage, as well as their produce",
           "answers": {
             "31": [
-              "answer31"
+              "dry"
             ],
             "32": [
-              "answer32"
+              "hard"
             ],
             "33": [
-              "answer33"
+              "sugar",
+              "sugars"
             ],
             "34": [
-              "answer34"
+              "roots"
             ],
             "35": [
-              "answer35"
+              "moist",
+              "damp",
+              "wet"
             ],
             "36": [
-              "answer36"
+              "variety"
             ],
             "37": [
-              "answer37"
+              "cattle"
             ],
             "38": [
-              "answer38"
+              "gardens",
+              "gardening"
             ],
             "39": [
-              "answer39"
+              "grasses"
             ],
             "40": [
-              "answer40"
+              "payment",
+              "payments",
+              "money"
             ]
           }
         }
+      ],
+      "transcript": "ANNOUNCER: Section 4. You will hear part of a lecture about a way of reducing the amount of carbon dioxide in the atmosphere. First, you have some time to look at questions 31 to 40. Now listen carefully, and answer questions 31 to 40.\nSPEAKER: As we saw in the last lecture, a major cause of climate change is the rapid rise in the level of carbon dioxide in the atmosphere over the last century. If we could reduce the amount of CO₂, perhaps the rate of climate change could also be slowed down. One potential method involves enhancing the role of the soil that plants grow in. With regard to absorbing CO₂. Rattan Lal, a soil scientist from Ohio State University in the USA, claims that the world's agricultural soils could potentially absorb 13% of the carbon dioxide in the atmosphere, the equivalent of the amount released in the last 30 years. And research is going on into how this might be achieved. Lal first came to the idea that soil might be valuable in this way, not through an interest in climate change, but rather out of concern for the land itself, and the people dependent on it. Carbon rich soil is dark, crumbly and fertile, and retains some water. But erosion can occur if soil is dry, which is a likely effect. If it contains inadequate amounts of carbon, erosion is of course bad for people trying to grow crops or breed animals on that terrain. In the 1970s and '80s, Lal was studying soils in Africa, so devoid of organic matter that the ground had become extremely hard. Like cement, there he met a pioneer in the study of global warming, who suggested that carbon from the soil had moved into the atmosphere. This is now looking increasingly likely. Let me explain. For millions of years, carbon dioxide levels in the atmosphere have been regulated in part by a natural partnership between plants and microbes, tiny organisms in the soil. Plants absorb CO₂ from the air, and transform it into sugars and other carbon-based substances. While a proportion of these carbon products remain in the plant, some transfer from the roots to fungi and soil microbes, which store the carbon in the soil. The invention of agriculture some 10,000 years ago disrupted these ancient soil-building processes and led to the loss of carbon from the soil. When humans started draining the natural topsoil and plowing it up for planting, they exposed the buried carbon to oxygen. This created carbon dioxide and released it into the air, and in some places, grazing by domesticated animals has removed all vegetation, releasing carbon into the air. Tons of carbon have been stripped from the world's soils where it's needed, and pumped into the atmosphere. So, what can be done? Researchers are now coming up with evidence that even modest changes to farming can significantly help to reduce the amount of carbon in the atmosphere. Some growers have already started using an approach known as regenerative agriculture. This aims to boost the fertility of soil and keep it moist through established practices. These include keeping fields planted all year round, and increasing the variety of plants being grown. Strategies like these can significantly increase the amount of carbon stored in the soil, so agricultural researchers are now building a case for their use in combating climate change. One American investigation into the potential for storing CO₂ on agricultural lands is taking place in California. Soil scientist Whendee Silver of the University of California, Berkeley is conducting a first-of-its-kind study on a large cattle farm in the state. She and her students are testing the effects on carbon storage of the compost that is created from waste. Both agricultural, including manure and cornstalks, and waste produced in gardens, such as leaves, branches, and lawn trimmings. In Australia, soil ecologist Christine Jones is testing another promising soil enrichment strategy. Jones and 12 farmers are working to build up soil carbon by cultivating grasses that stay green all year round. Like composting, the approach has already been proved experimentally. Jones now hopes to show that it can be applied on working farms, and that the resulting carbon capture can be accurately measured. It's hoped in the future that projects such as these will demonstrate the role that farmers and other land managers can play in reducing the harmful effects of greenhouse gases. For example, in countries like the United States, where most farming operations use large applications of fertilizer, changing such long standing habits will require a change of system. Rattan Lal argues that farmers should receive payment, not just for the corn or beef they produce, but also for the carbon they can store in their soil. Another study being carried out.\nANNOUNCER: That is the end of Section 4. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "31": "But erosion can occur if soil is dry",
+        "32": "so devoid of organic matter that the ground had become extremely hard",
+        "33": "transform it into sugars and other carbon-based substances",
+        "34": "some transfer from the roots to fungi and soil microbes",
+        "35": "This aims to boost the fertility of soil and keep it moist",
+        "36": "increasing the variety of plants being grown",
+        "37": "a first-of-its-kind study on a large cattle farm",
+        "38": "and waste produced in gardens",
+        "39": "by cultivating grasses that stay green all year round",
+        "40": "Rattan Lal argues that farmers should receive payment"
+      },
+      "cues": [
+        0,
+        2.47,
+        11.79,
+        81.59,
+        91.35,
+        102.59,
+        109.97,
+        115.13,
+        119.63,
+        136.79,
+        141.69,
+        154.83,
+        160.93,
+        165.57,
+        176.55,
+        186.61,
+        197.57,
+        201.03,
+        202.77,
+        216.53,
+        224.31,
+        236.11,
+        247.95,
+        257.77,
+        271.47,
+        279.09,
+        282.29,
+        292.57,
+        298.57,
+        305.45,
+        314.21,
+        329.77,
+        339.53,
+        350.87,
+        357.35,
+        368.07,
+        376.57,
+        385.95,
+        390.37,
+        400.17,
+        411.67,
+        425.15,
+        436.27,
+        441.49,
+        444.85
       ]
     }
   ]
