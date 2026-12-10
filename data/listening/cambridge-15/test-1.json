@@ -7,58 +7,155 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 1–10. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Cambridge 15 Test 1 – demo form",
-          "content": "- Placeholder note 1: {{1}}\n- Placeholder note 2: {{2}}\n- Placeholder note 3: {{3}}\n- Placeholder note 4: {{4}}\n- Placeholder note 5: {{5}}\n- Placeholder note 6: {{6}}\n- Placeholder note 7: {{7}}\n- Placeholder note 8: {{8}}\n- Placeholder note 9: {{9}}\n- Placeholder note 10: {{10}}",
+          "instruction": "Questions 1–10\nComplete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "content": "# Bankside Recruitment Agency\n- Address of agency: 497 Eastside, Docklands\n- Name of agent: Becky {{1}}\n- Phone number: 07866 510333\n- Best to call her in the {{2}}\n## Typical jobs\n- Clerical and admin roles, mainly in the finance industry\n- Must have good {{3}} skills\n- Jobs are usually for at least one {{4}}\n- Pay is usually £{{5}} per hour\n## Registration process\n- Wear a {{6}} to the interview\n- Must bring your {{7}} to the interview\n- They will ask questions about each applicant's {{8}}\n## Advantages of using an agency\n- The {{9}} you receive at interview will benefit you\n- Will get access to vacancies which are not advertised\n- Less {{10}} is involved in applying for jobs",
           "answers": {
             "1": [
-              "answer1"
+              "Jamieson"
             ],
             "2": [
-              "answer2"
+              "afternoon"
             ],
             "3": [
-              "answer3"
+              "communication"
             ],
             "4": [
-              "answer4"
+              "week"
             ],
             "5": [
-              "answer5"
+              "10",
+              "ten"
             ],
             "6": [
-              "answer6"
+              "suit"
             ],
             "7": [
-              "answer7"
+              "passport"
             ],
             "8": [
-              "answer8"
+              "personality"
             ],
             "9": [
-              "answer9"
+              "feedback"
             ],
             "10": [
-              "answer10"
+              "time"
             ]
           }
         }
-      ]
+      ],
+      "transcript": "Bankside Recruitment Agency\nANNOUNCER: Part 1. You will hear a woman phoning a friend to get information about a job agency. First, you have some time to look at questions 1 to 5. Now listen carefully and answer questions 1 to 5.\nAMBER: Hello, William. This is Amber. You said to phone if I wanted to get more information about the job agency you mentioned. Is now a good time?\nWILLIAM: Uh. Hi, Amber. Yes, fine. So the agency I was talking about is called Bankside. They're based in Docklands. I can tell you the address now, 497 Eastside.\nAMBER: OK, thanks. So is there anyone in particular I should speak to there?\nWILLIAM: The agent I always deal with is called Becky Jamieson.\nAMBER: Let me write that down. Becky...\nWILLIAM: Jamieson. JAMIESON.\nAMBER: Do you have her direct line?\nWILLIAM: Yes, it's in my contacts somewhere. Right, here we are. 07866 510333. I wouldn't call her until the afternoon, if I were you. She's always really busy in the morning, trying to fill last-minute vacancies. She's really helpful and friendly, so I'm sure it would be worth getting in touch with her for an informal chat.\nAMBER: It's mainly clerical and admin jobs they deal with, isn't it?\nWILLIAM: That's right. I know you're hoping to find a full-time job in the media eventually, but Becky mostly recruits temporary staff for the finance sector. Which will look good on your CV, and generally pays better too.\nAMBER: Yeah, I'm just a bit worried because I don't have much office experience.\nWILLIAM: I wouldn't worry. They'll probably start you as a receptionist or something like that. So what's important for that kind of job isn't so much having business skills or knowing lots of different computer systems. It's communication that really matters, so you'd be fine there. And you'll pick up office skills really quickly on the job. It's not that complicated.\nAMBER: OK, good. So, how long do people generally need temporary staff for? It would be great if I could get something lasting at least a month.\nWILLIAM: That shouldn't be too difficult. But you're more likely to be offered something for a week at first, which might get extended. It's unusual to be sent somewhere for just a day or two.\nAMBER: Right. I've heard the pay isn't too bad. Better than working in a shop or a restaurant.\nWILLIAM: Oh, yes, definitely. The hourly rate is about 10 pounds, 11 if you're lucky.\nAMBER: That's pretty good. I was only expecting to get 8 or 9 pounds an hour.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 6 to 10. Listen and answer questions 6 to 10.\nWILLIAM: Do you want me to tell you anything about the registration process?\nAMBER: Yes, please. I know you have to have an interview.\nWILLIAM: The interview usually takes about an hour, and you should arrange that about a week in advance.\nAMBER: I suppose I should dress smartly, if it's for office work. I can probably borrow a suit from Mum.\nWILLIAM: Good idea, it's better to look too smart than too casual.\nAMBER: Will I need to bring copies of my exam certificates or anything like that?\nWILLIAM: No, they don't need to see those, I don't think.\nAMBER: What about my passport?\nWILLIAM: Oh, yes, they will ask to see that.\nAMBER: OK.\nWILLIAM: I wouldn't get stressed about the interview though. It's just a chance for them to build relationship with you, so they can try and match you to a job which you'll like. So there are questions about personality that they always ask candidates. Fairly basic ones, and they probably won't ask anything too difficult, like what your plans are for the future.\nAMBER: Hope not.\nWILLIAM: Anyway, there are lots of benefits to using an agency. For example, the interview will be useful because they'll give you feedback on your performance, so you can improve next time.\nAMBER: And they'll have access to jobs which aren't advertised.\nWILLIAM: Exactly, most temporary jobs aren't advertised.\nAMBER: And I expect finding a temporary job this way takes a lot less time, it's much easier than ringing up individual companies.\nWILLIAM: Yes, indeed. Well, I think I've covered...\nANNOUNCER: That is the end of part 1. You now have one minute to check your answers to part 1.",
+      "cues": [
+        0.0,
+        0,
+        2.07,
+        8.89,
+        37.51,
+        45.63,
+        47.05,
+        48.67,
+        55.41,
+        57.63,
+        57.63,
+        58.97,
+        60.25,
+        63.69,
+        65.25,
+        69.47,
+        71.17,
+        75.09,
+        79.17,
+        82.19,
+        82.99,
+        84.15,
+        89.55,
+        93.21,
+        96.47,
+        102.23,
+        103.79,
+        106.45,
+        111.07,
+        116.89,
+        121.63,
+        122.85,
+        130.31,
+        134.53,
+        140.07,
+        141.15,
+        144.81,
+        152.21,
+        156.09,
+        158.95,
+        160.75,
+        162.57,
+        167.03,
+        170.59,
+        172.97,
+        177.69,
+        180.87,
+        181.81,
+        184.49,
+        187.37,
+        188.85,
+        192.57,
+        194.25,
+        201.27,
+        233.11,
+        239.71,
+        243.19,
+        244.73,
+        247.19,
+        252.09,
+        256.21,
+        259.23,
+        263.93,
+        268.65,
+        271.31,
+        273.37,
+        276.83,
+        276.83,
+        279.17,
+        285.11,
+        289.75,
+        296.85,
+        298.71,
+        302.61,
+        309.61,
+        313.25,
+        317.45,
+        326.47,
+        328.05,
+        332.73,
+        336.25
+      ],
+      "answerQuotes": {
+        "1": "Becky Jamieson",
+        "2": "I wouldn't call her until the afternoon",
+        "3": "It's communication that really matters",
+        "4": "offered something for a week at first",
+        "5": "The hourly rate is about 10 pounds",
+        "6": "borrow a suit from Mum",
+        "7": "What about my passport?",
+        "8": "questions about personality",
+        "9": "they'll give you feedback on your performance",
+        "10": "takes a lot less time"
+      }
     },
     {
       "part": 2,
       "groups": [
         {
           "type": "mcq",
-          "instruction": "Questions 11–20. Choose the correct letter, A, B or C.",
+          "instruction": "Questions 11–14. Choose the correct letter, A, B or C.",
+          "title": "Matthews Island Holidays",
           "questions": [
             {
               "id": 11,
-              "text": "Placeholder question 11",
+              "text": "According to the speaker, the company",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A has been in business for longer than most of its competitors.",
+                "B arranges holidays to more destinations than its competitors.",
+                "C has more customers than its competitors."
               ],
               "answer": [
                 "A"
@@ -66,23 +163,23 @@
             },
             {
               "id": 12,
-              "text": "Placeholder question 12",
+              "text": "Where can customers meet the tour manager before travelling to the Isle of Man?",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A Liverpool",
+                "B Heysham",
+                "C Luton"
               ],
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 13,
-              "text": "Placeholder question 13",
+              "text": "How many lunches are included in the price of the holiday?",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A three",
+                "B four",
+                "C five"
               ],
               "answer": [
                 "A"
@@ -90,230 +187,458 @@
             },
             {
               "id": 14,
-              "text": "Placeholder question 14",
+              "text": "Customers have to pay extra for",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A guaranteeing themselves a larger room.",
+                "B booking at short notice.",
+                "C transferring to another date."
               ],
               "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 15,
-              "text": "Placeholder question 15",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 16,
-              "text": "Placeholder question 16",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 17,
-              "text": "Placeholder question 17",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 18,
-              "text": "Placeholder question 18",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 19,
-              "text": "Placeholder question 19",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 20,
-              "text": "Placeholder question 20",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
+                "C"
               ]
             }
           ]
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 15–20\nComplete the table below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "title": "Timetable for Isle of Man holiday",
+          "columns": [
+            "",
+            "Activity",
+            "Notes"
+          ],
+          "rows": [
+            [
+              "Day 1",
+              "Arrive",
+              "• Introduction by manager\n• Hotel dining room has view of the {{15}}"
+            ],
+            [
+              "Day 2",
+              "Tynwald Exhibition and Peel",
+              "Tynwald may have been founded in {{16}} not 979."
+            ],
+            [
+              "Day 3",
+              "Trip to Snaefell",
+              "• Travel along promenade in a tram;\n• train to Laxey;\n• train to the {{17}} of Snaefell"
+            ],
+            [
+              "Day 4",
+              "Free day",
+              "Company provides a {{18}} for local transport and heritage sites."
+            ],
+            [
+              "Day 5",
+              "Take the {{19}} railway train from Douglas to Port Erin",
+              "Free time, then coach to Castletown – former {{20}} has old castle."
+            ],
+            [
+              "Day 6",
+              "Leave",
+              "Leave the island by ferry or plane"
+            ]
+          ],
+          "answers": {
+            "15": [
+              "river"
+            ],
+            "16": [
+              "1422"
+            ],
+            "17": [
+              "top"
+            ],
+            "18": [
+              "pass"
+            ],
+            "19": [
+              "steam"
+            ],
+            "20": [
+              "capital"
+            ]
+          }
         }
-      ]
+      ],
+      "transcript": "Matthews Island\nANNOUNCER: Part 2. You will hear a woman giving a presentation about a holiday on an island in Britain that her company organizes. First, you have some time to look at questions 11 to 14. Now listen carefully and answer questions 11 to 14.\nERICA MATTHEWS: Good morning. My name's Erica Matthews, and I'm the owner of Matthews Island Holidays, a company set up by my parents. Thank you for coming to this presentation, in which I hope to interest you in what we have to offer. We're a small family-run company, and we believe in the importance of the personal touch. So we don't aim to compete with other companies on the number of customers. What we do is build on our many years' experience, more than almost any other rail holiday company, to ensure we provide perfect holidays in a small number of destinations, which we've got to know extremely well. I'll start with our six-day Isle of Man holiday. This is a fascinating island in the Irish Sea, with Wales to the south, England to the east, Scotland to the north, and Northern Ireland to the west. Our holiday starts in Heysham, where your tour manager will meet you. Then you'll travel by ferry to the Isle of Man. Some people prefer to fly from Luton instead. And another popular option is to go by train to Liverpool and take a ferry from there. You have five nights in the hotel, and the price covers five breakfasts and dinners. And lunch on the three days when there are organized trips. Day 4 is free, and most people have lunch in a cafe or restaurant in Douglas. The price of the holiday includes the ferry to the Isle of Man, all travel on the island, the hotel, and the meals I've mentioned. Incidentally, we try to make booking our holidays as simple and fair as possible. So unlike with many companies, the price is the same, whether you book 6 months in advance or at the last minute, and there's no supplement for single rooms in hotels. If you make a booking, then need to change the start date, for example because of illness, you're welcome to change to an alternative date or a different tour for a small administrative fee.\nANNOUNCER: Before you hear the rest of the talk, you have some time to look at questions 15 to 20. Now listen and answer questions 15 to 20.\nERICA MATTHEWS: OK, so what does the holiday consist of? Well, on day one, you'll arrive in time for a short introduction by your tour manager, followed by dinner in the hotel. The dining room looks out at the river, close to where it flows into the harbor, and there's usually plenty of activity going on. On day two, you'll take the coach to the small town of Peel, on the way calling in at the Tynwald Exhibition. The Isle of Man isn't part of the United Kingdom, and it has its own parliament called Tynwald. It's claimed that this is the world's oldest parliament that's still functioning, and that it dates back to 979. However, the earliest surviving reference to it is from 1422, so, perhaps it isn't quite as old as it claims. Day three, we have a trip to the mountain Snaefell. This begins with a leisurely ride along the promenade in Douglas in a horse-drawn tram. Then you board an electric train, which takes you to the fishing village of Laxey. From there, it's an eight-kilometer ride in the Snaefell Mountain Railway to the top. Lunch will be in the cafe, giving you spectacular views of the island. Day 4 is free for you to explore, using the pass which we'll give you. So you won't have to pay for travel on local transport, or for entrance to the island's heritage sites. Or you might just want to take it easy in Douglas, and perhaps do a little light shopping. The last full day, day 5, is for some people the highlight of the holiday, with a ride on the steam railway from Douglas to Port Erin. After some time to explore, a coach will take you to the Headland that overlooks the Calf of Man, a small island just off the coast. From there, you continue to Castletown, which used to be the capital of the Isle of Man, and its mediaeval castle. And on day 6, it's back to the ferry, or the airport, if you flew to the island. And time to go home. Now, I'd like to tell you a bit more.\nANNOUNCER: That is the end of part 2. You now have 30 seconds to check your answers to part 2.",
+      "cues": [
+        0.0,
+        0,
+        0.75,
+        10.81,
+        44.41,
+        52.61,
+        54.09,
+        63.81,
+        70.31,
+        76.27,
+        81.91,
+        98.27,
+        102.03,
+        113.03,
+        118.03,
+        121.59,
+        124.15,
+        130.51,
+        135.87,
+        140.97,
+        147.27,
+        156.33,
+        161.65,
+        173.85,
+        188.25,
+        224.05,
+        232.83,
+        236.03,
+        244.43,
+        252.85,
+        261.57,
+        268.85,
+        277.57,
+        288.09,
+        292.41,
+        299.29,
+        305.23,
+        312.15,
+        318.27,
+        323.07,
+        330.21,
+        336.65,
+        348.07,
+        357.61,
+        366.17,
+        372.01,
+        374.91,
+        380.11,
+        383.71
+      ],
+      "answerQuotes": {
+        "11": "more than almost any other rail holiday company",
+        "12": "Our holiday starts in Heysham",
+        "13": "lunch on the three days when there are organized trips",
+        "14": "for a small administrative fee",
+        "15": "The dining room looks out at the river",
+        "16": "the earliest surviving reference to it is from 1422",
+        "17": "Snaefell Mountain Railway to the top",
+        "18": "using the pass which we'll give you",
+        "19": "a ride on the steam railway",
+        "20": "which used to be the capital of the Isle of Man"
+      }
     },
     {
       "part": 3,
       "groups": [
         {
-          "type": "checkbox",
-          "instruction": "Questions 21 and 22. Choose TWO letters, A–E.",
-          "ids": [
-            21,
-            22
-          ],
-          "max": 2,
-          "text": "Which TWO placeholder statements are correct?",
-          "options": [
-            "A option",
-            "B option",
-            "C option",
-            "D option",
-            "E option"
-          ],
-          "answer": [
-            "A",
-            "B"
-          ]
-        },
-        {
           "type": "matching",
-          "instruction": "Questions 23–30. Choose the correct letter, A–F, next to Questions 23–30.",
+          "instruction": "Questions 21–26. What did findings of previous research claim about the personality traits a child is likely to have because of their position in the family?\nChoose the correct letter, A–H, next to Questions 21–26.",
+          "title": "Position in family",
+          "optionsTitle": "Personality Traits",
           "options": [
-            "A choice",
-            "B choice",
-            "C choice",
-            "D choice",
-            "E choice",
-            "F choice"
+            "A outgoing",
+            "B selfish",
+            "C independent",
+            "D attention-seeking",
+            "E introverted",
+            "F co-operative",
+            "G caring",
+            "H competitive"
           ],
           "questions": [
             {
+              "id": 21,
+              "text": "the eldest child",
+              "answer": [
+                "G"
+              ]
+            },
+            {
+              "id": 22,
+              "text": "a middle child",
+              "answer": [
+                "F"
+              ]
+            },
+            {
               "id": 23,
-              "text": "Placeholder item 23",
+              "text": "the youngest child",
               "answer": [
                 "A"
               ]
             },
             {
               "id": 24,
-              "text": "Placeholder item 24",
+              "text": "a twin",
               "answer": [
-                "A"
+                "E"
               ]
             },
             {
               "id": 25,
-              "text": "Placeholder item 25",
+              "text": "an only child",
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 26,
-              "text": "Placeholder item 26",
+              "text": "a child with much older siblings",
               "answer": [
-                "A"
+                "C"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "instruction": "Questions 27 and 28. Choose the correct letter, A, B or C.",
+          "questions": [
             {
               "id": 27,
-              "text": "Placeholder item 27",
+              "text": "What do the speakers say about the evidence relating to birth order and academic success?",
+              "options": [
+                "A There is conflicting evidence about whether oldest children perform best in intelligence tests.",
+                "B There is little doubt that birth order has less influence on academic achievement than socio-economic status.",
+                "C Some studies have neglected to include important factors such as family size."
+              ],
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 28,
-              "text": "Placeholder item 28",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 29,
-              "text": "Placeholder item 29",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 30,
-              "text": "Placeholder item 30",
+              "text": "What does Ruth think is surprising about the difference in oldest children's academic performance?",
+              "options": [
+                "A It is mainly thanks to their roles as teachers for their younger siblings.",
+                "B The advantages they have only lead to a slightly higher level of achievement.",
+                "C The extra parental attention they receive at a young age makes little difference."
+              ],
               "answer": [
                 "A"
               ]
             }
           ]
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 29 and 30. Choose TWO letters, A–E.",
+          "ids": [
+            29,
+            30
+          ],
+          "max": 2,
+          "text": "Which TWO experiences of sibling rivalry do the speakers agree has been valuable for them?",
+          "options": [
+            "A learning to share",
+            "B learning to stand up for oneself",
+            "C learning to be a good loser",
+            "D learning to be tolerant",
+            "E learning to say sorry"
+          ],
+          "answer": [
+            "B",
+            "D"
+          ]
         }
-      ]
+      ],
+      "transcript": "Personality traits\nANNOUNCER: Part 3. You will hear two psychology students discussing the effects of the order in which the children in a family are born. First, you have some time to look at questions 21 to 26. Now listen carefully and answer questions 21 to 26.\nRUTH: Ed, how are you getting on with the reading for our presentation next week?\nED: Well, OK, Ruth, but there's so much of it.\nRUTH: I know. I hadn't realized birth order was such a popular area of research.\nED: But the stuff on birth order and personality is mostly unreliable. From what I've been reading, a lot of the claims about how your position in the family determines certain personality traits, are just stereotypes with no robust evidence to support them.\nRUTH: OK, but that's an interesting point. We could start by outlining what previous research has shown. There are studies going back over 100 years.\nED: Yeah, so we could just run through some of the typical traits, like the consensus seems to be that oldest children are generally less well adjusted, because they never get over the arrival of a younger sibling.\nRUTH: Right, but on a positive note, some studies claim that they were thought to be good at nurturing. Certainly in the past when people had large families, they would have been expected to look after the younger ones.\nED: There isn't such a clear picture for middle children, but one trait that a lot of the studies mention, is that they are easier to get on with than older or younger siblings.\nRUTH: Hmm, generally eager to please and helpful, although that's certainly not accurate as far as my family goes. My middle brother was a nightmare, always causing fights and envious of whatever I had.\nED: As I said, none of this seems to relate to my own experience. I'm the youngest in my family, and I don't recognize myself in any of the studies I've read about. I'm supposed to have been a sociable and confident child who made friends easily. But I was actually terribly shy.\nRUTH: Really? That's funny. There have been hundreds of studies on twins, but mostly about nurture versus nature.\nED: There was one on personality which said that a twin is likely to be quite shy in social situations, because they always have their twin around to depend on for support.\nRUTH: My cousins were like that when they were small. They were only interested in each other, and found it hard to engage with other kids. They're fine now though.\nED: Only children have had a really bad press. A lot of studies have branded them as loners, who think the world revolves around them, because they've never had to fight for their parents' attention.\nRUTH: That does seem a bit harsh. One category I hadn't considered before was children with much older siblings. A couple of studies mentioned that these children grow up more quickly and are expected to do basic things for themselves, like getting dressed.\nED: I can see how that might be true, although I expect there's sometimes the exact opposite, playing the baby role and clamoring for special treatment.\nANNOUNCER: Before you hear the rest of the discussion, you have some time to look at questions 27 to 30. Now listen and answer questions 27 to 30.\nRUTH: What was the problem with most of these studies, do you think?\nED: I think it was because in a lot of cases, data was collected from only one sibling per family. Who rated him or herself, and his or her siblings at the same time.\nRUTH: Hmm, some of the old research into the relationship between birth order and academic achievement, has been proved to be accurate though performances in intelligence tests decline slightly from the eldest child to his or her younger siblings. This has been proved in lots of recent studies.\nED: Yes, although what many of them didn't take into consideration was family size. The more siblings there are, the likelier the family is to have a low socioeconomic status, which can also account for differences between siblings in academic performance.\nRUTH: The oldest boy might be given more opportunities than his younger sisters for example.\nED: Exactly.\nRUTH: But the main reason for the marginally higher academic performance of oldest children is quite surprising, I think. It's not only that they benefit intellectually from extra attention at a young age, which is what I would have expected. It's that they benefit from being teachers for their younger siblings by verbalizing processes.\nED: Right. And this gives them status and confidence, which again contributes in a small way to better performance. So, would you say sibling rivalry has been a useful thing for you?\nRUTH: I think so. My younger brother was incredibly annoying, and we fought a lot. But I think this has made me a stronger person. I know how to defend myself. We had some terrible arguments, and I would have died rather than apologize to him. But we had to put up with each other, and most of the time we coexisted amicably enough.\nED: Yes, my situation was pretty similar, but I don't think having two older brothers made me any less selfish. I was never prepared to let my brothers use any of my stuff.\nRUTH: That's perfectly normal, whereas sometimes...\nANNOUNCER: That is the end of part 3. You now have 30 seconds to check your answers to part 3.",
+      "cues": [
+        0.0,
+        0,
+        2.37,
+        11.25,
+        14.39,
+        50.69,
+        58.31,
+        62.05,
+        63.27,
+        67.55,
+        72.15,
+        84.13,
+        86.45,
+        90.57,
+        93.31,
+        106.19,
+        112.11,
+        118.27,
+        128.81,
+        135.19,
+        141.37,
+        145.17,
+        150.83,
+        156.37,
+        159.19,
+        159.95,
+        161.29,
+        166.55,
+        177.57,
+        180.23,
+        185.15,
+        186.89,
+        190.31,
+        198.23,
+        200.57,
+        205.43,
+        213.69,
+        257.53,
+        257.53,
+        265.41,
+        268.87,
+        275.47,
+        282.03,
+        297.79,
+        300.57,
+        306.15,
+        316.63,
+        321.11,
+        322.29,
+        329.87,
+        337.31,
+        342.65,
+        343.59,
+        351.05,
+        355.73,
+        357.21,
+        360.69,
+        364.13,
+        366.51,
+        371.85,
+        377.61,
+        385.43,
+        388.97,
+        393.73,
+        397.75
+      ],
+      "answerQuotes": {
+        "21": "they were thought to be good at nurturing",
+        "22": "they are easier to get on with",
+        "23": "a sociable and confident child",
+        "24": "a twin is likely to be quite shy",
+        "25": "think the world revolves around them",
+        "26": "expected to do basic things for themselves",
+        "27": "didn't take into consideration was family size",
+        "28": "they benefit from being teachers for their younger siblings",
+        "29": "I know how to defend myself",
+        "30": "we had to put up with each other"
+      }
     },
     {
       "part": 4,
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 31–40. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Demo lecture notes",
-          "content": "- Placeholder note 31: {{31}}\n- Placeholder note 32: {{32}}\n- Placeholder note 33: {{33}}\n- Placeholder note 34: {{34}}\n- Placeholder note 35: {{35}}\n- Placeholder note 36: {{36}}\n- Placeholder note 37: {{37}}\n- Placeholder note 38: {{38}}\n- Placeholder note 39: {{39}}\n- Placeholder note 40: {{40}}",
+          "instruction": "Questions 31–40\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "# The Eucalyptus Tree in Australia\n## Importance\n- it provides {{31}} and food for a wide range of species\n- its leaves provide {{32}} which is used to make a disinfectant\n## Reasons for present decline in number\n### A) Diseases\n- (i) 'Mundulla Yellows'\n  - Cause\n    - lime used for making {{33}} was absorbed\n    - trees were unable to take in necessary iron through their roots\n- (ii) 'Bell-miner Associated Die-back'\n  - Cause\n    - {{34}} feed on eucalyptus leaves\n    - they secrete a substance containing sugar\n    - bell-miner birds are attracted by this and keep away other species\n### B) Bushfires\n- William Jackson's theory:\n  - high-frequency bushfires have impact on vegetation, resulting in the growth of {{35}}\n  - mid-frequency bushfires result in the growth of eucalyptus forests, because they:\n    - make more {{36}} available to the trees\n    - maintain the quality of the {{37}}\n  - low-frequency bushfires result in the growth of '{{38}} rainforest', which is:\n    - a {{39}} ecosystem\n    - an ideal environment for the {{40}} of the bell-miner",
           "answers": {
             "31": [
-              "answer31"
+              "shelter"
             ],
             "32": [
-              "answer32"
+              "oil"
             ],
             "33": [
-              "answer33"
+              "roads"
             ],
             "34": [
-              "answer34"
+              "insects"
             ],
             "35": [
-              "answer35"
+              "grass",
+              "grasses"
             ],
             "36": [
-              "answer36"
+              "water"
             ],
             "37": [
-              "answer37"
+              "soil"
             ],
             "38": [
-              "answer38"
+              "dry"
             ],
             "39": [
-              "answer39"
+              "simple"
             ],
             "40": [
-              "answer40"
+              "nest",
+              "nests"
             ]
           }
         }
-      ]
+      ],
+      "transcript": "The Eucalyptus tree in Australia\nANNOUNCER: Part 4. You will hear a student giving a presentation about a type of tree known as the eucalyptus, which is common in Australia. First, you have some time to look at questions 31 to 40. Now listen carefully and answer questions 31 to 40.\nSPEAKER: Today, I'm going to talk about the eucalyptus tree. This is a very common tree here in Australia, where it's also sometimes called the gum tree. First, I'm going to talk about why it's important. Then I'm going to describe some problems it faces at present. Right, well, the eucalyptus tree is an important tree for lots of reasons. For example, it gives shelter to creatures like birds and bats. And these and other species also depend on it for food, particularly the nectar from its flowers. So it supports biodiversity. It's useful to us humans too, because we can kill germs with a disinfectant made from oil extracted from eucalyptus leaves. The eucalyptus grows all over Australia, and the trees can live for up to 400 years. So it's alarming that all across the country, numbers of eucalyptus are falling. Because the trees are dying off prematurely. So what are the reasons for this? One possible reason is disease. As far back as the 1970s the trees started getting a disease called Mundulla Yellows. The trees' leaves would gradually turn yellow then the tree would die. It wasn't until 2004 that they found the cause of the problem was lime, or calcium hydroxide to give it its proper chemical name. Which was being used in the construction of roads. The lime was being washed away into the ground and affecting the roots of the eucalyptus trees nearby. What it was doing was preventing the trees from sucking up the iron they needed for healthy growth. When this was injected back into the affected trees, they immediately recovered. But this problem only affected a relatively small number of trees. By 2000, huge numbers of eucalyptus were dying along Australia's East Coast. Of a disease known as Bell-miner Associated Die-back. The bell-miner is a bird, and the disease seems to be common where there are high populations of bell-miners. Again, it's the leaves of the trees that are affected. What happens is that insects settle on the leaves and eat their way round them. Destroying them as they go, and at the same time, they secrete a solution which has sugar in it. The bell-miner birds really like this solution, and in order to get as much as possible, they keep away other creatures that might try to get it. So these birds and insects flourish at the expense of other species, and eventually so much damage is done to the leaves that the tree dies. But experts say that trees can start looking sick before any sign of bell-miner associated dieback. So, it looks as if the problem might have another explanation. One possibility is that it's to do with the huge bushfires that we have in Australia. A theory proposed over 40 years ago by ecologist William Jackson is that the frequency of bushfires in a particular region affects the type of vegetation that grows there. If there are very frequent bushfires in a region, this encourages grass to grow afterwards, while if the bushfires are rather less frequent, this results in the growth of eucalyptus forests. So why is this? Why do fairly frequent bushfires actually support the growth of eucalyptus? Well, one reason is that the fire stops the growth of other species which would consume water needed by eucalyptus trees. And there's another reason. If these other quick-growing species of bushes and plants are allowed to proliferate, they harm the eucalyptus in another way. By affecting the composition of the soil and removing nutrients from it. So some bushfires are actually essential for the eucalyptus to survive, as long as they are not too frequent. In fact, there's evidence that Australia's indigenous people practiced regular burning of bushland for thousands of years. Before the arrival of the Europeans. But since Europeans arrived on the continent, the number of bushfires has been strictly controlled. Now scientists believe that this reduced frequency of bushfires to low levels has led to what's known as dry rainforest, which seems an odd name, as usually we associate tropical rainforest with wet conditions. And what's special about this type of rainforest? Well, unlike tropical rainforest, which is a rich ecosystem, this type of ecosystem is usually a simple one. It has very thick dense vegetation, but not much variety of species. The vegetation provides lots of shade, so one species that does find it ideal is the bell-miner bird. Which builds its nests in the undergrowth there, but again, that's not helpful for the eucalyptus tree.\nANNOUNCER: That is the end of part 4. You now have one minute to check your answers to part 4.",
+      "cues": [
+        0.0,
+        0,
+        0.77,
+        12.03,
+        81.31,
+        89.39,
+        93.79,
+        101.31,
+        105.15,
+        110.17,
+        116.65,
+        121.83,
+        130.41,
+        134.01,
+        145.63,
+        153.13,
+        159.33,
+        163.77,
+        167.09,
+        170.49,
+        178.27,
+        183.93,
+        194.53,
+        199.05,
+        206.81,
+        214.71,
+        221.45,
+        226.79,
+        233.03,
+        238.71,
+        247.05,
+        251.43,
+        257.75,
+        266.09,
+        276.97,
+        291.99,
+        300.81,
+        306.31,
+        312.89,
+        327.23,
+        342.83,
+        345.21,
+        352.33,
+        363.51,
+        365.95,
+        375.24,
+        381.76,
+        390.6,
+        398.4,
+        402.44,
+        409.66,
+        427.18,
+        431.34,
+        440.74,
+        447.34,
+        455.68,
+        465.82,
+        469.22
+      ],
+      "answerQuotes": {
+        "31": "it gives shelter to creatures",
+        "32": "made from oil extracted from eucalyptus leaves",
+        "33": "used in the construction of roads",
+        "34": "insects settle on the leaves",
+        "35": "this encourages grass to grow afterwards",
+        "36": "consume water needed by eucalyptus trees",
+        "37": "affecting the composition of the soil",
+        "38": "what's known as dry rainforest",
+        "39": "usually a simple one",
+        "40": "Which builds its nests in the undergrowth there"
+      }
     }
   ]
 }

@@ -7,269 +7,488 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 1–10. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Cambridge 14 Test 3 – demo form",
-          "content": "- Placeholder note 1: {{1}}\n- Placeholder note 2: {{2}}\n- Placeholder note 3: {{3}}\n- Placeholder note 4: {{4}}\n- Placeholder note 5: {{5}}\n- Placeholder note 6: {{6}}\n- Placeholder note 7: {{7}}\n- Placeholder note 8: {{8}}\n- Placeholder note 9: {{9}}\n- Placeholder note 10: {{10}}",
+          "instruction": "Questions 1–10\nComplete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "content": "# Flanders Conference Hotel\n- Example: Customer Services Manager: Angela\n### Date available\n- weekend beginning February 4th\n### Conference facilities\n- the {{1}} room for talks (projector and {{2}} available)\n- area for coffee and an {{3}}\n- free {{4}} throughout\n- a standard buffet lunch costs ${{5}} per head\n### Accommodation\n- Rooms will cost ${{6}} including breakfast.\n### Other facilities\n- The hotel also has a spa and rooftop {{7}}.\n- There's a free shuttle service to the {{8}}.\n### Location\n- Wilby Street (quite near the {{9}})\n- near to restaurants and many {{10}}",
           "answers": {
             "1": [
-              "answer1"
+              "Tesla"
             ],
             "2": [
-              "answer2"
+              "microphone"
             ],
             "3": [
-              "answer3"
+              "exhibition"
             ],
             "4": [
-              "answer4"
+              "wifi",
+              "wi-fi"
             ],
             "5": [
-              "answer5"
+              "45"
             ],
             "6": [
-              "answer6"
+              "135"
             ],
             "7": [
-              "answer7"
+              "pool"
             ],
             "8": [
-              "answer8"
+              "airport"
             ],
             "9": [
-              "answer9"
+              "sea"
             ],
             "10": [
-              "answer10"
+              "clubs"
             ]
           }
         }
+      ],
+      "transcript": "Flanders conference hotel\nANNOUNCER: Section 1. You will hear a man phoning the customer services manager of a hotel to get information about holding a conference there. First, you have some time to look at questions 1 to 5. You will see that there is an example that has been done for you. On this occasion only, the conversation relating to this will be played first.\nANGELA: Hello, Flanders conference hotel.\nMAN: Oh, hi, I wanted to ask about conference facilities at the hotel. Have I come through to the right person?\nANGELA: Hmm. You have. I'm the customer services manager. My name's Angela.\nANNOUNCER: The name of the customer services manager is Angela. So Angela has been written in the space. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Listen carefully and answer questions 1 to 5.\nANGELA: Hello, Flanders conference hotel.\nMAN: Oh, hi, I wanted to ask about conference facilities at the hotel. Have I come through to the right person?\nANGELA: Hmm. You have. I'm the customer services manager. My name's Angela. So, how can I help you?\nMAN: Well, I'm calling from Barrett and Stansons. We're a medical company based in Perth.\nANGELA: Oh, yes.\nMAN: And we're organizing a conference for our clients to be held in Sydney. It'll be held over two days, and we're expecting about 50 or 60 people.\nANGELA: When were you thinking of having it?\nMAN: Sometime early next year, like the end of January, it would have to be a weekend.\nANGELA: Uh. Let me see. Our conference facilities are already booked for the weekend beginning January the 28th. We could do the first weekend in February.\nMAN: How about January the 21st?\nANGELA: Ah, oh, I'm afraid that's booked too.\nMAN: Well, let's go for the February date then.\nANGELA: So, that's the weekend beginning the 4th.\nMAN: OK, now can you tell me a bit about what conference facilities you have?\nANGELA: Sure, uh, so for talks and presentations, we have the Tesla room.\nMAN: Sorry?\nANGELA: Tesla, that's spelled TESLA. It holds up to 100 people, and it's fully equipped with a projector and so on.\nMAN: How about a microphone?\nANGELA: Yes, that'll be all set up ready for you. And there'll be one that members of the audience can use too, for questions if necessary.\nMAN: Fine. And we'll also need some sort of open area where people can sit and have a cup of coffee. And we'd like to have an exhibition of our products and services there as well, so that'll need to be quite a big space.\nANGELA: Hmm. That's fine. There's a central atrium with all those facilities, and you can come before the conference starts if you want to set everything up.\nMAN: Great, and I presume there's wifi.\nANGELA: Oh, yes. That's free and available throughout the hotel. OK, would you also like us to provide a buffet lunch? We can do a two course meal with a number of different options.\nMAN: What sort of price are we looking at for that?\nANGELA: Well, I can send you a copy of the standard menu. That's $45 per person, or you can have the special for $25 more.\nMAN: I think the standard should be OK, but yes, send me the menu.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 6 to 10. Now listen and answer questions 6 to 10.\nMAN: Now, we're also going to need accommodation on the Saturday night for some of the participants. I'm not sure how many, but probably about 25 so, what do you charge for a room?\nANGELA: Well, for conference attendees, we have a 25% reduction. So we can offer you rooms at $135. Normally a standard room's $180.\nMAN: And does that include breakfast?\nANGELA: Sure, and of course guests can also make use of all the other facilities at the hotel. So we've got a spa where you can get massages and facials and so on. And there's a pool up on the roof for the use of guests.\nMAN: Oh. Great. Now what about transport links? The hotels downtown, isn't it?\nANGELA: Yes, it's about 12 km from the airport, but there's a complimentary shuttle bus for guests, and it's only about 10 minutes' walk from the Central Railway station.\nMAN: OK. Now, I don't know Sydney very well. Can you just give me an idea of the location of the hotel?\nANGELA: Uh. Well, it's downtown on Wilby Street. Uh. That's quite a small street, and it's not very far from the sea. And of course, if the conference attendees want to go out on their Saturday evening, there's a huge choice of places to eat. Then, if they want to make a night of it, they can go on to one of the clubs in the area. There are a great many to choose from.\nMAN: OK. So, if we go ahead with this, can you give me some information about how much we're looking at?\nANNOUNCER: That is the end of section 1. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "we have the Tesla room",
+        "2": "How about a microphone",
+        "3": "we'd like to have an exhibition of our products and services there as well",
+        "4": "I presume there's wifi",
+        "5": "That's $45 per person",
+        "6": "So we can offer you rooms at $135",
+        "7": "there's a pool up on the roof for the use of guests",
+        "8": "it's about 12 km from the airport, but there's a complimentary shuttle bus for guests",
+        "9": "it's not very far from the sea",
+        "10": "they can go on to one of the clubs in the area"
+      },
+      "cues": [
+        0.0,
+        1.13,
+        3.89,
+        14.17,
+        43.41,
+        48.99,
+        58.63,
+        60.97,
+        65.59,
+        68.03,
+        68.23,
+        69.23,
+        70.79,
+        75.99,
+        80.41,
+        85.13,
+        87.97,
+        96.51,
+        103.81,
+        106.73,
+        111.31,
+        113.89,
+        113.95,
+        114.93,
+        117.31,
+        118.77,
+        120.87,
+        123.75,
+        126.23,
+        127.27,
+        131.55,
+        136.95,
+        139.03,
+        145.61,
+        145.61,
+        147.57,
+        154.31,
+        157.97,
+        160.77,
+        164.71,
+        167.65,
+        172.95,
+        177.91,
+        183.67,
+        185.17,
+        190.95,
+        197.41,
+        198.63,
+        202.13,
+        208.17,
+        209.13,
+        214.91,
+        223.45,
+        224.05,
+        225.61,
+        234.11,
+        237.19,
+        238.69,
+        243.65,
+        247.07,
+        251.19,
+        254.13,
+        258.07,
+        265.65,
+        273.59,
+        304.65,
+        311.91,
+        318.31,
+        325.05,
+        330.31,
+        334.91,
+        339.09,
+        341.45,
+        347.71,
+        353.19,
+        357.43,
+        357.65,
+        359.15,
+        361.81,
+        364.33,
+        377.21,
+        377.21,
+        379.57,
+        383.63,
+        383.63,
+        387.55,
+        387.55,
+        392.89,
+        401.39,
+        407.45,
+        411.77,
+        411.77,
+        420.53,
+        423.91
       ]
     },
     {
       "part": 2,
       "groups": [
         {
-          "type": "mcq",
-          "instruction": "Questions 11–20. Choose the correct letter, A, B or C.",
+          "type": "checkbox",
+          "instruction": "Questions 11 and 12. Choose TWO letters, A–E.",
+          "ids": [
+            11,
+            12
+          ],
+          "max": 2,
+          "text": "Which TWO activities that volunteers do are mentioned?",
+          "options": [
+            "A decorating",
+            "B cleaning",
+            "C delivering meals",
+            "D shopping",
+            "E childcare"
+          ],
+          "answer": [
+            "A",
+            "E"
+          ]
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 13 and 14. Choose TWO letters, A–E.",
+          "ids": [
+            13,
+            14
+          ],
+          "max": 2,
+          "text": "Which TWO ways that volunteers can benefit from volunteering are mentioned?",
+          "options": [
+            "A learning how to be part of a team",
+            "B having a sense of purpose",
+            "C realising how lucky they are",
+            "D improved ability at time management",
+            "E boosting their employment prospects"
+          ],
+          "answer": [
+            "B",
+            "E"
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 15–20. What has each of the following volunteers helped someone to do?\nChoose the correct letter, A–G, next to Questions 15–20.",
+          "title": "Volunteers",
+          "optionsTitle": "What volunteers have helped people to do",
+          "options": [
+            "A overcome physical difficulties",
+            "B rediscover skills not used for a long time",
+            "C improve their communication skills",
+            "D solve problems independently",
+            "E escape isolation",
+            "F remember past times",
+            "G start a new hobby"
+          ],
           "questions": [
             {
-              "id": 11,
-              "text": "Placeholder question 11",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 12,
-              "text": "Placeholder question 12",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 13,
-              "text": "Placeholder question 13",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 14,
-              "text": "Placeholder question 14",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
               "id": 15,
-              "text": "Placeholder question 15",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Habib",
               "answer": [
-                "A"
+                "F"
               ]
             },
             {
               "id": 16,
-              "text": "Placeholder question 16",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Consuela",
               "answer": [
                 "A"
               ]
             },
             {
               "id": 17,
-              "text": "Placeholder question 17",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Minh",
               "answer": [
-                "A"
+                "E"
               ]
             },
             {
               "id": 18,
-              "text": "Placeholder question 18",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Tanya",
               "answer": [
-                "A"
+                "G"
               ]
             },
             {
               "id": 19,
-              "text": "Placeholder question 19",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Alexei",
               "answer": [
-                "A"
+                "D"
               ]
             },
             {
               "id": 20,
-              "text": "Placeholder question 20",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Juba",
               "answer": [
-                "A"
+                "C"
               ]
             }
           ]
         }
+      ],
+      "transcript": "An Introduction to Volunteering and Its Impact\nANNOUNCER: Section 2. You will hear a woman talking to a group of college students about volunteering to help other people. First, you have some time to look at questions 11 to 14. Now listen carefully and answer questions 11 to 14.\nLUCY CRITTENDEN: Good morning, my name's Lucy Crittenden, and I'm the director of operations for an organization that arranges volunteering in this part of the country. I'm hoping I can persuade one or two of you to become volunteers yourselves. Let me start by briefly explaining what we mean by volunteering. Volunteers are teenagers and adults who choose to spend some time unpaid, helping other people in some way. Most volunteers devote two or three hours to this every week. While a few do much more, the people they help may have physical or behavioral difficulties, for example. Volunteers can do all sorts of things, depending on their own abilities and interests. If they're supporting a family that's struggling for example, they may be able to give them tips on cooking. Or recommend how to plan their budget, or how to shop sensibly on their income. They might even do some painting or wallpapering, perhaps alongside any members of the family. Who are able to do it, or even do some babysitting, so that parents can go out for a while. The benefit from volunteering isn't only for the people being helped, volunteers also gain from it. They're using their skills to cope with somebody's mental or physical ill health. And volunteering may be a valuable element of their CV when they're applying for jobs. Employers usually look favorably on someone who's given up time to help others. Significantly, most volunteers feel that what they're doing gives them a purpose in their lives, and in my opinion, they're lucky in that respect. As many people don't have that feeling.\nANNOUNCER: Before you hear the rest of the talk, you have some time to look at questions 15 to 20. Now listen and answer questions 15 to 20.\nLUCY CRITTENDEN: Now, I'd like to tell you what some of our volunteers have said about what they do, to give you an idea of the range of ways in which they can help people. Habib supports an elderly lady who's beginning to show signs of dementia. Once a week, they along with other elderly people, go to the local community center, where a group of people come in and sing. The songs take the listeners back to their youth. And for a little while, they can forget the difficulties that they face now. Our volunteer Consuela is an amazing woman. She has difficulty walking herself. But she doesn't let that stop her. She helps a couple of people with similar difficulties, who had almost stopped walking altogether, by using herself as an example. Consuela encourages them to walk more and more. Minh visits a young man who lives alone, and can't leave his home on his own. So he hardly ever saw anyone, but together they go out to the cinema. Or to see friends, the young man hadn't been able to visit for a long time. Tanya visits an elderly woman once a week. When the woman found out that Tanya is a professional dressmaker. She got interested. Tanya showed her some soft toys she'd made, and the woman decided to try it herself. And now she really enjoys it, and spends hours making toys. They're not perhaps up to Tanya's standard yet, but she gains a lot of pleasure from doing it. Alexei is a volunteer with a family that faces a number of difficulties. By calmly talking over possible solutions with family members, he's helping them to realize that they aren't helpless, and that they can do something themselves to improve their situation. This has been great for their self-esteem, and the last volunteer I'll mention, though there are plenty more, is Juba. She volunteers with a teenage girl with learning difficulties. Who wasn't very good at talking to other people. Juba's worked very patiently with her, and now the girl is far better at expressing herself, and at understanding other people. OK, I hope that's given you an idea of what volunteering is all about. Now I'd like to talk to you about...\nANNOUNCER: That is the end of section 2. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "They might even do some painting or wallpapering",
+        "12": "or even do some babysitting",
+        "13": "most volunteers feel that what they're doing gives them a purpose in their lives",
+        "14": "volunteering may be a valuable element of their CV when they're applying for jobs",
+        "15": "The songs take the listeners back to their youth",
+        "16": "She helps a couple of people with similar difficulties, who had almost stopped walking altogether",
+        "17": "So he hardly ever saw anyone, but together they go out to the cinema",
+        "18": "the woman decided to try it herself",
+        "19": "they can do something themselves to improve their situation",
+        "20": "now the girl is far better at expressing herself"
+      },
+      "cues": [
+        0.0,
+        1.17,
+        3.89,
+        12.55,
+        36.93,
+        45.99,
+        56.51,
+        62.15,
+        66.93,
+        75.03,
+        78.49,
+        86.77,
+        93.53,
+        99.39,
+        105.95,
+        111.93,
+        119.55,
+        127.19,
+        131.79,
+        139.01,
+        144.35,
+        153.57,
+        159.37,
+        195.83,
+        203.47,
+        213.61,
+        218.69,
+        227.33,
+        229.79,
+        235.61,
+        239.01,
+        241.05,
+        244.23,
+        252.59,
+        258.27,
+        262.91,
+        267.85,
+        273.69,
+        277.13,
+        280.49,
+        283.09,
+        288.35,
+        294.19,
+        300.99,
+        306.11,
+        318.03,
+        327.39,
+        330.59,
+        334.41,
+        343.83,
+        348.91,
+        353.35,
+        356.97
       ]
     },
     {
       "part": 3,
       "groups": [
         {
-          "type": "checkbox",
-          "instruction": "Questions 21 and 22. Choose TWO letters, A–E.",
-          "ids": [
-            21,
-            22
-          ],
-          "max": 2,
-          "text": "Which TWO placeholder statements are correct?",
-          "options": [
-            "A option",
-            "B option",
-            "C option",
-            "D option",
-            "E option"
-          ],
-          "answer": [
-            "A",
-            "B"
-          ]
+          "type": "note-completion",
+          "instruction": "Questions 21–26\nComplete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "content": "# Background on school marching band\n- It consists of around {{21}} students.\n- It is due to play in a {{22}} band competition.\n- It has been invited to play in the town's {{23}}.\n- They have listened to a talk by a {{24}}.\n- Joe will discuss a {{25}} with the band.\n- Joe hopes the band will attend a {{26}} next month.",
+          "answers": {
+            "21": [
+              "50",
+              "fifty"
+            ],
+            "22": [
+              "regional"
+            ],
+            "23": [
+              "carnival"
+            ],
+            "24": [
+              "drummer"
+            ],
+            "25": [
+              "film"
+            ],
+            "26": [
+              "parade"
+            ]
+          }
         },
         {
           "type": "matching",
-          "instruction": "Questions 23–30. Choose the correct letter, A–F, next to Questions 23–30.",
+          "instruction": "Questions 27–30. What problem does Joe mention in connection with each of the following band members?\nChoose the correct letter, A–F, next to Questions 27–30.",
+          "title": "Band members",
+          "optionsTitle": "Problems",
           "options": [
-            "A choice",
-            "B choice",
-            "C choice",
-            "D choice",
-            "E choice",
-            "F choice"
+            "A makes a lot of mistakes in rehearsals",
+            "B keeps making unhelpful suggestions",
+            "C has difficulty with rhythm",
+            "D misses too many rehearsals",
+            "E has a health problem",
+            "F doesn't mix with other students"
           ],
           "questions": [
             {
-              "id": 23,
-              "text": "Placeholder item 23",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 24,
-              "text": "Placeholder item 24",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 25,
-              "text": "Placeholder item 25",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 26,
-              "text": "Placeholder item 26",
-              "answer": [
-                "A"
-              ]
-            },
-            {
               "id": 27,
-              "text": "Placeholder item 27",
+              "text": "flautist",
               "answer": [
-                "A"
+                "D"
               ]
             },
             {
               "id": 28,
-              "text": "Placeholder item 28",
+              "text": "trumpeter",
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 29,
-              "text": "Placeholder item 29",
+              "text": "trombonist",
               "answer": [
-                "A"
+                "E"
               ]
             },
             {
               "id": 30,
-              "text": "Placeholder item 30",
+              "text": "percussionist",
               "answer": [
-                "A"
+                "F"
               ]
             }
           ]
         }
+      ],
+      "transcript": "School Marching Band\nANNOUNCER: Section 3. You will hear a trainee music teacher called Joe talking to his supervisor about the school marching band that he has been given responsibility for. First, you have some time to look at questions 21 to 26. Now listen carefully and answer questions 21 to 26.\nLIZZIE: So, how are you getting on with your teaching practice at the high school, Joe?\nJOE: Well, I've been put in charge of the school marching band, and it's quite a responsibility. I'd like to talk it over with you.\nLIZZIE: Go ahead. You'd better start by giving me a bit of background.\nJOE: OK. Well, the band has students in it from all years. So they're aged 11 to 18, and there are about 50 of them altogether. It's quite a popular activity within the school. I've never worked with a band of more than 20 before, and this is very different.\nLIZZIE: I can imagine.\nJOE: They aren't really good enough to enter national band competitions, but they're in a regional one later in the term. Even if they don't win, and I don't expect them to. Hopefully it'll be an incentive for them to try and improve.\nLIZZIE: Yes, hopefully.\nJOE: Well, now the town council's organizing a carnival in the summer. And the band has been asked to perform. If you ask me, they aren't really up to it yet, and I need to get them functioning better as a band, and in a very short time.\nLIZZIE: Have you been doing anything with them? Apart from practicing the music, I mean.\nJOE: I played a recording I came across of a drummer talking about how playing in a band had changed his life. I think it was an after-dinner speech. I thought it was pretty inspiring, because being in the band had stopped him from getting involved in crime. The students seemed to find it interesting too.\nLIZZIE: That's good.\nJOE: I'm planning to show them that old film from the 1940s 'Strike Up the Band', and talk about it with the students. What do you think?\nLIZZIE: Good idea. As it's about a school band, it might make the students realize how much they can achieve if they work together.\nJOE: That's what I've got in mind. I'm hoping I can take some of the band to a parade that's going to take place next month. A couple of marching bands will be performing, and the atmosphere should be quite exciting. It depends on whether I can persuade the school to hire a coach or two to take us there.\nLIZZIE: Mmm. They sound like good ideas to me.\nJOE: Thanks.\nANNOUNCER: Before you hear the rest of the discussion, you have some time to look at questions 27 to 30. Now listen and answer questions 27 to 30.\nJOE: Can I tell you about a few people in the band who I'm finding it quite difficult to cope with? I'm sure you'll have some ideas about what I can do.\nLIZZIE: Go ahead.\nJOE: There's a flautist who says she loves playing in the band. We rehearse twice a week after school, but she's hardly ever there. Then she looks for me the next day, and gives me a very plausible reason. She says she had to help her mother, or she's been ill, but to be honest, I don't believe her.\nLIZZIE: Oh, dear. Any more students with difficulties?\nJOE: Plenty. Uh. There's a trumpeter who thinks she's the best musician in the band, though she certainly isn't. She's always saying what she thinks other people should do, which makes my job pretty difficult.\nLIZZIE: She sounds a bit of a nightmare.\nJOE: You can say that again. Uh. One of the trombonists has got an impressive sense of rhythm, and could be an excellent musician. Except that he has breathing difficulties, and he doesn't really have enough breath for the trombone. He'd be much better off playing percussion for instance, but he refuses to give up, so he ends up only playing half the notes.\nLIZZIE: I suppose you have to admire his determination.\nJOE: Hmm. Maybe. One of the percussionists isn't too bad, but he never seems to interact with other people. And he always rushes off as soon as the rehearsal ends. I don't know if there are family reasons or what, but it isn't good in a band where people really need to feel they're part of a group. Hmm. There are others too, but at least that gives you an idea of what I'm up against. Do you have any thoughts about what I can do, Lizzie?\nANNOUNCER: That is the end of section 3. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "21": "there are about 50 of them altogether",
+        "22": "they're in a regional one later in the term",
+        "23": "the town council's organizing a carnival in the summer",
+        "24": "I played a recording I came across of a drummer talking",
+        "25": "I'm planning to show them that old film from the 1940s",
+        "26": "take some of the band to a parade that's going to take place next month",
+        "27": "but she's hardly ever there",
+        "28": "She's always saying what she thinks other people should do",
+        "29": "Except that he has breathing difficulties",
+        "30": "he never seems to interact with other people"
+      },
+      "cues": [
+        0.0,
+        1.07,
+        2.45,
+        16.13,
+        50.61,
+        60.31,
+        65.45,
+        71.17,
+        73.15,
+        74.49,
+        78.45,
+        78.45,
+        82.39,
+        88.47,
+        91.71,
+        95.83,
+        97.23,
+        105.37,
+        108.73,
+        111.65,
+        114.07,
+        118.95,
+        122.09,
+        130.03,
+        132.51,
+        134.77,
+        142.29,
+        144.89,
+        151.07,
+        153.49,
+        154.69,
+        162.31,
+        163.25,
+        164.61,
+        171.95,
+        173.99,
+        179.81,
+        184.75,
+        190.29,
+        190.29,
+        192.37,
+        195.67,
+        222.79,
+        230.75,
+        236.39,
+        239.59,
+        241.01,
+        245.23,
+        249.93,
+        254.71,
+        261.29,
+        262.75,
+        265.63,
+        267.11,
+        267.11,
+        273.23,
+        278.71,
+        280.57,
+        282.51,
+        282.51,
+        288.55,
+        294.45,
+        302.19,
+        305.41,
+        305.41,
+        306.97,
+        312.35,
+        316.17,
+        324.63,
+        325.65,
+        331.27,
+        336.67,
+        340.61
       ]
     },
     {
@@ -277,42 +496,111 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 31–40. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Demo lecture notes",
-          "content": "- Placeholder note 31: {{31}}\n- Placeholder note 32: {{32}}\n- Placeholder note 33: {{33}}\n- Placeholder note 34: {{34}}\n- Placeholder note 35: {{35}}\n- Placeholder note 36: {{36}}\n- Placeholder note 37: {{37}}\n- Placeholder note 38: {{38}}\n- Placeholder note 39: {{39}}\n- Placeholder note 40: {{40}}",
+          "instruction": "Questions 31–40\nComplete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "content": "# Concerts in university arts festival\n### Concert 1\n- Australian composer: Liza Lim\n- studied piano and {{31}} before turning to composition\n- performers and festivals around the world have given her a lot of commissions\n- compositions show a great deal of {{32}} and are drawn from various cultural sources\n- her music is very expressive and also {{33}}\n- festival will include her {{34}} called The Oresteia\n- Lim described the sounds in The Oresteia as {{35}}\n- British composers: Ralph Vaughan Williams, Frederick Delius\n### Concert 2\n- British composers: Benjamin Britten, Judith Weir\n- Australian composer: Ross Edwards\n- festival will include The Tower of Remoteness, inspired by nature\n- \"The Tower of Remoteness\" is performed by piano and {{36}}\n- compositions include music for children\n- celebrates Australia's cultural {{37}}\n### Concert 3\n- Australian composer: Carl Vine\n- played cornet then piano\n- studied {{38}} before studying music\n- worked in Sydney as a pianist and composer\n- became well known as composer of music for {{39}}\n- festival will include his music for the 1996 {{40}}\n- British composers: Edward Elgar, Thomas Adès",
           "answers": {
             "31": [
-              "answer31"
+              "violin"
             ],
             "32": [
-              "answer32"
+              "energy"
             ],
             "33": [
-              "answer33"
+              "complex"
             ],
             "34": [
-              "answer34"
+              "opera"
             ],
             "35": [
-              "answer35"
+              "disturbing"
             ],
             "36": [
-              "answer36"
+              "clarinet"
             ],
             "37": [
-              "answer37"
+              "diversity"
             ],
             "38": [
-              "answer38"
+              "physics"
             ],
             "39": [
-              "answer39"
+              "dance"
             ],
             "40": [
-              "answer40"
+              "Olympics"
             ]
           }
         }
+      ],
+      "transcript": "Concerts in University Arts Festival\nANNOUNCER: Section 4. You will hear a British university lecturer in music talking about concerts in an arts festival. First, you have some time to look at questions 31 to 40. Now listen carefully and answer questions 31 to 40.\nSPEAKER: As you all know, the university is planning an arts festival for later this year, and here in the music department, we've planned three concerts. These will be public performances, and the program has just been finalized. The theme of the festival is links between the UK and Australia. And this is reflected in the music. Each concert will feature both British and Australian composers. I'll tell you briefly about the Australian music. As you probably won't be familiar with that. The first concert will include music by Liza Lim, who was born in Perth, Western Australia in 1966. As a child Lim originally learned to play the piano like so many children, and also the violin. But when she was 11, her teachers encouraged her to start composing. She found this was her real strength, and she studied and later taught composition, both in Australia and in other countries. As a composer, she has received commissions from numerous orchestras, other performers, and festivals in several countries. Liza Lim's compositions are vibrant and full of energy, and she often explores Asian and Australian Aboriginal cultural sources. Including the native instrument the didgeridoo. This is featured in a work called The Compass. Her music is very expressive. So although it is complex, it has the power of connecting with audiences and performers alike. In the festival, we're going to give a semi-staged performance of The Oresteia. This is an opera in seven parts, based on the trilogy of ancient Greek tragedies. By Aeschylus. Lim composed this when she was in her mid twenties, and she also wrote the text along with Barrie Kosky. It's performed by six singers, a dancer, and an orchestra that, as well as standard orchestral instruments, includes electric guitar. And a traditional Turkish stringed instrument. Lim wrote that, because the stories in the tragedies are not easy to tell. The sounds she creates are also disturbing, and they include breathing, sobbing, laughing, and whistling. The work lasts around 75 minutes, and the rest of the concert will consist of orchestral works by the British composers Ralph Vaughan Williams. And Frederick Delius. Moving on now to our second concert, this will begin with instrumental music by British composers, Benjamin Britten and Judith Weir. After the interval, we'll go to Australia for a piece by Ross Edwards, The Tower of Remoteness, according to Edwards. The inspiration for this piece came from nature, when he was sitting alone in the dry bed of a creek, overshadowed by the leaves of palm trees. Listening to the birds and insects. The Tower of Remoteness is scored for piano and clarinet. Edwards says he realized years after writing the piece. That he had subconsciously modeled its opening phrase on a bird call. Ross Edwards was born in 1943 in Sydney, Australia, and studied at the Sydney Conservatorium of Music, and the universities of Adelaide and Sydney. He's well known in Australia, and in fact, he's one of the country's most performed composers. He's written a wide range of music, from symphonies and concertos to some composed specifically for children. Edward's music has been described as being 'deeply connected to Australia', and it can be regarded as a Celebration of the diversity of cultures that Australia can be proud of. The last of the three Australian composers to be represented in our festival is Carl Vine. Born in 1954 Vine, like Liza Lim, comes from Perth, Western Australia. He took up the cornet at the age of five, switching to the piano five years later. However, he went to university to study physics before changing to composition. After graduating, he moved to Sydney. And worked as a freelance pianist and composer. Before long, he had become prominent in Australia as a composer for dance, and in fact has written 25 scores of that type. In our third concert, Vine will be represented by his music for the flag handover ceremony of the Olympics held in 1996. This seven-minute orchestral piece was of course heard by millions of people worldwide. And we'll hear it alongside works written by British composers, Edward Elgar, and more recently, Thomas Adès.\nANNOUNCER: That is the end of Section 4. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "31": "and also the violin",
+        "32": "Liza Lim's compositions are vibrant and full of energy",
+        "33": "So although it is complex",
+        "34": "This is an opera in seven parts",
+        "35": "The sounds she creates are also disturbing",
+        "36": "The Tower of Remoteness is scored for piano and clarinet",
+        "37": "a Celebration of the diversity of cultures",
+        "38": "he went to university to study physics",
+        "39": "he had become prominent in Australia as a composer for dance",
+        "40": "the flag handover ceremony of the Olympics held in 1996"
+      },
+      "cues": [
+        0.0,
+        0,
+        3.77,
+        12.87,
+        67.29,
+        76.39,
+        87.53,
+        93.35,
+        97.81,
+        101.39,
+        106.63,
+        109.45,
+        113.87,
+        123.47,
+        130.87,
+        137.53,
+        147.59,
+        158.03,
+        168.41,
+        172.93,
+        176.93,
+        178.87,
+        188.27,
+        194.19,
+        200.67,
+        203.71,
+        212.51,
+        222.45,
+        227.03,
+        232.35,
+        243.01,
+        253.15,
+        260.23,
+        271.65,
+        281.61,
+        291.97,
+        296.03,
+        301.97,
+        305.59,
+        312.23,
+        325.65,
+        332.67,
+        342.99,
+        357.77,
+        365.87,
+        373.81,
+        380.37,
+        387.75,
+        390.21,
+        394.55,
+        406.03,
+        417.73,
+        423.29,
+        435.49,
+        439.09
       ]
     }
   ]

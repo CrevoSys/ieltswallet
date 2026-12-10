@@ -5,7 +5,7 @@
 estimates. Listening is planned to finish by **8 Dec** (about 10 tests a day); later phases assume the usual
 pace of about 2 tests a day (see Cambridge 20 on 30 Nov – 1 Dec).
 
-Last updated: **2026-12-06**
+Last updated: **2026-12-10**
 
 ---
 
@@ -13,7 +13,7 @@ Last updated: **2026-12-06**
 
 | Module | Engine | Cambridge content | Notes |
 | --- | --- | --- | --- |
-| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **20 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4 | Answer finder (`answerQuotes`) only on C21 T1–T3 |
+| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **48 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×4, C14 ×4, C13 ×4, C12 ×4, C11 ×4, C10 ×4 | Answer finder (`answerQuotes`) on every test added so far |
 | 📖 Reading | ❌ Placeholder questions only (`src/app/practice/cambridge/data`) | 0 / 48 | Biggest piece of work left |
 | ✍️ Writing | ⚠️ Free essay checker at `/writing-lab` (AI eval + rewrite) | 0 / 48 | No Cambridge Task 1/Task 2 prompts yet |
 | 🗣️ Speaking | ⚠️ AI examiner at `/speaking-practice` (Vapi) | 0 / 48 | No Cambridge Part 1–3 questions; minutes spoken not saved |
@@ -23,14 +23,13 @@ Last updated: **2026-12-06**
 
 ## Next up
 
-**Sunday 6 Dec 2026** (Saturday's 10 tests are done; Cambridge 17 complete)
-1. Cambridge 16 Tests 1–4
-2. Cambridge 15 Tests 1–4
-3. Cambridge 14 Test 1 and Test 2
+**Next session** (Listening 48 / 48 🎉, Phase 1 done)
+1. Phase 2 QA: recheck the answer keys for C10–C17, open every book, submit one test per book, check the band score and dashboard progress
+2. `npm run lint` and `npm run build`; delete the old Book 1 listening placeholder data if still unreachable
+3. Fix the "Books 1–19" text (`src/app/practice/page.tsx`, `HeroSection.tsx`, README)
+4. Open a PR from `listening` to `main`
 
-If no answer key is pasted, work the answers out from the transcript and note it in the Done log (as for C17 T3–T4).
-
-**Tomorrow (Mon 7 Dec):** Cambridge 14 Test 3 and Test 4, Cambridge 13 Tests 1–4, Cambridge 12 Tests 1–4.
+**After that:** Phase 3, the Reading engine (11 Dec).
 
 ---
 
@@ -56,13 +55,13 @@ Target: all 48 listening tests by **Tue 8 Dec**, so about 10 tests a day (five t
 No buffer days, so check each answer key while you add the test.
 
 - [x] **Sat 5 Dec** (10 tests): C19 Test 3, Test 4 · C18 Tests 1–4 · C17 Tests 1–4 ✅ (C17 finished on 6 Dec)
-- [ ] **Sun 6 Dec** (10 tests): C16 Tests 1–4 · C15 Tests 1–4 · C14 Test 1, Test 2
-- [ ] **Mon 7 Dec** (10 tests): C14 Test 3, Test 4 · C13 Tests 1–4 · C12 Tests 1–4
-- [ ] **Tue 8 Dec** (8 tests): C11 Tests 1–4 · C10 Tests 1–4. **Listening 48 / 48** 🎉
+- [x] **Sun 6 Dec** (10 tests): C16 Tests 1–4 · C15 Tests 1–4 · C14 Test 1, Test 2
+- [x] **Mon 7 Dec** (10 tests): C14 Test 3, Test 4 · C13 Tests 1–4 · C12 Tests 1–4 ✅ (C12 finished on 10 Dec)
+- [x] **Tue 8 Dec** (8 tests): C11 Tests 1–4 · C10 Tests 1–4. **Listening 48 / 48** 🎉 ✅ (finished on 10 Dec)
 
 ### Phase 2: Listening wrap-up (9 – 10 Dec)
 
-- [ ] **Wed 9 Dec**: Add `answerQuotes` to C18 T1–T4, C19 T1–T4, C20 T1–T4 and C21 T4. Recheck the answer keys for C10–C17 (C18 and C19 were entered straight from the key). Open every book, submit one test per book, and check the band score and dashboard progress
+- [ ] **Wed 9 Dec**: Recheck the answer keys for C10–C17 (C18 and C19 were entered straight from the key). Open every book, submit one test per book, and check the band score and dashboard progress
 - [ ] **Thu 10 Dec**: Run `npm run lint` and `npm run build`. Delete the old Book 1 listening placeholder data (`src/app/practice/cambridge/data/book1/listening`) if it is still unreachable. Fix the "Books 1–19" text in `src/app/practice/page.tsx`, `HeroSection.tsx` and the README. Open a PR to `main`. Optional: keep highlights after a reload (`Highlighter.tsx` shortcut)
 
 ### Phase 3: Reading (11 Dec – 10 Jan)
@@ -123,3 +122,40 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-06 | C17 Test 2 (answers from the key the user pasted; Part 3 end cues set by hand) | `af9aaeb` |
 | 2026-12-06 | C17 Test 3 (no key pasted: answers worked out from the transcript; Part 4 opening cues set by hand) | `1e128d8` |
 | 2026-12-06 | C17 Test 4 (no key pasted: answers worked out from the transcript; Cambridge 17 complete) | `7c0599c` |
+| 2026-12-06 | C16 Test 1 (plan map; answers from the key the user pasted; Part 3 end cues set by hand) | `19c31b0` |
+| 2026-12-06 | Note titles centred and bold; gap-fill flowcharts (`flowchart: true` on note-completion) | `545d97d` |
+| 2026-12-06 | C16 Test 2 (no key pasted: answers worked out from the transcript; Part 1 and Part 4 end cues set by hand) | `5ea42a1` |
+| 2026-12-06 | C16 Test 3 (no key pasted: answers worked out from the transcript; Part 3 and Part 4 end cues set by hand) | `4c5e17a` |
+| 2026-12-06 | C16 Test 4 (map; answers from the key the user pasted; P2 and P3 cues fixed by hand; Cambridge 16 complete) | `e656c4e` |
+| 2026-12-06 | Fix: run-on sentences ("walking.5", "Zumba.15") split in C16 T2 and T3 transcripts | `fd6985c` |
+| 2026-12-06 | C15 Test 1 (table; answers from the key the user pasted; P1 and P3 cues fixed by hand) | `0e27ff0` |
+| 2026-12-06 | C15 Test 2 (map + table; answers from the key; `answerQuotes` for all 40; P4 opening cues set by hand) | `a9b51ff` |
+| 2026-12-06 | Answer finder (`answerQuotes`) for C16 T1–T4 and C15 T1 | `9b3b8dc` |
+| 2026-12-06 | Fix: answer finder for C21 Test 4 (had no `answerQuotes`, so no Show answers button) | `77be153` |
+| 2026-12-06 | Answer finder (`answerQuotes`) for C17–C20 (16 tests); C20 T4 P2 run-on sentence split, its cue estimated | `effaea2` |
+| 2026-12-06 | Book card and test modal redesign (number as cover, per-test progress, band-first rows) | `733c9c1` |
+| 2026-12-06 | C15 Test 3 (answers from the key the user pasted; `answerQuotes` for all 40) | `6aa57e5` |
+| 2026-12-07 | C15 Test 4 (map; no key pasted: answers worked out from the transcript; Cambridge 15 complete) | `104cd79` |
+| 2026-12-07 | C14 Test 1 (form; answers from the key the user pasted; P4 opening cues set by hand) | `41a81d2` |
+| 2026-12-07 | C14 Test 2 (notes + castle plan; answers from the key the user pasted) | `53c5811` |
+| 2026-12-07 | C14 Test 3 (notes, checkbox ×2, matching ×2; answers from the key the user pasted) | `d6ced6f` |
+| 2026-12-07 | C14 Test 4 (notes, matching ×3, checkbox ×2, MCQ; answers from the key the user pasted; Cambridge 14 complete) | `d258e9b` |
+| 2026-12-07 | Flowchart steps can place the letter dropdown mid-sentence with `{{id}}` | `ddf847d` |
+| 2026-12-07 | C13 Test 1 (table, map, flowchart; answers from the key the user pasted) | `01c51b1` |
+| 2026-12-07 | Flowcharts can end with a box that has no question (`flowchartEnd`); added to C13 T1 | `3bffe4e` |
+| 2026-12-07 | C13 Test 2 (notes, MCQ, checkbox ×2, matching; answers from the key the user pasted; P2 and P4 opening cues set by hand) | `906112a` |
+| 2026-12-07 | Fix C14 Test 2 Part 4 opening cues (shared one time; set by hand) | `9491d35` |
+| 2026-12-07 | C13 Test 3 (notes, matching ×2, checkbox ×2, MCQ; answers from the key the user pasted; no hand-fixed cues needed) | `74967e9` |
+| 2026-12-07 | C13 Test 4 (notes, MCQ ×2, matching, checkbox ×2; answers from the key the user pasted; P4 opening cues set by hand; Cambridge 13 complete) | `cb5104f` |
+| 2026-12-07 | C12 Test 1 (notes, MCQ ×2, checkbox, matching; answers from the key the user pasted; P4 opening cues set by hand) | `db228b2` |
+| 2026-12-10 | C12 Test 2 (notes, MCQ ×2, matching, flowchart matching; answers from the key the user pasted; P4 opening cues set by hand) | `a42b74c` |
+| 2026-12-10 | C12 Test 3 (notes, checkbox ×2, MCQ ×2, table, flowchart matching; answers from the key the user pasted; Q22/Q23 split into two flowchart steps) | `91179a3` |
+| 2026-12-10 | C12 Test 4 (notes, MCQ, map, table, matching ×2; answers from the key the user pasted; map image added) | `d236a38` |
+| 2026-12-10 | C11 Test 1 (notes ×2, map, MCQ ×10, notes; answers from the key the user pasted; map image added) | `09b832c` |
+| 2026-12-10 | C11 Test 2 (notes, checkbox ×5, plan, MCQ ×6, notes; **no key pasted: answers worked out from the transcripts**; plan image added) | `fc966fe` |
+| 2026-12-10 | C11 Test 3 (MCQ ×2, sentence completion, matching ×2, table, notes; answers from the key the user pasted) | `e2e5125` |
+| 2026-12-10 | C11 Test 4 (table, matching ×2, basement plan, checkbox ×3, MCQ, notes; answers from the key the user pasted) | `1b1a056` |
+| 2026-12-10 | C10 Test 1 (notes, table, checkbox, notes, MCQ, notes ×2; answers from the key the user pasted; P1 postcode cues set by hand) | `245a992` |
+| 2026-12-10 | C10 Test 2 (notes, MCQ, matching, checkbox ×2, MCQ, notes; answers from the key the user pasted; no hand-fixed cues needed) | `541a145` |
+| 2026-12-10 | C10 Test 3 (notes, checkbox, MCQ, matching ×2, MCQ, notes; answers from the key the user pasted; no hand-fixed cues needed) | `21fec81` |
+| 2026-12-10 | C10 Test 4 (notes, table ×2, MCQ ×2, checkbox ×2, matching, notes; answers from the key the user pasted; no hand-fixed cues needed; **Listening 48 / 48**) | `a32fe0c` |

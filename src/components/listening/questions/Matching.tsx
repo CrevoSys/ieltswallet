@@ -20,22 +20,35 @@ export default function Matching({ group, ...p }: QuestionProps<MatchingGroup>) 
       {group.flowchart ? (
         <div className="mx-auto w-full max-w-xl border border-foreground/80 p-4">
           {group.title && <h4 className="mb-4 text-xl font-bold">{group.title}</h4>}
-          {group.questions.map((q, i) => (
-            <Fragment key={q.id}>
-              {i > 0 && (
-                <div aria-hidden className="py-2 text-center text-lg leading-none">
-                  ↓
+          {group.questions.map((q, i) => {
+            // "{{id}}" in a step puts the dropdown mid-sentence; without it the dropdown ends the step
+            const [before, after] = q.text.split(`{{${q.id}}}`);
+            return (
+              <Fragment key={q.id}>
+                {i > 0 && (
+                  <div aria-hidden className="py-2 text-center text-lg leading-none">
+                    ↓
+                  </div>
+                )}
+                <div className="flex flex-wrap items-center gap-2 border border-foreground/80 px-4 py-4">
+                  <span>{before}</span>
+                  <span aria-hidden className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-foreground/30 text-xs font-semibold text-muted-foreground">
+                    {q.id}
+                  </span>
+                  <LetterSelect id={q.id} options={group.options} {...p} />
+                  {after && <span>{after}</span>}
                 </div>
-              )}
-              <div className="flex flex-wrap items-center gap-2 border border-foreground/80 px-4 py-4">
-                <span>{q.text}</span>
-                <span aria-hidden className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-foreground/30 text-xs font-semibold text-muted-foreground">
-                  {q.id}
-                </span>
-                <LetterSelect id={q.id} options={group.options} {...p} />
+              </Fragment>
+            );
+          })}
+          {group.flowchartEnd && (
+            <>
+              <div aria-hidden className="py-2 text-center text-lg leading-none">
+                ↓
               </div>
-            </Fragment>
-          ))}
+              <div className="border border-foreground/80 px-4 py-4">{group.flowchartEnd}</div>
+            </>
+          )}
         </div>
       ) : (
         <ol className="space-y-2">

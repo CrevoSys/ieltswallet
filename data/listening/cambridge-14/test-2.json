@@ -7,42 +7,163 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 1–10. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Cambridge 14 Test 2 – demo form",
-          "content": "- Placeholder note 1: {{1}}\n- Placeholder note 2: {{2}}\n- Placeholder note 3: {{3}}\n- Placeholder note 4: {{4}}\n- Placeholder note 5: {{5}}\n- Placeholder note 6: {{6}}\n- Placeholder note 7: {{7}}\n- Placeholder note 8: {{8}}\n- Placeholder note 9: {{9}}\n- Placeholder note 10: {{10}}",
+          "instruction": "Questions 1–10\nComplete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "content": "# TOTAL HEALTH CLINIC\n## PATIENT DETAILS\n### Personal information\n- Example: Name: Julie Anne Garcia\n- Contact phone: {{1}}\n- Date of birth: {{2}}, 1992\n- Occupation: works as a {{3}}\n- Insurance company: {{4}} Life Insurance\n### Details of the problem\n- Type of problem: pain in her left {{5}}\n- When it began: {{6}} ago\n- Action already taken: has taken painkillers and applied ice\n### Other information\n- Sports played\n  - belongs to a {{7}} club\n  - goes {{8}} regularly\n- Medical history\n  - injured her {{9}} last year\n  - no allergies\n  - no regular medication apart from {{10}}",
           "answers": {
             "1": [
-              "answer1"
+              "2194429785"
             ],
             "2": [
-              "answer2"
+              "10 October",
+              "10th October",
+              "October 10th",
+              "October 10"
             ],
             "3": [
-              "answer3"
+              "manager"
             ],
             "4": [
-              "answer4"
+              "Cawley"
             ],
             "5": [
-              "answer5"
+              "knee"
             ],
             "6": [
-              "answer6"
+              "3 weeks",
+              "three weeks"
             ],
             "7": [
-              "answer7"
+              "tennis"
             ],
             "8": [
-              "answer8"
+              "running"
             ],
             "9": [
-              "answer9"
+              "shoulder"
             ],
             "10": [
-              "answer10"
+              "vitamins"
             ]
           }
         }
+      ],
+      "transcript": "Total Health Clinic\nANNOUNCER: Section 1. You will hear a woman talking to a doctor at a clinic about a medical problem. First, you have some time to look at questions 1 to 4. You will see that there is an example that has been done for you. On this occasion only, the conversation relating to this will be played first.\nCARL: Hi, come and take a seat.\nJULIE: Thank you.\nCARL: My name is Carl Rogers, and I'm one of the doctors here at the Total Health Clinic. So, I understand this is your first visit to the clinic.\nJULIE: Yes, it is.\nCARL: OK, well I hope you'll be very happy with the service you receive here. So if it's all right with you, I'll take a few details to help me give you the best possible service.\nJULIE: Sure.\nCARL: So, can I check first of all that we have the correct personal details for you? So your full name is Julie Anne Garcia.\nJULIE: That's correct.\nANNOUNCER: The woman's name is Julie Anne Garcia. So Garcia has been written in the space. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Listen carefully and answer questions 1 to 4.\nCARL: Hi, come and take a seat.\nJULIE: Thank you.\nCARL: My name is Carl Rogers, and I'm one of the doctors here at the Total Health Clinic. So, I understand this is your first visit to the clinic.\nJULIE: Yes, it is.\nCARL: OK, well I hope you'll be very happy with the service you receive here. So if it's all right with you, I'll take a few details to help me give you the best possible service.\nJULIE: Sure.\nCARL: So can I check first of all that we have the correct personal details for you? So your full name is Julie Anne Garcia.\nJULIE: That's correct.\nCARL: Perfect. And can I have a contact phone number?\nJULIE: It's 2194429785.\nCARL: OK, and then can I just check that we have the correct date of birth?\nJULIE: October 10th, 1992.\nCARL: Oh, I actually have 1991. I'll just correct that now. Right, so that's all good. Now I just need a few more personal details. Do you have an occupation, either full-time or part-time?\nJULIE: Uh. Yes, I work full time in Esterhazy's, you know the restaurant chain. I started off as a waitress there a few years ago, and I'm a manager now.\nCARL: Oh, I know them. Yeah, they're down on 114th Street, aren't they?\nJULIE: Uh. That's right.\nCARL: Yeah, I've been there a few times. I just love their salads.\nJULIE: That's good to hear.\nCARL: Right, so one more thing I need to know before we talk about why you're here, Julie, and that's the name of your insurance company.\nJULIE: It's Cawley Life Insurance, that's CAWLEY.\nCARL: Excellent, thank you so much.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 5 to 10. Now listen and answer questions 5 to 10.\nCARL: Now, Julie, let's look at how we can help you. So, tell me a little about what brought you here today.\nJULIE: Well, I've been getting a pain in my knee, the left one, not very serious at first, but it's gotten worse. So I thought I ought to see someone about it.\nCARL: That's certainly the right decision. So how long have you been aware of this pain? Is it just a few days, or is it longer than that?\nJULIE: Longer. It's been worse for the last couple of days, but it's 3 weeks since I first noticed it. It came on quite gradually though, so I kind of ignored it at first.\nCARL: And have you taken any medication yourself or treated it in any way?\nJULIE: Um. Yeah, I've been taking medication to deal with the pain, tylenol, and that works OK for a few hours. But I don't like to keep taking it.\nCARL: OK, and what about heat treatment? Have you tried applying heat at all?\nJULIE: No, but I have been using ice on it for the last few days.\nCARL: And does that seem to help the pain at all?\nJULIE: A little, yes.\nCARL: Good. Now you look as if you're quite fit normally.\nJULIE: I am, yes.\nCARL: So, do you do any sport on a regular basis?\nJULIE: Yes, I play a lot of tennis. I belong to a club, so I go there a lot. I'm quite competitive, so I enjoy that side of it as well as the exercise, but I haven't gone since this started.\nCARL: Sure. And do you do any other types of exercise?\nJULIE: Uh. Yeah, I sometimes do a little swimming. But usually just when I'm on vacation, but normally I go running a few times a week, maybe 3 or 4 times.\nCARL: Hmm. So your legs are getting quite a pounding, but you haven't had any problems up to now.\nJULIE: No, not with my legs. I did have an accident last year when I slipped and hurt my shoulder, but that's better now.\nCARL: Excellent. And do you have any allergies?\nJULIE: No, none that I'm aware of.\nCARL: And do you take any medication on a regular basis?\nJULIE: Well, I take vitamins, but that's all. I'm generally very healthy.\nCARL: OK, well, let's have a closer look and see what might be causing this problem. If you can just get up...\nANNOUNCER: That is the end of section 1. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "It's 2194429785",
+        "2": "October 10th, 1992",
+        "3": "I'm a manager now",
+        "4": "It's Cawley Life Insurance",
+        "5": "a pain in my knee, the left one",
+        "6": "it's 3 weeks since I first noticed it",
+        "7": "I play a lot of tennis",
+        "8": "normally I go running a few times a week",
+        "9": "I slipped and hurt my shoulder",
+        "10": "Well, I take vitamins, but that's all"
+      },
+      "cues": [
+        0.0,
+        1.59,
+        4.35,
+        11.71,
+        36.07,
+        41.65,
+        50.81,
+        52.47,
+        53.51,
+        56.99,
+        60.13,
+        61.83,
+        65.01,
+        70.13,
+        70.95,
+        75.97,
+        78.89,
+        82.33,
+        87.03,
+        91.79,
+        94.59,
+        103.01,
+        110.35,
+        112.25,
+        113.39,
+        117.39,
+        119.81,
+        121.61,
+        124.75,
+        129.89,
+        130.95,
+        135.07,
+        138.81,
+        140.37,
+        140.87,
+        143.43,
+        148.79,
+        152.37,
+        154.59,
+        157.13,
+        159.55,
+        161.57,
+        163.53,
+        168.07,
+        168.07,
+        172.79,
+        177.75,
+        178.55,
+        181.75,
+        181.75,
+        182.77,
+        184.31,
+        185.95,
+        187.55,
+        194.31,
+        200.49,
+        237.89,
+        241.67,
+        249.13,
+        252.21,
+        254.87,
+        262.19,
+        264.89,
+        266.71,
+        268.71,
+        271.97,
+        273.13,
+        279.15,
+        283.49,
+        287.21,
+        287.21,
+        294.37,
+        297.49,
+        298.95,
+        300.19,
+        305.33,
+        307.43,
+        308.61,
+        309.45,
+        311.67,
+        312.73,
+        315.23,
+        317.51,
+        320.23,
+        327.05,
+        327.63,
+        329.07,
+        329.07,
+        332.27,
+        339.97,
+        339.97,
+        344.69,
+        346.71,
+        352.01,
+        352.83,
+        354.43,
+        355.95,
+        359.57,
+        361.79,
+        364.41,
+        408.53,
+        408.53,
+        408.53
       ]
     },
     {
@@ -50,226 +171,403 @@
       "groups": [
         {
           "type": "mcq",
-          "instruction": "Questions 11–20. Choose the correct letter, A, B or C.",
+          "instruction": "Questions 11–15. Choose the correct letter, A, B or C.",
+          "title": "Visit to Branley Castle",
           "questions": [
             {
               "id": 11,
-              "text": "Placeholder question 11",
+              "text": "Before Queen Elizabeth I visited the castle in 1576,",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A repairs were carried out to the guest rooms.",
+                "B a new building was constructed for her.",
+                "C a fire damaged part of the main hall."
               ],
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 12,
-              "text": "Placeholder question 12",
+              "text": "In 1982, the castle was sold to",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A the government.",
+                "B the Fenys family.",
+                "C an entertainment company."
               ],
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 13,
-              "text": "Placeholder question 13",
+              "text": "In some of the rooms, visitors can",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A speak to experts on the history of the castle.",
+                "B interact with actors dressed as famous characters.",
+                "C see models of historical figures moving and talking."
               ],
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 14,
-              "text": "Placeholder question 14",
+              "text": "In the castle park, visitors can",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A see an 800-year-old tree.",
+                "B go to an art exhibition.",
+                "C visit a small zoo."
               ],
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 15,
-              "text": "Placeholder question 15",
+              "text": "At the end of the visit, the group will have",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A afternoon tea in the conservatory.",
+                "B the chance to meet the castle's owners.",
+                "C a photograph together on the Great Staircase."
               ],
               "answer": [
                 "A"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "type": "map",
+          "instruction": "Questions 16–20. Label the plan below.\nChoose the correct letter, A–H, next to Questions 16–20.",
+          "image": "/assets/maps/listening/cambridge-14-test-2-part-2.jpg",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H"
+          ],
+          "questions": [
             {
               "id": 16,
-              "text": "Placeholder question 16",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Starting point for walking the walls",
               "answer": [
-                "A"
+                "H"
               ]
             },
             {
               "id": 17,
-              "text": "Placeholder question 17",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Bow and arrow display",
               "answer": [
-                "A"
+                "D"
               ]
             },
             {
               "id": 18,
-              "text": "Placeholder question 18",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Hunting birds display",
               "answer": [
-                "A"
+                "F"
               ]
             },
             {
               "id": 19,
-              "text": "Placeholder question 19",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Traditional dancing",
               "answer": [
                 "A"
               ]
             },
             {
               "id": 20,
-              "text": "Placeholder question 20",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
+              "text": "Shop",
               "answer": [
-                "A"
+                "E"
               ]
             }
           ]
         }
+      ],
+      "transcript": "Visit to Branley Castle\nANNOUNCER: Section 2. You will hear a guide talking to a group of tourists who are about to visit an English castle. First, you have some time to look at questions 11 to 15. Now listen carefully and answer questions 11 to 15.\nSPEAKER: We'll be arriving at Branley Castle in about five minutes, but before we get there, I'll give you a little information about the castle, and what our visit will include. So, in fact, there's been a castle on this site for over eleven hundred years. The first building was a fort, constructed in 914 AD, for defense against Danish invaders. By King Alfred the Great's daughter, who ruled England at the time. In the following century, after the Normans conquered England, the land was given to a nobleman called Richard de Vere. And he built a castle there that stayed in the de Vere family for over 400 years. However, when Queen Elizabeth I (Queen Elizabeth the first) announced that she was going to visit the castle in 1576, it was beginning to look a bit run down, and it was decided that rather than repair the guest rooms, they'd make a new house for her, out of wood, next to the main hall. She stayed there for four nights, and apparently it was very luxurious. But unfortunately, it was destroyed a few years later by fire. In the 17th century, the castle belonged to the wealthy Fenys family, who enlarged it and made it more comfortable. However, by 1982, the Fenys family could no longer afford to maintain the castle. Even though they received government support, and they put it on the market. It was eventually taken over by a company who owned a number of amusement parks. But when we get there, I think you'll see that they've managed to retain the original atmosphere of the castle. When you go inside, you'll find that in the State Rooms, there are lifelike moving wax models dressed in costumes of different periods in the past. Which even carry on conversations together. As well as that, in every room, there are booklets giving information about what the room was used for, and the history of the objects and furniture it contains. The castle park's quite extensive. At one time sheep were kept there, and in the 19th century the owners had a little zoo with animals like rabbits and even a baby elephant. Nowadays the old zoo buildings are used for public displays of paintings and sculpture. The park also has some beautiful trees. Though the oldest of all, which dated back 800 years, was sadly blown down in 1987. Now you're free to wander around on your own until 4:30. But then at the end of our visit, we'll all meet together at the bottom of the great staircase. We'll then go on to the Long Gallery, where there's a wonderful collection of photographs showing the family who owned the castle 100 years ago. Having tea and cakes in the conservatory, and we'll then take you to the same place where afternoon tea will be served to you.\nANNOUNCER: Before you hear the rest of the talk, you have some time to look at questions 16 to 20. Now listen and answer questions 16 to 20.\nSPEAKER: Now, if you can take a look at your plans, you'll see Branley Castle has 4 towers, joined together by a high wall, with the river on two sides. Don't miss seeing the Great Hall, that's near the river in the main tower, the biggest one, which was extended and redesigned in the 18th century. If you want to get a good view of the whole castle, you can walk around the walls. The starting point is quite near the main entrance. Walk straight down the path until you get to the south gate. And it's just there. Don't go on to the north gate, there's no way up from there. There'll shortly be a show in which you can see archers displaying their skill with a bow and arrow. The quickest way to get there is to take the first left. After the main entrance, and follow the path past the bridge, then you'll see it in front of you at the end. If you like animals, there's also a display of hunting birds, falcons and eagles and so on. If you go from the main entrance in the direction of the south gate. But turn right before you get there, instead of going through it. You'll see it on your right, past the first tower. At 3 pm, there's a short performance of traditional dancing on the outdoor stage. That's right at the other side of the castle from the entrance and over the bridge. It's about 10 minutes' walk or so. And finally the shop. It's actually inside one of the towers, but the way in is from the outside. Just take the first left after the main entrance, go down the path, and take the first right. It's got some lovely gifts and souvenirs. Right, so we're just arriving.\nANNOUNCER: That is the end of section 2. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "they'd make a new house for her, out of wood, next to the main hall",
+        "12": "It was eventually taken over by a company who owned a number of amusement parks",
+        "13": "there are lifelike moving wax models dressed in costumes of different periods in the past",
+        "14": "the old zoo buildings are used for public displays of paintings and sculpture",
+        "15": "the same place where afternoon tea will be served to you",
+        "16": "Walk straight down the path until you get to the south gate",
+        "17": "follow the path past the bridge, then you'll see it in front of you at the end",
+        "18": "You'll see it on your right, past the first tower",
+        "19": "right at the other side of the castle from the entrance and over the bridge",
+        "20": "Just take the first left after the main entrance, go down the path, and take the first right"
+      },
+      "cues": [
+        0.0,
+        0.91,
+        3.55,
+        12.29,
+        51.27,
+        60.19,
+        71.93,
+        77.69,
+        84.39,
+        89.97,
+        97.29,
+        103.97,
+        120.67,
+        125.15,
+        130.23,
+        139.25,
+        144.73,
+        149.53,
+        154.63,
+        160.71,
+        170.15,
+        173.23,
+        184.27,
+        187.63,
+        197.25,
+        203.57,
+        207.17,
+        215.41,
+        219.73,
+        225.69,
+        232.99,
+        244.01,
+        275.15,
+        283.01,
+        294.83,
+        305.05,
+        309.13,
+        312.63,
+        316.43,
+        317.95,
+        322.57,
+        329.37,
+        332.53,
+        341.33,
+        348.71,
+        353.15,
+        356.79,
+        360.97,
+        367.17,
+        372.01,
+        374.77,
+        377.41,
+        383.13,
+        388.77,
+        392.09,
+        397.43,
+        401.01
       ]
     },
     {
       "part": 3,
       "groups": [
         {
-          "type": "checkbox",
-          "instruction": "Questions 21 and 22. Choose TWO letters, A–E.",
-          "ids": [
-            21,
-            22
-          ],
-          "max": 2,
-          "text": "Which TWO placeholder statements are correct?",
-          "options": [
-            "A option",
-            "B option",
-            "C option",
-            "D option",
-            "E option"
-          ],
-          "answer": [
-            "A",
-            "B"
-          ]
-        },
-        {
-          "type": "matching",
-          "instruction": "Questions 23–30. Choose the correct letter, A–F, next to Questions 23–30.",
-          "options": [
-            "A choice",
-            "B choice",
-            "C choice",
-            "D choice",
-            "E choice",
-            "F choice"
-          ],
+          "type": "mcq",
+          "instruction": "Questions 21–24. Choose the correct letter, A, B or C.",
+          "title": "Woolly mammoths on St Paul's Island",
           "questions": [
             {
+              "id": 21,
+              "text": "How will Rosie and Martin introduce their presentation?",
+              "options": [
+                "A with a drawing of woolly mammoths in their natural habitat",
+                "B with a timeline showing when woolly mammoths lived",
+                "C with a video clip about woolly mammoths"
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 22,
+              "text": "What was surprising about the mammoth tooth found by Russell Graham?",
+              "options": [
+                "A It was still embedded in the mammoth's jawbone.",
+                "B It was from an unknown species of mammoth.",
+                "C It was not as old as mammoth remains from elsewhere."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
               "id": 23,
-              "text": "Placeholder item 23",
+              "text": "The students will use an animated diagram to demonstrate how the mammoths",
+              "options": [
+                "A became isolated on the island.",
+                "B spread from the island to other areas.",
+                "C coexisted with other animals on the island."
+              ],
               "answer": [
                 "A"
               ]
             },
             {
               "id": 24,
-              "text": "Placeholder item 24",
+              "text": "According to Martin, what is unusual about the date of the mammoths' extinction on the island?",
+              "options": [
+                "A how exact it is",
+                "B how early it is",
+                "C how it was established"
+              ],
               "answer": [
                 "A"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 25–30. What action will the students take for each of the following sections of their presentation?\nChoose the correct letter, A–H, next to Questions 25–30.",
+          "title": "Sections of presentation",
+          "optionsTitle": "Actions",
+          "options": [
+            "A make it more interactive",
+            "B reduce visual input",
+            "C add personal opinions",
+            "D contact one of the researchers",
+            "E make detailed notes",
+            "F find information online",
+            "G check timing",
+            "H organise the content more clearly"
+          ],
+          "questions": [
             {
               "id": 25,
-              "text": "Placeholder item 25",
+              "text": "Introduction",
               "answer": [
-                "A"
+                "E"
               ]
             },
             {
               "id": 26,
-              "text": "Placeholder item 26",
+              "text": "Discovery of the mammoth tooth",
               "answer": [
-                "A"
+                "D"
               ]
             },
             {
               "id": 27,
-              "text": "Placeholder item 27",
+              "text": "Initial questions asked by the researchers",
               "answer": [
                 "A"
               ]
             },
             {
               "id": 28,
-              "text": "Placeholder item 28",
+              "text": "Further research carried out on the island",
               "answer": [
-                "A"
+                "H"
               ]
             },
             {
               "id": 29,
-              "text": "Placeholder item 29",
+              "text": "Findings and possible explanations",
               "answer": [
-                "A"
+                "G"
               ]
             },
             {
               "id": 30,
-              "text": "Placeholder item 30",
+              "text": "Relevance to the present day",
               "answer": [
-                "A"
+                "C"
               ]
             }
           ]
         }
+      ],
+      "transcript": "Woolly Mammoths\nANNOUNCER: Section 3. You will hear two environmental science students called Rosie and Martin discussing their presentation on an extinct animal called the woolly Mammoth with their tutor. First, you have some time to look at questions 21 to 24. Now listen carefully, and answer questions 21 to 24.\nTUTOR: So, Rosie and Martin, let's look at what you've got for your presentation on woolly mammoths.\nROSIE: OK, we've got a short outline here.\nTUTOR: Thanks, uh, so, it's about a research project in North America.\nMARTIN: Yes, but we thought we needed something general about woolly mammoths in our introduction. To establish that they were related to our modern elephant, and they lived thousands of years ago in the last ice age.\nROSIE: Maybe we could show a video clip of a cartoon about mammoths. But that would be a bit childish. Or we could have a diagram, it could be a timeline to show when they lived, with illustrations?\nMARTIN: Or we could just show a drawing of them walking in the ice? No, let's go with your last suggestion.\nTUTOR: Good. Then you're describing the discovery of the mammoth tooth on St Paul's Island in Alaska. And why it was significant?\nROSIE: Yes, the tooth was found by a man called Russell Graham. He picked it up from under a rock in a cave. He knew it was special. For a start, it was in really good condition, as if it had been just extracted from the animal's jawbone. Anyway, they found it was 6,500 years old.\nTUTOR: So why was that significant?\nROSIE: Well, the Mammoth bones previously found on the North American mainland were much less recent than that. So this was really amazing.\nMARTIN: Then we're making an animated diagram to show the geography of the area in prehistoric times. So originally, St Paul's Island wasn't an island. It was connected to the mainland, and mammoths and other animals like bears were able to roam around the whole area.\nROSIE: Then the climate warmed up, and the sea level began to rise, and the island got cut off from the mainland. So those mammoths on the island couldn't escape. They had to stay on the island.\nMARTIN: And in fact, the species survived there for thousands of years after they'd become extinct on the mainland.\nTUTOR: So, why do you think they died out on the mainland?\nROSIE: No one's sure.\nMARTIN: Anyway, next we'll explain how Graham and his team identified the date when the mammoths became extinct on the island. They concluded that the extinction happened 5,600 years ago, which is a very precise time for a prehistoric extinction. It's based on samples they took from MUD at the bottom of a lake on the island. They analyzed it to find out what had fallen in over time - bits of plants, volcanic ash, and even DNA from the mammoths themselves. It's standard procedure, but it took nearly two years to do.\nANNOUNCER: Before you hear the rest of the discussion, you have some time to look at questions 25 to 30. Now listen and answer questions 25 to 30.\nTUTOR: So why don't you quickly go through the main sections of your presentation and discuss what action's needed for each part?\nMARTIN: OK, so for the introduction, we're using a visual. So once we've prepared that, we're done.\nROSIE: I'm not sure. I think we need to write down all the ideas we want to include here, not just rely on memory. How we begin the presentation is so important.\nMARTIN: Hmm, you're right.\nROSIE: The discovery of the Mammoth tooth is probably the most dramatic part, but we don't have that much information. Only what we got from the online article. I thought maybe we could get in touch with the researcher who led the team, and ask him to tell us a bit more.\nMARTIN: Great idea. What about the section with the initial questions asked by the researchers? We've got a lot on that, but we need to make it interesting.\nROSIE: We could ask the audience to suggest some questions about it, and then see how many of them we can answer. I don't think it would take too long.\nTUTOR: Yes, that would add a bit of variety.\nMARTIN: Then the section on further research carried out on the island, analyzing the MUD in the lake. I wonder if we've actually got too much information here. Should we cut some?\nROSIE: I don't think so, but it's all a bit muddled at present.\nMARTIN: Yes, maybe it would be better if it followed a chronological pattern.\nROSIE: I think so. The findings and possible explanations section is just about ready, but we need to practice it, so we're sure it won't overrun.\nMARTIN: I think it should be OK. But yes, ha, let's make sure.\nTUTOR: Hmm. In the last section, relevance to the present day, you've got some good ideas, but this is where you need to move away from the ideas of others and give your own viewpoint.\nMARTIN: OK, we'll think about that. Now shall we...\nANNOUNCER: That is the end of Section 3. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "21": "it could be a timeline to show when they lived",
+        "22": "the Mammoth bones previously found on the North American mainland were much less recent than that",
+        "23": "the island got cut off from the mainland",
+        "24": "which is a very precise time for a prehistoric extinction",
+        "25": "I think we need to write down all the ideas we want to include here",
+        "26": "maybe we could get in touch with the researcher who led the team",
+        "27": "We could ask the audience to suggest some questions about it",
+        "28": "maybe it would be better if it followed a chronological pattern",
+        "29": "we need to practice it, so we're sure it won't overrun",
+        "30": "give your own viewpoint"
+      },
+      "cues": [
+        0.0,
+        1.11,
+        4.13,
+        18.13,
+        52.59,
+        61.71,
+        69.99,
+        73.01,
+        79.33,
+        84.75,
+        94.19,
+        98.75,
+        101.59,
+        108.27,
+        112.27,
+        116.11,
+        117.05,
+        123.71,
+        125.83,
+        130.55,
+        133.95,
+        135.39,
+        143.53,
+        148.89,
+        151.97,
+        159.37,
+        161.41,
+        169.37,
+        173.79,
+        182.61,
+        189.75,
+        194.05,
+        196.43,
+        203.57,
+        207.77,
+        209.59,
+        217.47,
+        228.41,
+        233.71,
+        243.49,
+        251.13,
+        287.67,
+        295.69,
+        305.45,
+        309.15,
+        311.73,
+        313.31,
+        319.45,
+        323.41,
+        324.45,
+        332.07,
+        335.21,
+        342.31,
+        343.79,
+        347.75,
+        352.55,
+        359.41,
+        361.51,
+        364.35,
+        371.35,
+        375.21,
+        376.35,
+        381.35,
+        385.65,
+        386.97,
+        395.25,
+        397.31,
+        398.95,
+        398.95,
+        412.07,
+        414.15,
+        415.31,
+        415.31
       ]
     },
     {
@@ -277,42 +575,109 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 31–40. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Demo lecture notes",
-          "content": "- Placeholder note 31: {{31}}\n- Placeholder note 32: {{32}}\n- Placeholder note 33: {{33}}\n- Placeholder note 34: {{34}}\n- Placeholder note 35: {{35}}\n- Placeholder note 36: {{36}}\n- Placeholder note 37: {{37}}\n- Placeholder note 38: {{38}}\n- Placeholder note 39: {{39}}\n- Placeholder note 40: {{40}}",
+          "instruction": "Questions 31–40\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "# The history of weather forecasting\n### Ancient cultures\n- many cultures believed that floods and other disasters were involved in the creation of the world\n- many cultures invented {{31}} and other ceremonies to make the weather gods friendly\n- people needed to observe and interpret the sky to ensure their {{32}}\n- around 650 BC, Babylonians started forecasting, using weather phenomena such as {{33}}\n- by 300 BC, the Chinese had a calendar made up of a number of {{34}} connected with the weather\n### Ancient Greeks\n- a more scientific approach\n- Aristotle tried to explain the formation of various weather phenomena\n- Aristotle also described haloes and {{35}}\n### Middle Ages\n- Aristotle's work considered accurate\n- many proverbs, e.g. about the significance of the colour of the {{36}}, passed on accurate information.\n### 15th–19th centuries\n- 15th century: scientists recognised value of {{37}} for the first time\n- Galileo invented the {{38}}\n- Pascal showed relationship between atmospheric pressure and altitude\n- from the 17th century, scientists could measure atmospheric pressure and temperature\n- 18th century: Franklin identified the movement of {{39}}\n- 19th century: data from different locations could be sent to the same place by {{40}}",
           "answers": {
             "31": [
-              "answer31"
+              "dances"
             ],
             "32": [
-              "answer32"
+              "survival"
             ],
             "33": [
-              "answer33"
+              "clouds"
             ],
             "34": [
-              "answer34"
+              "festivals"
             ],
             "35": [
-              "answer35"
+              "comets"
             ],
             "36": [
-              "answer36"
+              "sky"
             ],
             "37": [
-              "answer37"
+              "instruments"
             ],
             "38": [
-              "answer38"
+              "thermometer"
             ],
             "39": [
-              "answer39"
+              "storms"
             ],
             "40": [
-              "answer40"
+              "telegraph"
             ]
           }
         }
+      ],
+      "transcript": "History of weather forecasting\nANNOUNCER: Section 4. You will hear a lecture about the history of weather forecasting. First, you have some time to look at questions 31 to 40. Now listen carefully and answer questions 31 to 40.\nSPEAKER: In this series of lectures about the history of weather forecasting, I'll start by examining its early history. That'll be the subject of today's talk. OK, so we'll start by going back thousands of years. Most ancient cultures had weather gods, and weather catastrophes such as floods, played an important role in many creation myths. Generally, weather was attributed to the whims of the gods, as the wide range of weather gods in various cultures shows. For instance, there's the Egyptian sun god Ra, and Thor, the Norse god of thunder and lightning. Many ancient civilizations developed rites such as dances, in order to make the weather gods look kindly on them. But the weather was of daily importance. Observing the skies and drawing the correct conclusions from these observations was really important. In fact, their survival depended on it. It isn't known when people first started to observe the skies, but at around 650 BC, the Babylonians produced the first short range weather forecasts. Based on their observations of clouds and other phenomena. The Chinese also recognized weather patterns, and by 300 BC, astronomers had developed a calendar, which divided the year into 24 festivals. Each associated with a different weather phenomenon. The ancient Greeks were the first to develop a more scientific approach to explaining the weather. The work of the philosopher and scientist Aristotle in the fourth century BC is especially noteworthy. As his ideas held sway for nearly 2,000 years. In 340 BC, he wrote a book in which he attempted to account for the formation of rain, clouds, wind, and storms. He also described celestial phenomena such as haloes - that is, bright circles of light around the sun, the moon, and bright stars - and comets. Many of his observations were surprisingly accurate. For example, he believed that heat could cause water to evaporate. But he also jumped to quite a few wrong conclusions, such as that winds are breathed out by the earth. Errors like this were rectified from the Renaissance onwards. For nearly 2,000 years, Aristotle's work was accepted as the chief authority on weather theory. Alongside this, though, in the Middle Ages, weather observations were passed on in the form of proverbs, such as \"Red sky at night, shepherd's delight; red sky in the morning, shepherd's warning\". Many of these are based on very good observations, and are accurate, as contemporary meteorologists have discovered. For centuries, any attempt to forecast the weather could only be based on personal observations, but in the 15th century, scientists began to see the need for instruments. Until then, the only ones available were weather vanes to determine the wind direction. And early versions of rain gauges. One of the first invented in the 15th century was a hygrometer, which measured humidity. This was one of many inventions that contributed to the development of weather forecasting. In 1592, the Italian scientist and inventor Galileo developed the world's first thermometer. His student Torricelli later invented the barometer. Which allowed people to measure atmospheric pressure. In 1648, the French philosopher Pascal proved that pressure decreases with altitude. This discovery was verified by English astronomer Halley in 1686. And Halley was also the first person to map trade winds. This increasing ability to measure factors related to weather helped scientists to understand the atmosphere and its processes better, and they started collecting weather observation data systematically. In the 18th century, the scientist and politician Benjamin Franklin carried out work on electricity and lightning in particular, but he was also very interested in weather. And studied it throughout most of his life. It was Franklin who discovered that storms generally travel from west to east. In addition to new meteorological instruments, other developments contributed to our understanding of the atmosphere. People in different locations began to keep records. And in the mid 19th century, the invention of the telegraph made it possible for these records to be collated. This led by the end of the 19th century to the first weather services. It was not until the early 20th century that mathematics and physics became part of meteorology, and we'll continue from that point next week.\nANNOUNCER: That is the end of section 4. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "31": "developed rites such as dances",
+        "32": "their survival depended on it",
+        "33": "Based on their observations of clouds",
+        "34": "divided the year into 24 festivals",
+        "35": "and comets",
+        "36": "Red sky at night, shepherd's delight",
+        "37": "scientists began to see the need for instruments",
+        "38": "developed the world's first thermometer",
+        "39": "storms generally travel from west to east",
+        "40": "the invention of the telegraph made it possible"
+      },
+      "cues": [
+        0.0,
+        1.41,
+        4.19,
+        10.53,
+        64.73,
+        74.33,
+        83.31,
+        86.79,
+        92.53,
+        104.05,
+        114.96,
+        124.51,
+        134.55,
+        138.61,
+        146.53,
+        150.46,
+        164.87,
+        170.35,
+        184.11,
+        188.75,
+        196.02,
+        204.15,
+        210.31,
+        222.11,
+        235.53,
+        239.99,
+        245.29,
+        255.47,
+        264.19,
+        272.83,
+        290.01,
+        299.51,
+        314.31,
+        320.71,
+        324.95,
+        333.57,
+        341.19,
+        350.22,
+        355.03,
+        359.75,
+        367.79,
+        375.07,
+        380.31,
+        395.63,
+        408.89,
+        413.05,
+        419.87,
+        428.71,
+        432.43,
+        440.89,
+        447.23,
+        462.77,
+        466.33
       ]
     }
   ]

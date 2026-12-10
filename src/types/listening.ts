@@ -20,6 +20,8 @@ export const NoteCompletionSchema = z.object({
   type: z.literal("note-completion"),
   ...base,
   content: z.string().min(1),
+  /** Draw blank-line-separated steps of content as boxes joined by arrows. */
+  flowchart: z.boolean().optional(),
   answers: z.record(z.string(), accepted),
 });
 
@@ -55,6 +57,8 @@ export const MatchingSchema = z.object({
   optionsTitle: z.string().optional(),
   /** Draw the questions as boxed steps joined by arrows, under the title. */
   flowchart: z.boolean().optional(),
+  /** A last flowchart box with no question, e.g. "Investigate the findings." */
+  flowchartEnd: z.string().optional(),
   options: letters,
   questions: lettersQuestions,
 });

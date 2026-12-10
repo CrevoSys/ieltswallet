@@ -7,42 +7,155 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 1–10. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Cambridge 15 Test 3 – demo form",
-          "content": "- Placeholder note 1: {{1}}\n- Placeholder note 2: {{2}}\n- Placeholder note 3: {{3}}\n- Placeholder note 4: {{4}}\n- Placeholder note 5: {{5}}\n- Placeholder note 6: {{6}}\n- Placeholder note 7: {{7}}\n- Placeholder note 8: {{8}}\n- Placeholder note 9: {{9}}\n- Placeholder note 10: {{10}}",
+          "instruction": "Questions 1–10\nComplete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "content": "# Employment Agency: Possible Jobs\n## First Job\nAdministrative assistant in a company that produces {{1}} (North London)\n### Responsibilities\n- data entry\n- go to {{2}} and take notes\n- general admin\n- management of {{3}}\n### Requirements\n- good computer skills including spreadsheets\n- good interpersonal skills\n- attention to {{4}}\n### Experience\n- need a minimum of {{5}} of experience of teleconferencing\n## Second Job\nWarehouse assistant in South London\n### Responsibilities\n- stock management\n- managing {{6}}\n### Requirements\n- ability to work with numbers\n- good computer skills\n- very organised and {{7}}\n- good communication skills\n- used to working in a {{8}}\n- able to cope with items that are {{9}}\n### Need experience of\n- driving in London\n- warehouse work\n- {{10}} service",
           "answers": {
             "1": [
-              "answer1"
+              "furniture"
             ],
             "2": [
-              "answer2"
+              "meetings"
             ],
             "3": [
-              "answer3"
+              "diary"
             ],
             "4": [
-              "answer4"
+              "detail",
+              "details"
             ],
             "5": [
-              "answer5"
+              "1 year",
+              "one year"
             ],
             "6": [
-              "answer6"
+              "deliveries"
             ],
             "7": [
-              "answer7"
+              "tidy"
             ],
             "8": [
-              "answer8"
+              "team"
             ],
             "9": [
-              "answer9"
+              "heavy"
             ],
             "10": [
-              "answer10"
+              "customer"
             ]
           }
         }
+      ],
+      "transcript": "Employment Agency\nANNOUNCER: Part 1. You will hear a woman who works at an employment agency talking to a man about jobs he could apply for. First, you have some time to look at questions 1 to 5. Now listen carefully and answer questions 1 to 5.\nSALLY: Good morning, thanks for coming in to see us here at the agency, Joe. I'm one of the agency representatives, and my name's Sally Baker.\nJOE: Hi, Sally. I think we spoke on the phone, didn't we?\nSALLY: That's right, we did. So, thank you for sending in your cv. We've had quite a careful look at it, and I think we have two jobs that might be suitable for you.\nJOE: OK.\nSALLY: The first one is in a company based in North London. They're looking for an administrative assistant.\nJOE: OK, what sort of company is it?\nSALLY: Uh. They're called Home Solutions. And they design and make furniture.\nJOE: Oh, I don't know much about that, but it sounds interesting.\nSALLY: Yes, well as I said, they want someone in their office, and looking at your past experience. It does look as if you fit quite a few of the requirements. So on your cv, it appears you've done some data entry.\nJOE: Yes.\nSALLY: So that's one skill they want. Then they expect the person they appoint to attend meetings and take notes there.\nJOE: OK, I've done that before, yes.\nSALLY: And you'd need to be able to cope with general admin.\nJOE: Filing, and keeping records and so on? That should be OK. And in my last job, I also had to manage the diary.\nSALLY: Excellent. That's something they want here too. I'd suggest you add it to your cv. I don't think you mentioned that, did you?\nJOE: No.\nSALLY: So as far as the requirements go, they want good computer skills of course. And they particularly mention spreadsheets.\nJOE: That should be fine.\nSALLY: And interpersonal skills, which would be something they'd check with your references.\nJOE: I think that should be OK, yes.\nSALLY: Hmm, and then they mention that they want someone who is careful and takes care with details. Just looking at your cv, I'd say you're probably all right there.\nJOE: I think so, yes. Do they want any special experience?\nSALLY: I think they wanted some experience of teleconferencing.\nJOE: Oh, I've got 3 years experience of that.\nSALLY: Uh huh, let's see. Yes, good. In fact they're only asking for at least one year, so that's great. So is that something that might interest you?\nJOE: It is, yes. The only thing is you said they were in North London, so it would be quite a long commute for me.\nSALLY: OK.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 6 to 10. Listen and answer questions 6 to 10.\nSALLY: So the second position might suit you better, as far as the location goes. Uh. That's for a warehouse assistant, and that's in South London.\nJOE: Yes, that would be a lot closer.\nSALLY: And you've worked in a warehouse before, haven't you?\nJOE: Yes.\nSALLY: So, as far as the responsibilities for this position go, they want someone who can manage the stock, obviously. And also deliveries.\nJOE: That should be OK. You've got to keep track of stuff, but I've always been quite good with numbers.\nSALLY: Good. That's their first requirement, and they want someone who's computer literate, which we know you are.\nJOE: Sure.\nSALLY: Uh. Then they mention organizational skills. They want someone who's well organized.\nJOE: Yes, uh, I think I am.\nSALLY: And tidy?\nJOE: Yes, they go together really, don't they?\nSALLY: Sure. Then the usual stuff, they want someone who can communicate well both orally and in writing.\nJOE: OK, and for the last warehouse job I had, one of the things I enjoyed most was being part of a team. I found that was really essential for the job.\nSALLY: Excellent. Yes, they do mention that they want someone who's used to that, yes. Now, when you were working in a warehouse last time, what sorts of items were you dealing with?\nJOE: It was mostly bathroom and kitchen equipment, sinks and stoves and fridges.\nSALLY: So you're OK moving heavy things?\nJOE: Sure. I'm quite strong, and I've had the training.\nSALLY: Good. Now, as far as experience goes, they mention they want someone with a license, and that you have experience of driving in London. So you can cope with the traffic and so on.\nJOE: Yes, no problem.\nSALLY: And you've got experience of warehouse work. And the final thing they mention is customer service, I think looking at your cv, you're OK there.\nJOE: Right. So what about pay? Can you tell me a bit more about that please?\nANNOUNCER: That is the end of part 1. You now have one minute to check your answers to part 1.",
+      "answerQuotes": {
+        "1": "they design and make furniture",
+        "2": "attend meetings and take notes there",
+        "3": "I also had to manage the diary",
+        "4": "takes care with details",
+        "5": "they're only asking for at least one year",
+        "6": "And also deliveries",
+        "7": "And tidy?",
+        "8": "being part of a team",
+        "9": "So you're OK moving heavy things?",
+        "10": "the final thing they mention is customer service"
+      },
+      "cues": [
+        0.0,
+        0,
+        2.21,
+        10.41,
+        39.27,
+        46.99,
+        51.55,
+        55.89,
+        56.55,
+        58.37,
+        60.35,
+        63.27,
+        69.19,
+        70.15,
+        73.77,
+        76.53,
+        79.55,
+        79.55,
+        81.15,
+        84.55,
+        89.29,
+        94.61,
+        98.33,
+        102.55,
+        103.67,
+        105.49,
+        110.73,
+        113.51,
+        117.09,
+        119.45,
+        120.99,
+        124.53,
+        125.69,
+        128.17,
+        130.55,
+        132.57,
+        133.71,
+        138.75,
+        141.79,
+        143.65,
+        148.53,
+        151.57,
+        156.87,
+        160.79,
+        162.51,
+        165.23,
+        168.55,
+        172.07,
+        173.41,
+        174.59,
+        179.37,
+        181.65,
+        183.51,
+        190.15,
+        193.95,
+        225.99,
+        232.67,
+        236.77,
+        236.77,
+        240.63,
+        242.87,
+        245.41,
+        246.31,
+        253.39,
+        255.77,
+        257.39,
+        262.59,
+        263.31,
+        269.43,
+        270.43,
+        270.43,
+        273.43,
+        275.83,
+        277.83,
+        280.61,
+        283.27,
+        284.41,
+        290.11,
+        297.81,
+        300.71,
+        301.85,
+        306.03,
+        312.57,
+        318.99,
+        322.15,
+        323.15,
+        325.85,
+        326.95,
+        335.83,
+        338.21,
+        339.93,
+        342.89,
+        349.45,
+        350.33,
+        352.31,
+        356.89,
+        360.13
       ]
     },
     {
@@ -50,27 +163,28 @@
       "groups": [
         {
           "type": "mcq",
-          "instruction": "Questions 11–20. Choose the correct letter, A, B or C.",
+          "instruction": "Questions 11–16. Choose the correct letter, A, B or C.",
+          "title": "Street Play Scheme",
           "questions": [
             {
               "id": 11,
-              "text": "Placeholder question 11",
+              "text": "When did the Street Play Scheme first take place?",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A two years ago",
+                "B three years ago",
+                "C six years ago"
               ],
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 12,
-              "text": "Placeholder question 12",
+              "text": "How often is Beechwood Road closed to traffic now?",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A once a week",
+                "B on Saturdays and Sundays",
+                "C once a month"
               ],
               "answer": [
                 "A"
@@ -78,198 +192,326 @@
             },
             {
               "id": 13,
-              "text": "Placeholder question 13",
+              "text": "Who is responsible for closing the road?",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A a council official",
+                "B the police",
+                "C local wardens"
               ],
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 14,
-              "text": "Placeholder question 14",
+              "text": "Residents who want to use their cars",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A have to park in another street.",
+                "B must drive very slowly.",
+                "C need permission from a warden."
               ],
               "answer": [
-                "A"
+                "B"
               ]
             },
             {
               "id": 15,
-              "text": "Placeholder question 15",
+              "text": "Alice says that Street Play Schemes are most needed in",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A wealthy areas.",
+                "B quiet suburban areas.",
+                "C areas with heavy traffic."
               ],
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 16,
-              "text": "Placeholder question 16",
+              "text": "What has been the reaction of residents who are not parents?",
               "options": [
-                "A first option",
-                "B second option",
-                "C third option"
+                "A Many of them were unhappy at first.",
+                "B They like seeing children play in the street.",
+                "C They are surprised by the lack of noise."
               ],
               "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 17,
-              "text": "Placeholder question 17",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 18,
-              "text": "Placeholder question 18",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 19,
-              "text": "Placeholder question 19",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 20,
-              "text": "Placeholder question 20",
-              "options": [
-                "A first option",
-                "B second option",
-                "C third option"
-              ],
-              "answer": [
-                "A"
+                "B"
               ]
             }
           ]
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 17 and 18. Choose TWO letters, A–E.",
+          "ids": [
+            17,
+            18
+          ],
+          "max": 2,
+          "text": "Which TWO benefits for children does Alice think are the most important?",
+          "options": [
+            "A increased physical activity",
+            "B increased sense of independence",
+            "C opportunity to learn new games",
+            "D opportunity to be part of a community",
+            "E opportunity to make new friends"
+          ],
+          "answer": [
+            "B",
+            "D"
+          ]
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 19 and 20. Choose TWO letters, A–E.",
+          "ids": [
+            19,
+            20
+          ],
+          "max": 2,
+          "text": "Which TWO results of the King Street experiment surprised Alice?",
+          "options": [
+            "A more shoppers",
+            "B improved safety",
+            "C less air pollution",
+            "D more relaxed atmosphere",
+            "E less noise pollution"
+          ],
+          "answer": [
+            "A",
+            "E"
+          ]
         }
+      ],
+      "transcript": "Street Play Scheme\nANNOUNCER: Part 2. You will hear a woman called Alice Riches talking on the radio about a scheme which involves closing streets to traffic to allow children to play. First, you have some time to look at questions 11 to 16. Now listen carefully and answer questions 11 to 16.\nPRESENTER: My guest on the show today is Alice Riches, who started the street play scheme where she lives in Beechwood Road. For those of you that don't already know, street play involves local residents closing off their street for a few hours so that children have a chance to play in the street safely. She started it in her own street, Beechwood Road, and the idea caught on, and there are now street play schemes all over the city. So when did you actually start the scheme, Alice?\nALICE: Well, I first had the idea when my oldest child was still a toddler. So that's about oh, 6 years ago now, but it took at least 2 years of campaigning before we were actually able to make it happen. So the scheme's been up and running for 3 years now. We'd love to be able to close our road for longer, for the whole weekend from Saturday morning until Sunday evening for example. At the moment, it's just once a week, but when we started, it was only once a month, but we're working on it.\nPRESENTER: So what actually happens when Beechwood Road is closed?\nALICE: We have volunteer wardens. Mostly parents, but some elderly residents too, who block off our road at either end. The council have provided special signs, but there's always a volunteer there to explain what's happening to any motorists. Generally they're fine about it. We've only had to get the police involved once or twice. Now, I should explain that the road isn't completely closed to cars. But only residents' cars are allowed. If people really need to get in or out of Beechwood Road, it's not a problem, as long as they drive at under 20 km per hour. But most people just decide not to use their cars during this time, or they park in another street. The wardens are only there to stop through traffic.\nPRESENTER: So, can anyone apply to get involved in street play?\nALICE: Absolutely. We want to include all kids in the city, especially those who live on busy roads. It's here that demand is greatest, obviously, there isn't such demand in wealthier areas where the children have access to parks or large gardens. Or in the suburbs where there are usually more places for children to play outside. I'd recommend that anyone listening who likes the idea should just give it a go. We've been surprised by the positive reaction of residents all over the city. And that's not just parents, there are always a few who complain, but they're a tiny minority. On the whole, everyone is very supportive, and says they're very happy to see children out on the street. Even if it does get quite noisy.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 17 to 20. Listen and answer questions 17 to 20.\nALICE: There have been so many benefits of street play for the kids. Parents really like the fact that the kids are getting fresh air, instead of sitting staring at a computer screen. Even if they're not doing anything particularly energetic, and of course it's great that kids can play with their friends outside without being supervised by their parents. But for me, the biggest advantage is that kids develop confidence in themselves to be outside without their parents. The other really fantastic thing is that children get to know the adults in the street. It's like having a big extended family.\nPRESENTER: It certainly does have a lot of benefits. I want to move on now and ask you about a related project in King Street.\nALICE: Right. Well, uh, this was an experiment I was involved in, where local residents decided to try and reduce the traffic along King Street, which is the busiest main road in our area. By persuading people not to use their cars for one day. We thought about making people pay more for parking, but we decided that would be really unpopular. So instead, we just stopped people from parking on King Street, but left the other car parks open. It was surprising how much of a difference all this made. As we'd predicted, air quality was significantly better, but what I hadn't expected was how much quieter it would be, even with the buses still running. Of course, everyone said they felt safer, but we were actually amazed that sales in the shops went up considerably that day. We thought there'd be fewer people out shopping, not more.\nPRESENTER: That's really interesting, so the fact that the street was...\nANNOUNCER: That is the end of part 2. You now have 30 seconds to check your answers to part 2.",
+      "answerQuotes": {
+        "11": "So the scheme's been up and running for 3 years now",
+        "12": "At the moment, it's just once a week",
+        "13": "We have volunteer wardens",
+        "14": "as long as they drive at under 20 km per hour",
+        "15": "especially those who live on busy roads",
+        "16": "says they're very happy to see children out on the street",
+        "17": "kids develop confidence in themselves to be outside without their parents",
+        "18": "children get to know the adults in the street",
+        "19": "sales in the shops went up considerably that day",
+        "20": "what I hadn't expected was how much quieter it would be"
+      },
+      "cues": [
+        0.0,
+        0,
+        0.89,
+        13.69,
+        62.99,
+        71.45,
+        79.39,
+        89.97,
+        98.85,
+        102.31,
+        107.15,
+        114.77,
+        118.11,
+        125.57,
+        132.61,
+        136.03,
+        138.39,
+        144.91,
+        153.45,
+        155.37,
+        159.59,
+        164.47,
+        167.53,
+        177.45,
+        184.15,
+        187.61,
+        191.41,
+        192.79,
+        199.15,
+        209.99,
+        215.53,
+        221.25,
+        225.85,
+        233.33,
+        239.77,
+        244.91,
+        272.19,
+        279.29,
+        283.35,
+        289.65,
+        300.53,
+        308.49,
+        313.99,
+        317.13,
+        319.77,
+        324.69,
+        325.53,
+        336.45,
+        341.13,
+        347.81,
+        354.11,
+        358.37,
+        369.49,
+        377.07,
+        380.57,
+        386.41,
+        389.77
       ]
     },
     {
       "part": 3,
       "groups": [
         {
-          "type": "checkbox",
-          "instruction": "Questions 21 and 22. Choose TWO letters, A–E.",
-          "ids": [
-            21,
-            22
-          ],
-          "max": 2,
-          "text": "Which TWO placeholder statements are correct?",
-          "options": [
-            "A option",
-            "B option",
-            "C option",
-            "D option",
-            "E option"
-          ],
-          "answer": [
-            "A",
-            "B"
-          ]
+          "type": "note-completion",
+          "instruction": "Questions 21–26\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "### What Hazel should analyse about items in newspapers:\n- What {{21}} the item is on\n- the {{22}} of the item, including the headline\n- any {{23}} accompanying the item\n- the {{24}} of the item, e.g. what's made prominent\n- the writer's main {{25}}\n- the {{26}} the writer may make about the reader",
+          "answers": {
+            "21": [
+              "page"
+            ],
+            "22": [
+              "size"
+            ],
+            "23": [
+              "graphic",
+              "graphics"
+            ],
+            "24": [
+              "structure"
+            ],
+            "25": [
+              "purpose"
+            ],
+            "26": [
+              "assumption",
+              "assumptions"
+            ]
+          }
         },
         {
           "type": "matching",
-          "instruction": "Questions 23–30. Choose the correct letter, A–F, next to Questions 23–30.",
+          "instruction": "Questions 27–30. What does Hazel decide to do about each of the following types of articles?\nChoose the correct letter, A–C, next to Questions 27–30.",
+          "title": "Types of articles",
           "options": [
-            "A choice",
-            "B choice",
-            "C choice",
-            "D choice",
-            "E choice",
-            "F choice"
+            "A She will definitely look for a suitable article.",
+            "B She may look for a suitable article.",
+            "C She definitely won't look for an article."
           ],
           "questions": [
             {
-              "id": 23,
-              "text": "Placeholder item 23",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 24,
-              "text": "Placeholder item 24",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 25,
-              "text": "Placeholder item 25",
-              "answer": [
-                "A"
-              ]
-            },
-            {
-              "id": 26,
-              "text": "Placeholder item 26",
-              "answer": [
-                "A"
-              ]
-            },
-            {
               "id": 27,
-              "text": "Placeholder item 27",
+              "text": "national news item",
               "answer": [
                 "A"
               ]
             },
             {
               "id": 28,
-              "text": "Placeholder item 28",
+              "text": "editorial",
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 29,
-              "text": "Placeholder item 29",
+              "text": "human interest",
               "answer": [
-                "A"
+                "C"
               ]
             },
             {
               "id": 30,
-              "text": "Placeholder item 30",
+              "text": "arts",
               "answer": [
-                "A"
+                "B"
               ]
             }
           ]
         }
+      ],
+      "transcript": "Hazel newspaper articles\nANNOUNCER: Part 3. You will hear two students called Hazel and Tom talking about Hazel's media studies assignment. First, you have some time to look at questions 21 to 26. Now listen carefully and answer questions 21 to 26.\nHAZEL: Tom, could I ask you for some advice, please?\nTOM: Yes, of course. If you think I can help. What's it about?\nHAZEL: It's my first media studies assignment, and I'm not sure how to go about it. You must have done it last year.\nTOM: Is that the one comparing the coverage of a particular story in a range of newspapers?\nHAZEL: That's right.\nTOM: Oh yes, I really enjoyed writing it.\nHAZEL: So, what sort of things do I need to compare?\nTOM: Well, there are several things. For example, there's the question of which page of the newspaper the item appears on.\nHAZEL: You mean because there's a big difference between having it on the front page and the bottom of page 10 for instance?\nTOM: Exactly. And that shows how important the editor thinks the story is. Then there's the size, how many column inches the story is given, how many columns it spreads over.\nHAZEL: And I suppose that includes the headline.\nTOM: It certainly does. It's all part of attracting the reader's attention.\nHAZEL: What about graphics? Whether there's anything visual in addition to the text?\nTOM: Yes, you need to consider those too. Because they can have a big effect on the reader's understanding of the story, sometimes a bigger effect than the text itself. Then you'll need to look at how the item is put together. What structure is it given? Bear in mind that not many people read beyond the first paragraph, so what has the journalist put at the beginning? And if say there are conflicting opinions about something, does one appear near the end, where people probably won't read it?\nHAZEL: And newspapers sometimes give wrong or misleading information, don't they? Either deliberately or by accident, should I be looking at that too?\nTOM: Yes, if you can, compare what's in different versions, and as far as possible. Try and work out what's true and what isn't, and that relates to a very important point. What's the writer's purpose? Or at least the most important one, if they have several. It may seem to be to inform the public, but often it's that they want to create fear. Or controversy, or to make somebody look ridiculous.\nHAZEL: Gosh, I see what you mean. And I suppose the writer may make assumptions about the reader.\nTOM: That's right, about their knowledge of the subject, their attitudes, and their level of education, which means writing so that the readers understand without feeling patronized. All of that will make a difference to how the story is presented.\nANNOUNCER: Before you hear the rest of the discussion, you have some time to look at questions 27 to 30. Now listen and answer questions 27 to 30.\nHAZEL: Does it matter what type of story I write about?\nTOM: No, national or international politics, the arts, anything. As long as it's covered in two or three newspapers, though of course it'll be easier and more fun if it's something you're interested in, and know something about.\nHAZEL: And on that basis, a national news item would be worth analyzing. I'm quite keen on politics, so I'll try and find a suitable topic. What did you choose for your analysis, Tom?\nTOM: I was interested in how newspapers express their opinions explicitly. So, I wanted to compare editorials in different papers, but when I started looking, I couldn't find two on the same topic that I felt like analyzing.\nHAZEL: In that case, I wouldn't even bother to look.\nTOM: So in the end, I chose a human interest story, a terribly emotional story about a young girl who was very ill. And lots of other people, mostly strangers, raised money so she could go abroad for treatment. Actually, I was surprised. Some papers just wrote about how wonderful everyone was. But others considered the broader picture, like why treatment wasn't available here.\nHAZEL: Hmm, I usually find stories like that raise quite strong feelings in me. I'll avoid that. Perhaps I'll choose an arts topic, like different reviews of a film or something about funding for the arts. I'll think about that.\nTOM: Yes, that might be interesting.\nHAZEL: OK, well, thanks a lot for your help, Tom. It's been really useful.\nTOM: You're welcome. Good luck with the assignment, Hazel.\nANNOUNCER: That is the end of part 3. You now have 30 seconds to check your answers to part 3.",
+      "answerQuotes": {
+        "21": "which page of the newspaper the item appears on",
+        "22": "Then there's the size",
+        "23": "What about graphics?",
+        "24": "What structure is it given?",
+        "25": "What's the writer's purpose?",
+        "26": "the writer may make assumptions about the reader",
+        "27": "a national news item would be worth analyzing",
+        "28": "In that case, I wouldn't even bother to look",
+        "29": "I'll avoid that",
+        "30": "Perhaps I'll choose an arts topic"
+      },
+      "cues": [
+        0.0,
+        0,
+        2.57,
+        10.89,
+        50.99,
+        50.99,
+        57.09,
+        58.71,
+        60.49,
+        61.91,
+        67.81,
+        69.75,
+        75.25,
+        76.21,
+        79.27,
+        82.67,
+        85.63,
+        90.91,
+        98.33,
+        99.63,
+        104.79,
+        113.63,
+        116.17,
+        117.65,
+        120.67,
+        122.65,
+        125.95,
+        128.67,
+        137.39,
+        140.91,
+        143.51,
+        152.31,
+        160.91,
+        166.95,
+        171.63,
+        178.31,
+        185.31,
+        187.97,
+        192.31,
+        198.67,
+        203.43,
+        205.99,
+        210.41,
+        222.45,
+        229.11,
+        255.31,
+        263.27,
+        267.09,
+        273.53,
+        283.01,
+        287.81,
+        293.23,
+        296.07,
+        301.85,
+        312.75,
+        315.31,
+        323.25,
+        330.87,
+        332.95,
+        336.67,
+        343.17,
+        348.91,
+        350.53,
+        357.87,
+        359.53,
+        362.41,
+        364.57,
+        366.07,
+        367.17,
+        372.01,
+        375.19
       ]
     },
     {
@@ -277,42 +519,106 @@
       "groups": [
         {
           "type": "note-completion",
-          "instruction": "Questions 31–40. Complete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
-          "title": "Demo lecture notes",
-          "content": "- Placeholder note 31: {{31}}\n- Placeholder note 32: {{32}}\n- Placeholder note 33: {{33}}\n- Placeholder note 34: {{34}}\n- Placeholder note 35: {{35}}\n- Placeholder note 36: {{36}}\n- Placeholder note 37: {{37}}\n- Placeholder note 38: {{38}}\n- Placeholder note 39: {{39}}\n- Placeholder note 40: {{40}}",
+          "instruction": "Questions 31–40\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "# Early history of keeping clean\n### Prehistoric times:\n- water was used to wash off {{31}}\n### Ancient Babylon:\n- soap-like material found in {{32}} cylinders\n### Ancient Greece:\n- people cleaned themselves with sand and other substances\n- used a strigil, a scraper made of {{33}}\n- washed clothes in streams\n### Ancient Germany and Gaul:\n- used soap to colour their {{34}}\n### Ancient Rome:\n- animal fat, ashes and clay mixed through action of rain, used for washing clothes\n- from about 312 BC, water carried to Roman {{35}} by aqueducts\n### Europe in Middle Ages:\n- decline in bathing contributed to occurrence of {{36}}\n- {{37}} began to be added to soap\n### Europe from 17th century:\n- 1600s: cleanliness and bathing started becoming usual\n- 1791: Leblanc invented a way of making soda ash from {{38}}\n- early 1800s: Chevreul turned soapmaking into a {{39}}\n- from 1800s, there was no longer a {{40}} on soap",
           "answers": {
             "31": [
-              "answer31"
+              "mud"
             ],
             "32": [
-              "answer32"
+              "clay"
             ],
             "33": [
-              "answer33"
+              "metal"
             ],
             "34": [
-              "answer34"
+              "hair"
             ],
             "35": [
-              "answer35"
+              "baths",
+              "bath"
             ],
             "36": [
-              "answer36"
+              "diseases",
+              "disease"
             ],
             "37": [
-              "answer37"
+              "perfume"
             ],
             "38": [
-              "answer38"
+              "salt"
             ],
             "39": [
-              "answer39"
+              "science"
             ],
             "40": [
-              "answer40"
+              "tax"
             ]
           }
         }
+      ],
+      "transcript": "Early history of keeping clean\nANNOUNCER: Part 4. You will hear part of a lecture on the early history of keeping clean. First, you have some time to look at questions 31 to 40. Now listen carefully and answer questions 31 to 40.\nSPEAKER: Nowadays, we use different products for personal cleanliness, laundry, dishwashing, and household cleaning. But this is very much a 20th-century development. The origins of cleanliness date back to prehistoric times. Since water is essential for life, the earliest people lived near water and knew something about its cleansing properties. At least that it rinsed mud off their hands. During the excavation of ancient Babylon, evidence was found that soap making was known. As early as 2800 BC, archaeologists discovered cylinders made of clay with inscriptions on them saying that fats were boiled with ashes. This is a method of making soap, though there's no reference to the purpose of this material. The early Greeks bathed for aesthetic reasons, and apparently didn't use soap. Instead, they cleaned their bodies with blocks of sand, pumice, and ashes. Then anointed themselves with oil, and scraped off the oil and dirt with a metal instrument known as a strigil. They also used oil mixed with ashes. Clothes were washed without soap in streams. The ancient Germans and Gauls are also credited with discovering how to make a substance called soap, made of melted animal fat and ashes. They used this mixture to tint their hair red. Soap got its name according to an ancient Roman legend from Mount Sapo, where animals were sacrificed, leaving deposits of animal fat. Rain washed these deposits along with wood ashes down into the clay soil along the river Tiber. Women found that this mixture greatly reduced the effort required to wash their clothes. As Roman civilization advanced, so did bathing. The first of the famous Roman baths, supplied with water from their aqueducts, was built around 312 BC. The baths were luxurious, and bathing became very popular. And by the second century AD, the Greek physician Galen recommended soap for both medicinal and cleansing purposes. After the fall of Rome in 467 AD, and the resulting decline in bathing habits, much of Europe felt the impact of filth on public health. This lack of personal cleanliness and related unsanitary living conditions were major factors in the outbreaks of disease in the Middle Ages. And especially the Black Death of the 14th century. Nevertheless, soap making became an established craft in Europe, and associations of soap makers guarded their trade secrets closely. Vegetable and animal oils were used with ashes of plants, along with perfume, apparently for the first time. Gradually, more varieties of soap became available for shaving and shampooing. As well as bathing and laundering. A major step toward large scale commercial soap making occurred in 1791 when a French chemist Nicholas LeBlanc patented a process for turning salt into soda ash, or sodium carbonate. Soda ash is the alkali obtained from ashes that combines with fat to form soap. The LeBlanc process yielded quantities of good quality inexpensive soda ash. Modern soap making was born some 20 years later, in the early 19th century, with the discovery by Michel Eugène Chevreul, another French chemist, of the chemical nature and relationship of fats, glycerin, and fatty acids. His studies established the basis for both fat and soap chemistry. And soap making became a science. Further developments during the 19th century made it easier and cheaper to manufacture soap. Until the 19th century, soap was regarded as a luxury item, and was heavily taxed in several countries. As it became more readily available, it became an everyday necessity. A development that was reinforced when the high tax was removed. Soap was then something ordinary people could afford, and cleanliness standards improved. With this widespread use came the development of milder soaps for bathing, and soaps for use in the washing machines that were available to consumers by the turn of the 20th century.\nANNOUNCER: That is the end of part 4. You now have one minute to check your answers to part 4.",
+      "answerQuotes": {
+        "31": "it rinsed mud off their hands",
+        "32": "cylinders made of clay",
+        "33": "a metal instrument known as a strigil",
+        "34": "to tint their hair red",
+        "35": "The first of the famous Roman baths",
+        "36": "major factors in the outbreaks of disease",
+        "37": "along with perfume, apparently for the first time",
+        "38": "turning salt into soda ash",
+        "39": "soap making became a science",
+        "40": "when the high tax was removed"
+      },
+      "cues": [
+        0.0,
+        0,
+        2.09,
+        8.03,
+        62.43,
+        70.45,
+        78.99,
+        83.17,
+        88.25,
+        97.05,
+        101.17,
+        107.93,
+        120.99,
+        127.45,
+        133.31,
+        139.51,
+        148.47,
+        152.05,
+        156.71,
+        167.85,
+        172.93,
+        184.01,
+        193.11,
+        198.19,
+        202.73,
+        212.11,
+        217.35,
+        231.59,
+        244.43,
+        254.31,
+        258.67,
+        268.71,
+        276.77,
+        282.71,
+        285.67,
+        302.01,
+        309.21,
+        316.11,
+        333.01,
+        337.95,
+        341.01,
+        347.89,
+        355.53,
+        360.45,
+        366.17,
+        372.07,
+        435.63,
+        435.63
       ]
     }
   ]
