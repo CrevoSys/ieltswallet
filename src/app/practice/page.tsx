@@ -24,7 +24,7 @@ const resources = [
     id: "cambridge",
     title: "Cambridge IELTS Books",
     description:
-      "Official practice materials from Cambridge (Books 1–19). The gold standard for IELTS preparation with authentic test formats.",
+      "Official practice materials from Cambridge (Books 10–21). The gold standard for IELTS preparation with authentic test formats.",
     badge: "Official Books",
     icon: BookOpen,
     href: "/practice/cambridge",
@@ -32,7 +32,7 @@ const resources = [
     iconBg: "bg-[#9DBFE8] dark:bg-blue-400",
     accent: "#3572C6",
     features: [
-      "Books 1-19 Available",
+      "Books 10–21 Available",
       "Authentic Test Format",
       "Full Answer Keys",
     ],

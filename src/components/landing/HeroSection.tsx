@@ -345,7 +345,7 @@ const HeroSection = () => {
             <span>•</span>
             <span>AI Band Scoring</span>
             <span>•</span>
-            <span>Cambridge 1-19</span>
+            <span>Cambridge 10–21</span>
           </div>
         </div>
 
