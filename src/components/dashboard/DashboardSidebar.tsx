@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
   BookOpen,
+  Headphones,
   Mic2,
   Award,
   BookMarked,
@@ -88,13 +89,14 @@ export function DashboardSidebar({
 
   const navItems = [
     { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard, active: pathname === "/dashboard" },
-    { label: "Cambridge Practice", href: "/practice/cambridge", icon: BookOpen, active: pathname.startsWith("/practice/cambridge") },
+    { label: "Listening", href: "/listening", icon: Headphones, active: pathname.startsWith("/listening") },
+    { label: "Reading", href: "/reading", icon: BookOpen, active: pathname.startsWith("/reading") },
     { label: "AI Speaking", href: "/speaking-practice", icon: Mic2, active: pathname.startsWith("/speaking-practice") },
     { label: "Mock Tests", href: "/mock-tests", icon: Award, active: pathname.startsWith("/mock-tests") },
     { label: "Daily Vocab", href: "/dashboard/vocab", icon: BookMarked, active: pathname.startsWith("/dashboard/vocab") },
     { label: "Study Plan", href: "/dashboard/study-plan", icon: CalendarCheck, active: pathname.startsWith("/dashboard/study-plan") },
     { label: "Test Calendar", href: "/dashboard/calendar", icon: Calendar, active: pathname.startsWith("/dashboard/calendar") },
-    { label: "Start New Test", href: "/practice/cambridge", icon: Plus, active: false },
+    { label: "Start New Test", href: "/listening", icon: Plus, active: false },
   ];
 
   // Collapsed = icon rail, expanded = icons + labels. Remembered per browser.

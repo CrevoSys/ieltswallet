@@ -1,7 +1,7 @@
 // Run: node --test src/lib/listening.test.ts
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { bandFromScore, grade, isCorrect, progressFrom } from "./listening.ts";
+import { READING_BANDS, bandFromScore, grade, isCorrect, progressFrom } from "./listening.ts";
 
 test("isCorrect: case, spaces, trailing full stop, alternatives", () => {
   assert.equal(isCorrect("  Smith. ", ["smith"]), true);
@@ -29,6 +29,14 @@ test("band edges", () => {
   assert.equal(bandFromScore(0), 0);
   assert.equal(bandFromScore(30), 7);
   assert.equal(bandFromScore(40), 9);
+  assert.equal(bandFromScore(33, READING_BANDS), 7.5);
+  assert.equal(bandFromScore(27, READING_BANDS), 6.5);
+});
+
+test("tfng grades the full word, case-insensitive", () => {
+  const t = { parts: [{ groups: [{ type: "tfng", instruction: "x", questions: [{ id: 8, text: "s", answer: ["NOT GIVEN"] }] }] }] } as never;
+  assert.equal(grade(t, { "8": "not given" }).score, 1);
+  assert.equal(grade(t, { "8": "FALSE" }).score, 0);
 });
 
 test("progressFrom keeps the newest result per test and skips foreign ids", () => {

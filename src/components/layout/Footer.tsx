@@ -24,9 +24,10 @@ const Footer = () => {
     {
       title: "Product",
       links: [
-        { name: "Practice Tests", href: "/practice" },
-        { name: "AI Writing Review", href: "/practice?module=writing" },
-        { name: "Speaking Coach", href: "#" },
+        { name: "Listening Tests", href: "/listening" },
+        { name: "Reading Tests", href: "/reading" },
+        { name: "AI Writing Review", href: "/writing-lab" },
+        { name: "Speaking Coach", href: "/speaking-practice" },
         { name: "Study Materials", href: "/materials" },
         { name: "Pricing", href: "/pricing" },
       ],
@@ -36,8 +37,6 @@ const Footer = () => {
       links: [
         { name: "IELTS Guide", href: "/materials" },
         { name: "Mock Tests", href: "/mock-tests" },
-        { name: "Cambridge Practice", href: "/practice/cambridge" },
-        { name: "Prep Materials", href: "/practice/prep-materials" },
         { name: "Blog", href: "#" },
       ],
     },
@@ -81,7 +80,7 @@ const Footer = () => {
             <p className="mt-1 text-muted-foreground font-medium">Start practicing free with real tests and instant AI feedback.</p>
           </div>
           <Link
-            href="/practice"
+            href="/listening"
             className="self-start md:self-auto inline-flex items-center gap-2 rounded-2xl bg-cta hover:bg-cta-hover text-white font-bold px-6 h-12 shadow-lg shadow-cta/25 transition-colors group"
           >
             Start practicing

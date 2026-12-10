@@ -98,7 +98,7 @@ export function RecentPracticeList({ results, isLoading = false }: RecentPractic
           <BookOpen className="w-8 h-8 text-slate-300 dark:text-slate-600" />
           <p className="text-sm text-slate-500 dark:text-slate-400">No tests match this filter yet.</p>
           <Link
-            href="/practice/cambridge"
+            href="/listening"
             className="inline-flex items-center h-10 px-4 rounded-xl bg-primary hover:bg-primary/90 active:scale-[0.98] text-white text-sm font-semibold transition-all"
           >
             Start a Cambridge test
@@ -121,7 +121,12 @@ export function RecentPracticeList({ results, isLoading = false }: RecentPractic
               {filteredResults.map((item) => {
                 const m = moduleIcon[item.moduleId] ?? { icon: BookOpen, tone: "text-primary bg-primary/10" };
                 const Icon = m.icon;
-                const href = `/practice/cambridge/${item.bookId}/${item.moduleId}/${item.testId}`;
+                const book = /^cambridge-(\d+)$/.exec(item.bookId ?? "")?.[1];
+                const test = /^test-(\d)$/.exec(item.testId ?? "")?.[1];
+                const href =
+                  item.moduleId === "listening" || item.moduleId === "reading"
+                    ? book && test ? `/${item.moduleId}/${book}/${test}` : `/${item.moduleId}`
+                    : item.moduleId === "writing" ? "/writing-lab" : "/speaking-practice";
                 return (
                   <tr key={item.id} className="group hover:bg-slate-50/80 dark:hover:bg-white/[0.02] transition-colors">
                     <td className="py-3.5 pl-5 sm:pl-6">

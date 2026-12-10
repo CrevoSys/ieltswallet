@@ -24,7 +24,7 @@
 ### 🎯 Key Highlights
 
 - 🤖 **AI-Powered Feedback** - Get instant, personalized feedback on writing and speaking
-- 📚 **Cambridge Materials** - Access to authentic IELTS books 1-19
+- 📚 **Cambridge Materials** - Access to authentic IELTS books 10–21
 - ⏱️ **Realistic Mock Tests** - Timed practice tests that simulate real exam conditions
 - 📊 **Progress Tracking** - Monitor your improvement with detailed analytics
 - 🎙️ **Accent Matcher** - Practice pronunciation with AI comparison
@@ -42,7 +42,7 @@
 | **AI Writing Review**   | Get instant feedback on grammar, vocabulary, and band score predictions  | ✅ Available      |
 | **Accent Matcher**      | Practice pronunciation with AI-powered accent comparison                 | ✅ Available      |
 | **AI Study Assistant**  | 24/7 chatbot for vocabulary, grammar, and study strategies               | ✅ Available      |
-| **Cambridge Materials** | Access to authentic Cambridge IELTS books 1-19                           | ✅ Available      |
+| **Cambridge Materials** | Access to authentic Cambridge IELTS books 10–21                           | ✅ Available      |
 | **Progress Analytics**  | Detailed tracking of your preparation journey                            | 🔄 In Development |
 
 ### 📝 **Test Types**
@@ -83,9 +83,9 @@
 - Basic highlighting features
 - Standard timer functionality
 
-#### 🌟 Premium Access (Books 1-19)
+#### 🌟 Premium Access (Books 10–21)
 
-- 76 complete practice tests
+- 48 complete practice tests
 - Advanced highlighting & notes
 - Progress tracking
 - Unlimited AI feedback

@@ -32,13 +32,38 @@ export function Gap({ id, answers, onChange }: { id: number } & Omit<QuestionPro
   );
 }
 
-/** Text with {{n}} placeholders → text + inline inputs. */
-export function withGaps(text: string, p: Omit<QuestionProps<unknown>, "group">): ReactNode[] {
+/** Text with {{n}} placeholders → text + inline inputs, or letter dropdowns when `options` is given. */
+export function withGaps(text: string, p: Omit<QuestionProps<unknown>, "group">, options?: string[]): ReactNode[] {
   return text.split(/(\{\{\d+\}\})/).map((chunk, i) => {
     const m = chunk.match(/^\{\{(\d+)\}\}$/);
-    return m ? <Gap key={i} id={Number(m[1])} {...p} /> : chunk;
+    if (!m) return chunk;
+    const id = Number(m[1]);
+    if (!options) return <Gap key={i} id={id} {...p} />;
+    return (
+      <span key={i} className="mx-1 inline-flex items-center gap-1.5 align-middle">
+        <span aria-hidden className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-foreground/30 text-xs font-semibold text-muted-foreground">
+          {id}
+        </span>
+        <LetterSelect id={id} options={options} {...p} />
+      </span>
+    );
   });
 }
+
+/** Boxed list of lettered options ("A national governments"). */
+export const OptionsBox = ({ title, options }: { title?: string; options: string[] }) => (
+  <div className="mx-auto w-fit max-w-md rounded-md border-2 border-foreground/60 px-5 py-4">
+    {title && <p className="mb-2 text-center text-lg font-bold">{title}</p>}
+    <ul className="space-y-1">
+      {options.map((o) => (
+        <li key={o}>
+          <b className="mr-3">{letterOf(o)}</b>
+          {o.slice(1).trim()}
+        </li>
+      ))}
+    </ul>
+  </div>
+);
 
 export function LetterSelect({ id, options, answers, onChange }: { id: number; options: string[] } & Omit<QuestionProps<unknown>, "group">) {
   const v = answers[id];

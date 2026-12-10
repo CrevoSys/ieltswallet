@@ -22,6 +22,8 @@ export const NoteCompletionSchema = z.object({
   content: z.string().min(1),
   /** Draw blank-line-separated steps of content as boxes joined by arrows. */
   flowchart: z.boolean().optional(),
+  /** Reading "complete the summary using the list of words": {{n}} becomes a letter dropdown over these options. */
+  options: letters.optional(),
   answers: z.record(z.string(), accepted),
 });
 
@@ -37,6 +39,14 @@ export const McqSchema = z.object({
   type: z.literal("mcq"),
   ...base,
   questions: z.array(z.object({ id, text: z.string().min(1), options: letters, answer: accepted })).min(1),
+});
+
+/** Reading TRUE/FALSE/NOT GIVEN, or YES/NO/NOT GIVEN when yesNo is set. Answers are the full words. */
+export const TfngSchema = z.object({
+  type: z.literal("tfng"),
+  ...base,
+  yesNo: z.boolean().optional(),
+  questions: z.array(z.object({ id, text: z.string().min(1), answer: accepted })).min(1),
 });
 
 export const CheckboxSchema = z.object({
@@ -77,7 +87,8 @@ export type McqGroup = z.infer<typeof McqSchema>;
 export type CheckboxGroup = z.infer<typeof CheckboxSchema>;
 export type MatchingGroup = z.infer<typeof MatchingSchema>;
 export type MapGroup = z.infer<typeof MapSchema>;
-export type KnownGroup = NoteCompletionGroup | TableCompletionGroup | McqGroup | CheckboxGroup | MatchingGroup | MapGroup;
+export type TfngGroup = z.infer<typeof TfngSchema>;
+export type KnownGroup = NoteCompletionGroup | TableCompletionGroup | McqGroup | CheckboxGroup | MatchingGroup | MapGroup | TfngGroup;
 /** A group whose "type" has no renderer; the page shows a warning box for it instead of failing the whole test. */
 export type UnknownGroup = { type: string; unknown: true };
 export type Group = KnownGroup | UnknownGroup;
@@ -89,6 +100,7 @@ const BY_TYPE = {
   checkbox: CheckboxSchema,
   matching: MatchingSchema,
   map: MapSchema,
+  tfng: TfngSchema,
 };
 
 // Dispatch on "type" by hand so a broken group reports its own field errors, not a vague union error.

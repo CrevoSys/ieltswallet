@@ -399,7 +399,7 @@ export default function MockTestRouterPage() {
                             </div>
                           </div>
 
-                          <Link href={`/practice/cambridge/book1/${module.id}/test1`}>
+                          <Link href={module.id === "listening" || module.id === "reading" ? `/${module.id}/21/1` : module.id === "writing" ? "/writing-lab" : "/speaking-practice"}>
                             <Button 
                               className={cn(
                                 "w-full h-14 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all duration-300 active:scale-95 shadow-sm",

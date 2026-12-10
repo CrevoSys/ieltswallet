@@ -39,9 +39,9 @@ test("days are consecutive calendar dates across month/DST boundaries", () => {
 });
 
 test("each day links to an exact test, skipping tests already taken", () => {
-  const plan = buildFullPlan({}, 7, "3 months", "2026-11-16", new Set(["book1/reading/test1"]));
+  const plan = buildFullPlan({}, 7, "3 months", "2026-11-16", new Set(["cambridge-21/reading/test-1"]));
   const reading = plan.filter((d) => d.module === "reading");
-  assert.equal(reading[0].href, "/practice/cambridge/book1/reading/test2");
+  assert.equal(reading[0].href, "/reading/21/2");
   assert.equal(new Set(reading.map((d) => d.href)).size, reading.length); // no repeats while tests remain
   assert.equal(plan.at(-1)!.phase, "Mock & review");
   assert.equal(plan.at(-1)!.href, "/mock-tests");

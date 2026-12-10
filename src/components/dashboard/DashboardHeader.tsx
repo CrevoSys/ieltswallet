@@ -36,7 +36,7 @@ export function DashboardHeader({
       </div>
 
       <Link
-        href="/practice/cambridge"
+        href="/listening"
         className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-primary hover:bg-primary/90 active:scale-[0.98] text-white text-sm font-semibold transition-all shrink-0"
       >
         {hasUnfinishedTask ? <RotateCcw className="w-4 h-4" /> : <Play className="w-4 h-4 fill-current" />}
