@@ -25,8 +25,7 @@ Last updated: **2026-12-10**
 
 **Next session** (Listening 48 / 48 🎉, Phase 1 done)
 1. Phase 2 QA: recheck the answer keys for C10–C17, open every book, submit one test per book, check the band score and dashboard progress
-2. Fix the "Books 1–19" text (`src/app/practice/page.tsx`, `HeroSection.tsx`, README)
-3. Open a PR from `listening` to `main`
+2. Open a PR from `listening` to `main`
 
 **After that:** Phase 3, the Reading engine (11 Dec).
 
@@ -159,3 +158,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-10 | C10 Test 3 (notes, checkbox, MCQ, matching ×2, MCQ, notes; answers from the key the user pasted; no hand-fixed cues needed) | `21fec81` |
 | 2026-12-10 | C10 Test 4 (notes, table ×2, MCQ ×2, checkbox ×2, matching, notes; answers from the key the user pasted; no hand-fixed cues needed; **Listening 48 / 48**) | `a32fe0c` |
 | 2026-12-10 | Phase 2: lint (0 errors) and build pass; removed unreachable Book 1 listening placeholder data | `04102ab` |
+| 2026-12-10 | Phase 2: "Books 1–19" text changed to Books 10–21 (practice page, hero, README; README test count 76 → 48) | `3b65e2e` |
