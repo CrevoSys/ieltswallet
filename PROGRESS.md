@@ -13,7 +13,7 @@ Last updated: **2026-12-10**
 
 | Module | Engine | Cambridge content | Notes |
 | --- | --- | --- | --- |
-| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **46 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×4, C14 ×4, C13 ×4, C12 ×4, C11 ×4, C10 ×2 | Answer finder (`answerQuotes`) on every test added so far |
+| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **47 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×4, C14 ×4, C13 ×4, C12 ×4, C11 ×4, C10 ×3 | Answer finder (`answerQuotes`) on every test added so far |
 | 📖 Reading | ❌ Placeholder questions only (`src/app/practice/cambridge/data`) | 0 / 48 | Biggest piece of work left |
 | ✍️ Writing | ⚠️ Free essay checker at `/writing-lab` (AI eval + rewrite) | 0 / 48 | No Cambridge Task 1/Task 2 prompts yet |
 | 🗣️ Speaking | ⚠️ AI examiner at `/speaking-practice` (Vapi) | 0 / 48 | No Cambridge Part 1–3 questions; minutes spoken not saved |
@@ -23,9 +23,8 @@ Last updated: **2026-12-10**
 
 ## Next up
 
-**Next session** (Cambridge 10 Tests 1–2 done)
-1. Cambridge 10 Test 3
-2. Cambridge 10 Test 4
+**Next session** (Cambridge 10 Tests 1–3 done)
+1. Cambridge 10 Test 4
 
 If no answer key is pasted, work the answers out from the transcript and note it in the Done log (as for C17 T3–T4).
 
@@ -157,3 +156,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-10 | C11 Test 4 (table, matching ×2, basement plan, checkbox ×3, MCQ, notes; answers from the key the user pasted) | `1b1a056` |
 | 2026-12-10 | C10 Test 1 (notes, table, checkbox, notes, MCQ, notes ×2; answers from the key the user pasted; P1 postcode cues set by hand) | `245a992` |
 | 2026-12-10 | C10 Test 2 (notes, MCQ, matching, checkbox ×2, MCQ, notes; answers from the key the user pasted; no hand-fixed cues needed) | `541a145` |
+| 2026-12-10 | C10 Test 3 (notes, checkbox, MCQ, matching ×2, MCQ, notes; answers from the key the user pasted; no hand-fixed cues needed) | `21fec81` |
