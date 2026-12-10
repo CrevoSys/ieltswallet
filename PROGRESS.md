@@ -14,7 +14,7 @@ Last updated: **2026-12-10**
 | Module | Engine | Cambridge content | Notes |
 | --- | --- | --- | --- |
 | 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **48 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×4, C14 ×4, C13 ×4, C12 ×4, C11 ×4, C10 ×4 | Answer finder (`answerQuotes`) on every test added so far |
-| 📖 Reading | ❌ Placeholder questions only (`src/app/practice/cambridge/data`) | 0 / 48 (demo JSON for all 48 in `data/reading`) | Biggest piece of work left |
+| 📖 Reading | ✅ `/reading` (JSON-driven, Show answers in passage, Dictionary mode, band score, progress API) | **1 / 48**: C21 T1 (other 47 are demo JSON in `data/reading`) | No timer or resizable split yet |
 | ✍️ Writing | ⚠️ Free essay checker at `/writing-lab` (AI eval + rewrite) | 0 / 48 | No Cambridge Task 1/Task 2 prompts yet |
 | 🗣️ Speaking | ⚠️ AI examiner at `/speaking-practice` (Vapi) | 0 / 48 | No Cambridge Part 1–3 questions; minutes spoken not saved |
 | 🏁 Full mock tests | ❌ `/mock-tests` cards say "Coming soon", no `/mock-tests/[id]` | — | Needs Listening + Reading + Writing first |
@@ -27,7 +27,10 @@ Last updated: **2026-12-10**
 1. Phase 2 QA: recheck the answer keys for C10–C17, open every book, submit one test per book, check the band score and dashboard progress
 2. Open a PR from `listening` to `main`
 
-**After that:** Phase 3, the Reading engine (11 Dec) on branch `reading`. Demo JSON is in place (`npm run reading:demo`); next is the zod schema + loader (`passage`, `title` per part), then the page.
+**Reading** (branch `reading`, engine done, C21 T1 in)
+1. Add the 60-minute timer and Clear answers to `ReadingTest.tsx`
+2. Content: C21 Test 2 → 4, then C20 (each test: passages, questions, answer key, `answerQuotes` for every question)
+3. Matching headings with roman numerals (i–x) still needs support in `LetterSelect`
 
 ---
 
@@ -64,7 +67,7 @@ No buffer days, so check each answer key while you add the test.
 
 ### Phase 3: Reading (11 Dec – 10 Jan)
 
-- [ ] **11 – 14 Dec: Engine.** Copy the listening pattern:
+- [x] **11 – 14 Dec: Engine.** Copy the listening pattern: ✅ (done 10 Dec; no timer or resizable split yet)
   - `data/reading/cambridge-{book}/test-{n}.json` with a zod schema and loader
   - Passage on the left, questions on the right, reusing the resizable split view from the transcript
   - Reuse the note, table, MCQ, checkbox and matching components; add True/False/Not Given and Yes/No/Not Given (MCQ with fixed options) and matching headings
@@ -160,3 +163,5 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-10 | Phase 2: lint (0 errors) and build pass; removed unreachable Book 1 listening placeholder data | `04102ab` |
 | 2026-12-10 | Phase 2: "Books 1–19" text changed to Books 10–21 (practice page, hero, README; README test count 76 → 48) | `3b65e2e` |
 | 2026-12-10 | Phase 3 prep: demo reading JSON for C10–C21 (48 files, 3 passages, Q1–40) and `reading:demo` generator, on new branch `reading` | `f5c4282` |
+| 2026-12-10 | Phase 3: reading engine (`/reading`, Show answers, Dictionary mode, `tfng` type, shared submit/progress) and C21 Test 1 | `fa56244` |
+| 2026-12-10 | Removed `/practice` (hub, placeholder Cambridge pages, prep-materials, old submit API); all links now go to `/listening` and `/reading` | `3e862cc` |
