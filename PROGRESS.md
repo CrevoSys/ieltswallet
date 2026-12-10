@@ -13,7 +13,7 @@ Last updated: **2026-12-07**
 
 | Module | Engine | Cambridge content | Notes |
 | --- | --- | --- | --- |
-| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **43 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×4, C14 ×4, C13 ×4, C12 ×4, C11 ×3 | Answer finder (`answerQuotes`) on every test added so far |
+| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **44 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×4, C14 ×4, C13 ×4, C12 ×4, C11 ×4 | Answer finder (`answerQuotes`) on every test added so far |
 | 📖 Reading | ❌ Placeholder questions only (`src/app/practice/cambridge/data`) | 0 / 48 | Biggest piece of work left |
 | ✍️ Writing | ⚠️ Free essay checker at `/writing-lab` (AI eval + rewrite) | 0 / 48 | No Cambridge Task 1/Task 2 prompts yet |
 | 🗣️ Speaking | ⚠️ AI examiner at `/speaking-practice` (Vapi) | 0 / 48 | No Cambridge Part 1–3 questions; minutes spoken not saved |
@@ -23,12 +23,15 @@ Last updated: **2026-12-07**
 
 ## Next up
 
-**Next session** (Cambridge 12 complete; C11 T1–T3 done)
-1. Cambridge 11 Test 4
+**Next session** (Cambridge 11 complete)
+1. Cambridge 10 Test 1
+2. Cambridge 10 Test 2
+3. Cambridge 10 Test 3
+4. Cambridge 10 Test 4
 
 If no answer key is pasted, work the answers out from the transcript and note it in the Done log (as for C17 T3–T4).
 
-**After that:** Cambridge 10 Tests 1–4. **Listening 48 / 48** 🎉
+**After that:** **Listening 48 / 48** 🎉 — tick Tue 8 Dec.
 
 ---
 
@@ -153,3 +156,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-10 | C11 Test 1 (notes ×2, map, MCQ ×10, notes; answers from the key the user pasted; map image added) | `09b832c` |
 | 2026-12-10 | C11 Test 2 (notes, checkbox ×5, plan, MCQ ×6, notes; **no key pasted: answers worked out from the transcripts**; plan image added) | `fc966fe` |
 | 2026-12-10 | C11 Test 3 (MCQ ×2, sentence completion, matching ×2, table, notes; answers from the key the user pasted) | `e2e5125` |
+| 2026-12-10 | C11 Test 4 (table, matching ×2, basement plan, checkbox ×3, MCQ, notes; answers from the key the user pasted) | `1b1a056` |
