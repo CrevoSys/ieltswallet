@@ -1,6 +1,14 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useRef,
+  useState,
+  type Dispatch,
+  type ReactNode,
+  type SetStateAction,
+} from "react";
 import {
   ArrowUpRight,
   Circle,
@@ -15,7 +23,12 @@ import {
 import { cn } from "@/lib/utils";
 
 type Tool = "pen" | "line" | "arrow" | "rect" | "ellipse" | "eraser";
-type Shape = { tool: Exclude<Tool, "eraser">; color: string; pts: number[] };
+type Shape = {
+  tool: Exclude<Tool, "eraser">;
+  color: string;
+  pts: number[];
+  layer: string;
+};
 
 const COLORS = [
   "#ef4444",
@@ -84,21 +97,27 @@ function ShapeEl({ s, onErase }: { s: Shape; onErase?: () => void }) {
   return <line x1={x1} y1={y1} x2={x2} y2={y2} {...p} />;
 }
 
-// shortcut: drawings live in memory only and clear on part change (keyed by part); persist them if teachers ask.
-export default function TeacherBoard({
-  active,
-  onClose,
+const Board = createContext<{
+  active: boolean;
+  tool: Tool;
+  color: string;
+  shapes: Shape[];
+  setShapes: Dispatch<SetStateAction<Shape[]>>;
+} | null>(null);
+
+/** A drawing surface over its children. Put one inside each scroll container so drawings scroll with its content. */
+export function DrawLayer({
+  id = "main",
+  className,
   children,
 }: {
-  active: boolean;
-  onClose: () => void;
+  id?: string;
+  className?: string;
   children: ReactNode;
 }) {
+  const { active, tool, color, shapes, setShapes } = useContext(Board)!;
   const svg = useRef<SVGSVGElement>(null);
-  const [shapes, setShapes] = useState<Shape[]>([]);
   const [draft, setDraft] = useState<Shape | null>(null);
-  const [tool, setTool] = useState<Tool>("pen");
-  const [color, setColor] = useState(COLORS[0]);
 
   const at = (e: React.PointerEvent) => {
     const r = svg.current!.getBoundingClientRect();
@@ -107,7 +126,7 @@ export default function TeacherBoard({
   const down = (e: React.PointerEvent) => {
     if (tool === "eraser") return;
     e.currentTarget.setPointerCapture(e.pointerId);
-    setDraft({ tool, color, pts: at(e) });
+    setDraft({ tool, color, pts: at(e), layer: id });
   };
   const move = (e: React.PointerEvent) => {
     if (!draft) return;
@@ -126,7 +145,7 @@ export default function TeacherBoard({
   };
 
   return (
-    <div className="relative">
+    <div className={cn("relative", className)}>
       {children}
       <svg
         ref={svg}
@@ -144,20 +163,44 @@ export default function TeacherBoard({
             : "pointer-events-none",
         )}
       >
-        {shapes.map((s, i) => (
-          <ShapeEl
-            key={i}
-            s={s}
-            onErase={
-              active && tool === "eraser"
-                ? () => setShapes((all) => all.filter((_, j) => j !== i))
-                : undefined
-            }
-          />
-        ))}
+        {shapes.map(
+          (s, i) =>
+            s.layer === id && (
+              <ShapeEl
+                key={i}
+                s={s}
+                onErase={
+                  active && tool === "eraser"
+                    ? () => setShapes((all) => all.filter((x) => x !== s))
+                    : undefined
+                }
+              />
+            ),
+        )}
         {draft && <ShapeEl s={draft} />}
       </svg>
+    </div>
+  );
+}
 
+// shortcut: drawings live in memory only and clear on part change (keyed by part); persist them if teachers ask.
+/** Holds the tools and drawings for the DrawLayers inside it, and shows the toolbar while active. */
+export default function TeacherBoard({
+  active,
+  onClose,
+  children,
+}: {
+  active: boolean;
+  onClose: () => void;
+  children: ReactNode;
+}) {
+  const [shapes, setShapes] = useState<Shape[]>([]);
+  const [tool, setTool] = useState<Tool>("pen");
+  const [color, setColor] = useState(COLORS[0]);
+
+  return (
+    <Board.Provider value={{ active, tool, color, shapes, setShapes }}>
+      {children}
       {active && (
         <div
           role="toolbar"
@@ -232,6 +275,6 @@ export default function TeacherBoard({
           </button>
         </div>
       )}
-    </div>
+    </Board.Provider>
   );
 }

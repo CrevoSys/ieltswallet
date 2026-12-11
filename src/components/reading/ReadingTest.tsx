@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { BookA, CheckCheck, ChevronLeft, Eraser, Lightbulb } from "lucide-react";
+import { BookA, CheckCheck, ChevronLeft, Eraser, Lightbulb, Presentation } from "lucide-react";
 import { groupIds, type Answers } from "@/types/listening";
 import type { ReadingTest as Test } from "@/types/reading";
 import { grade, lastResultKey, READING_BANDS } from "@/lib/ielts/listening";
@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import QuestionRenderer from "@/components/listening/QuestionRenderer";
 import Results, { AnswerTable } from "@/components/listening/Results";
 import Highlighter from "@/components/listening/Highlighter";
+import TeacherBoard, { DrawLayer } from "@/components/listening/TeacherBoard";
 import Passage from "./Passage";
 import Dictionary from "./Dictionary";
 
@@ -30,6 +31,7 @@ export default function ReadingTest({ test }: { test: Test }) {
   const [showAnswers, setShowAnswers] = useState(false);
   const [checking, setChecking] = useState(false);
   const [dictionary, setDictionary] = useState(false);
+  const [teacher, setTeacher] = useState(false);
   // Bumping this remounts the highlight area, which drops every highlight mark.
   const [hlReset, setHlReset] = useState(0);
   const [hasHighlights, setHasHighlights] = useState(false);
@@ -132,6 +134,10 @@ export default function ReadingTest({ test }: { test: Test }) {
                 <BookA className="h-4 w-4" />
                 Dictionary {dictionary ? "on" : "off"}
               </button>
+              <button type="button" onClick={() => setTeacher((v) => !v)} aria-pressed={teacher} className={toggle(teacher)}>
+                <Presentation className="h-4 w-4" />
+                Teacher Mode
+              </button>
               {hasHighlights && (
                 <button
                   type="button"
@@ -182,6 +188,7 @@ export default function ReadingTest({ test }: { test: Test }) {
         </main>
       ) : (
         <main ref={scope} className={cn(dictionary && "cursor-help")}>
+          <TeacherBoard key={idx} active={teacher} onClose={() => setTeacher(false)}>
           <Highlighter
             key={`${idx}-${hlReset}`}
             onMarksChange={setHasHighlights}
@@ -192,6 +199,7 @@ export default function ReadingTest({ test }: { test: Test }) {
               data-answers={showAnswers || undefined}
               className="group/passage border-border px-4 py-6 sm:px-8 lg:overflow-y-auto lg:border-r"
             >
+              <DrawLayer id="passage">
               <div data-no-highlight className="mb-4 flex items-center justify-between gap-2">
                 <h2 className="text-sm font-bold uppercase tracking-wide text-muted-foreground">
                   Reading passage {part.part}
@@ -211,8 +219,10 @@ export default function ReadingTest({ test }: { test: Test }) {
                 </button>
               </div>
               <Passage part={part} keyText={keyText} />
+              </DrawLayer>
             </section>
-            <section aria-label="Questions" className="min-w-0 space-y-10 px-4 py-6 text-[15px] leading-relaxed sm:px-8 lg:overflow-y-auto">
+            <section aria-label="Questions" className="min-w-0 px-4 py-6 text-[15px] leading-relaxed sm:px-8 lg:overflow-y-auto">
+              <DrawLayer id="questions" className="space-y-10">
               {part.groups.map((g, i) => (
                 <QuestionRenderer key={i} group={g} answers={answers} onChange={setAnswer} />
               ))}
@@ -224,8 +234,10 @@ export default function ReadingTest({ test }: { test: Test }) {
                   <AnswerTable results={partCheck.results} />
                 </section>
               )}
+              </DrawLayer>
             </section>
           </Highlighter>
+          </TeacherBoard>
           <Dictionary on={dictionary} scope={scope} />
         </main>
       )}
