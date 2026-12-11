@@ -8,6 +8,7 @@ import {
   Eraser,
   ChevronUp,
   FileText,
+  Presentation,
 } from "lucide-react";
 import {
   groupIds,
@@ -22,6 +23,7 @@ import AudioPlayer from "./AudioPlayer";
 import Results, { AnswerTable } from "./Results";
 import Highlighter from "./Highlighter";
 import Transcript from "./Transcript";
+import TeacherBoard from "./TeacherBoard";
 
 const SPLIT_KEY = "listening:transcript-width";
 const clampSplit = (v: number) => Math.min(75, Math.max(25, Math.round(v)));
@@ -35,6 +37,7 @@ export default function ListeningTest({ test }: { test: Test }) {
   const [loaded, setLoaded] = useState(false);
   const [idx, setIdx] = useState(0);
   const [showTranscript, setShowTranscript] = useState(false);
+  const [teacher, setTeacher] = useState(false);
   // Transcript column width in % of the split view (lg screens); the rest goes to the questions.
   const [split, setSplit] = useState(50);
   const [checking, setChecking] = useState(false);
@@ -334,6 +337,20 @@ export default function ListeningTest({ test }: { test: Test }) {
                       {checking ? "Hide Answers" : "Check Answers"}
                     </button>
                   )}
+                  <button
+                    type="button"
+                    onClick={() => setTeacher((v) => !v)}
+                    aria-pressed={teacher}
+                    className={cn(
+                      "inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-bold transition-colors",
+                      teacher
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border bg-background text-foreground hover:bg-muted",
+                    )}
+                  >
+                    <Presentation className="h-4 w-4" />
+                    Teacher Mode
+                  </button>
                   {part.transcript && (
                     <button
                       type="button"
@@ -357,68 +374,74 @@ export default function ListeningTest({ test }: { test: Test }) {
                   )}
                 </div>
               </div>
-              <Highlighter
-                key={`${idx}-${hlReset}`}
-                onMarksChange={setHasHighlights}
-                className={cn(
-                  showTranscript &&
-                    part.transcript &&
-                    "grid gap-6 lg:grid-cols-[var(--split)_auto_minmax(0,1fr)] lg:gap-0",
-                )}
-                style={{ "--split": `${split}%` } as React.CSSProperties}
+              <TeacherBoard
+                key={idx}
+                active={teacher}
+                onClose={() => setTeacher(false)}
               >
-                {showTranscript && part.transcript && (
-                  <>
-                    <Transcript part={part} time={time} onSeek={seek} />
-                    <div
-                      role="separator"
-                      aria-orientation="vertical"
-                      aria-label="Resize transcript"
-                      aria-valuenow={split}
-                      aria-valuemin={25}
-                      aria-valuemax={75}
-                      tabIndex={0}
-                      data-no-highlight
-                      onPointerDown={dragSplit}
-                      onDoubleClick={() => saveSplit(50)}
-                      onKeyDown={(e) => {
-                        if (e.key === "ArrowLeft") saveSplit(split - 2);
-                        else if (e.key === "ArrowRight") saveSplit(split + 2);
-                        else return;
-                        e.preventDefault();
-                      }}
-                      className="group hidden w-4 cursor-col-resize touch-none select-none justify-center focus:outline-none lg:flex"
-                    >
-                      {/* invisible handle beside the transcript's scrollbar; the line shows only for keyboard focus */}
-                      <div className="w-0.5 rounded-full group-focus-visible:bg-primary" />
-                    </div>
-                  </>
-                )}
-                <div className="min-w-0 space-y-10 text-[15px] leading-relaxed">
-                  {part.groups.map((g, i) => (
-                    <QuestionRenderer
-                      key={i}
-                      group={g}
-                      answers={answers}
-                      onChange={setAnswer}
-                    />
-                  ))}
-                  {partCheck && (
-                    <section
-                      id="part-check"
-                      data-no-highlight
-                      aria-label={`Part ${part.part} answers`}
-                      className="space-y-3"
-                    >
-                      <p className="font-bold">
-                        {partCheck.score}/{partCheck.results.length} correct in
-                        Part {part.part}
-                      </p>
-                      <AnswerTable results={partCheck.results} />
-                    </section>
+                <Highlighter
+                  key={`${idx}-${hlReset}`}
+                  onMarksChange={setHasHighlights}
+                  className={cn(
+                    showTranscript &&
+                      part.transcript &&
+                      "grid gap-6 lg:grid-cols-[var(--split)_auto_minmax(0,1fr)] lg:gap-0",
                   )}
-                </div>
-              </Highlighter>
+                  style={{ "--split": `${split}%` } as React.CSSProperties}
+                >
+                  {showTranscript && part.transcript && (
+                    <>
+                      <Transcript part={part} time={time} onSeek={seek} />
+                      <div
+                        role="separator"
+                        aria-orientation="vertical"
+                        aria-label="Resize transcript"
+                        aria-valuenow={split}
+                        aria-valuemin={25}
+                        aria-valuemax={75}
+                        tabIndex={0}
+                        data-no-highlight
+                        onPointerDown={dragSplit}
+                        onDoubleClick={() => saveSplit(50)}
+                        onKeyDown={(e) => {
+                          if (e.key === "ArrowLeft") saveSplit(split - 2);
+                          else if (e.key === "ArrowRight") saveSplit(split + 2);
+                          else return;
+                          e.preventDefault();
+                        }}
+                        className="group hidden w-4 cursor-col-resize touch-none select-none justify-center focus:outline-none lg:flex"
+                      >
+                        {/* invisible handle beside the transcript's scrollbar; the line shows only for keyboard focus */}
+                        <div className="w-0.5 rounded-full group-focus-visible:bg-primary" />
+                      </div>
+                    </>
+                  )}
+                  <div className="min-w-0 space-y-10 text-[15px] leading-relaxed">
+                    {part.groups.map((g, i) => (
+                      <QuestionRenderer
+                        key={i}
+                        group={g}
+                        answers={answers}
+                        onChange={setAnswer}
+                      />
+                    ))}
+                    {partCheck && (
+                      <section
+                        id="part-check"
+                        data-no-highlight
+                        aria-label={`Part ${part.part} answers`}
+                        className="space-y-3"
+                      >
+                        <p className="font-bold">
+                          {partCheck.score}/{partCheck.results.length} correct
+                          in Part {part.part}
+                        </p>
+                        <AnswerTable results={partCheck.results} />
+                      </section>
+                    )}
+                  </div>
+                </Highlighter>
+              </TeacherBoard>
             </article>
             <div className="mt-6 flex justify-between">
               <button
