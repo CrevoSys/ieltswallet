@@ -32,6 +32,7 @@ Last updated: **2026-12-11**
 1. Add the 60-minute timer and Clear answers to `ReadingTest.tsx`
 2. Content: C21 Test 2 → 4, then C20 (each test: passages, questions, answer key, `answerQuotes` for every question)
 3. Matching headings with roman numerals (i–x) still needs support in `LetterSelect`
+4. Try Teacher Mode in the browser on both panes (draw, scroll, erase, undo, switch passages)
 
 ---
 
@@ -167,3 +168,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-10 | Phase 3: reading engine (`/reading`, Show answers, Dictionary mode, `tfng` type, shared submit/progress) and C21 Test 1 | `fa56244` |
 | 2026-12-10 | Removed `/practice` (hub, placeholder Cambridge pages, prep-materials, old submit API); all links now go to `/listening` and `/reading` | `3e862cc` |
 | 2026-12-11 | Listening Teacher Mode: drawing overlay with pen, line, arrow, rectangle, circle, eraser, 8 colours, undo | `e915d23` |
+| 2026-12-11 | Reading Teacher Mode: same toolbar as listening, one drawing layer each for the passage and questions panes | `2952dcb` |
