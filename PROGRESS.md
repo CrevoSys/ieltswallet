@@ -5,7 +5,7 @@
 estimates. Listening is planned to finish by **8 Dec** (about 10 tests a day); later phases assume the usual
 pace of about 2 tests a day (see Cambridge 20 on 30 Nov – 1 Dec).
 
-Last updated: **2026-12-10**
+Last updated: **2026-12-11**
 
 ---
 
@@ -25,7 +25,8 @@ Last updated: **2026-12-10**
 
 **Next session** (Listening 48 / 48 🎉, Phase 1 done)
 1. Phase 2 QA: recheck the answer keys for C10–C17, open every book, submit one test per book, check the band score and dashboard progress
-2. Open a PR from `listening` to `main`
+2. Try Teacher Mode in the browser (draw, erase, undo, switch parts)
+3. Open a PR from `listening` to `main`
 
 **Reading** (branch `reading`, engine done, C21 T1 in)
 1. Add the 60-minute timer and Clear answers to `ReadingTest.tsx`
@@ -165,3 +166,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-10 | Phase 3 prep: demo reading JSON for C10–C21 (48 files, 3 passages, Q1–40) and `reading:demo` generator, on new branch `reading` | `f5c4282` |
 | 2026-12-10 | Phase 3: reading engine (`/reading`, Show answers, Dictionary mode, `tfng` type, shared submit/progress) and C21 Test 1 | `fa56244` |
 | 2026-12-10 | Removed `/practice` (hub, placeholder Cambridge pages, prep-materials, old submit API); all links now go to `/listening` and `/reading` | `3e862cc` |
+| 2026-12-11 | Listening Teacher Mode: drawing overlay with pen, line, arrow, rectangle, circle, eraser, 8 colours, undo | `e915d23` |
