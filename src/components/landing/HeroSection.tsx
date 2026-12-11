@@ -4,7 +4,9 @@ import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Star, Headphones, BookOpen, PenTool, Mic, ArrowRight, Play, LucideIcon } from "lucide-react";
+import { Star, Headphones, BookOpen, PenTool, Mic, ArrowRight, Play, Lock, Library, LucideIcon } from "lucide-react";
+import { useSession } from "next-auth/react";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
@@ -94,6 +96,10 @@ const HeroSection = () => {
   const router = useRouter();
   const [isDevModalOpen, setIsDevModalOpen] = useState(false);
   const [activeFeature, setActiveFeature] = useState("");
+  const [listeningOpen, setListeningOpen] = useState(false);
+  const { data: session } = useSession();
+  // Guests, Free and Basic don't get the extra prep material.
+  const prepLocked = ["", "free", "basic"].includes(String(session?.user?.plan ?? "").toLowerCase());
   const [hoveredCardIndex, setHoveredCardIndex] = useState<number | null>(null); // set to 1 (default active card) once the intro finishes
 
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -152,6 +158,8 @@ const HeroSection = () => {
     if (module.requiresDevModal) {
       setActiveFeature(module.featureName || module.title);
       setIsDevModalOpen(true);
+    } else if (module.id === "listening") {
+      setListeningOpen(true);
     } else if (module.href) {
       router.push(module.href);
     }
@@ -357,6 +365,35 @@ const HeroSection = () => {
         onClose={() => setIsDevModalOpen(false)}
         feature={activeFeature}
       />
+
+      {/* Listening: pick a source */}
+      <Dialog open={listeningOpen} onOpenChange={setListeningOpen}>
+        <DialogContent className="sm:max-w-lg">
+          <DialogTitle>Start listening practice</DialogTitle>
+          <DialogDescription>Choose what to practise with.</DialogDescription>
+          <div className="mt-2 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <Link
+              href="/listening"
+              className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-cta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta"
+            >
+              <BookOpen className="h-6 w-6 text-cta" />
+              <span className="font-bold">Cambridge Book</span>
+              <span className="text-xs text-muted-foreground">Books 10–21, 48 full tests</span>
+            </Link>
+            <Link
+              // Locked plans go to pricing to upgrade.
+              href={prepLocked ? "/pricing" : "/materials"}
+              aria-label={prepLocked ? "Other Prep Material, Premium only. See pricing" : "Other Prep Material"}
+              className="relative flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-cta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta"
+            >
+              {prepLocked && <Lock className="absolute right-4 top-4 h-4 w-4 text-muted-foreground" />}
+              <Library className={`h-6 w-6 ${prepLocked ? "text-muted-foreground" : "text-cta"}`} />
+              <span className={`font-bold ${prepLocked ? "text-muted-foreground" : ""}`}>Other Prep Material</span>
+              <span className="text-xs text-muted-foreground">{prepLocked ? "Premium only · Upgrade to unlock" : "Extra listening practice"}</span>
+            </Link>
+          </div>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 };
