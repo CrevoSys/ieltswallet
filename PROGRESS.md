@@ -172,3 +172,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-11 | Reading C21 Test 2 (answers from the key the user pasted; `answerQuotes` for all 40) | `e36324e` |
 | 2026-12-11 | Reading C21 Test 3 (answers from the key the user pasted; `answerQuotes` for all 40; Q13 wording finished from the cut-off screenshot) | `8f9fc3e` |
 | 2026-12-11 | Reading C21 Test 4 (flowchart; answers from the key the user pasted; `answerQuotes` for all 40; Cambridge 21 reading complete) | `9218c9c` |
+| 2026-12-12 | Reading C20 Test 1 (answers from the key the user pasted; `answerQuotes` for all 40) | `2840fdb` |
