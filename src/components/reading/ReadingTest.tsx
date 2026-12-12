@@ -13,6 +13,9 @@ import Highlighter from "@/components/listening/Highlighter";
 import TeacherBoard, { DrawLayer } from "@/components/listening/TeacherBoard";
 import Passage from "./Passage";
 import Dictionary from "./Dictionary";
+import { AwayNotice, fmtClock, ModePicker, StartGate, useLeaveGuard, useSecondsLeft, type Mode } from "@/components/listening/ExamMode";
+
+const EXAM_MS = 60 * 60 * 1000;
 
 const answered = (v: Answers[string] | undefined) => (Array.isArray(v) ? v.length > 0 : typeof v === "string" && v.trim() !== "");
 
@@ -38,9 +41,22 @@ export default function ReadingTest({ test }: { test: Test }) {
   const [result, setResult] = useState<ReturnType<typeof grade> | null>(null);
   const [saveStatus, setSaveStatus] = useState<"saving" | "saved" | "guest" | "error" | null>(null);
   const scope = useRef<HTMLDivElement>(null);
+  const [mode, setMode] = useState<Mode | null>(null);
+  // Exam mode: when the 60 minutes run out (set when the countdown finishes).
+  const [endsAt, setEndsAt] = useState<number | null>(null);
+  const exam = mode === "exam";
+  const away = useLeaveGuard(exam && endsAt !== null && !result);
 
-  // Read after mount (not in useState) so server and client render the same first frame.
-  useEffect(() => {
+  // Study mode picks up saved answers; exam mode always starts empty and is never saved.
+  const pick = (m: Mode) => {
+    setMode(m);
+    setAnswers({});
+    setDictionary(false);
+    setTeacher(false);
+    setShowAnswers(false);
+    setChecking(false);
+    setIdx(0);
+    if (m === "exam") return;
     try {
       const saved = localStorage.getItem(storageKey);
       if (saved) setAnswers(JSON.parse(saved) as Answers);
@@ -49,17 +65,19 @@ export default function ReadingTest({ test }: { test: Test }) {
     } catch {
       // corrupt or blocked storage: start empty
     }
-    setLoaded(true);
-  }, [storageKey, test.parts.length]);
+  };
+
+  // After mount, so server and client render the same first frame.
+  useEffect(() => setLoaded(true), []);
 
   useEffect(() => {
-    if (!loaded) return;
+    if (!loaded || mode !== "study") return;
     try {
       localStorage.setItem(storageKey, JSON.stringify(answers));
     } catch {
       // storage full/blocked: answers still live in memory
     }
-  }, [answers, loaded, storageKey]);
+  }, [answers, loaded, mode, storageKey]);
 
   const part = test.parts[idx];
   const last = idx === test.parts.length - 1;
@@ -70,11 +88,12 @@ export default function ReadingTest({ test }: { test: Test }) {
   );
   const go = (i: number) => {
     setIdx(i);
-    try {
-      localStorage.setItem(`${storageKey}:part`, String(i));
-    } catch {
-      // storage blocked: reload just starts at Passage 1
-    }
+    if (!exam)
+      try {
+        localStorage.setItem(`${storageKey}:part`, String(i));
+      } catch {
+        // storage blocked: reload just starts at Passage 1
+      }
     setShowAnswers(false);
     setChecking(false);
     setHasHighlights(false);
@@ -85,9 +104,10 @@ export default function ReadingTest({ test }: { test: Test }) {
   const totalIn = (i: number) => test.parts[i].groups.flatMap(groupIds).length;
   const partCheck = checking ? grade({ parts: [part] }, answers, READING_BANDS) : null;
 
-  const submit = () => {
+  // force: the exam clock ran out, so no "unanswered" prompt.
+  const submit = (force = false) => {
     const unanswered = 40 - test.parts.reduce((n, _, i) => n + doneIn(i), 0);
-    if (unanswered > 0 && !window.confirm(`${unanswered} question(s) unanswered. Submit anyway?`)) return;
+    if (!force && unanswered > 0 && !window.confirm(`${unanswered} question(s) unanswered. Submit anyway?`)) return;
     const r = grade(test, answers, READING_BANDS);
     setResult(r);
     try {
@@ -109,8 +129,11 @@ export default function ReadingTest({ test }: { test: Test }) {
     setSaveStatus(null);
     setAnswers({});
     setResult(null);
+    setMode(null);
+    setEndsAt(null);
     go(0);
   };
+  const left = useSecondsLeft(result ? null : endsAt, () => submit(true));
 
   return (
     <div className="min-h-screen bg-background pb-24 text-foreground">
@@ -122,7 +145,20 @@ export default function ReadingTest({ test }: { test: Test }) {
           <h1 className="flex-1 text-base font-black sm:text-lg">
             Cambridge IELTS {test.book} – Reading Test {test.test}
           </h1>
-          {!result && (
+          {exam && !result && <AwayNotice count={away} />}
+          {exam && left !== null && !result && (
+            <span
+              role="timer"
+              aria-label="Time left"
+              className={cn(
+                "rounded-md px-2.5 py-1 text-sm font-black tabular-nums",
+                left <= 600 ? "bg-red-600 text-white" : "bg-muted text-foreground",
+              )}
+            >
+              {fmtClock(left)} left
+            </span>
+          )}
+          {!result && !exam && (
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
@@ -204,6 +240,7 @@ export default function ReadingTest({ test }: { test: Test }) {
                 <h2 className="text-sm font-bold uppercase tracking-wide text-muted-foreground">
                   Reading passage {part.part}
                 </h2>
+                {!exam && (
                 <button
                   type="button"
                   onClick={() => setShowAnswers((v) => !v)}
@@ -217,6 +254,7 @@ export default function ReadingTest({ test }: { test: Test }) {
                   <Lightbulb className="h-3.5 w-3.5" />
                   {showAnswers ? "Hide answers" : "Show answers"}
                 </button>
+                )}
               </div>
               <Passage part={part} keyText={keyText} />
               </DrawLayer>
@@ -274,13 +312,31 @@ export default function ReadingTest({ test }: { test: Test }) {
             </button>
             <button
               type="button"
-              onClick={last ? submit : () => go(idx + 1)}
+              onClick={last ? () => submit() : () => go(idx + 1)}
               className="rounded-lg bg-primary px-5 py-2 text-sm font-bold text-primary-foreground hover:opacity-90"
             >
               {last ? "Submit" : "Next"}
             </button>
           </div>
         </footer>
+      )}
+
+      {!result && mode === null && (
+        <ModePicker
+          title={`Cambridge IELTS ${test.book} – Reading Test ${test.test}`}
+          back="/reading"
+          study={[
+            "Show where each answer is in the passage",
+            "Dictionary mode: click any word for its meaning",
+            "Check your answers passage by passage",
+            "Teacher Mode for drawing on the page",
+          ]}
+          exam={["60 minutes for all three passages, then it is marked automatically", "No dictionary, answer locations or answer checks", "Leaving the page cancels the test"]}
+          onPick={pick}
+        />
+      )}
+      {!result && exam && endsAt === null && (
+        <StartGate text="You have 60 minutes for all three passages. When time is up, your answers are marked automatically." onStart={() => setEndsAt(Date.now() + EXAM_MS)} />
       )}
     </div>
   );

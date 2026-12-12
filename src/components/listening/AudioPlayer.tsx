@@ -35,6 +35,12 @@ type Props = {
   /** Lets the page seek/play the same <audio> (transcript click-to-play). */
   audioRef?: RefObject<HTMLAudioElement | null>;
   onTime?: (seconds: number) => void;
+  /** Exam mode: no play/pause, skip, seek or speed (volume stays); a pause from outside, e.g. media keys, is undone. */
+  locked?: boolean;
+  /** Start playing as soon as a new part's audio has loaded. */
+  autoPlay?: boolean;
+  /** The part's recording finished, or (when locked) it could not load. */
+  onEnded?: () => void;
 };
 
 export default function AudioPlayer({
@@ -45,6 +51,9 @@ export default function AudioPlayer({
   children,
   audioRef,
   onTime,
+  locked = false,
+  autoPlay = false,
+  onEnded,
 }: Props) {
   const own = useRef<HTMLAudioElement>(null);
   const ref = audioRef ?? own;
@@ -80,8 +89,17 @@ export default function AudioPlayer({
     const a = ref.current;
     if (!a) return;
     a.volume = volume;
-    a.defaultPlaybackRate = a.playbackRate = rate;
-  }, [volume, rate, src, ref]);
+    a.defaultPlaybackRate = a.playbackRate = locked ? 1 : rate;
+  }, [volume, rate, locked, src, ref]);
+
+  // Exam mode with no audio for this part: move on rather than stall the test.
+  const ended = useRef(onEnded);
+  useEffect(() => {
+    ended.current = onEnded;
+  });
+  useEffect(() => {
+    if (locked && autoPlay && status === "error") ended.current?.();
+  }, [locked, autoPlay, status]);
 
   const toggle = () => {
     const a = ref.current;
@@ -105,7 +123,8 @@ export default function AudioPlayer({
       <audio
         ref={ref}
         src={src}
-        preload="metadata"
+        preload={locked ? "auto" : "metadata"}
+        autoPlay={autoPlay}
         onLoadedMetadata={(e) => {
           setDuration(e.currentTarget.duration);
           setStatus("ready");
@@ -115,8 +134,15 @@ export default function AudioPlayer({
           onTime?.(e.currentTarget.currentTime);
         }}
         onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
+        onPause={(e) => {
+          setPlaying(false);
+          const a = e.currentTarget;
+          if (locked && autoPlay && !a.ended) a.play().catch(() => {});
+        }}
+        onEnded={() => {
+          setPlaying(false);
+          onEnded?.();
+        }}
         onError={() => src && setStatus("error")}
       />
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 sm:px-8 lg:px-12">
@@ -128,6 +154,40 @@ export default function AudioPlayer({
             🎧 Audio not available yet for Part {part}. You can still answer the
             questions.
           </p>
+        ) : locked ? (
+          <div className="flex min-w-0 flex-1 items-center gap-3">
+            <span className="flex items-center gap-2 text-xs font-bold">
+              {playing ? (
+                <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-red-600" />
+              ) : (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              )}
+              Part {part}
+            </span>
+            <div
+              role="progressbar"
+              aria-label="Recording progress"
+              aria-valuemin={0}
+              aria-valuemax={Math.round(duration)}
+              aria-valuenow={Math.round(time)}
+              className="h-1.5 w-full max-w-sm overflow-hidden rounded-full bg-muted"
+            >
+              <div className="h-full bg-primary" style={{ width: `${duration ? (time / duration) * 100 : 0}%` }} />
+            </div>
+            <span className="text-xs font-semibold tabular-nums text-muted-foreground">
+              {fmt(time)} / {fmt(duration)}
+            </span>
+            <input
+              type="range"
+              aria-label="Volume"
+              min={0}
+              max={1}
+              step={0.05}
+              value={volume}
+              onChange={(e) => setVolume(Number(e.target.value))}
+              className="hidden h-1 w-16 accent-primary sm:block"
+            />
+          </div>
         ) : (
           <div className="flex min-w-0 flex-1 items-center gap-2">
             <button
