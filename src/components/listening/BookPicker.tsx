@@ -66,12 +66,18 @@ export default function BookPicker({ module = "listening" }: { module?: Module }
               aria-haspopup="dialog"
               aria-label={`Cambridge IELTS ${b}, ${done} of ${TESTS.length} tests done`}
               className={cn(
-                "group relative flex w-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-6 text-left",
+                "group relative isolate flex w-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-6 text-left",
                 "transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-cta hover:shadow-lg hover:shadow-cta/10 active:translate-y-0 active:scale-[0.99]",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cta focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:transition-none",
                 "motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
               )}
             >
+              {/* Faint module icon behind the content (isolate keeps -z-10 above the card background). */}
+              <Icon
+                aria-hidden
+                strokeWidth={1.25}
+                className="pointer-events-none absolute -bottom-6 -right-6 -z-10 h-44 w-44 -rotate-12 text-cta opacity-[0.07] transition-[transform,opacity] duration-500 ease-out group-hover:rotate-0 group-hover:scale-105 group-hover:opacity-[0.14] motion-reduce:transition-none"
+              />
               {/* The book number is the cover. */}
               <span className="flex items-start justify-between gap-3">
                 <span aria-hidden className="font-coolvetica text-8xl leading-[0.8] tabular-nums text-cta">
