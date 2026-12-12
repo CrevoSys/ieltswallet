@@ -22,7 +22,7 @@ export type ReadingPart = z.infer<typeof ReadingPartSchema>;
 
 export const ReadingTestSchema = z
   .object({
-    book: z.number().int().min(8).max(21),
+    book: z.number().int().min(7).max(21),
     test: z.number().int().min(1).max(4),
     parts: z.array(ReadingPartSchema).length(3),
   })

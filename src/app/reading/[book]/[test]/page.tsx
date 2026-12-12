@@ -4,7 +4,7 @@ import ReadingTest from "@/components/reading/ReadingTest";
 
 type Params = { params: Promise<{ book: string; test: string }> };
 
-// All 56 tests are prerendered from data/reading at build time; any other book/test 404s.
+// All 60 tests are prerendered from data/reading at build time; any other book/test 404s.
 export const dynamicParams = false;
 export const generateStaticParams = () => READING_BOOKS.flatMap((b) => TESTS.map((t) => ({ book: String(b), test: String(t) })));
 

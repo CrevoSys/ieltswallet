@@ -32,7 +32,8 @@ export default function NoteCompletion({ group, ...p }: QuestionProps<NoteComple
       // eslint-disable-next-line @next/next/no-img-element -- arbitrary image paths/hosts from JSON
       <img src={group.image} alt={group.title ?? "Diagram"} className="mx-auto mb-4 w-full max-w-2xl rounded-md border border-foreground/20 bg-white" />
     )}
-    {group.options && <div className="mb-4"><OptionsBox options={group.options} /></div>}
+    {/* Bare letters (routes marked on a map) need no box, as in Matching. */}
+    {group.options?.some((o) => o.length > 1) && <div className="mb-4"><OptionsBox options={group.options} /></div>}
     <div className="rounded-md border border-foreground/20 p-4 sm:p-6">
       <GroupTitle title={title} />
       {group.flowchart ? (

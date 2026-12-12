@@ -6,8 +6,8 @@ import { findQuote, splitTranscript } from "@/lib/ielts/transcript";
 
 export const BOOKS = Array.from({ length: 12 }, (_, i) => 10 + i); // Cambridge 10–21
 export const TESTS = [1, 2, 3, 4];
-/** Reading also has Cambridge 8 and 9 (no listening data for them). */
-export const READING_BOOKS = [8, 9, ...BOOKS];
+/** Reading also has Cambridge 7–9 (no listening data for them). */
+export const READING_BOOKS = [7, 8, 9, ...BOOKS];
 export const PARTS = [1, 2, 3, 4];
 
 const id = z.number().int().min(1).max(40);
