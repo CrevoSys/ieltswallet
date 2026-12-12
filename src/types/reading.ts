@@ -11,6 +11,8 @@ export const ReadingPartSchema = z.object({
   title: z.string().min(1),
   /** Italic line under the title. */
   subtitle: z.string().optional(),
+  /** Picture or map printed with the passage, under the subtitle: /assets/maps/reading/cambridge-N-test-M-part-P.jpg */
+  image: z.string().min(1).optional(),
   passage: z.string().min(1),
   /** Question number → exact words from the passage that give the answer; highlighted by "Show answers". */
   answerQuotes: z.record(z.string(), z.string().min(1)).optional(),

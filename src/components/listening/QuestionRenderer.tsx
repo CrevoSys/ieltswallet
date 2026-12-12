@@ -25,7 +25,8 @@ function Instruction({ text }: { text: string }) {
   const m = text.match(/^(Questions?\s+[\d\s–-]+(?:and\s+\d+)?)\.?\s*([\s\S]*)$/);
   const [head, rest] = m ? [m[1].trim(), m[2]] : ["", text];
   const emph = (s: string): ReactNode[] =>
-    s.split(/(\b[A-Z][A-Z/]*(?:\s+[A-Z][A-Z/]*)+\b|\b[A-Z]{3,}\b)/).map((c, i) => (i % 2 ? <b key={i}>{c}</b> : c));
+    // caps phrases ("NOT GIVEN"), option ranges ("A–G", "i–ix") and "NB", bold like the book
+    s.split(/(\b[A-Z][A-Z/]*(?:\s+[A-Z][A-Z/]*)+\b|\b[A-Z]{3,}\b|\b(?:[A-Z]|[ivx]+)[–-](?:[A-Z]|[ivx]+)\b|\bNB\b)/).map((c, i) => (i % 2 ? <b key={i}>{c}</b> : c));
   return (
     <div className="mb-4 space-y-1">
       {head && <p className="font-bold">{head}</p>}
