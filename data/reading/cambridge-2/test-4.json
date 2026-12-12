@@ -1,0 +1,453 @@
+{
+  "book": 2,
+  "test": 4,
+  "parts": [
+    {
+      "part": 1,
+      "title": "Green Wave Washes Over Mainstream Shopping",
+      "passage": "Research in Britain has shown that green consumers continue to flourish as a significant group amongst shoppers. This suggests that politicians who claim environmentalism is yesterday's issue may be seriously misjudging the public mood.\n\nA report from Mintel, the market research organisation, says that despite recession and financial pressures, more people than ever want to buy environmentally friendly products and a 'green wave' has swept through consumerism, taking in people previously untouched by environmental concerns. The recently published report also predicts that the process will repeat itself with 'ethical' concerns, involving issues such as fair trade with the Third World and the social record of businesses. Companies will have to be more honest and open in response to this mood.\n\nMintel's survey, based on nearly 1,000 consumers, found that the proportion who look for green products and are prepared to pay more for them has climbed from 53 per cent in 1990 to around 60 per cent in 1994. On average, they will pay 13 per cent more for such products, although this percentage is higher among women, managerial and professional groups and those aged 35 to 44.\n\nBetween 1990 and 1994 the proportion of consumers claiming to be unaware of or unconcerned about green issues fell from 18 to 10 per cent but the number of green spenders among older people and manual workers has risen substantially. Regions such as Scotland have also caught up with the south of England in their environmental concerns. According to Mintel, the image of green consumerism as associated in the past with the more eccentric members of society has virtually disappeared. The consumer research manager for Mintel, Angela Hughes, said it had become firmly established as a mainstream market. She explained that as far as the average person is concerned environmentalism has not \"gone off the boil\". In fact, it has spread across a much wider range of consumer groups, ages and occupations.\n\nMintel's 1994 survey found that 13 per cent of consumers are 'very dark green', nearly always buying environmentally friendly products, 28 per cent are 'dark green', trying 'as far as possible' to buy such products, and 21 per cent are 'pale green' - tending to buy green products if they see them. Another 26 per cent are 'armchair greens'; they said they care about environmental issues but their concern does not affect their spending habits. Only 10 per cent say they do not care about green issues.\n\nFour in ten people are 'ethical spenders', buying goods which do not, for example, involve dealings with oppressive regimes. This figure is the same as in 1990, although the number of 'armchair ethicals' has risen from 28 to 35 per cent and only 22 per cent say they are unconcerned now, against 30 per cent in 1990. Hughes claims that in the twenty-first century, consumers will be encouraged to think more about the entire history of the products and services they buy, including the policies of the companies that provide them and that this will require a greater degree of honesty with consumers.\n\nAmong green consumers, animal testing is the top issue - 48 per cent said they would be deterred from buying a product it if had been tested on animals - followed by concerns regarding irresponsible selling, the ozone layer, river and sea pollution, forest destruction, recycling and factory farming. However, concern for specific issues is lower than in 1990, suggesting that many consumers feel that Government and business have taken on the environmental agenda.",
+      "answerQuotes": {
+        "1": "Research in Britain has shown that green consumers continue to flourish as a significant group amongst shoppers.",
+        "2": "A report from Mintel, the market research organisation, says that despite recession and financial pressures, more people than ever want to buy environmentally friendly products and a 'green wave' has swept through consumerism, taking in people previously untouched by environmental concerns.",
+        "3": "Mintel's survey, based on nearly 1,000 consumers, found that the proportion who look for green products and are prepared to pay more for them has climbed from 53 per cent in 1990 to around 60 per cent in 1994.",
+        "5": "Mintel's survey, based on nearly 1,000 consumers, found that the proportion who look for green products and are prepared to pay more for them has climbed from 53 per cent in 1990 to around 60 per cent in 1994.",
+        "7": "This suggests that politicians who claim environmentalism is yesterday's issue may be seriously misjudging the public mood.",
+        "8": "A report from Mintel, the market research organisation, says that despite recession and financial pressures, more people than ever want to buy environmentally friendly products and a 'green wave' has swept through consumerism, taking in people previously untouched by environmental concerns.",
+        "9": "Another 26 per cent are 'armchair greens'; they said they care about environmental issues but their concern does not affect their spending habits.",
+        "10": "Companies will have to be more honest and open in response to this mood.",
+        "11": "Hughes claims that in the twenty-first century, consumers will be encouraged to think more about the entire history of the products and services they buy, including the policies of the companies that provide them and that this will require a greater degree of honesty with consumers.",
+        "12": "This figure is the same as in 1990, although the number of 'armchair ethicals' has risen from 28 to 35 per cent and only 22 per cent say they are unconcerned now, against 30 per cent in 1990.",
+        "13": "The recently published report also predicts that the process will repeat itself with 'ethical' concerns, involving issues such as fair trade with the Third World and the social record of businesses."
+      },
+      "groups": [
+        {
+          "type": "tfng",
+          "yesNo": true,
+          "instruction": "Questions 1–6\nDo the following statements agree with the claims of the writer in Reading Passage 1?\nIn boxes 1–6 on your answer sheet, choose",
+          "questions": [
+            {
+              "id": 1,
+              "text": "The research findings report commercial rather than political trends.",
+              "answer": [
+                "YES"
+              ]
+            },
+            {
+              "id": 2,
+              "text": "Being financially better off has made shoppers more sensitive to buying 'green'.",
+              "answer": [
+                "NO"
+              ]
+            },
+            {
+              "id": 3,
+              "text": "The majority of shoppers are prepared to pay more for the benefit of the environment according to the research findings.",
+              "answer": [
+                "YES"
+              ]
+            },
+            {
+              "id": 4,
+              "text": "Consumers' green shopping habits are influenced by Mintel's findings.",
+              "answer": [
+                "NOT GIVEN"
+              ]
+            },
+            {
+              "id": 5,
+              "text": "Mintel have limited their investigation to professional and managerial groups.",
+              "answer": [
+                "NO"
+              ]
+            },
+            {
+              "id": 6,
+              "text": "Mintel undertakes market surveys on an annual basis.",
+              "answer": [
+                "NOT GIVEN"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "instruction": "Questions 7–9\nChoose the correct letter, A, B, C or D.\nWrite the correct letter in boxes 7–9 on your answer sheet.",
+          "questions": [
+            {
+              "id": 7,
+              "text": "Politicians may have 'misjudged the public mood' because",
+              "options": [
+                "A they are pre-occupied with the recession and financial problems.",
+                "B there is more widespread interest in the environment agenda than they anticipated.",
+                "C consumer spending has increased significantly as a result of 'green' pressure.",
+                "D shoppers are displeased with government policies on a range of issues."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 8,
+              "text": "What is Mintel?",
+              "options": [
+                "A an environmentalist group",
+                "B a business survey organisation",
+                "C an academic research team",
+                "D a political organisation"
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 9,
+              "text": "A consumer expressing concern for environmental issues without actively supporting such principles is",
+              "options": [
+                "A an 'ethical spender'.",
+                "B a 'very dark green' spender.",
+                "C an 'armchair green'.",
+                "D a 'pale green' spender."
+              ],
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 10–13\nComplete the summary using the list of words, A–K, below.\nWrite the correct letter, A–K, in boxes 10–13 on your answer sheet.",
+          "options": [
+            "A environmental research",
+            "B armchair ethicals",
+            "C honesty and openness",
+            "D environmentalists",
+            "E ethical spenders",
+            "F consumers",
+            "G politicians",
+            "H political beliefs",
+            "I social awareness",
+            "J financial constraints",
+            "K social record"
+          ],
+          "content": "The Mintel report suggests that in future companies will be forced to practise greater {{10}} in their dealings because of the increased awareness amongst {{11}} of ethical issues. This prediction is supported by the growth in the number of {{12}} identified in the most recent survey published. As a consequence, it is felt that companies will have to think more carefully about their {{13}}.",
+          "answers": {
+            "10": [
+              "C"
+            ],
+            "11": [
+              "F"
+            ],
+            "12": [
+              "B"
+            ],
+            "13": [
+              "K"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "title": "",
+      "passage": "A\n\nThere is a great concern in Europe and North America about declining standards of literacy in schools. In Britain, the fact that 30 per cent of 16 year olds have a reading age of 14 or less has helped to prompt massive educational changes. The development of literacy has far-reaching effects on general intellectual development and thus anything which impedes the development of literacy is a serious matter for us all. So the hunt is on for the cause of the decline in literacy. The search so far has focused on socioeconomic factors, or the effectiveness of 'traditional' versus 'modern' teaching techniques.\n\nB\n\nThe fruitless search for the cause of the increase in illiteracy is a tragic example of the saying \"They can't see the wood for the trees\". When teachers use picture books, they are simply continuing a long-established tradition that is accepted without question. And for the past two decades, illustrations in reading primers have become increasingly detailed and obtrusive, while language has become impoverished - sometimes to the point of extinction.\n\nC\n\nAmazingly, there is virtually no empirical evidence to support the use of illustrations in teaching reading. On the contrary, a great deal of empirical evidence shows that pictures interfere in a damaging way with all aspects of learning to read. Despite this, from North America to the Antipodes, the first books that many school children receive are totally without text.\n\nD\n\nA teacher's main concern is to help young beginner readers to develop not only the ability to recognise words, but the skills necessary to understand what these words mean. Even if a child is able to read aloud fluently, he or she may not be able to understand much of it: this is called 'barking at text'. The teacher's task of improving comprehension is made harder by influences outside the classroom. But the adverse effects of such things as television, video games, or limited language experiences at home, can be offset by experiencing 'rich' language at school.\n\nE\n\nInstead, it is not unusual for a book of 30 or more pages to have only one sentence full of repetitive phrases. The artwork is often marvellous, but the pictures make the language redundant, and the children have no need to imagine anything when they read such books. Looking at a picture actively prevents children younger than nine from creating a mental image, and can make it difficult for older children. In order to learn how to comprehend, they need to practise making their own meaning in response to text. They need to have their innate powers of imagination trained.\n\nF\n\nAs they grow older, many children turn aside from books without pictures, and it is a situation made more serious as our culture becomes more visual. It is hard to wean children off picture books when pictures have played a major part throughout their formative reading experiences, and when there is competition for their attention from so many other sources of entertainment. The least intelligent are most vulnerable, but tests show that even intelligent children are being affected. The response of educators has been to extend the use of pictures in books and to simplify the language, even at senior levels. The Universities of Oxford and Cambridge recently held joint conferences to discuss the noticeably rapid decline in literacy among their undergraduates.\n\nG\n\nPictures are also used to help motivate children to read because they are beautiful and eye-catching. But motivation to read should be provided by listening to stories well read, where children imagine in response to the story. Then, as they start to read, they have this experience to help them understand the language. If we present pictures to save children the trouble of developing these creative skills, then I think we are making a great mistake.\n\nH\n\nAcademic journals ranging from educational research, psychology, language learning, psycholinguistics, and so on cite experiments which demonstrate how detrimental pictures are for beginner readers. Here is a brief selection:\n\nI\n\nThe research results of the Canadian educationalist Dale Willows were clear and consistent: pictures affected speed and accuracy and the closer the pictures were to the words, the slower and more inaccurate the child's reading became. She claims that when children come to a word they already know, then the pictures are unnecessary and distracting. If they do not know a word and look to the picture for a clue to its meaning, they may well be misled by aspects of the pictures which are not closely related to the meaning of the word they are trying to understand.\n\nJ\n\nJay Samuels, an American psychologist, found that poor readers given no pictures learnt significantly more words than those learning to read with books with pictures. He examined the work of other researchers who had reported problems with the use of pictures and who found that a word without a picture was superior to a word plus a picture. When children were given words and pictures, those who seemed to ignore the pictures and pointed at the words learnt more words than the children who pointed at the pictures, but they still learnt fewer words than the children who had no illustrated stimuli at all.",
+      "answerQuotes": {
+        "14": "Even if a child is able to read aloud fluently, he or she may not be able to understand much of it: this is called 'barking at text'.",
+        "15": "The research results of the Canadian educationalist Dale Willows were clear and consistent: pictures affected speed and accuracy and the closer the pictures were to the words, the slower and more inaccurate the child's reading became.",
+        "16": "The Universities of Oxford and Cambridge recently held joint conferences to discuss the noticeably rapid decline in literacy among their undergraduates.",
+        "17": "When children were given words and pictures, those who seemed to ignore the pictures and pointed at the words learnt more words than the children who pointed at the pictures, but they still learnt fewer words than the children who had no illustrated stimuli at all.",
+        "18": "When teachers use picture books, they are simply continuing a long-established tradition that is accepted without question.",
+        "19": "A teacher's main concern is to help young beginner readers to develop not only the ability to recognise words, but the skills necessary to understand what these words mean.",
+        "20": "It is hard to wean children off picture books when pictures have played a major part throughout their formative reading experiences, and when there is competition for their attention from so many other sources of entertainment.",
+        "22": "The least intelligent are most vulnerable, but tests show that even intelligent children are being affected.",
+        "23": "On the contrary, a great deal of empirical evidence shows that pictures interfere in a damaging way with all aspects of learning to read.",
+        "24": "When children were given words and pictures, those who seemed to ignore the pictures and pointed at the words learnt more words than the children who pointed at the pictures, but they still learnt fewer words than the children who had no illustrated stimuli at all.",
+        "25": "If they do not know a word and look to the picture for a clue to its meaning, they may well be misled by aspects of the pictures which are not closely related to the meaning of the word they are trying to understand.",
+        "26": "So the hunt is on for the cause of the decline in literacy."
+      },
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 14–17\nChoose the correct letter, A, B, C or D.\nWrite the correct letter in boxes 14–17 on your answer sheet.",
+          "questions": [
+            {
+              "id": 14,
+              "text": "Readers are said to 'bark' at a text when",
+              "options": [
+                "A they read too loudly.",
+                "B there are too many repetitive words.",
+                "C they are discouraged from using their imagination.",
+                "D they have difficulty assessing its meaning."
+              ],
+              "answer": [
+                "D"
+              ]
+            },
+            {
+              "id": 15,
+              "text": "The text suggests that",
+              "options": [
+                "A pictures in books should be less detailed.",
+                "B pictures can slow down reading progress.",
+                "C picture books are best used with younger readers.",
+                "D pictures make modern books too expensive."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 16,
+              "text": "University academics are concerned because",
+              "options": [
+                "A young people are showing less interest in higher education.",
+                "B students cannot understand modern academic texts.",
+                "C academic books are too childish for their undergraduates.",
+                "D there has been a significant change in student literacy."
+              ],
+              "answer": [
+                "D"
+              ]
+            },
+            {
+              "id": 17,
+              "text": "The youngest readers will quickly develop good reading skills if they",
+              "options": [
+                "A learn to associate the words in a text with pictures.",
+                "B are exposed to modern teaching techniques.",
+                "C are encouraged to ignore pictures in the text.",
+                "D learn the art of telling stories."
+              ],
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tfng",
+          "yesNo": true,
+          "instruction": "Questions 18–21\nDo the following statements agree with the claims of the writer in Reading Passage 2?\nIn boxes 18–21 on your answer sheet, choose",
+          "questions": [
+            {
+              "id": 18,
+              "text": "It is traditionally accepted that children's books should contain few pictures.",
+              "answer": [
+                "NO"
+              ]
+            },
+            {
+              "id": 19,
+              "text": "Teachers aim to teach both word recognition and word meaning.",
+              "answer": [
+                "YES"
+              ]
+            },
+            {
+              "id": 20,
+              "text": "Older readers are having difficulty in adjusting to texts without pictures.",
+              "answer": [
+                "YES"
+              ]
+            },
+            {
+              "id": 21,
+              "text": "Literacy has improved as a result of recent academic conferences.",
+              "answer": [
+                "NOT GIVEN"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 22–25\nReading Passage 2 has ten paragraphs, A–J.\nWhich paragraphs state the following information?\nWrite the correct letter, A–J, in boxes 22–25 on your answer sheet.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J"
+          ],
+          "questions": [
+            {
+              "id": 22,
+              "text": "The decline of literacy is seen in groups of differing ages and abilities.",
+              "answer": [
+                "F"
+              ]
+            },
+            {
+              "id": 23,
+              "text": "Reading methods currently in use go against research findings.",
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 24,
+              "text": "Readers able to ignore pictures are claimed to make greater progress.",
+              "answer": [
+                "J"
+              ]
+            },
+            {
+              "id": 25,
+              "text": "Illustrations in books can give misleading information about word meaning.",
+              "answer": [
+                "I"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "instruction": "Question 26\nChoose the correct letter, A, B, C or D.\nWrite the correct letter in box 26 on your answer sheet.",
+          "questions": [
+            {
+              "id": 26,
+              "text": "From the list below choose the most suitable title for the whole of Reading Passage 2.",
+              "options": [
+                "A The global decline in reading levels",
+                "B Concern about recent educational developments",
+                "C The harm that picture books can cause ,",
+                "D Research carried out on children's literature",
+                "E An examination of modern reading styles"
+              ],
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "title": "In search of the holy grail",
+      "passage": "It has been called the Holy Grail of modern biology. Costing more than £2 billion, it is the most ambitious scientific project since the Apollo programme that landed a man on the moon. And it will take longer to accomplish than the lunar missions, for it will not be complete until early next century. Even before it is finished, according to those involved, this project should open up new understanding of, and new treatments for, many of the ailments that afflict humanity. As a result of the Human Genome Project, there will be new hope of liberation from the shadows of cancer, heart disease, autoimmune diseases such as rheumatoid arthritis, and some psychiatric illnesses.\n\nThe objective of the Human Genome Project is simple to state, but audacious in scope: to map and analyse every single gene within the double helix of humanity's DNA*. The project will reveal a new human anatomy - not the bones, muscles and sinews, but the complete genetic blueprint for a human being. Those working on the Human Genome Project claim that the new genetical anatomy will transform medicine and reduce human suffering in the twenty-first century. But others see the future through a darker glass, and fear that the project may open the door to a world peopled by Frankenstein's monsters and disfigured by a new eugenics*.\n\nThe genetic inheritance a baby receives from its parents at the moment of conception fixes much of its later development, determining characteristics as varied as whether it will have blue eyes or suffer from a life-threatening illness such as cystic fibrosis. The human genome is the compendium of all these inherited genetic instructions. Written out along the double helix of DNA are the chemical letters of the genetic text, it is an extremely long text, for the human genome contains more than 3 billion letters. On the printed page it would fill about 7,000 volumes. Yet, within little more than a decade, the position of every letter and its relation to its neighbours will have been tracked down, analysed and recorded.\n\nConsidering how many letters there are in the human genome, nature is an excellent proof-reader. But sometimes there are mistakes. An error in a single 'word' - a gene - can give rise to the crippling condition of cystic fibrosis, the commonest genetic disorder among Caucasians. Errors in the genetic recipe for haemoglobin, the protein that gives blood its characteristic red colour and which carries oxygen from the lungs to the rest of the body, give rise to the most common single gene disorder in the world: thalassaemia. More than 4,000 such single-gene defects are known to afflict humanity. The majority of them are fatal; the majority of the victims are children.\n\nNone of the single-gene disorders is a disease in the conventional sense, for which it would be possible to administer a curative drug: the defect is pre-programmed into every cell of the sufferer's body. But there is hope of progress. In 1986, American researchers identified the genetic defect underlying one type of muscular dystrophy. In 1989, a team of American and Canadian biologists announced that they had found the site of the gene which, when defective, gives rise to cystic fibrosis. Indeed, not only had they located the gene, they had analysed the sequence of letters within it and had identified the mistake responsible for the condition. At the least, these scientific advances may offer a way of screening parents who might be at risk of transmitting a single-gene defect to any children that they conceive. Foetuses can be tested while in the womb, and if found free of the genetic defect, the parents will be relieved of worry and stress, knowing that they will be delivered of a baby free from the disorder.\n\nIn the mid-1980s, the idea gained currency within the scientific world that the techniques which were successfully deciphering disorder-related genes could be applied to a larger project: if science can learn the genetic spelling of cystic fibrosis, why not attempt to find out how to spell 'human'? Momentum quickly built up behind the Human Genome Project and its objective of 'sequencing' the entire genome - writing out all the letters in their correct order.\n\nBut the consequences of the Human Genome Project go far beyond a narrow focus on disease. Some of its supporters have made claims of great extravagance - that the Project will bring us to understand, at the most fundamental level, what it is to be human. Yet many people are concerned that such an emphasis on humanity's genetic constitution may distort our sense of values, and lead us to forget that human life is more than just the expression of a genetic program written in the chemistry of DNA.\n\nIf properly applied, the new knowledge generated by the Human Genome Project may free humanity from the terrible scourge of diverse diseases. But if the new knowledge is not used wisely, it also holds the threat of creating new forms of discrimination and new methods of oppression. Many characteristics, such as height and intelligence, result not from the action of genes alone, but from subtle interactions between genes and the environment. What would be the implications if humanity were to understand, with precision, the genetic constitution which, given the same environment, will predispose one person towards a higher intelligence than another individual whose genes were differently shuffled?\n\nOnce before in this century, the relentless curiosity of scientific researchers brought to light forces of nature in the power of the atom, the mastery of which has shaped the destiny of nations and overshadowed all our lives. The Human Genome Project holds the promise that, ultimately, we may be able to alter our genetic inheritance if we so choose. But there is the central moral problem: how can we ensure that when we choose, we choose correctly? That such a potential is a promise and not a threat? We need only look at the past to understand the danger.\n\nGlossary\n\n* DNA: Deoxyribonucleic acid, molecules responsible for the transference of genetic characteristics.\n* eugenics: The science of improving the qualities of the human race, especially the careful selection of parents.",
+      "answerQuotes": {
+        "27": "Costing more than £2 billion, it is the most ambitious scientific project since the Apollo programme that landed a man on the moon.",
+        "28": "And it will take longer to accomplish than the lunar missions, for it will not be complete until early next century.",
+        "29": "On the printed page it would fill about 7,000 volumes.",
+        "30": "None of the single-gene disorders is a disease in the conventional sense, for which it would be possible to administer a curative drug: the defect is pre-programmed into every cell of the sufferer's body.",
+        "31": "In 1986, American researchers identified the genetic defect underlying one type of muscular dystrophy.",
+        "32": "In 1989, a team of American and Canadian biologists announced that they had found the site of the gene which, when defective, gives rise to cystic fibrosis.",
+        "33": "Even before it is finished, according to those involved, this project should open up new understanding of, and new treatments for, many of the ailments that afflict humanity.",
+        "34": "The objective of the Human Genome Project is simple to state, but audacious in scope: to map and analyse every single gene within the double helix of humanity's DNA*.",
+        "35": "But others see the future through a darker glass, and fear that the project may open the door to a world peopled by Frankenstein's monsters and disfigured by a new eugenics*.",
+        "36": "Yet, within little more than a decade, the position of every letter and its relation to its neighbours will have been tracked down, analysed and recorded.",
+        "37": "Foetuses can be tested while in the womb, and if found free of the genetic defect, the parents will be relieved of worry and stress, knowing that they will be delivered of a baby free from the disorder.",
+        "38": "Yet many people are concerned that such an emphasis on humanity's genetic constitution may distort our sense of values, and lead us to forget that human life is more than just the expression of a genetic program written in the chemistry of DNA.",
+        "39": "But if the new knowledge is not used wisely, it also holds the threat of creating new forms of discrimination and new methods of oppression.",
+        "40": "We need only look at the past to understand the danger."
+      },
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 27–32\nComplete the sentences below.\nChoose NO MORE THAN THREE WORDS OR A NUMBER from the passage for each answer.\nWrite your answers in boxes 27–32 on your answer sheet.",
+          "content": "Example: The passage compares the genetic instructions in DNA to chemical letters.\n\nThe passage compares the Project in scale to the {{27}}.\n\nThe possible completion date of the Project is {{28}}.\n\nTo write out the human genome on paper would require {{29}} books.\n\nA genetic problem cannot be treated with drugs because strictly speaking it is not a {{30}}.\n\nResearch into genetic defects had its first success in the discovery of the cause of one form of {{31}}.\n\nThe second success of research into genetic defects was to find the cause of {{32}}.",
+          "answers": {
+            "27": [
+              "Apollo programme",
+              "the Apollo programme",
+              "Apollo program",
+              "the Apollo program"
+            ],
+            "28": [
+              "early next century"
+            ],
+            "29": [
+              "7,000",
+              "7000",
+              "seven thousand"
+            ],
+            "30": [
+              "disease"
+            ],
+            "31": [
+              "muscular dystrophy"
+            ],
+            "32": [
+              "cystic fibrosis"
+            ]
+          }
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 33–40\nClassify the following statements as representing\nWrite the correct letter, A–D, in boxes 33–40 on your answer sheet.\nNB You may use any letter more than once.",
+          "options": [
+            "A the writer's fears about the Human Genome Project",
+            "B other people's fears about the Project reported by the writer",
+            "C the writer's reporting of facts about the Project",
+            "D the writer's reporting of the long-term hopes for the Project"
+          ],
+          "questions": [
+            {
+              "id": 33,
+              "text": "The Project will provide a new understanding of major diseases.",
+              "answer": [
+                "D"
+              ]
+            },
+            {
+              "id": 34,
+              "text": "All the components which make up DNA are to be recorded and studied.",
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 35,
+              "text": "Genetic monsters may be created.",
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 36,
+              "text": "The correct order and inter-relation of all genetic data in all DNA will be mapped.",
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 37,
+              "text": "Parents will no longer worry about giving birth to defective offspring.",
+              "answer": [
+                "D"
+              ]
+            },
+            {
+              "id": 38,
+              "text": "Being 'human' may be defined solely in terms of describable physical data.",
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 39,
+              "text": "People may be discriminated against in new ways.",
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 40,
+              "text": "From past experience humans may not use this new knowledge wisely.",
+              "answer": [
+                "A"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
