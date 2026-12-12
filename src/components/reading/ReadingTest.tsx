@@ -187,7 +187,7 @@ export default function ReadingTest({ test }: { test: Test }) {
           <Results {...result} onRetry={retry} />
         </main>
       ) : (
-        <main ref={scope} className={cn(dictionary && "cursor-help")}>
+        <main ref={scope}>
           <TeacherBoard key={idx} active={teacher} onClose={() => setTeacher(false)}>
           <Highlighter
             key={`${idx}-${hlReset}`}

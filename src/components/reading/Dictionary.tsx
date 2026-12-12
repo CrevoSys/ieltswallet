@@ -12,8 +12,8 @@ type Pop = { x: number; y: number; word: string; entry?: Entry | null };
 
 const WORD_CHAR = /[A-Za-z'’-]/;
 
-/** The word under a click point, from the caret position the browser reports there. */
-function wordAt(x: number, y: number): string | null {
+/** The word under a point, from the caret position the browser reports there, with its range for the hover underline. */
+function wordAt(x: number, y: number): { word: string; range: Range } | null {
   const doc = document as Document & {
     caretPositionFromPoint?: (x: number, y: number) => { offsetNode: Node; offset: number } | null;
     caretRangeFromPoint?: (x: number, y: number) => Range | null;
@@ -28,8 +28,13 @@ function wordAt(x: number, y: number): string | null {
   let e = offset;
   while (s > 0 && WORD_CHAR.test(t[s - 1])) s--;
   while (e < t.length && WORD_CHAR.test(t[e])) e++;
-  const w = t.slice(s, e).replace(/^['’-]+|['’-]+$/g, "");
-  return w.length > 1 ? w : null;
+  while (s < e && !/[A-Za-z]/.test(t[s])) s++;
+  while (e > s && !/[A-Za-z]/.test(t[e - 1])) e--;
+  if (e - s < 2) return null;
+  const r = document.createRange();
+  r.setStart(node, s);
+  r.setEnd(node, e);
+  return { word: t.slice(s, e), range: r };
 }
 
 /**
@@ -47,7 +52,7 @@ export default function Dictionary({ on, scope }: { on: boolean; scope: React.Re
       const target = e.target as Element;
       if (target.closest("input, select, button, label, [data-dict-pop]")) return;
       if (window.getSelection()?.toString().trim()) return;
-      const word = wordAt(e.clientX, e.clientY);
+      const word = wordAt(e.clientX, e.clientY)?.word;
       if (!word) return setPop(null);
       const key = word.toLowerCase();
       const hit = cache.current.get(key);
@@ -62,8 +67,24 @@ export default function Dictionary({ on, scope }: { on: boolean; scope: React.Re
           setPop((p) => (p?.word === word ? { ...p, entry } : p));
         });
     };
+    // Underline the word under the mouse (CSS Custom Highlight API; browsers without it just skip the underline).
+    const hl = typeof CSS !== "undefined" && "highlights" in CSS ? CSS.highlights : null;
+    const onMove = (e: MouseEvent) => {
+      const target = e.target as Element;
+      const hit = target.closest("input, select, button, label, [data-dict-pop]") ? null : wordAt(e.clientX, e.clientY);
+      if (hit) hl?.set("dict-hover", new Highlight(hit.range));
+      else hl?.delete("dict-hover");
+    };
+    const onLeave = () => hl?.delete("dict-hover");
     el.addEventListener("click", onClick);
-    return () => el.removeEventListener("click", onClick);
+    el.addEventListener("mousemove", onMove);
+    el.addEventListener("mouseleave", onLeave);
+    return () => {
+      el.removeEventListener("click", onClick);
+      el.removeEventListener("mousemove", onMove);
+      el.removeEventListener("mouseleave", onLeave);
+      hl?.delete("dict-hover");
+    };
   }, [on, scope]);
 
   useEffect(() => {
