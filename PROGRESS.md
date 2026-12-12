@@ -175,3 +175,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-12 | Reading C20 Test 1 (answers from the key the user pasted; `answerQuotes` for all 40) | `2840fdb` |
 | 2026-12-12 | Reading C20 Test 2 (two checkbox pairs; answers from the key the user pasted; `answerQuotes` for all 40) | `7dfeca9` |
 | 2026-12-12 | Reading: passage title and subtitle centred | `2c1b769` |
+| 2026-12-12 | Dictionary mode: no question-mark cursor, hovered word is underlined | `aede126` |
