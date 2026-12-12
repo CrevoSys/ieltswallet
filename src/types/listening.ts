@@ -8,6 +8,12 @@ export const BOOKS = Array.from({ length: 12 }, (_, i) => 10 + i); // Cambridge 
 export const TESTS = [1, 2, 3, 4];
 /** Reading also has Cambridge 1–9 (no listening data for them). */
 export const READING_BOOKS = [1, 2, 3, 4, 5, 6, 7, 8, 9, ...BOOKS];
+
+/** Year each Cambridge IELTS book came out. */
+export const BOOK_YEAR: Record<number, number> = {
+  1: 1996, 2: 2000, 3: 2002, 4: 2005, 5: 2006, 6: 2007, 7: 2009, 8: 2011, 9: 2013, 10: 2015, 11: 2016,
+  12: 2017, 13: 2018, 14: 2019, 15: 2020, 16: 2021, 17: 2022, 18: 2023, 19: 2024, 20: 2025, 21: 2026,
+};
 export const PARTS = [1, 2, 3, 4];
 
 // 41: Cambridge 1 Reading Test 2 has 41 questions.

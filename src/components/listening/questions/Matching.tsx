@@ -44,9 +44,10 @@ export default function Matching({ group, ...p }: QuestionProps<MatchingGroup>) 
       ) : (
         <ol className="space-y-2">
           {group.questions.map((q) => (
+            // The dropdown sits right after the statement, as on the answer sheet, not at the far edge.
             <li key={q.id} className="flex items-center gap-3">
               <QNum id={q.id} />
-              <span className="flex-1">{q.text}</span>
+              <span className="min-w-0">{q.text}</span>
               <LetterSelect id={q.id} options={group.options} {...p} />
             </li>
           ))}
