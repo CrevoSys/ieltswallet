@@ -212,3 +212,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-12 | Reading C3 Tests 1–4 from jumpinto (answers from its explanations; check against the book); `READING_BOOKS` 3–21; one-number "choose TWO" checkbox. **Reading 76 tests** | `49c6267` |
 | 2026-12-12 | Reading C2 Tests 1–4 from jumpinto (answers from its explanations; check against the book); `READING_BOOKS` 2–21; examples inside gap groups. **Reading 80 tests** | `b656237` |
 | 2026-12-12 | Reading C1 Tests 1–4 from jumpinto (answers from its explanations; check against the book); `READING_BOOKS` 1–21; 38–41-question tests. **Reading 84 tests** | `2409796` |
+| 2026-12-12 | Matching drop-downs sit beside the statement; book cards restyled as covers with the book's year (`BOOK_YEAR`) | `53a390e` |
