@@ -1,5 +1,6 @@
 "use client";
 
+import { toast } from "react-toastify";
 import { useState, useEffect, useRef } from "react";
 import { clearProfileCache } from "@/lib/profile-client";
 import { useSession } from "next-auth/react";
@@ -37,7 +38,6 @@ export const ProfileModal = ({ isOpen, onClose }: ProfileModalProps) => {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [status, setStatus] = useState<{ type: 'success' | 'error', message: string } | null>(null);
   
   const overlayRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -58,7 +58,6 @@ export const ProfileModal = ({ isOpen, onClose }: ProfileModalProps) => {
         .to(contentRef.current, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.7)" }, "-=0.1");
         
     } else {
-      setStatus(null);
       document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
     }
@@ -101,7 +100,6 @@ export const ProfileModal = ({ isOpen, onClose }: ProfileModalProps) => {
     if (!file) return;
 
     setUploading(true);
-    setStatus(null);
 
     const formData = new FormData();
     formData.append('file', file);
@@ -118,15 +116,15 @@ export const ProfileModal = ({ isOpen, onClose }: ProfileModalProps) => {
         const data = await response.json();
         if (data.secure_url) {
           setUserData(prev => prev ? { ...prev, image: data.secure_url } : null);
-          setStatus({ type: 'success', message: 'Image uploaded successfully' });
+          toast.success('Image uploaded successfully');
         }
       } else {
         const error = await response.json();
-        setStatus({ type: 'error', message: error.message || 'Upload failed' });
+        toast.error(error.message || 'Upload failed');
       }
     } catch (error) {
       console.error("Upload error:", error);
-      setStatus({ type: 'error', message: 'Network error during upload' });
+      toast.error('Network error during upload');
     } finally {
       setUploading(false);
     }
@@ -137,7 +135,6 @@ export const ProfileModal = ({ isOpen, onClose }: ProfileModalProps) => {
     if (!userData) return;
 
     setSaving(true);
-    setStatus(null);
 
     try {
       const response = await fetch('/api/user/profile', {
@@ -153,7 +150,7 @@ export const ProfileModal = ({ isOpen, onClose }: ProfileModalProps) => {
 
       if (response.ok) {
         clearProfileCache();
-        setStatus({ type: 'success', message: 'Profile updated successfully!' });
+        toast.success('Profile updated successfully!');
         
         await update({
           ...session,
@@ -177,11 +174,11 @@ export const ProfileModal = ({ isOpen, onClose }: ProfileModalProps) => {
         }, 1500);
       } else {
         const error = await response.json();
-        setStatus({ type: 'error', message: error.message || 'Failed to update profile' });
+        toast.error(error.message || 'Failed to update profile');
       }
     } catch (error) {
       console.error("Save error:", error);
-      setStatus({ type: 'error', message: 'Failed to connect to server' });
+      toast.error('Failed to connect to server');
     } finally {
       setSaving(false);
     }
@@ -245,7 +242,6 @@ export const ProfileModal = ({ isOpen, onClose }: ProfileModalProps) => {
               loading={loading}
               saving={saving}
               uploading={uploading}
-              status={status}
               onChange={handleInputChange}
               onSubmit={handleSaveProfile}
             />

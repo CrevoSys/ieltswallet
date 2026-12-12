@@ -1,3 +1,4 @@
+import { toast } from "react-toastify";
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import { clearProfileCache } from "@/lib/profile-client";
 import Image from "next/image";
@@ -259,11 +260,11 @@ export const PaymentModal = ({ isOpen, onClose, plan }: PaymentModalProps) => {
         window.location.href = data.paymentUrl || data.bkashURL;
       } else {
         console.error(`Failed to create ${method} payment:`, data.message);
-        alert(data.message || `Failed to initiate ${method} payment`);
+        toast.error(data.message || `Failed to initiate ${method} payment`);
       }
     } catch (error) {
       console.error(`${method} payment error:`, error);
-      alert("An unexpected error occurred. Please try again.");
+      toast.error("An unexpected error occurred. Please try again.");
     } finally {
       setIsLoading(false);
     }

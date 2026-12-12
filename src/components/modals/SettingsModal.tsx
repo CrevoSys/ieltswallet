@@ -1,5 +1,6 @@
 "use client";
 
+import { toast } from "react-toastify";
 import { useState, useEffect, useRef } from "react";
 import { useSession } from "next-auth/react";
 import { useTheme } from "next-themes";
@@ -10,10 +11,7 @@ import {
   Monitor, 
   Palette, 
   Shield,
-  CheckCircle2, 
-  AlertCircle
 } from "lucide-react";
-import { cn } from "@/lib/utils";
 import gsap from "gsap";
 
 // Settings Sub-components
@@ -73,7 +71,6 @@ export const SettingsModal = ({ isOpen, onClose }: SettingsModalProps) => {
     }
   ]);
   
-  const [status, setStatus] = useState<{ type: 'success' | 'error', message: string } | null>(null);
   
   const overlayRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -96,7 +93,6 @@ export const SettingsModal = ({ isOpen, onClose }: SettingsModalProps) => {
       );
         
     } else {
-      setStatus(null);
       document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
     }
@@ -116,16 +112,14 @@ export const SettingsModal = ({ isOpen, onClose }: SettingsModalProps) => {
       duration: 0.4,
       onComplete: () => {
         setDevices(prev => prev.filter(device => device.id !== id));
-        setStatus({ type: 'success', message: 'Device session removed successfully' });
-        setTimeout(() => setStatus(null), 3000);
+        toast.success('Device session removed successfully');
       }
     });
   };
 
   const handleThemeChange = (newTheme: string) => {
     switchThemeAnimated(setTheme, newTheme);
-    setStatus({ type: 'success', message: `Theme changed to ${newTheme}` });
-    setTimeout(() => setStatus(null), 2000);
+    toast.success(`Theme changed to ${newTheme}`, { autoClose: 2000 });
   };
 
   if (!isOpen) return null;
@@ -170,20 +164,6 @@ export const SettingsModal = ({ isOpen, onClose }: SettingsModalProps) => {
           </button>
 
           <div className="max-w-2xl mx-auto">
-            {status && (
-              <div className={cn(
-                "mb-8 p-6 rounded-3xl flex items-center gap-4 animate-in fade-in slide-in-from-top-4 duration-500 shadow-lg border relative z-20",
-                status.type === 'success' ? "bg-green-500/10 text-green-600 border-green-500/20" : "bg-red-500/10 text-red-600 border-red-500/20"
-              )}>
-                <div className={cn(
-                  "w-10 h-10 rounded-xl flex items-center justify-center shrink-0",
-                  status.type === 'success' ? "bg-green-500/20" : "bg-red-500/20"
-                )}>
-                  {status.type === 'success' ? <CheckCircle2 className="w-5 h-5" /> : <AlertCircle className="w-5 h-5" />}
-                </div>
-                <p className="font-bold">{status.message}</p>
-              </div>
-            )}
 
             {activeTab === 'general' && <GeneralTab />}
             {activeTab === 'appearance' && (

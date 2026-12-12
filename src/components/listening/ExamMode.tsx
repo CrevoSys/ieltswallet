@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, BookOpen, Timer, TriangleAlert } from "lucide-react";
+import { toast } from "react-toastify";
 
 // Study / Exam mode pieces shared by ListeningTest and ReadingTest.
 
@@ -146,20 +147,21 @@ export function useSecondsLeft(endsAt: number | null, onEnd: () => void) {
   return endsAt === null || now === 0 ? null : Math.max(0, Math.ceil((endsAt - now) / 1000));
 }
 
-/** How many tab switches before the "not allowed in the real exam" modal appears. */
+/** How many tab switches before the "not allowed in the real exam" warning appears. */
 const AWAY_WARN_AT = 2;
 
 /**
- * While an exam runs: an in-app link opens a "Leave the exam?" modal (leaving cancels the test; exam answers are
- * never saved), and closing or reloading the tab gets the browser's own prompt (browsers don't allow a custom one).
- * Switching tabs can't be blocked, so it is counted; from the AWAY_WARN_AT-th time a warning modal shows on return.
+ * While an exam runs: an in-app link or the browser's Back button opens a "Leave the exam?" modal (leaving cancels
+ * the test; exam answers are never saved), and closing or reloading the tab gets the browser's own prompt (browsers
+ * don't allow a custom one). Switching tabs can't be blocked, so it is counted; from the AWAY_WARN_AT-th time a
+ * warning toast shows on return.
  * Render `modal` at the page root (not inside the blurred header, which would trap position: fixed).
  */
 export function useLeaveGuard(active: boolean) {
   const router = useRouter();
   const [away, setAway] = useState(0);
-  const [warnAway, setWarnAway] = useState(false);
-  const [leaveTo, setLeaveTo] = useState<URL | null>(null);
+  // "back": the browser's Back button, held by a duplicate history entry.
+  const [leaveTo, setLeaveTo] = useState<URL | "back" | null>(null);
   const awayRef = useRef(0);
   const leaving = useRef(false);
   useEffect(() => {
@@ -179,8 +181,22 @@ export function useLeaveGuard(active: boolean) {
     };
     const onVisibility = () => {
       if (document.hidden) setAway((awayRef.current += 1));
-      else if (awayRef.current >= AWAY_WARN_AT) setWarnAway(true);
+      else if (awayRef.current >= AWAY_WARN_AT)
+        toast.warn(
+          `You've switched away from this test ${awayRef.current} times. In the real IELTS exam, leaving the test screen isn't allowed and can end your test.`,
+          { toastId: "exam-away", autoClose: 8000 },
+        );
     };
+    // Back pops the marked duplicate entry; push it again so the page stays, and ask first.
+    // shortcut: the duplicate stays after the exam ends, so Back then needs two presses; fine until someone minds.
+    const guard = () => window.history.pushState({ ...window.history.state, examGuard: true }, "", window.location.href);
+    if (!window.history.state?.examGuard) guard();
+    const onPopState = () => {
+      if (leaving.current || window.history.state?.examGuard) return;
+      guard();
+      setLeaveTo("back");
+    };
+    window.addEventListener("popstate", onPopState);
     window.addEventListener("beforeunload", beforeUnload);
     document.addEventListener("click", onClick, true);
     document.addEventListener("visibilitychange", onVisibility);
@@ -188,13 +204,15 @@ export function useLeaveGuard(active: boolean) {
       window.removeEventListener("beforeunload", beforeUnload);
       document.removeEventListener("click", onClick, true);
       document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("popstate", onPopState);
     };
   }, [active]);
 
   const leave = () => {
     if (!leaveTo) return;
     leaving.current = true;
-    if (leaveTo.origin === window.location.origin) router.push(leaveTo.pathname + leaveTo.search + leaveTo.hash);
+    if (leaveTo === "back") window.history.go(-2);
+    else if (leaveTo.origin === window.location.origin) router.push(leaveTo.pathname + leaveTo.search + leaveTo.hash);
     else window.location.assign(leaveTo.href);
   };
 
@@ -209,16 +227,6 @@ export function useLeaveGuard(active: boolean) {
       </button>
       <button type="button" onClick={leave} className="flex-1 rounded-lg border border-red-600 px-4 py-2.5 font-bold text-red-600 hover:bg-red-600 hover:text-white">
         Leave and cancel
-      </button>
-    </WarnModal>
-  ) : warnAway ? (
-    <WarnModal
-      title="You left the exam tab"
-      text={`You've switched away from this test ${away} times. In the real IELTS exam, leaving the test screen isn't allowed and can end your test. Stay on this tab until you finish.`}
-      onClose={() => setWarnAway(false)}
-    >
-      <button type="button" onClick={() => setWarnAway(false)} autoFocus className="flex-1 rounded-lg bg-primary px-4 py-2.5 font-bold text-primary-foreground hover:opacity-90">
-        Back to the test
       </button>
     </WarnModal>
   ) : null;

@@ -1,13 +1,12 @@
 "use client";
 
 import React from "react";
-import { User as UserIcon, Mail, Phone, Briefcase, Edit3, Save, Loader2, CheckCircle2, AlertCircle, ShieldCheck } from "lucide-react";
+import { User as UserIcon, Mail, Phone, Briefcase, Edit3, Save, Loader2, ShieldCheck } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
 
 interface UserData {
   name: string;
@@ -22,7 +21,6 @@ interface ProfileFormProps {
   loading: boolean;
   saving: boolean;
   uploading: boolean;
-  status: { type: "success" | "error"; message: string } | null;
   onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
   onSubmit: (e: React.FormEvent) => void;
 }
@@ -32,7 +30,6 @@ export const ProfileForm = ({
   loading,
   saving,
   uploading,
-  status,
   onChange,
   onSubmit,
 }: ProfileFormProps) => {
@@ -50,36 +47,6 @@ export const ProfileForm = ({
 
   return (
     <form onSubmit={onSubmit} className="space-y-10">
-      {status && (
-        <div
-          className={cn(
-            "p-6 rounded-3xl flex items-center gap-4 animate-in fade-in slide-in-from-top-4 duration-500 shadow-lg relative z-20",
-            status.type === "success"
-              ? "bg-green-500/10 text-green-600 border border-green-500/20"
-              : "bg-red-500/10 text-red-600 border border-red-500/20"
-          )}
-        >
-          <div
-            className={cn(
-              "w-12 h-12 rounded-2xl flex items-center justify-center shrink-0",
-              status.type === "success" ? "bg-green-500/20" : "bg-red-500/20"
-            )}
-          >
-            {status.type === "success" ? (
-              <CheckCircle2 className="w-6 h-6" />
-            ) : (
-              <AlertCircle className="w-6 h-6" />
-            )}
-          </div>
-          <div>
-            <p className="font-bold text-lg leading-tight">
-              {status.type === "success" ? "Success" : "Error Occurred"}
-            </p>
-            <p className="text-sm opacity-90">{status.message}</p>
-          </div>
-        </div>
-      )}
-
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 profile-animate">
         <div className="space-y-3 group">
           <Label className="text-sm font-black uppercase tracking-widest text-muted-foreground ml-1">

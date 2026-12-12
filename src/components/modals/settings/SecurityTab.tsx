@@ -1,5 +1,6 @@
 "use client";
 
+import { toast } from "react-toastify";
 import React, { useEffect, useState } from "react";
 import { signIn, useSession } from "next-auth/react";
 import { getProfile, clearProfileCache } from "@/lib/profile-client";
@@ -12,7 +13,6 @@ const ChangePasswordCard = () => {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [status, setStatus] = useState<{ ok: boolean; message: string } | null>(null);
   // true until the profile says otherwise, so a password account never loses the current-password field.
   const [hasPassword, setHasPassword] = useState(true);
   const email = useSession().data?.user?.email;
@@ -31,15 +31,14 @@ const ChangePasswordCard = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (newPassword.length < 8 || newPassword.length > 72) {
-      setStatus({ ok: false, message: "New password must be 8 to 72 characters" });
+      toast.error("New password must be 8 to 72 characters");
       return;
     }
     if (newPassword !== confirmPassword) {
-      setStatus({ ok: false, message: "New passwords do not match" });
+      toast.error("New passwords do not match");
       return;
     }
     setIsLoading(true);
-    setStatus(null);
     try {
       const res = await fetch("/api/user/password", {
         method: "POST",
@@ -47,12 +46,8 @@ const ChangePasswordCard = () => {
         body: JSON.stringify({ currentPassword, newPassword }),
       });
       const data = await res.json().catch(() => ({}));
-      setStatus({
-        ok: res.ok,
-        message: res.ok
-          ? `${data.message || "Password updated"}. Other devices have been signed out.`
-          : data.message || "Could not update password",
-      });
+      if (res.ok) toast.success(`${data.message || "Password updated"}. Other devices have been signed out.`);
+      else toast.error(data.message || "Could not update password");
       if (res.ok && email) {
         // The change revokes all sessions, this one included; sign straight back in with the new password.
         await signIn("credentials", { email, password: newPassword, redirect: false });
@@ -65,7 +60,7 @@ const ChangePasswordCard = () => {
         setConfirmPassword("");
       }
     } catch {
-      setStatus({ ok: false, message: "An error occurred. Please try again." });
+      toast.error("An error occurred. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -89,18 +84,6 @@ const ChangePasswordCard = () => {
         </div>
       </div>
 
-      {status && (
-        <div
-          role={status.ok ? "status" : "alert"}
-          className={
-            status.ok
-              ? "p-3 rounded-xl text-sm font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
-              : "p-3 rounded-xl text-sm font-semibold bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20"
-          }
-        >
-          {status.message}
-        </div>
-      )}
 
       <div className={hasPassword ? "grid gap-4 sm:grid-cols-3" : "grid gap-4 sm:grid-cols-2"}>
         {hasPassword && (
