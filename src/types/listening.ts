@@ -22,6 +22,8 @@ export const NoteCompletionSchema = z.object({
   content: z.string().min(1),
   /** Draw blank-line-separated steps of content as boxes joined by arrows. */
   flowchart: z.boolean().optional(),
+  /** Diagram shown above the notes ("Label the diagram"). */
+  image: z.string().min(1).optional(),
   /** Reading "complete the summary using the list of words": {{n}} becomes a letter dropdown over these options. */
   options: letters.optional(),
   answers: z.record(z.string(), accepted),
