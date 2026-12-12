@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Check, Headphones, Play } from "lucide-react";
-import { BOOKS, TESTS } from "@/types/listening";
+import { BOOKS, READING_BOOKS, TESTS } from "@/types/listening";
 import { lastResultKey, type BookProgress, type Module } from "@/lib/ielts/listening";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
@@ -22,16 +22,17 @@ function readLast(book: number, test: number, module: Module): Last | null {
   }
 }
 
-// Cambridge 21 → 10, three per row. Clicking a book opens a modal with its four tests and each test's last band.
+// Cambridge 21 → 10 (reading → 9), three per row. Clicking a book opens a modal with its four tests and each test's last band.
 export default function BookPicker({ module = "listening" }: { module?: Module }) {
   const Icon = module === "reading" ? BookOpen : Headphones;
+  const books = module === "reading" ? READING_BOOKS : BOOKS;
   const [book, setBook] = useState<number | null>(null);
   const [progress, setProgress] = useState<BookProgress>({});
 
   // Browser copy first (works for guests), then the account's saved results override it.
   useEffect(() => {
     const local: BookProgress = {};
-    for (const b of BOOKS)
+    for (const b of books)
       for (const t of TESTS) {
         const last = readLast(b, t, module);
         if (last) (local[b] ??= {})[t] = last;
@@ -49,13 +50,13 @@ export default function BookPicker({ module = "listening" }: { module?: Module }
         });
       })
       .catch(() => {});
-  }, [module]);
+  }, [module, books]);
   const doneIn = (b: number) => Object.keys(progress[b] ?? {}).length;
 
   return (
     <>
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {[...BOOKS].reverse().map((b) => {
+        {[...books].reverse().map((b) => {
           const done = doneIn(b);
           const complete = done === TESTS.length;
           return (

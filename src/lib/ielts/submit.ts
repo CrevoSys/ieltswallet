@@ -5,7 +5,7 @@ import dbConnect from "@/lib/db/dbConnect";
 import TestResult from "@/models/TestResult";
 import { loadReadingTest, loadTest } from "@/lib/ielts/listening-data";
 import { grade, READING_BANDS, type Module } from "@/lib/ielts/listening";
-import { BOOKS, TESTS, groupIds, type Answers, type Group } from "@/types/listening";
+import { BOOKS, READING_BOOKS, TESTS, groupIds, type Answers, type Group } from "@/types/listening";
 
 const MAX_LEN = 200;
 
@@ -24,8 +24,9 @@ export const submitHandler = (module: Module) =>
       const body = await req.json().catch(() => null);
       const book = Number(body?.book);
       const testNo = Number(body?.test);
-      if (!BOOKS.includes(book) || !TESTS.includes(testNo)) {
-        return NextResponse.json({ error: "book must be 10–21 and test 1–4" }, { status: 400 });
+      const books = module === "reading" ? READING_BOOKS : BOOKS;
+      if (!books.includes(book) || !TESTS.includes(testNo)) {
+        return NextResponse.json({ error: `book must be ${books[0]}–${books.at(-1)} and test 1–4` }, { status: 400 });
       }
       const loaded = await LOAD[module](book, testNo);
       if (!loaded.ok) return NextResponse.json({ error: "Test data unavailable" }, { status: 404 });

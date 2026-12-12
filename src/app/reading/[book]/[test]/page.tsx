@@ -1,12 +1,12 @@
-import { BOOKS, TESTS } from "@/types/listening";
+import { READING_BOOKS, TESTS } from "@/types/listening";
 import { loadReadingTest } from "@/lib/ielts/listening-data";
 import ReadingTest from "@/components/reading/ReadingTest";
 
 type Params = { params: Promise<{ book: string; test: string }> };
 
-// All 48 tests are prerendered from data/reading at build time; any other book/test 404s.
+// All 52 tests are prerendered from data/reading at build time; any other book/test 404s.
 export const dynamicParams = false;
-export const generateStaticParams = () => BOOKS.flatMap((b) => TESTS.map((t) => ({ book: String(b), test: String(t) })));
+export const generateStaticParams = () => READING_BOOKS.flatMap((b) => TESTS.map((t) => ({ book: String(b), test: String(t) })));
 
 export async function generateMetadata({ params }: Params) {
   const { book, test } = await params;
