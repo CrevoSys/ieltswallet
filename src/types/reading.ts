@@ -23,7 +23,7 @@ export type ReadingPart = z.infer<typeof ReadingPartSchema>;
 
 export const ReadingTestSchema = z
   .object({
-    book: z.number().int().min(2).max(21),
+    book: z.number().int().min(1).max(21),
     test: z.number().int().min(1).max(4),
     parts: z.array(ReadingPartSchema).length(3),
   })
@@ -53,7 +53,11 @@ export const ReadingTestSchema = z
         }
       });
     });
-    const missing = Array.from({ length: 40 }, (_, i) => i + 1).filter((n) => !seen.has(n));
+    // 40 questions, except Cambridge 1, whose tests have 38–41.
+    const total = Math.max(0, ...seen);
+    if (total !== 40 && !(t.book === 1 && total >= 38 && total <= 41))
+      ctx.addIssue({ code: "custom", path: ["parts"], message: `expected 40 questions, last is ${total}` });
+    const missing = Array.from({ length: total }, (_, i) => i + 1).filter((n) => !seen.has(n));
     if (missing.length) ctx.addIssue({ code: "custom", path: ["parts"], message: `missing questions: ${missing.join(", ")}` });
   });
 

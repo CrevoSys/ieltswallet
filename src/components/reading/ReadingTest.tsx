@@ -105,7 +105,8 @@ export default function ReadingTest({ test }: { test: Test }) {
 
   // force: the exam clock ran out, so no "unanswered" prompt.
   const submit = (force = false) => {
-    const unanswered = 40 - test.parts.reduce((n, _, i) => n + doneIn(i), 0);
+    const total = test.parts.flatMap((p) => p.groups.flatMap(groupIds)).length;
+    const unanswered = total - test.parts.reduce((n, _, i) => n + doneIn(i), 0);
     if (!force && unanswered > 0 && !window.confirm(`${unanswered} question(s) unanswered. Submit anyway?`)) return;
     const r = grade(test, answers, READING_BANDS);
     setResult(r);
