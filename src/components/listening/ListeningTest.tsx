@@ -74,7 +74,7 @@ export default function ListeningTest({ test }: { test: Test }) {
   const [audioIdx, setAudioIdx] = useState(0);
   const [reviewEnds, setReviewEnds] = useState<number | null>(null);
   const exam = mode === "exam";
-  const away = useLeaveGuard(exam && started && !result);
+  const { away, modal: leaveModal } = useLeaveGuard(exam && started && !result);
   const seek = (t: number) => {
     const a = audioRef.current;
     if (!a) return;
@@ -610,6 +610,7 @@ export default function ListeningTest({ test }: { test: Test }) {
           </nav>
         </AudioPlayer>
       )}
+      {leaveModal}
     </div>
   );
 }

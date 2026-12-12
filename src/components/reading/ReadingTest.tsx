@@ -45,7 +45,7 @@ export default function ReadingTest({ test }: { test: Test }) {
   // Exam mode: when the 60 minutes run out (set when the countdown finishes).
   const [endsAt, setEndsAt] = useState<number | null>(null);
   const exam = mode === "exam";
-  const away = useLeaveGuard(exam && endsAt !== null && !result);
+  const { away, modal: leaveModal } = useLeaveGuard(exam && endsAt !== null && !result);
 
   // Study mode picks up saved answers; exam mode always starts empty and is never saved.
   const pick = (m: Mode) => {
@@ -338,6 +338,7 @@ export default function ReadingTest({ test }: { test: Test }) {
       {!result && exam && endsAt === null && (
         <StartGate text="You have 60 minutes for all three passages. When time is up, your answers are marked automatically." onStart={() => setEndsAt(Date.now() + EXAM_MS)} />
       )}
+      {leaveModal}
     </div>
   );
 }

@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Timer } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowRight, BookOpen, Timer, TriangleAlert } from "lucide-react";
 
 // Study / Exam mode pieces shared by ListeningTest and ReadingTest.
 
@@ -145,28 +146,41 @@ export function useSecondsLeft(endsAt: number | null, onEnd: () => void) {
   return endsAt === null || now === 0 ? null : Math.max(0, Math.ceil((endsAt - now) / 1000));
 }
 
+/** How many tab switches before the "not allowed in the real exam" modal appears. */
+const AWAY_WARN_AT = 2;
+
 /**
- * While an exam runs: warn before closing or reloading the tab and before following an in-app link
- * (leaving cancels the test; exam answers are never saved). Returns how often the user switched away from the tab,
- * which a browser cannot block.
+ * While an exam runs: an in-app link opens a "Leave the exam?" modal (leaving cancels the test; exam answers are
+ * never saved), and closing or reloading the tab gets the browser's own prompt (browsers don't allow a custom one).
+ * Switching tabs can't be blocked, so it is counted; from the AWAY_WARN_AT-th time a warning modal shows on return.
+ * Render `modal` at the page root (not inside the blurred header, which would trap position: fixed).
  */
 export function useLeaveGuard(active: boolean) {
+  const router = useRouter();
   const [away, setAway] = useState(0);
+  const [warnAway, setWarnAway] = useState(false);
+  const [leaveTo, setLeaveTo] = useState<URL | null>(null);
+  const awayRef = useRef(0);
+  const leaving = useRef(false);
   useEffect(() => {
     if (!active) return;
     const beforeUnload = (e: BeforeUnloadEvent) => {
+      if (leaving.current) return;
       e.preventDefault();
       e.returnValue = "";
     };
     // Capture on document runs before React's handlers, so cancelling here also stops next/link.
     const onClick = (e: MouseEvent) => {
-      const a = (e.target as Element | null)?.closest?.("a[href]");
-      if (!a || a.getAttribute("target") === "_blank") return;
-      if (window.confirm("Leave the exam? Your test will be cancelled and your answers lost.")) return;
+      const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!a || a.target === "_blank" || a.closest("[data-leave-modal]")) return;
       e.preventDefault();
       e.stopPropagation();
+      setLeaveTo(new URL(a.href));
     };
-    const onVisibility = () => document.hidden && setAway((n) => n + 1);
+    const onVisibility = () => {
+      if (document.hidden) setAway((awayRef.current += 1));
+      else if (awayRef.current >= AWAY_WARN_AT) setWarnAway(true);
+    };
     window.addEventListener("beforeunload", beforeUnload);
     document.addEventListener("click", onClick, true);
     document.addEventListener("visibilitychange", onVisibility);
@@ -176,7 +190,62 @@ export function useLeaveGuard(active: boolean) {
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [active]);
-  return away;
+
+  const leave = () => {
+    if (!leaveTo) return;
+    leaving.current = true;
+    if (leaveTo.origin === window.location.origin) router.push(leaveTo.pathname + leaveTo.search + leaveTo.hash);
+    else window.location.assign(leaveTo.href);
+  };
+
+  const modal = !active ? null : leaveTo ? (
+    <WarnModal
+      title="Leave the exam?"
+      text="If you leave now, your test is cancelled and your answers are lost. In the real exam you can't leave until it's over."
+      onClose={() => setLeaveTo(null)}
+    >
+      <button type="button" onClick={() => setLeaveTo(null)} autoFocus className="flex-1 rounded-lg bg-primary px-4 py-2.5 font-bold text-primary-foreground hover:opacity-90">
+        Stay in the exam
+      </button>
+      <button type="button" onClick={leave} className="flex-1 rounded-lg border border-red-600 px-4 py-2.5 font-bold text-red-600 hover:bg-red-600 hover:text-white">
+        Leave and cancel
+      </button>
+    </WarnModal>
+  ) : warnAway ? (
+    <WarnModal
+      title="You left the exam tab"
+      text={`You've switched away from this test ${away} times. In the real IELTS exam, leaving the test screen isn't allowed and can end your test. Stay on this tab until you finish.`}
+      onClose={() => setWarnAway(false)}
+    >
+      <button type="button" onClick={() => setWarnAway(false)} autoFocus className="flex-1 rounded-lg bg-primary px-4 py-2.5 font-bold text-primary-foreground hover:opacity-90">
+        Back to the test
+      </button>
+    </WarnModal>
+  ) : null;
+
+  return { away, modal };
+}
+
+function WarnModal({ title, text, onClose, children }: { title: string; text: string; onClose: () => void; children: React.ReactNode }) {
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [onClose]);
+  return (
+    <div data-leave-modal className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+      <div role="alertdialog" aria-modal="true" aria-labelledby="warn-title" aria-describedby="warn-text" className="w-full max-w-md rounded-2xl bg-background p-6 shadow-2xl">
+        <TriangleAlert className="mb-3 h-10 w-10 text-red-600" />
+        <h2 id="warn-title" className="mb-2 text-xl font-black">
+          {title}
+        </h2>
+        <p id="warn-text" className="mb-6 text-muted-foreground">
+          {text}
+        </p>
+        <div className="flex flex-col gap-2 sm:flex-row">{children}</div>
+      </div>
+    </div>
+  );
 }
 
 export function AwayNotice({ count }: { count: number }) {
