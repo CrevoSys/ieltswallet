@@ -14,7 +14,7 @@ Last updated: **2026-12-11**
 | Module | Engine | Cambridge content | Notes |
 | --- | --- | --- | --- |
 | 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **48 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×4, C14 ×4, C13 ×4, C12 ×4, C11 ×4, C10 ×4 | Answer finder (`answerQuotes`) on every test added so far |
-| 📖 Reading | ✅ `/reading` (JSON-driven, Show answers in passage, Dictionary mode, band score, progress API, Study/Exam mode with 60-minute timer) | **7 / 48**: C21 ×4, C20 T1–T3 (other 41 are demo JSON in `data/reading`) | No resizable split yet |
+| 📖 Reading | ✅ `/reading` (JSON-driven, Show answers in passage, Dictionary mode, band score, progress API, Study/Exam mode with 60-minute timer) | **8 / 48**: C21 ×4, C20 ×4 (other 40 are demo JSON in `data/reading`) | No resizable split yet |
 | ✍️ Writing | ⚠️ Free essay checker at `/writing-lab` (AI eval + rewrite) | 0 / 48 | No Cambridge Task 1/Task 2 prompts yet |
 | 🗣️ Speaking | ⚠️ AI examiner at `/speaking-practice` (Vapi) | 0 / 48 | No Cambridge Part 1–3 questions; minutes spoken not saved |
 | 🏁 Full mock tests | ❌ `/mock-tests` cards say "Coming soon", no `/mock-tests/[id]` | — | Needs Listening + Reading + Writing first |
@@ -28,9 +28,9 @@ Last updated: **2026-12-11**
 2. Try Teacher Mode in the browser (draw, erase, undo, switch parts)
 3. Open a PR from `listening` to `main`
 
-**Reading** (branch `reading`, engine done, C21 complete, C20 T1–T3 in)
+**Reading** (branch `reading`, engine done, C21 and C20 complete)
 1. Add Clear answers to `ReadingTest.tsx`; try Study/Exam mode in the browser (listening and reading)
-2. Content: C20 Test 4, then C19 (each test: passages, questions, answer key, `answerQuotes` for every question)
+2. Content: C19 Test 1 → 4, then C18 (each test: passages, questions, answer key, `answerQuotes` for every question)
 3. Try Teacher Mode in the browser on both panes (draw, scroll, erase, undo, switch passages)
 
 ---
@@ -74,7 +74,7 @@ No buffer days, so check each answer key while you add the test.
   - Reuse the note, table, MCQ, checkbox and matching components; add True/False/Not Given and Yes/No/Not Given (MCQ with fixed options) and matching headings
   - 60-minute timer, Academic reading band table, submit to the progress API with a `module` field
   - Worked example: C21 Test 1
-- [ ] **15 Dec – 10 Jan: Content.** Two tests a day, C21 → C10, Fridays as buffers (48 tests) — 7 / 48 (C21 complete, C20 T1–T3)
+- [ ] **15 Dec – 10 Jan: Content.** Two tests a day, C21 → C10, Fridays as buffers (48 tests) — 8 / 48 (C21 and C20 complete)
 
 ### Phase 4: Writing (11 – 25 Jan)
 
@@ -181,3 +181,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-12 | Book cards: faint headphones (listening) / open book (reading) icon behind the content, livens on hover | `3c7d9ec` |
 | 2026-12-12 | Matching headings: roman-numeral options (i–x) | `f36af7b` |
 | 2026-12-12 | Reading C20 Test 3 (first matching-headings test; answers from the key the user pasted; `answerQuotes` for all 40) | `7c1bdba` |
+| 2026-12-12 | Reading C20 Test 4 (answers from the key the user pasted; `answerQuotes` for all 40; Cambridge 20 reading complete) | `1345f4a` |
