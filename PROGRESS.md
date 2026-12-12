@@ -178,3 +178,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-12 | Dictionary mode: no question-mark cursor, hovered word is underlined | `aede126` |
 | 2026-12-12 | Fix: Turbopack build error from `::highlight` in globals.css (rule now inline in Dictionary) | `c5c687b` |
 | 2026-12-12 | Study / Exam mode for listening and reading (exam: countdown start, locked audio, 2-min review, 60-min reading timer, leave warning) | `29b591c` |
+| 2026-12-12 | Exam mode: warning modal from the 2nd tab switch; styled 'Leave the exam?' modal for in-app links | `31785bd` |
