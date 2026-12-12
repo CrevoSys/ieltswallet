@@ -14,7 +14,7 @@ Last updated: **2026-12-11**
 | Module | Engine | Cambridge content | Notes |
 | --- | --- | --- | --- |
 | 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **48 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×4, C14 ×4, C13 ×4, C12 ×4, C11 ×4, C10 ×4 | Answer finder (`answerQuotes`) on every test added so far |
-| 📖 Reading | ✅ `/reading` (JSON-driven, Show answers in passage, Dictionary mode, band score, progress API) | **6 / 48**: C21 ×4, C20 T1–T2 (other 42 are demo JSON in `data/reading`) | No timer or resizable split yet |
+| 📖 Reading | ✅ `/reading` (JSON-driven, Show answers in passage, Dictionary mode, band score, progress API, Study/Exam mode with 60-minute timer) | **6 / 48**: C21 ×4, C20 T1–T2 (other 42 are demo JSON in `data/reading`) | No resizable split yet |
 | ✍️ Writing | ⚠️ Free essay checker at `/writing-lab` (AI eval + rewrite) | 0 / 48 | No Cambridge Task 1/Task 2 prompts yet |
 | 🗣️ Speaking | ⚠️ AI examiner at `/speaking-practice` (Vapi) | 0 / 48 | No Cambridge Part 1–3 questions; minutes spoken not saved |
 | 🏁 Full mock tests | ❌ `/mock-tests` cards say "Coming soon", no `/mock-tests/[id]` | — | Needs Listening + Reading + Writing first |
@@ -29,7 +29,7 @@ Last updated: **2026-12-11**
 3. Open a PR from `listening` to `main`
 
 **Reading** (branch `reading`, engine done, C21 complete, C20 T1–T2 in)
-1. Add the 60-minute timer and Clear answers to `ReadingTest.tsx`
+1. Add Clear answers to `ReadingTest.tsx`; try Study/Exam mode in the browser (listening and reading)
 2. Content: C20 Test 3 → 4, then C19 (each test: passages, questions, answer key, `answerQuotes` for every question)
 3. Matching headings with roman numerals (i–x) still needs support in `LetterSelect`
 4. Try Teacher Mode in the browser on both panes (draw, scroll, erase, undo, switch passages)
@@ -69,7 +69,7 @@ No buffer days, so check each answer key while you add the test.
 
 ### Phase 3: Reading (11 Dec – 10 Jan)
 
-- [x] **11 – 14 Dec: Engine.** Copy the listening pattern: ✅ (done 10 Dec; no timer or resizable split yet)
+- [x] **11 – 14 Dec: Engine.** Copy the listening pattern: ✅ (done 10 Dec; 60-minute timer in Exam mode 12 Dec; no resizable split yet)
   - `data/reading/cambridge-{book}/test-{n}.json` with a zod schema and loader
   - Passage on the left, questions on the right, reusing the resizable split view from the transcript
   - Reuse the note, table, MCQ, checkbox and matching components; add True/False/Not Given and Yes/No/Not Given (MCQ with fixed options) and matching headings
@@ -177,3 +177,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-12 | Reading: passage title and subtitle centred | `2c1b769` |
 | 2026-12-12 | Dictionary mode: no question-mark cursor, hovered word is underlined | `aede126` |
 | 2026-12-12 | Fix: Turbopack build error from `::highlight` in globals.css (rule now inline in Dictionary) | `c5c687b` |
+| 2026-12-12 | Study / Exam mode for listening and reading (exam: countdown start, locked audio, 2-min review, 60-min reading timer, leave warning) | `29b591c` |
