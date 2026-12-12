@@ -29,7 +29,7 @@ Last updated: **2026-12-12**
 3. Open a PR from `listening` to `main`
 
 **Reading** (branch `reading`, engine done, **48 / 48** 🎉)
-1. Check the C12, C11, C10, C9, C8, C7, C6 and C5 answer keys against the book (taken from jumpinto's explanations, not a pasted key)
+1. Check the C12, C11, C10, C9, C8, C7, C6, C5 and C4 answer keys against the book (taken from jumpinto's explanations, not a pasted key)
 2. Add Clear answers to `ReadingTest.tsx`; try Study/Exam mode in the browser (listening and reading), including a real tab switch for the warning toast
 3. Try Teacher Mode in the browser on both panes (draw, scroll, erase, undo, switch passages)
 4. Open a PR from `reading` to `main`
@@ -208,3 +208,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-12 | Reading C7 Tests 1–4 from jumpinto (answers from its explanations; check against the book); `READING_BOOKS` 7–21; route-map question; passage pictures. **Reading 60 tests** | `f70125f` |
 | 2026-12-12 | Reading C6 Tests 1–4 from jumpinto (answers from its explanations; check against the book); `READING_BOOKS` 6–21; branching flow-chart. **Reading 64 tests** | `79e27cd` |
 | 2026-12-12 | Reading C5 Tests 1–4 from jumpinto (answers from its explanations, T2 Q28–40 read from the passage; check against the book); `READING_BOOKS` 5–21; brain diagram, Nile map. **Reading 68 tests** | `40a0c96` |
+| 2026-12-12 | Reading C4 Tests 1–4 from jumpinto (answers from its explanations; check against the book); `READING_BOOKS` 4–21; untitled passages allowed (also fixes C6 T4 P3 "?"). **Reading 72 tests** | `43442a6` |
