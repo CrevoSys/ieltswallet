@@ -198,3 +198,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-12 | Reading C16 Test 2 (answers from the key the user pasted; `answerQuotes` for all 40) | `85b438c` |
 | 2026-12-12 | Reading C16 Test 3 (answers from the key the user pasted; `answerQuotes` for all 40) | `7b40d60` |
 | 2026-12-12 | Reading C16 Test 4 (answers from the key the user pasted; `answerQuotes` for all 40; diagram image on note-completion; Cambridge 16 reading complete) | `caaf8b6` |
+| 2026-12-12 | Reading: dropped `answerQuotes` for all 84 NOT GIVEN answers (C21–C16), so Show answers highlights nothing for them | `1723f38` |
