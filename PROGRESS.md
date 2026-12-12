@@ -30,7 +30,7 @@ Last updated: **2026-12-12**
 
 **Reading** (branch `reading`, engine done, **48 / 48** 🎉)
 1. Check the C12, C11 and C10 answer keys against the book (taken from jumpinto's explanations, not a pasted key)
-2. Add Clear answers to `ReadingTest.tsx`; try Study/Exam mode in the browser (listening and reading)
+2. Add Clear answers to `ReadingTest.tsx`; try Study/Exam mode in the browser (listening and reading), including a real tab switch for the warning toast
 3. Try Teacher Mode in the browser on both panes (draw, scroll, erase, undo, switch passages)
 4. Open a PR from `reading` to `main`
 
@@ -201,3 +201,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-12 | Reading C16 Test 4 (answers from the key the user pasted; `answerQuotes` for all 40; diagram image on note-completion; Cambridge 16 reading complete) | `caaf8b6` |
 | 2026-12-12 | Reading: dropped `answerQuotes` for all 84 NOT GIVEN answers (C21–C16), so Show answers highlights nothing for them | `1723f38` |
 | 2026-12-12 | Reading C15, C14, C13, C12, C11, C10 Tests 1–4 from jumpinto (C15–C13 checked against the key the user pasted; C12–C10 answers from jumpinto's explanations); diagrams and passage pictures in `public/assets/maps/reading`; optional passage `image`; bold option ranges and NB in instructions. **Reading 48 / 48** | `7fd6619` |
+| 2026-12-12 | react-toastify for app messages (payment errors, Settings/Profile/password status, exam tab-switch warning); browser Back in exam mode opens the "Leave the exam?" modal | `66e4a07` |
