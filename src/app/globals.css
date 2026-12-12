@@ -322,10 +322,3 @@
     mask-image: radial-gradient(circle, white 20%, transparent 100%);
   }
 }
-
-/* Dictionary mode: the word under the mouse (src/components/reading/Dictionary.tsx). */
-::highlight(dict-hover) {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-}

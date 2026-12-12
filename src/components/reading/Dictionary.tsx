@@ -8,6 +8,9 @@ type Entry = {
   phonetic?: string;
   meanings: { partOfSpeech: string; definitions: { definition: string; example?: string }[] }[];
 };
+// Inline, not in globals.css: Turbopack's CSS parser rejects ::highlight() even though browsers support it.
+const HOVER_CSS = "::highlight(dict-hover){text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}";
+
 type Pop = { x: number; y: number; word: string; entry?: Entry | null };
 
 const WORD_CHAR = /[A-Za-z'’-]/;
@@ -95,41 +98,45 @@ export default function Dictionary({ on, scope }: { on: boolean; scope: React.Re
     return () => window.removeEventListener("keydown", close);
   }, [pop]);
 
-  if (!pop) return null;
+  if (!on) return null;
+  if (!pop) return <style>{HOVER_CSS}</style>;
   // Open below the word unless that runs off the bottom of the screen.
   const below = pop.y < window.innerHeight - 260;
   return (
-    <div
-      data-dict-pop
-      role="dialog"
-      aria-label={`Definition of ${pop.word}`}
-      style={{ left: Math.min(Math.max(pop.x, 170), window.innerWidth - 170), top: pop.y }}
-      className={`fixed z-50 w-80 max-w-[90vw] -translate-x-1/2 rounded-lg border border-border bg-card p-4 text-sm shadow-xl ${below ? "translate-y-5" : "-translate-y-[calc(100%+12px)]"}`}
-    >
-      <div className="mb-2 flex items-start justify-between gap-2">
-        <p>
-          <span className="text-base font-black">{pop.entry?.word ?? pop.word}</span>
-          {pop.entry?.phonetic && <span className="ml-2 text-muted-foreground">{pop.entry.phonetic}</span>}
-        </p>
-        <button type="button" onClick={() => setPop(null)} aria-label="Close" className="text-muted-foreground hover:text-foreground">
-          <X className="h-4 w-4" />
-        </button>
+    <>
+      <style>{HOVER_CSS}</style>
+      <div
+        data-dict-pop
+        role="dialog"
+        aria-label={`Definition of ${pop.word}`}
+        style={{ left: Math.min(Math.max(pop.x, 170), window.innerWidth - 170), top: pop.y }}
+        className={`fixed z-50 w-80 max-w-[90vw] -translate-x-1/2 rounded-lg border border-border bg-card p-4 text-sm shadow-xl ${below ? "translate-y-5" : "-translate-y-[calc(100%+12px)]"}`}
+      >
+        <div className="mb-2 flex items-start justify-between gap-2">
+          <p>
+            <span className="text-base font-black">{pop.entry?.word ?? pop.word}</span>
+            {pop.entry?.phonetic && <span className="ml-2 text-muted-foreground">{pop.entry.phonetic}</span>}
+          </p>
+          <button type="button" onClick={() => setPop(null)} aria-label="Close" className="text-muted-foreground hover:text-foreground">
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+        {pop.entry === undefined ? (
+          <p className="text-muted-foreground">Looking up…</p>
+        ) : pop.entry === null ? (
+          <p className="text-muted-foreground">No definition found.</p>
+        ) : (
+          <ul className="max-h-56 space-y-2 overflow-y-auto">
+            {pop.entry.meanings.slice(0, 3).map((m) => (
+              <li key={m.partOfSpeech}>
+                <span className="text-xs font-bold italic text-primary">{m.partOfSpeech}</span>
+                <p>{m.definitions[0]?.definition}</p>
+                {m.definitions[0]?.example && <p className="text-muted-foreground">“{m.definitions[0].example}”</p>}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
-      {pop.entry === undefined ? (
-        <p className="text-muted-foreground">Looking up…</p>
-      ) : pop.entry === null ? (
-        <p className="text-muted-foreground">No definition found.</p>
-      ) : (
-        <ul className="max-h-56 space-y-2 overflow-y-auto">
-          {pop.entry.meanings.slice(0, 3).map((m) => (
-            <li key={m.partOfSpeech}>
-              <span className="text-xs font-bold italic text-primary">{m.partOfSpeech}</span>
-              <p>{m.definitions[0]?.definition}</p>
-              {m.definitions[0]?.example && <p className="text-muted-foreground">“{m.definitions[0].example}”</p>}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+    </>
   );
 }
