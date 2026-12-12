@@ -155,7 +155,7 @@ export default function AudioPlayer({
             questions.
           </p>
         ) : locked ? (
-          <div className="flex min-w-0 flex-1 items-center gap-3">
+          <div className="flex min-w-[min(26rem,100%)] flex-1 items-center gap-3">
             <span className="flex items-center gap-2 text-xs font-bold">
               {playing ? (
                 <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-red-600" />
@@ -189,7 +189,7 @@ export default function AudioPlayer({
             />
           </div>
         ) : (
-          <div className="flex min-w-0 flex-1 items-center gap-2">
+          <div className="flex min-w-[min(26rem,100%)] flex-1 items-center gap-2">
             <button
               type="button"
               onClick={() => skip(-5)}
@@ -322,7 +322,7 @@ export default function AudioPlayer({
             </div>
           </div>
         )}
-        {children && <div className="ml-auto">{children}</div>}
+        {children && <div className="ml-auto max-w-full shrink-0">{children}</div>}
       </div>
     </div>
   );

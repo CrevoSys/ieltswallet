@@ -9,7 +9,7 @@ export const letterOf = (option: string) => option.split(/\s/)[0];
 
 /** Bold question number, like the book's margin numbers. */
 export const QNum = ({ id }: { id: number }) => (
-  <span className="inline-flex min-w-7 h-7 shrink-0 items-center justify-center rounded border border-foreground/60 px-1 text-sm font-bold">
+  <span data-q={id} className="inline-flex min-w-7 h-7 shrink-0 scroll-mt-24 items-center justify-center rounded border border-foreground/60 px-1 text-sm font-bold">
     {id}
   </span>
 );
@@ -17,7 +17,7 @@ export const QNum = ({ id }: { id: number }) => (
 export function Gap({ id, answers, onChange }: { id: number } & Omit<QuestionProps<unknown>, "group">) {
   const v = answers[id];
   return (
-    <span className="mx-1 inline-flex items-center gap-1.5 whitespace-nowrap indent-0 align-middle">
+    <span data-q={id} className="mx-1 inline-flex scroll-mt-24 items-center gap-1.5 whitespace-nowrap indent-0 align-middle">
       <span aria-hidden className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-foreground/30 text-xs font-semibold text-muted-foreground">
         {id}
       </span>
@@ -41,7 +41,7 @@ export function withGaps(text: string, p: Omit<QuestionProps<unknown>, "group">,
     const id = Number(m[1]);
     if (!options) return <Gap key={i} id={id} {...p} />;
     return (
-      <span key={i} className="mx-1 inline-flex items-center gap-1.5 align-middle">
+      <span key={i} data-q={id} className="mx-1 inline-flex scroll-mt-24 items-center gap-1.5 align-middle">
         <span aria-hidden className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-foreground/30 text-xs font-semibold text-muted-foreground">
           {id}
         </span>

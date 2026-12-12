@@ -20,6 +20,7 @@ import { grade, lastResultKey } from "@/lib/ielts/listening";
 import { cn } from "@/lib/utils";
 import QuestionRenderer from "./QuestionRenderer";
 import AudioPlayer from "./AudioPlayer";
+import PartBar, { isDoneIn } from "./PartBar";
 import Results, { AnswerTable } from "./Results";
 import Highlighter from "./Highlighter";
 import Transcript from "./Transcript";
@@ -141,7 +142,6 @@ export default function ListeningTest({ test }: { test: Test }) {
   }, [answers, loaded, mode, storageKey]);
 
   const part = test.parts[idx];
-  const last = idx === test.parts.length - 1;
   const go = (i: number) => {
     setIdx(i);
     if (!exam)
@@ -167,7 +167,6 @@ export default function ListeningTest({ test }: { test: Test }) {
       }
       return n + groupIds(g).filter((id) => answered(answers[id])).length;
     }, 0);
-  const totalIn = (i: number) => test.parts[i].groups.flatMap(groupIds).length;
   const canCheck = doneIn(idx) > 0;
   const hasAnswers = Object.values(answers).some((v) =>
     Array.isArray(v) ? v.length > 0 : answered(v),
@@ -527,23 +526,6 @@ export default function ListeningTest({ test }: { test: Test }) {
                 </DrawLayer>
               </TeacherBoard>
             </article>
-            <div className="mt-6 flex justify-between">
-              <button
-                type="button"
-                onClick={() => go(idx - 1)}
-                disabled={idx === 0}
-                className="rounded-lg border border-border px-5 py-2.5 font-bold hover:bg-muted disabled:opacity-40"
-              >
-                Previous
-              </button>
-              <button
-                type="button"
-                onClick={last ? () => submit() : () => go(idx + 1)}
-                className="rounded-lg bg-primary px-6 py-2.5 font-bold text-primary-foreground hover:opacity-90"
-              >
-                {last ? "Submit" : "Next"}
-              </button>
-            </div>
           </>
         )}
       </main>
@@ -587,27 +569,14 @@ export default function ListeningTest({ test }: { test: Test }) {
           autoPlay={exam && started && reviewEnds === null}
           onEnded={exam && started ? nextRecording : undefined}
         >
-          <nav aria-label="Parts" className="flex gap-1">
-            {test.parts.map((p, i) => (
-              <button
-                key={p.part}
-                type="button"
-                onClick={() => go(i)}
-                aria-current={i === idx ? "step" : undefined}
-                className={cn(
-                  "rounded-md border px-2.5 py-1.5 text-xs font-bold",
-                  i === idx
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border hover:bg-muted",
-                )}
-              >
-                Part {p.part}
-                <span className="ml-1 font-semibold opacity-70">
-                  {doneIn(i)}/{totalIn(i)}
-                </span>
-              </button>
-            ))}
-          </nav>
+          <PartBar
+            key={idx}
+            parts={test.parts.map((p) => ({ part: p.part, ids: p.groups.flatMap(groupIds) }))}
+            idx={idx}
+            isDone={(id) => isDoneIn(test.parts.flatMap((p) => p.groups), answers, id)}
+            onGo={go}
+            onSubmit={() => submit()}
+          />
         </AudioPlayer>
       )}
       {leaveModal}

@@ -13,11 +13,11 @@ import Highlighter from "@/components/listening/Highlighter";
 import TeacherBoard, { DrawLayer } from "@/components/listening/TeacherBoard";
 import Passage from "./Passage";
 import Dictionary from "./Dictionary";
+import PartBar, { isDoneIn } from "@/components/listening/PartBar";
 import { AwayNotice, fmtClock, ModePicker, StartGate, useLeaveGuard, useSecondsLeft, type Mode } from "@/components/listening/ExamMode";
 
 const EXAM_MS = 60 * 60 * 1000;
 
-const answered = (v: Answers[string] | undefined) => (Array.isArray(v) ? v.length > 0 : typeof v === "string" && v.trim() !== "");
 
 const toggle = (on: boolean) =>
   cn(
@@ -80,7 +80,6 @@ export default function ReadingTest({ test }: { test: Test }) {
   }, [answers, loaded, mode, storageKey]);
 
   const part = test.parts[idx];
-  const last = idx === test.parts.length - 1;
   // Correct answers of this passage, for the "Show answers" badges.
   const keyText = useMemo(
     () => Object.fromEntries(grade({ parts: [part] }, {}).results.map((r) => [r.id, r.correct])),
@@ -100,8 +99,8 @@ export default function ReadingTest({ test }: { test: Test }) {
     window.scrollTo({ top: 0 });
   };
   const setAnswer = (id: number | string, value: string | string[]) => setAnswers((a) => ({ ...a, [id]: value }));
-  const doneIn = (i: number) => test.parts[i].groups.flatMap(groupIds).filter((id) => answered(answers[id])).length;
-  const totalIn = (i: number) => test.parts[i].groups.flatMap(groupIds).length;
+  const isDone = (id: number) => isDoneIn(test.parts.flatMap((p) => p.groups), answers, id);
+  const doneIn = (i: number) => test.parts[i].groups.flatMap(groupIds).filter(isDone).length;
   const partCheck = checking ? grade({ parts: [part] }, answers, READING_BANDS) : null;
 
   // force: the exam clock ran out, so no "unanswered" prompt.
@@ -281,43 +280,15 @@ export default function ReadingTest({ test }: { test: Test }) {
       )}
 
       {!result && (
-        <footer className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 backdrop-blur">
-          <div className="flex items-center gap-2 px-4 py-3">
-            <nav aria-label="Passages" className="flex flex-1 flex-wrap gap-1">
-              {test.parts.map((p, i) => (
-                <button
-                  key={p.part}
-                  type="button"
-                  onClick={() => go(i)}
-                  aria-current={i === idx ? "step" : undefined}
-                  className={cn(
-                    "rounded-md border px-2.5 py-1.5 text-xs font-bold",
-                    i === idx ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-muted",
-                  )}
-                >
-                  Part {p.part}
-                  <span className="ml-1 font-semibold opacity-70">
-                    {doneIn(i)}/{totalIn(i)}
-                  </span>
-                </button>
-              ))}
-            </nav>
-            <button
-              type="button"
-              onClick={() => go(idx - 1)}
-              disabled={idx === 0}
-              className="rounded-lg border border-border px-4 py-2 text-sm font-bold hover:bg-muted disabled:opacity-40"
-            >
-              Previous
-            </button>
-            <button
-              type="button"
-              onClick={last ? () => submit() : () => go(idx + 1)}
-              className="rounded-lg bg-primary px-5 py-2 text-sm font-bold text-primary-foreground hover:opacity-90"
-            >
-              {last ? "Submit" : "Next"}
-            </button>
-          </div>
+        <footer className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background">
+          <PartBar
+            key={idx}
+            parts={test.parts.map((p) => ({ part: p.part, ids: p.groups.flatMap(groupIds) }))}
+            idx={idx}
+            isDone={isDone}
+            onGo={go}
+            onSubmit={() => submit()}
+          />
         </footer>
       )}
 
