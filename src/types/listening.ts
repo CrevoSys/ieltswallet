@@ -11,8 +11,8 @@ export const PARTS = [1, 2, 3, 4];
 const id = z.number().int().min(1).max(40);
 /** Accepted alternatives, e.g. ["15", "15th", "fifteen"]. */
 const accepted = z.array(z.string().min(1)).min(1);
-/** "A some text" — the first character is the letter the user picks. */
-const lettered = z.string().regex(/^[A-Z](\s|$)/, 'must start with a capital letter, e.g. "A Library"');
+/** "A some text" or, for matching headings, "iv some text": the first word is what the user picks. */
+const lettered = z.string().regex(/^([A-Z]|[ivx]+)(\s|$)/, 'must start with a capital letter or roman numeral, e.g. "A Library" or "iv Two goals"');
 const letters = z.array(lettered).min(2);
 const base = { instruction: z.string().min(1), title: z.string().optional() };
 

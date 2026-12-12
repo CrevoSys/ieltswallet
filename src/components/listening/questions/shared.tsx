@@ -4,7 +4,8 @@ import type { Answers } from "@/types/listening";
 export type SetAnswer = (id: number | string, value: string | string[]) => void;
 export type QuestionProps<G> = { group: G; answers: Answers; onChange: SetAnswer };
 
-export const letterOf = (option: string) => option[0];
+/** The option's label: its first word, "A" in "A Library" or "iv" in "iv Two clear goals" (matching headings). */
+export const letterOf = (option: string) => option.split(/\s/)[0];
 
 /** Bold question number, like the book's margin numbers. */
 export const QNum = ({ id }: { id: number }) => (
@@ -50,15 +51,15 @@ export function withGaps(text: string, p: Omit<QuestionProps<unknown>, "group">,
   });
 }
 
-/** Boxed list of lettered options ("A national governments"). */
+/** Boxed list of lettered options ("A national governments"), roman numerals right-aligned like the book. */
 export const OptionsBox = ({ title, options }: { title?: string; options: string[] }) => (
   <div className="mx-auto w-fit max-w-md rounded-md border-2 border-foreground/60 px-5 py-4">
     {title && <p className="mb-2 text-center text-lg font-bold">{title}</p>}
     <ul className="space-y-1">
       {options.map((o) => (
         <li key={o}>
-          <b className="mr-3">{letterOf(o)}</b>
-          {o.slice(1).trim()}
+          <b className="mr-3 inline-block min-w-6 text-right">{letterOf(o)}</b>
+          {o.slice(letterOf(o).length).trim()}
         </li>
       ))}
     </ul>
