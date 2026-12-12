@@ -62,11 +62,11 @@ export default function Passage({ part, keyText }: { part: ReadingPart; keyText:
   let label: string | null = null;
   return (
     <div className="space-y-4 text-[15px] leading-relaxed">
-      <h3 className="text-center text-xl font-black">{part.title}</h3>
+      {part.title && <h3 className="text-center text-xl font-black">{part.title}</h3>}
       {part.subtitle && <p className="whitespace-pre-line text-center font-semibold italic text-muted-foreground">{marked(part.subtitle)}</p>}
       {part.image && (
         // eslint-disable-next-line @next/next/no-img-element -- arbitrary image paths from JSON
-        <img src={part.image} alt={part.title} className="mx-auto max-h-80 rounded-md border border-foreground/20" />
+        <img src={part.image} alt={part.title || "Passage illustration"} className="mx-auto max-h-80 rounded-md border border-foreground/20" />
       )}
       {paragraphs.map((p, i) => {
         if (/^[A-Z]$/.test(p)) {

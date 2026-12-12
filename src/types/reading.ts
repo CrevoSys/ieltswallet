@@ -8,7 +8,8 @@ export const passageParagraphs = (passage: string) => passage.trim().split(/\n\s
 
 export const ReadingPartSchema = z.object({
   part: z.number().int().min(1).max(3),
-  title: z.string().min(1),
+  /** Empty when the book prints no title (a question asks for the best one). */
+  title: z.string(),
   /** Italic line under the title. */
   subtitle: z.string().optional(),
   /** Picture or map printed with the passage, under the subtitle: /assets/maps/reading/cambridge-N-test-M-part-P.jpg */
@@ -22,7 +23,7 @@ export type ReadingPart = z.infer<typeof ReadingPartSchema>;
 
 export const ReadingTestSchema = z
   .object({
-    book: z.number().int().min(5).max(21),
+    book: z.number().int().min(4).max(21),
     test: z.number().int().min(1).max(4),
     parts: z.array(ReadingPartSchema).length(3),
   })
