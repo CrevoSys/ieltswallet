@@ -5,7 +5,7 @@
 estimates. Listening is planned to finish by **8 Dec** (about 10 tests a day); later phases assume the usual
 pace of about 2 tests a day (see Cambridge 20 on 30 Nov – 1 Dec).
 
-Last updated: **2026-12-11**
+Last updated: **2026-12-12**
 
 ---
 
@@ -14,7 +14,7 @@ Last updated: **2026-12-11**
 | Module | Engine | Cambridge content | Notes |
 | --- | --- | --- | --- |
 | 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **48 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×4, C14 ×4, C13 ×4, C12 ×4, C11 ×4, C10 ×4 | Answer finder (`answerQuotes`) on every test added so far |
-| 📖 Reading | ✅ `/reading` (JSON-driven, Show answers in passage, Dictionary mode, band score, progress API, Study/Exam mode with 60-minute timer) | **24 / 48**: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4 (other 24 are demo JSON in `data/reading`) | No resizable split yet |
+| 📖 Reading | ✅ `/reading` (JSON-driven, Show answers in passage, Dictionary mode, band score, progress API, Study/Exam mode with 60-minute timer) | **48 / 48**: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×4, C14 ×4, C13 ×4, C12 ×4, C11 ×4, C10 ×4 | No resizable split yet |
 | ✍️ Writing | ⚠️ Free essay checker at `/writing-lab` (AI eval + rewrite) | 0 / 48 | No Cambridge Task 1/Task 2 prompts yet |
 | 🗣️ Speaking | ⚠️ AI examiner at `/speaking-practice` (Vapi) | 0 / 48 | No Cambridge Part 1–3 questions; minutes spoken not saved |
 | 🏁 Full mock tests | ❌ `/mock-tests` cards say "Coming soon", no `/mock-tests/[id]` | — | Needs Listening + Reading + Writing first |
@@ -28,10 +28,11 @@ Last updated: **2026-12-11**
 2. Try Teacher Mode in the browser (draw, erase, undo, switch parts)
 3. Open a PR from `listening` to `main`
 
-**Reading** (branch `reading`, engine done, C21, C20, C19, C18, C17 and C16 complete)
-1. Add Clear answers to `ReadingTest.tsx`; try Study/Exam mode in the browser (listening and reading)
-2. Content: C15 Test 1 → 4, then C14 (each test: passages, questions, answer key, `answerQuotes` for every question)
+**Reading** (branch `reading`, engine done, **48 / 48** 🎉)
+1. Check the C12, C11 and C10 answer keys against the book (taken from jumpinto's explanations, not a pasted key)
+2. Add Clear answers to `ReadingTest.tsx`; try Study/Exam mode in the browser (listening and reading)
 3. Try Teacher Mode in the browser on both panes (draw, scroll, erase, undo, switch passages)
+4. Open a PR from `reading` to `main`
 
 ---
 
@@ -74,7 +75,7 @@ No buffer days, so check each answer key while you add the test.
   - Reuse the note, table, MCQ, checkbox and matching components; add True/False/Not Given and Yes/No/Not Given (MCQ with fixed options) and matching headings
   - 60-minute timer, Academic reading band table, submit to the progress API with a `module` field
   - Worked example: C21 Test 1
-- [ ] **15 Dec – 10 Jan: Content.** Two tests a day, C21 → C10, Fridays as buffers (48 tests) — 24 / 48 (C21, C20, C19, C18, C17 and C16 complete)
+- [x] **15 Dec – 10 Jan: Content.** Two tests a day, C21 → C10, Fridays as buffers (48 tests) ✅ (48 / 48, finished on 12 Dec)
 
 ### Phase 4: Writing (11 – 25 Jan)
 
@@ -199,3 +200,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-12 | Reading C16 Test 3 (answers from the key the user pasted; `answerQuotes` for all 40) | `7b40d60` |
 | 2026-12-12 | Reading C16 Test 4 (answers from the key the user pasted; `answerQuotes` for all 40; diagram image on note-completion; Cambridge 16 reading complete) | `caaf8b6` |
 | 2026-12-12 | Reading: dropped `answerQuotes` for all 84 NOT GIVEN answers (C21–C16), so Show answers highlights nothing for them | `1723f38` |
+| 2026-12-12 | Reading C15, C14, C13, C12, C11, C10 Tests 1–4 from jumpinto (C15–C13 checked against the key the user pasted; C12–C10 answers from jumpinto's explanations); diagrams and passage pictures in `public/assets/maps/reading`; optional passage `image`; bold option ranges and NB in instructions. **Reading 48 / 48** | `7fd6619` |
