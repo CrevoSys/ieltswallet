@@ -6,8 +6,8 @@ import { findQuote, splitTranscript } from "@/lib/ielts/transcript";
 
 export const BOOKS = Array.from({ length: 12 }, (_, i) => 10 + i); // Cambridge 10–21
 export const TESTS = [1, 2, 3, 4];
-/** Reading also has Cambridge 4–9 (no listening data for them). */
-export const READING_BOOKS = [4, 5, 6, 7, 8, 9, ...BOOKS];
+/** Reading also has Cambridge 3–9 (no listening data for them). */
+export const READING_BOOKS = [3, 4, 5, 6, 7, 8, 9, ...BOOKS];
 export const PARTS = [1, 2, 3, 4];
 
 const id = z.number().int().min(1).max(40);
@@ -56,7 +56,8 @@ export const TfngSchema = z.object({
 export const CheckboxSchema = z.object({
   type: z.literal("checkbox"),
   ...base,
-  ids: z.array(id).min(2),
+  /** One id per letter, or a single id when the book gives "choose TWO" one question number. */
+  ids: z.array(id).min(1),
   max: z.number().int().min(2),
   text: z.string().optional(),
   options: letters,
@@ -186,7 +187,7 @@ export const TestSchema = z
             if (!ids.includes(Number(k))) ctx.addIssue({ code: "custom", path: [...path, "answers", k], message: `no {{${k}}} in the text` });
         }
         if (g.type === "checkbox") {
-          if (g.ids.length !== g.max) ctx.addIssue({ code: "custom", path: [...path, "ids"], message: `needs exactly ${g.max} ids (max)` });
+          if (g.ids.length !== g.max && g.ids.length !== 1) ctx.addIssue({ code: "custom", path: [...path, "ids"], message: `needs exactly ${g.max} ids (max)` });
           if (g.answer.length !== g.max) ctx.addIssue({ code: "custom", path: [...path, "answer"], message: `needs exactly ${g.max} letters (max)` });
         }
       });

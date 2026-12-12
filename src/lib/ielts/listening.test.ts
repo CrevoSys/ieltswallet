@@ -25,6 +25,17 @@ test("checkbox scores one mark per correct letter, any order, capped at max", ()
   assert.equal(grade(t, { "21": ["C", "C"] }).score, 1);
 });
 
+test("checkbox with one question number needs every letter for its mark", () => {
+  const t = {
+    book: 3, test: 4,
+    parts: [{ part: 2, groups: [
+      { type: "checkbox", instruction: "x", ids: [16], max: 2, options: ["A a", "B b", "C c"], answer: ["B", "C"] },
+    ] }],
+  } as never;
+  assert.equal(grade(t, { "16": ["C", "B"] }).score, 1);
+  assert.equal(grade(t, { "16": ["B", "A"] }).score, 0);
+});
+
 test("band edges", () => {
   assert.equal(bandFromScore(0), 0);
   assert.equal(bandFromScore(30), 7);

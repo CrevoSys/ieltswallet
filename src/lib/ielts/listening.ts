@@ -39,7 +39,9 @@ function gradeGroup(g: Group, answers: Answers): QuestionResult[] {
       const picked = [...new Set(Array.isArray(raw) ? raw : [])].slice(0, c.max);
       const key = c.answer.map((a) => a.trim().toUpperCase());
       const hits = picked.filter((l) => key.includes(l)).length;
-      return c.ids.map((id, i) => ({ id, given: picked.join(", "), correct: key.join(", "), right: i < hits }));
+      // One question number for TWO letters (old books): the mark needs every letter.
+      const all = c.ids.length === 1;
+      return c.ids.map((id, i) => ({ id, given: picked.join(", "), correct: key.join(", "), right: all ? hits === key.length : i < hits }));
     }
     default:
       return [];
