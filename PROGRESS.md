@@ -29,7 +29,7 @@ Last updated: **2026-12-12**
 3. Open a PR from `listening` to `main`
 
 **Reading** (branch `reading`, engine done, **48 / 48** 🎉)
-1. Check the C12, C11, C10 and C9 answer keys against the book (taken from jumpinto's explanations, not a pasted key)
+1. Check the C12, C11, C10, C9 and C8 answer keys against the book (taken from jumpinto's explanations, not a pasted key)
 2. Add Clear answers to `ReadingTest.tsx`; try Study/Exam mode in the browser (listening and reading), including a real tab switch for the warning toast
 3. Try Teacher Mode in the browser on both panes (draw, scroll, erase, undo, switch passages)
 4. Open a PR from `reading` to `main`
@@ -204,3 +204,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-12 | react-toastify for app messages (payment errors, Settings/Profile/password status, exam tab-switch warning); browser Back in exam mode opens the "Leave the exam?" modal | `66e4a07` |
 | 2026-12-12 | IELTS-style question bar (shared `PartBar`) for reading and listening: numbers for the open part, "0 of 13" for the others, ✓ submits; beside the audio player in listening; checkbox questions count per letter | `6e38114` |
 | 2026-12-12 | Reading C9 Tests 1–4 from jumpinto (answers from its explanations; check against the book); reading-only `READING_BOOKS` 9–21; short-answer and flow-chart groups; turbine diagram and Venus transit picture. **Reading 52 tests** | `4d61e25` |
+| 2026-12-12 | Reading C8 Tests 1–4 from jumpinto (answers from its explanations; check against the book); `READING_BOOKS` 8–21; table + diagram split, classify questions; three diagrams. **Reading 56 tests** | `eff8e64` |
