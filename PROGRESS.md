@@ -23,6 +23,44 @@ Last updated: **2026-12-12**
 
 ## Next up
 
+**Tomorrow, 13 Dec: auth bugs** (audit of `main` on 12 Dec; the `ieltswallet/auth` branch is old, so fix these on `main`)
+
+*Likely causes of "login failed, try again" (do these first)*
+1. **A failed DB connection is cached forever.** `src/lib/db/mongodb-client.ts` stores the first `connect()` promise. If it rejects once (Atlas blip, cold start, DNS), every later login on that server instance fails until a restart or redeploy; in dev the whole server stays broken. Fix: on rejection, clear the cached promise so the next request reconnects (`dbConnect.ts` already does this for mongoose).
+2. **Logins can hang past the server time limit.** The driver waits 30 s by default for Atlas, longer than Vercel's function limit, so the request dies with an HTML 504. `signIn()` can't parse that, and LoginForm shows "An error occurred. Please try again." Fix: set `serverSelectionTimeoutMS: 5000` and `connectTimeoutMS` in the client options.
+3. **Too many DB round trips per login.**
+   - Login does a `findOne`, then `syncUserData` (find + update), then `events.signIn` runs `syncUserData` again.
+   - `events.signIn` isn't wrapped in try/catch, so a DB error after the password was accepted returns a 500, which shows as "try again".
+   - Fix: skip `events.signIn` for credentials (authorize already synced) and wrap it in try/catch for OAuth.
+   - Also: `DUMMY_HASH` uses `hashSync` at import, which blocks every cold start; precompute it as a constant string.
+4. **Raw DB errors are shown to the user.**
+   - `authorize()` doesn't catch DB errors.
+   - next-auth passes their message to the client, and LoginForm displays any `result.error` as-is (e.g. "Server selection timed out…").
+   - Fix: try/catch the DB part of `authorize()`, log it, and throw a friendly "Couldn't sign in right now, please try again".
+5. **LoginForm treats "no error" as success** without checking `result.ok`. A CSRF failure, or a `NEXTAUTH_URL` / domain mismatch (www vs bare domain), comes back with no `error`, so the form "succeeds" but there's no session. Fix: require `result?.ok && !result.error`, else show an error. Check that `NEXTAUTH_URL` on Vercel is the exact domain users open, and redirect the other host to it.
+6. **Check Atlas Network Access.** Vercel uses changing IPs. If the allow-list isn't `0.0.0.0/0` (or Vercel's IP ranges), connections fail only on some instances. That looks random.
+
+*Other auth bugs*
+7. **Old mixed-case emails can't log in.**
+   - `authorize()` only tries the email as typed and in lowercase, so an account stored as `Name@Gmail.com` fails when typed `name@gmail.com`.
+   - `register`, `forgot` and `reset` already use a case-insensitive collation; use the same in `authorize()`, `syncUserData` and `getUserProfile`.
+   - Better: a one-off script that lowercases stored emails (check for duplicates first).
+8. **Verification resend errors are swallowed.**
+   - When login is refused for an unverified email, `handleNeedsVerification` (AuthPage) fires the resend with `.catch(() => {})`, so a 502 or 429 is silent and the user waits for a code that never arrives.
+   - Show the error on the code screen.
+   - Also: `.env.local` has `RESEND_API_KEY` / `EMAIL_FROM`, but the code uses `EMAILJS_*`. Confirm the 4 EmailJS vars are set on Vercel, or sign-up fails with a 502 in production.
+9. **Login rate limits count successful logins too** (10 per IP+email, 30 per email per 15 min). It's also in-memory per instance, so limits differ between instances. Fix: count only failed attempts. A shared store (Upstash) can come later.
+10. **Revoked sessions still pass the middleware.**
+    - `withAuth` only decodes the JWT and never runs the `jwt` callback's revocation check, so pages still open for up to 5 min after a password change.
+    - Fine for now; note it, or lower `RECHECK_MS` if it matters.
+11. **Retest after the fixes:**
+    - login (right password, wrong password, unverified, mixed-case email)
+    - sign-up → code → auto login
+    - forgot → reset → auto login
+    - Google login
+    - settings password change (`SecurityTab` re-signs in)
+    - login while the DB is down: must show a friendly message, then work once it's back
+
 **Next session** (Listening 48 / 48 🎉, Phase 1 done)
 1. Phase 2 QA: recheck the answer keys for C10–C17, open every book, submit one test per book, check the band score and dashboard progress
 2. Try Teacher Mode in the browser (draw, erase, undo, switch parts)
