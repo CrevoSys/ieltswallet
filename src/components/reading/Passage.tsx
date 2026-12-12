@@ -62,8 +62,8 @@ export default function Passage({ part, keyText }: { part: ReadingPart; keyText:
   let label: string | null = null;
   return (
     <div className="space-y-4 text-[15px] leading-relaxed">
-      <h3 className="text-xl font-black">{part.title}</h3>
-      {part.subtitle && <p className="italic text-muted-foreground">{marked(part.subtitle)}</p>}
+      <h3 className="text-center text-xl font-black">{part.title}</h3>
+      {part.subtitle && <p className="text-center italic text-muted-foreground">{marked(part.subtitle)}</p>}
       {paragraphs.map((p, i) => {
         if (/^[A-Z]$/.test(p)) {
           label = p;
