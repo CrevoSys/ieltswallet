@@ -31,7 +31,7 @@ Last updated: **2026-12-11**
 **Reading** (branch `reading`, engine done, C21 complete, C20 T1–T3 in)
 1. Add Clear answers to `ReadingTest.tsx`; try Study/Exam mode in the browser (listening and reading)
 2. Content: C20 Test 4, then C19 (each test: passages, questions, answer key, `answerQuotes` for every question)
-4. Try Teacher Mode in the browser on both panes (draw, scroll, erase, undo, switch passages)
+3. Try Teacher Mode in the browser on both panes (draw, scroll, erase, undo, switch passages)
 
 ---
 
