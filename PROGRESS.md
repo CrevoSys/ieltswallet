@@ -42,9 +42,7 @@ Last updated: **2026-12-13**
    - Show the error on the code screen.
    - Emails now go through Resend again (13 Dec). Set `RESEND_API_KEY` and `EMAIL_FROM` (on a domain verified in Resend) in `.env.local` and on Vercel, or production sign-up fails with a 502.
 9. **Login rate limits count successful logins too** (10 per IP+email, 30 per email per 15 min). It's also in-memory per instance, so limits differ between instances. Fix: count only failed attempts. A shared store (Upstash) can come later.
-10. **Revoked sessions still pass the middleware.**
-    - `withAuth` only decodes the JWT and never runs the `jwt` callback's revocation check, so pages still open for up to 5 min after a password change.
-    - Fine for now; note it, or lower `RECHECK_MS` if it matters.
+10. ~~**Revoked sessions still pass the middleware.**~~ Done 13 Dec (`20945d2`): `RECHECK_MS` 5 min → 1 min. The jwt callback clears the cookie on revocation, then the middleware redirects. Not tested live yet (needs a second session to revoke).
 11. **Retest after the fixes:**
     - login (right password, wrong password, unverified, mixed-case email)
     - sign-up → code → auto login
@@ -130,7 +128,7 @@ No buffer days, so check each answer key while you add the test.
 ### Phase 7: Launch hardening (25 Feb – 7 Mar)
 
 - [ ] Rate limit: move the in-memory limiter to a shared store (`src/lib/auth/rate-limit.ts`)
-- [ ] Shorten the revoked-session window (`src/lib/auth/auth.ts`)
+- [x] Shorten the revoked-session window (`src/lib/auth/auth.ts`) — 1 min, `20945d2`
 - [ ] Real IELTS calendar data in place of generated slots (`src/lib/ielts/calendar-events.ts`)
 - [ ] README: replace the placeholder links (live demo, Discord, docs) and the made-up stats
 
@@ -261,3 +259,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-13 | Auth fixes 7–9: case-insensitive email in `authorize()`, unverified-login code screen sends the code and shows errors (`sendOnOpen`), login rate limit counts only failed attempts (`isLimited`/`recordFailure`) | `c445ef8` |
 | 2026-12-13 | Emails back on Resend (resend SDK, emails built in code), EmailJS removed; needs `RESEND_API_KEY` + `EMAIL_FROM` | `4c0e7ef` |
 | 2026-12-13 | Code emails sent from Gmail (`GMAIL_USER` + App Password, Nodemailer); Resend kept for when a domain is verified | `fdeec3a` |
+| 2026-12-13 | Auth fix 10: revoked sessions (password change/reset) stop working within 1 min instead of 5 (`RECHECK_MS`) | `20945d2` |
