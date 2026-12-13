@@ -1,0 +1,483 @@
+{
+  "book": 3,
+  "test": 4,
+  "parts": [
+    {
+      "part": 1,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 1 and 2\nComplete the notes below.\nWrite NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
+          "content": "# Birth Statistics\n- Example: Date of birth: 10 August\n- Sex: male\n- First name: Tom\n- Surname: Lightfoot\n- Weight: {{1}} kgs\n- Length: {{2}} cms\n- Colour of hair: black",
+          "answers": {
+            "1": [
+              "4.25",
+              "4 1/4",
+              "four and a quarter"
+            ],
+            "2": [
+              "46"
+            ]
+          }
+        },
+        {
+          "type": "map",
+          "instruction": "Questions 3–5\nLabel the map.\nChoose your answers from the box and write the letters A–E next to Questions 3–5.\nA State Bank · B St George's Hospital · C Garage · D Library · E University",
+          "title": "Chesterfield Road",
+          "image": "/assets/maps/listening/cambridge-3-test-4-part-1.jpg",
+          "options": [
+            "A State Bank",
+            "B St George's Hospital",
+            "C Garage",
+            "D Library",
+            "E University"
+          ],
+          "questions": [
+            {
+              "id": 3,
+              "text": "Building 3",
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 4,
+              "text": "Building 4",
+              "answer": [
+                "D"
+              ]
+            },
+            {
+              "id": 5,
+              "text": "Building 5",
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 6–10\nComplete the table below.\nWrite NO MORE THAN THREE WORDS OR A NUMBER for each answer.",
+          "columns": [
+            "",
+            "Gift for Susan",
+            "Gift for baby"
+          ],
+          "rows": [
+            [
+              "What will they buy?",
+              "{{6}}",
+              "{{7}}"
+            ],
+            [
+              "Where will they buy the gifts?",
+              "{{8}}",
+              "{{9}}"
+            ],
+            [
+              "Approximate prices?",
+              "$15",
+              "${{10}}"
+            ]
+          ],
+          "answers": {
+            "6": [
+              "chocolates",
+              "box of chocolates",
+              "a box of chocolates"
+            ],
+            "7": [
+              "soft toy",
+              "a soft toy"
+            ],
+            "8": [
+              "market",
+              "the market"
+            ],
+            "9": [
+              "market",
+              "the market"
+            ],
+            "10": [
+              "35"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 1. You will hear a conversation between two friends who are planning to visit a friend of theirs who has just had a baby. First, you have some time to look at questions 1 to 5. You will see that there is an example which has been done for you. On this occasion only, the conversation relating to this will be played first.\nSARAH: John, I've just had some good news. Susan has had her baby.\nJOHN: Do you know when she had it?\nSARAH: Yesterday, the tenth of August.\nJOHN: Oh. My father was born on August the 10th.\nANNOUNCER: The baby was born on the tenth of August. So, August 10th has been written on the form. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Listen carefully to the first part of the conversation, and answer questions 1 to 5.\nSARAH: John, I've just had some good news. Susan has had her baby.\nJOHN: Do you know when she had it?\nSARAH: Yesterday, the 10th of August.\nJOHN: Oh. My father was born on August the 10th. Give me the details, and I'll make a note for everyone at work.\nSARAH: OK.\nJOHN: Well, was it a boy or a girl?\nSARAH: It's a boy.\nJOHN: And what are they gonna call him?\nSARAH: Tom Lightfoot. That sounds quite good, don't you think?\nJOHN: Yes, that has quite a good ring to it.\nSARAH: You know he's quite a big baby. He weighed four and a quarter kilos when he was born.\nJOHN: Oh, that does sound big, four and a quarter kilos.\nSARAH: And he's long too, 46 centimeters.\nJOHN: Hmm, tall parents. He'll grow up to be over 2 meters I'd say.\nSARAH: With masses of black hair, curly black hair. You know, we should go and visit them in hospital. What about tomorrow afternoon at around 1 pm?\nJOHN: Yes, OK.\nSARAH: Where should we meet? Ah, I could come and pick you up at your house if you like.\nJOHN: Yes, that would be wonderful. My car is still off the road.\nSARAH: Just refresh my memory, uh, what's the address again?\nJOHN: It's 15 Chesterfield Road, Paddington.\nSARAH: It's next to the library, isn't it?\nJOHN: Uh. Not exactly, it's next to a bank. The State Bank actually. The library is opposite us, on the corner.\nSARAH: That's right, and there's a garage on the other street corner, I remember now. Hmm.\nJOHN: So you'll pick me up at a quarter to 1, and we'll be there at 1 easily.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 6 to 10. Now listen and answer questions 6 to 10.\nSARAH: Now, what should we take? We must take them something.\nJOHN: I always think flowers are good to take to someone in hospital, don't you?\nSARAH: Well, not really. Everyone always brings flowers, and they don't last. I think it's much better to take a pot plant, so she can take it home with her.\nJOHN: Yes, but then she has to remember to water it. And what about a big box of chocolates?\nSARAH: OK, chocolates sound fine. We should get something for the baby too. What do you think?\nJOHN: Yes, you're right. What do you think of something like baby shampoo or talcum powder?\nSARAH: Or we could get a little hat or something like that.\nJOHN: We don't know the size, or the right color, do we?\nSARAH: I think we should get something they wouldn't normally buy. What about a soft toy of some sort?\nJOHN: Yes, a soft toy.\nSARAH: What about a teddy bear?\nJOHN: I could get one early tomorrow at the market. And I could probably get the chocolates there too.\nSARAH: Good.\nJOHN: So you'll pick me up at a quarter to 1 at my place, and I'll make sure that I've got the presents.\nSARAH: You must remember how much you paid for the gifts. So I can pay you back for half, if they're going to be from both of us, I would like to go shares.\nJOHN: OK, I'd say the chocolates would be about $15 for something nice, and not too small. And the toy would be around $35 or so, I think.\nSARAH: Good, that'll be fine. About $25 each then. Good, I'll pick you up then on Sunday at 12:45.\nJOHN: OK.\nSARAH: See you then. Bye.\nANNOUNCER: That is the end of section 1. You will now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "He weighed four and a quarter kilos when he was born.",
+        "2": "And he's long too, 46 centimeters.",
+        "3": "Not exactly, it's next to a bank.",
+        "4": "The library is opposite us, on the corner.",
+        "5": "That's right, and there's a garage on the other street corner, I remember now.",
+        "6": "And what about a big box of chocolates?",
+        "7": "What about a soft toy of some sort?",
+        "8": "I could get one early tomorrow at the market.",
+        "9": "I could get one early tomorrow at the market.",
+        "10": "And the toy would be around $35 or so, I think."
+      }
+    },
+    {
+      "part": 2,
+      "groups": [
+        {
+          "type": "table-completion",
+          "instruction": "Questions 11–20\nComplete the table below.\nWrite NO MORE THAN THREE WORDS for each answer.\nFor the \"Recommendation\" column, write A (You must buy this), B (Maybe you should buy this) or C (You should never buy this).",
+          "columns": [
+            "Name",
+            "Advantage(s)",
+            "Disadvantage(s)",
+            "Recommendation"
+          ],
+          "rows": [
+            [
+              "Unbreakable Vacuum Flask",
+              "Contains no {{11}}; Steel guaranteed for 20 years; Keeps warm for {{12}}",
+              "Expensive; Leaves {{13}}",
+              "B"
+            ],
+            [
+              "Whistle Key Holder",
+              "Press-button light useful for finding keyhole; {{14}}",
+              "Unpleasant noise; Doesn't work through {{15}}",
+              "{{16}}"
+            ],
+            [
+              "Army Flashlight (squeeze light)",
+              "Useful for {{17}}; Works {{18}}",
+              "Has {{19}}",
+              "C"
+            ],
+            [
+              "Decoy Camera (to trick burglars)",
+              "Realistic {{20}}",
+              "Difficult to fix onto wall",
+              "A"
+            ]
+          ],
+          "answers": {
+            "11": [
+              "glass"
+            ],
+            "12": [
+              "18 hours",
+              "eighteen hours"
+            ],
+            "13": [
+              "a strange taste",
+              "strange taste"
+            ],
+            "14": [
+              "small size",
+              "its small size"
+            ],
+            "15": [
+              "metal"
+            ],
+            "16": [
+              "A"
+            ],
+            "17": [
+              "outside activities",
+              "outdoor activities"
+            ],
+            "18": [
+              "underwater",
+              "under water"
+            ],
+            "19": [
+              "a weak light",
+              "weak light"
+            ],
+            "20": [
+              "flashing light",
+              "a flashing light"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 2. You will hear a popular science radio program. Liz Shearer talks about some new devices for use in the home. First, you have some time to look at questions 11 to 16. Now listen carefully to the radio program, and answer questions 11 to 16.\nPRESENTER: Good evening. Tonight's show comes to you from the Good Home Exhibition in Duke's Court, where we've been trying out some of the latest gadgets on show here, and getting our resident expert, Liz Shearer, to tell us which ones are worth buying, and which will die a death.\nLIZ SHEARER: Well, hello. Yes, John, I've been investigating 4 new household gadgets, and sorting out the advantages and disadvantages. And then really deciding what are must buys, what are maybe buys, and what are never buys. Ha, let's start with this vacuum flask for keeping drinks hot. Well, I felt this had quite a lot going for it. Most of all is the fact that it contains no glass, and is therefore unbreakable to all intents and purposes. It's made of stainless steel which is guaranteed for 20 years. Hope that's long enough. And it's true what the manufacturer claims - that it does maintain heat for 18 hours. So that's pretty good. On the downside, it really works out to be quite expensive, and much more surprisingly, it unfortunately leaves a strange taste, you know when you've drunk from it. So, all in all, my recommendation would be it's got plenty of advantages, but it is rather expensive. So, I'd say you should maybe buy it. Moving on to a natty little device, the whistle key holder. Basically, this is where you whistle, and the key holder gives off a high pitched noise and flashes light. So you can find it. One advantage of this model is that it also has a small light. You press the button, and this means you can find keyholes easily. I also felt the small size was a real advantage. On the weaker side, I did find the noise unpleasant, which I'm sure the designers could have done something about. And I found that it didn't work through metal, so it's mainly useful for finding in coat pockets, cushions, et cetera. But taken as a whole, I thought it was a masterpiece of design, and would highly recommend it.\nANNOUNCER: Now you have some time to look at questions 17 to 20. Now listen and answer questions 17 to 20.\nLIZ SHEARER: The third gizmo is called the Army Flashlight, because it was developed initially for military use. It works by squeezing the handle to generate the power. Its advantages are that it can be used for outside activities, and also, and this is one of the surprising features, it does work underwater. My main objection to it though was, although it did work in these conditions, this model gave off a weak light. So my recommendation I'm afraid would have to be to avoid this one. The decoy camera was last on my list. This is a fake video camera which you fix to your wall to scare off burglars. The advantage of this model is something which makes it look very realistic, it's flashing light. On the downside, it was quite difficult to fix to the wall, however. Burglary is such a major problem these days that it is worth the effort. So, this gets my strong recommendation.\nPRESENTER: OK, thanks for that, Liz. And now I'd like...\nANNOUNCER: That is the end of section 2. You will now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "Most of all is the fact that it contains no glass, and is therefore unbreakable to all intents and purposes.",
+        "12": "And it's true what the manufacturer claims - that it does maintain heat for 18 hours.",
+        "13": "On the downside, it really works out to be quite expensive, and much more surprisingly, it unfortunately leaves a strange taste, you know when you've drunk from it.",
+        "14": "I also felt the small size was a real advantage.",
+        "15": "And I found that it didn't work through metal, so it's mainly useful for finding in coat pockets, cushions, et cetera.",
+        "16": "But taken as a whole, I thought it was a masterpiece of design, and would highly recommend it.",
+        "17": "Its advantages are that it can be used for outside activities, and also, and this is one of the surprising features, it does work underwater.",
+        "18": "it does work underwater",
+        "19": "My main objection to it though was, although it did work in these conditions, this model gave off a weak light.",
+        "20": "The advantage of this model is something which makes it look very realistic, it's flashing light."
+      }
+    },
+    {
+      "part": 3,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 21–23\nChoose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 21,
+              "text": "Amina's project is about a local",
+              "options": [
+                "A school.",
+                "B hospital.",
+                "C factory."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 22,
+              "text": "Dr Bryson particularly liked",
+              "options": [
+                "A the introduction.",
+                "B the first chapter.",
+                "C the middle section."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 23,
+              "text": "Amina was surprised because she",
+              "options": [
+                "A thought it was bad.",
+                "B wrote it quickly.",
+                "C found it difficult to do."
+              ],
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 24–26\nWhat suggestions does Dr Bryson make?\nWrite the correct letter, A, B or C, next to Questions 24–26.\nNB You may use any letter more than once.\nExample: Section headings – B",
+          "title": "Sections",
+          "optionsTitle": "Suggestions",
+          "options": [
+            "A he says KEEP UNCHANGED",
+            "B he says REWRITE",
+            "C he says REMOVE COMPLETELY"
+          ],
+          "questions": [
+            {
+              "id": 24,
+              "text": "Information on housing",
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 25,
+              "text": "Interview data",
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 26,
+              "text": "Chronology",
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 27–30\nComplete the notes below.\nWrite NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
+          "content": "# SCHEDULE OF ACTION\n- Read 'Approaches to Local History' by John Mervis.\n- Read '{{27}}' by Kate Oakwell.\n- Make changes and show to {{28}}.\n- Do {{29}} by 29 June.\n- Laser print before {{30}}.\n- Hand in to Faculty Office.",
+          "answers": {
+            "27": [
+              "Sight and Sound"
+            ],
+            "28": [
+              "support tutor",
+              "her support tutor",
+              "your support tutor"
+            ],
+            "29": [
+              "proofreading",
+              "proof reading",
+              "proof-reading"
+            ],
+            "30": [
+              "10th July",
+              "10 July",
+              "July 10th",
+              "July 10",
+              "10/7"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 3. Listen to a female student, Amina, talking to her tutor, doctor Bryson, about her project on local history. Amina has completed a first draft of the project. First, you have some time to look at questions 21 to 26. Now listen carefully to the first part of the discussion, and answer questions 21 to 26.\nBRYSON: Well, Amina, thanks for letting me have your draft in such good time.\nAMINA: Oh, that's all right. I was just very anxious to hear what you think of it. You can see that I decided to change the topic. I had been interested in looking at Barings Factory.\nBRYSON: Oh, I think the hospital was a much better choice. In fact, well, I have to say that I thought it was good.\nAMINA: Oh.\nBRYSON: There's still lots of work to be done.\nAMINA: Oh, yes, of course.\nBRYSON: But there's plenty of good ideas. It opens well, and the first chapter is fine, but the middle section really stood out for me, most interesting.\nAMINA: That's amazing, because I really didn't find it a bit easy to write.\nBRYSON: How long did you work on the whole thing?\nAMINA: Well, I spent about two or 3 weeks reading and doing general research, and then I dashed the writing off very quickly, so about 4 weeks in all.\nBRYSON: Well, that's about par for the course. You've got a while yet to make the changes.\nAMINA: Oh, right, no problem.\nBRYSON: Right, let's have a look at my notes here. OK, starting with section headings, so the broad divisions are good, but you'll have to redo the actual headings. I've made some suggestions in the margins.\nAMINA: OK, thanks.\nBRYSON: Now this information on local housing. I can see why you put it there, but it really isn't relevant to the approach you've taken.\nAMINA: I think I see what you mean.\nBRYSON: Now, what did I say about the interviews?\nAMINA: Oh, I worked very hard on those. I really thought they were valuable.\nBRYSON: They are, Amina, but they're very complex and rather unclear at the moment. You're gonna have to spend a bit of time making the data a lot clearer.\nAMINA: OK, as long as I don't have to remove them altogether.\nBRYSON: No, don't worry.\nAMINA: What about the chronology, the list of dates? I wasn't sure whether I should rewrite those.\nBRYSON: My advice on that is to take them out. I feel it makes the whole piece appear too simplistic.\nAMINA: OK, if it'll help.\nANNOUNCER: Now you have some time to look at questions 27 to 30. Now listen to the rest of the discussion and answer questions 27 to 30.\nBRYSON: Now, there are a couple of other books I'd like you to look at. Have you got a pen?\nAMINA: Yeah.\nBRYSON: Right, Approaches to Local History by John Mervis.\nAMINA: Right.\nBRYSON: And then I think you need to think about ways of representing interview data, have a look at Sight and Sound by Kate Oakwell.\nAMINA: Sight and Sound.\nBRYSON: Then you know I'm going away on holiday next week.\nAMINA: Yes.\nBRYSON: So when you've made the changes I suggest you show the work to your support tutor.\nAMINA: Support tutor, right.\nBRYSON: Then you do the proofreading.\nAMINA: Proofreading. Uh huh. When by, do you think?\nBRYSON: I'd aim for 29th of June. And after that you should get it laser printed, but be careful because the computer center closes on the tenth of July.\nAMINA: Hmm. And then I hand it in to...?\nBRYSON: Oh, the Faculty Office as usual.\nAMINA: OK, that's fine. I think I'm all set now. Thanks very much for all your help.\nBRYSON: A pleasure. See you when I get back.\nAMINA: Yep, thanks, Dr Bryson. Bye.\nBRYSON: Bye.\nANNOUNCER: That is the end of section 3. You will now have half a minute to check your answers.",
+      "answerQuotes": {
+        "21": "Oh, I think the hospital was a much better choice.",
+        "22": "It opens well, and the first chapter is fine, but the middle section really stood out for me, most interesting.",
+        "23": "That's amazing, because I really didn't find it a bit easy to write.",
+        "24": "I can see why you put it there, but it really isn't relevant to the approach you've taken.",
+        "25": "You're gonna have to spend a bit of time making the data a lot clearer.",
+        "26": "My advice on that is to take them out.",
+        "27": "And then I think you need to think about ways of representing interview data, have a look at Sight and Sound by Kate Oakwell.",
+        "28": "So when you've made the changes I suggest you show the work to your support tutor.",
+        "29": "Then you do the proofreading.",
+        "30": "And after that you should get it laser printed, but be careful because the computer center closes on the tenth of July."
+      }
+    },
+    {
+      "part": 4,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 31–34\nAnswer the questions below.\nWrite NUMBERS AND/OR NO MORE THAN FOUR WORDS for each answer.",
+          "content": "- Between what times is the road traffic lightest? {{31}}\n- Who will notice the noise most? {{32}}\n- Which day of the week has the least traffic? {{33}}\n- What will be the extra cost of modifying houses? {{34}}",
+          "answers": {
+            "31": [
+              "7.30 pm and 5.30 am",
+              "7:30 pm and 5:30 am",
+              "7.30 pm to 5.30 am",
+              "7:30 pm to 5:30 am",
+              "7.30pm and 5.30am",
+              "7.30pm-5.30am",
+              "7.30 pm - 5.30 am",
+              "between 7.30 pm and 5.30 am",
+              "7.30 and 5.30"
+            ],
+            "32": [
+              "housewives"
+            ],
+            "33": [
+              "Sunday",
+              "Sundays"
+            ],
+            "34": [
+              "about $25,000",
+              "$25,000",
+              "25,000",
+              "25000",
+              "$25000",
+              "about 25,000"
+            ]
+          }
+        },
+        {
+          "type": "mcq",
+          "instruction": "Question 35\nChoose the correct letter, A, B, C or D.",
+          "questions": [
+            {
+              "id": 35,
+              "text": "The noise levels at the site can reach",
+              "options": [
+                "A 45 decibels.",
+                "B 55 decibels.",
+                "C 67 decibels.",
+                "D 70 decibels."
+              ],
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 36–38\nComplete the sentences showing where devices used in reducing noise could be fitted in the houses.\nWrite the correct letter, A, B or C, next to Questions 36–38.\nNB You may use any letter more than once.\nExample: acoustic seals – B (doors)",
+          "title": "Devices",
+          "optionsTitle": "Where fitted",
+          "options": [
+            "A walls",
+            "B doors",
+            "C ceilings"
+          ],
+          "questions": [
+            {
+              "id": 36,
+              "text": "double thickness plaster board",
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 37,
+              "text": "mechanical ventilation",
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 38,
+              "text": "air conditioning",
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "map",
+          "instruction": "Question 39\nChoose the correct letter, A, B, C or D.",
+          "title": "Acoustic double glazing",
+          "image": "/assets/maps/listening/cambridge-3-test-4-part-4-1.jpg",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "questions": [
+            {
+              "id": 39,
+              "text": "Which is the correct construction for acoustic double glazing?",
+              "answer": [
+                "D"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "map",
+          "instruction": "Question 40\nChoose the correct letter, A, B, C or D.",
+          "title": "House layout",
+          "image": "/assets/maps/listening/cambridge-3-test-4-part-4-2.jpg",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "questions": [
+            {
+              "id": 40,
+              "text": "What is the best layout for the houses?",
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 4. You will hear a talk given by a university lecturer about the impact of environmental noise on a proposed building site. Before you hear the talk, you have some time to look at questions 31 to 35. Now listen carefully to the first part of the talk, and answer questions 31 to 35.\nPAULA BUNDELL: Good afternoon. I'm Paula Bundell, and I am giving you the lectures on environmental noise this term. Today, we're going to look into the effects of noise on a planned housing estate. In a particularly difficult part of the new Manchester Park area. This site is not as bad as some I have researched in the past. The Blacktown Airport is closed from 6 pm to 7 am. And this is a great advantage to the site. The only noise after dark is from the highway, and the traffic is somewhat reduced between 7:30 pm and 5:30 am so the people most affected by the noise will be I expect housewives. By the time most of the students and workers have arrived back home in the evening during the week. The noise will have abated to a fairly large extent. The weekends are still a problem of course, but the traffic is certainly reduced on Saturdays to a large extent. And even more so on Sundays. Of course, modifications to houses will be necessary at a site like this, and they come at a significant cost to the developer and home buyer. The modifications I'm about to outline will add about $25,000 to the price of a newly built house. That will still mean a cheaper house than in a less noisy and more desirable area. A bit of background would not go astray. I understand that you are all familiar with the proposed development site at Manchester Park. It's a particularly difficult one in terms of noise, with the highway along the eastern perimeter, and the Blacktown airport not 3 km away to the north. Of course, those nearest the highway will be the worst hit, with heavy traffic noise as well as the noise from the light planes overhead. As you all know, the normal noise threshold for private housing is 55 decibels. At this site, the levels have been recorded as high as 67 decibels.\nANNOUNCER: Before the talk continues, you have some time to look at questions 36 to 40. Now as the talk continues, answer questions 36 to 40.\nPAULA BUNDELL: The construction of the houses has to be somewhat modified from houses in most areas. In the houses on the highway, and in the noisiest areas of this site, there will be a need for specialized double glazing. And special acoustic seals will have to be fitted to the doors. All exterior doors in this especially noisy pocket will have to be solid core wood doors with hinges. Every house built on this site, uh, not just those adjacent to the highway or nearest to the airport, will require high density insulation materials in the roof. Not only will all the roofs need insulating, the exterior walls will be required to be double brick. All ceilings will require double thickness plasterboard to be used in the construction. In the noisiest areas, mechanical ventilation will have to be installed in the exterior walls. In those areas with sealed windows, it will be necessary to fit fans with absorbers to cut out the noise in those particular houses. Air conditioning units could also be fitted in the ceilings of such houses, but this is substantially more expensive than fans, and may not be needed on this site. Uh. Coming back now to the double glazing I mentioned before. Uh. Specialized double glazing requires a larger air gap between the inner and outer glass than normal double glazing. The gap must be at least 7 cm. The thickness of the glass is also a factor, 8 millimeters on the outside, and 6 on the inside pane. It's essential that the glass be thicker on the outside than on the inside, and that the gap between the panes of glass be a minimum of 7 cm. Obviously, the noise factor will have to be taken into consideration with the layout of the houses. Living areas will have to be designed at the back of the houses, away from the highway. Bedrooms and living rooms will have to be built towards the back, and for those houses closest to the highway, two layers of plasterboard will be needed for the interior bedroom walls. Those rooms constructed at the front of the houses should be garages, laundries, kitchens, bathrooms, and dining rooms. I have come to the conclusion that this development should go ahead. But with various acoustic modifications, according to the position of the block in relation to the highway and intersection.\nANNOUNCER: That is the end of Section 4. You will now have half a minute to check your answers.",
+      "answerQuotes": {
+        "31": "The only noise after dark is from the highway, and the traffic is somewhat reduced between 7:30 pm and 5:30 am so the people most affected by the noise will be I expect housewives.",
+        "32": "the people most affected by the noise will be I expect housewives",
+        "33": "And even more so on Sundays.",
+        "34": "The modifications I'm about to outline will add about $25,000 to the price of a newly built house.",
+        "35": "At this site, the levels have been recorded as high as 67 decibels.",
+        "36": "All ceilings will require double thickness plasterboard to be used in the construction.",
+        "37": "In the noisiest areas, mechanical ventilation will have to be installed in the exterior walls.",
+        "38": "Air conditioning units could also be fitted in the ceilings of such houses, but this is substantially more expensive than fans, and may not be needed on this site.",
+        "39": "It's essential that the glass be thicker on the outside than on the inside, and that the gap between the panes of glass be a minimum of 7 cm.",
+        "40": "Living areas will have to be designed at the back of the houses, away from the highway."
+      }
+    }
+  ]
+}

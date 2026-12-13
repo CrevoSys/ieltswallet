@@ -1,0 +1,429 @@
+{
+  "book": 3,
+  "test": 1,
+  "parts": [
+    {
+      "part": 1,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 1–10\nComplete the notes below.\nWrite NO MORE THAN THREE WORDS AND/OR NUMBERS for each answer.",
+          "content": "- Example: Name of agent: Flagstone\n### Areas dealt with:\n- {{1}}\n- north suburbs\n### Rent:\n- from £… to £… a month: {{2}}\n### Depends on:\n- the area\n- availability of {{3}}\n- garage\n### Properties available:\n- West Park Road – rent £{{4}} a month, including {{5}}\n- Tithe Road – rent £380 a month, including {{6}} rental\n### Viewing arrangements:\n- meet at office on {{7}} at 5.00 pm\n### Need:\n- letter from bank\n- reference from {{8}}\n### Must:\n- give {{9}} notice of moving in\n- give deposit of {{10}}\n- pay for contract",
+          "answers": {
+            "1": [
+              "city centre",
+              "city center",
+              "the city centre"
+            ],
+            "2": [
+              "250 to 500",
+              "250-500",
+              "250–500",
+              "250 - 500",
+              "£250 to £500",
+              "250 500"
+            ],
+            "3": [
+              "garden",
+              "a garden"
+            ],
+            "4": [
+              "325"
+            ],
+            "5": [
+              "water",
+              "water bill",
+              "the water bill"
+            ],
+            "6": [
+              "telephone",
+              "phone"
+            ],
+            "7": [
+              "Wednesday",
+              "Wednesday afternoon"
+            ],
+            "8": [
+              "employer",
+              "your employer",
+              "employers"
+            ],
+            "9": [
+              "2 weeks'",
+              "2 weeks",
+              "two weeks'",
+              "two weeks"
+            ],
+            "10": [
+              "one month's rent",
+              "1 month's rent",
+              "a month's rent",
+              "one month rent"
+            ]
+          },
+          "title": "Enquiry about renting a house"
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 1. Listen to this telephone conversation between Janice Biggins, who works for a house renting agency, and Jon Anderson. First you have some time to look at questions 1 to 6. You will see that there is an example which has been done for you. On this occasion only, the conversation relating to this will be played first.\nJANICE: Hello, Flagstone.\nJON: Oh, hello. Is that Flagstone properties?\nJANICE: Yes, that's right. Flagstone here. How can I help you?\nJON: Hello, I'm ringing just to make inquiries about renting a house.\nANNOUNCER: The name of the agent is Flagstone, so Flagstone has been written in the notes. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Listen carefully to the first part of the conversation, and answer questions 1 to 6.\nJANICE: Hello, Flagstone.\nJON: Oh, hello. Is that Flagstone properties?\nJANICE: Yes, that's right. Flagstone here. How can I help you?\nJON: Hello, I'm ringing just to make inquiries about renting a house. My name's Jon Anderson.\nJANICE: Yes, Mr Anderson. What sort of thing were you looking for?\nJON: Um. 2 bedroom house with garden.\nJANICE: Well, yes, sir. That shouldn't be any problem. Just to let you know that our main areas, uh, the main areas we deal with are the city center itself.\nJON: City center, uh huh.\nJANICE: And the north suburbs.\nJON: Oh, well, uh we were most interested in the northern areas, actually.\nJANICE: Right. Yes. What sort of price were you thinking of?\nJON: Well, uh, could you give me some idea?\nJANICE: Certainly. It really ranges from 250 pounds per month.\nJON: Only 250 pounds?\nJANICE: Yes. To about 500 pounds, depending on a number of different factors.\nJON: What does it depend on?\nJANICE: Well, obviously the quality of the area, and then whether there's a garden.\nJON: Well, as I said, we'd want a garden.\nJANICE: And a garage pushes up the price.\nJON: Right... Well, we wouldn't necessarily need one. I think about 350 pounds a month would be our limit.\nJANICE: OK, well, would you like to have a look at a couple of properties, sir?\nJON: Yes, that would be great.\nJANICE: Um. Looking at our files, I think we've got 2 which might suit you.\nJON: Oh, hang on, I'll just get a pen. Uh. Right.\nJANICE: OK, well there's one on West Park Road, which is £325 a month.\nJON: Uh huh. Are the bills included?\nJANICE: Well, that one just includes the water bill.\nJON: OK, right.\nJANICE: And the second house is in Tithe road. I'll just spell that for you, OK?\nJON: Yep.\nJANICE: TITHE Road.\nJON: Uh. Yeah, got that. And how much is that one?\nJANICE: That's 380 pounds.\nJON: 380. Uh. Is that including water?\nJANICE: No, I'm afraid not, but it does include the telephone rental.\nJON: Oh, well, ha, that's not too bad then. Uh. So.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 7 to 10. Now listen and answer questions 7 to 10.\nJANICE: So, when would you be available to see them?\nJON: Well, uh, I'll be in town next week, say Thursday.\nJANICE: No, I'm sorry. We don't have any availability for Thursday. How about Wednesday afternoon?\nJON: Uh. OK, that's fine. Would 5 be OK?\nJANICE: Yes, fine. 5:00 it is. Just come to the Flagstone offices.\nJON: Oh, before I forget. What sort of things do I need to get done to rent with you?\nJANICE: Well, the most important thing is a letter from your bank.\nJON: No problem.\nJANICE: And then a reference letter from your employer.\nJON: Yes. That's OK.\nJANICE: Great. And then we would need you to give two weeks' notice of moving in.\nJON: Right, uh, 2 weeks notice. And what about a deposit?\nJANICE: That's one month's rent, whatever the amount is.\nJON: OK, 1 month, is that it?\nJANICE: No, sorry, one more, you will have to pay for the contract.\nJON: Oh yes, I'd forgotten about that. OK, fine. So I'll start arranging those, and I'll see you next week. Yes, thanks very much. Bye.\nJANICE: Goodbye.\nANNOUNCER: That is the end of section 1. You will now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "Just to let you know that our main areas, uh, the main areas we deal with are the city center itself.",
+        "2": "It really ranges from 250 pounds per month.",
+        "3": "Well, obviously the quality of the area, and then whether there's a garden.",
+        "4": "OK, well there's one on West Park Road, which is £325 a month.",
+        "5": "Well, that one just includes the water bill.",
+        "6": "No, I'm afraid not, but it does include the telephone rental.",
+        "7": "How about Wednesday afternoon?",
+        "8": "And then a reference letter from your employer.",
+        "9": "And then we would need you to give two weeks' notice of moving in.",
+        "10": "That's one month's rent, whatever the amount is."
+      }
+    },
+    {
+      "part": 2,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 11 and 12\nAnswer the questions below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "- Who is Mrs Sutton worried about? {{11}}\n- What is the name for a group of family doctors working in the same building together? {{12}}",
+          "answers": {
+            "11": [
+              "her daughter",
+              "daughter",
+              "Anna",
+              "her daughter Anna"
+            ],
+            "12": [
+              "practice",
+              "a practice"
+            ]
+          }
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 13–17\nComplete the table below.\nWrite NO MORE THAN THREE WORDS OR A NUMBER for each answer.",
+          "columns": [
+            "Name of Health Centre",
+            "Number of doctors",
+            "Other information",
+            "Information about doctors"
+          ],
+          "rows": [
+            [
+              "Dean End",
+              "{{13}}",
+              "Appointment system {{14}} than South Hay",
+              "Dr Jones is good with {{15}} patients. Dr Shaw is good with small children."
+            ],
+            [
+              "South Hay",
+              "{{16}}",
+              "Building less modern than Dean End",
+              "Dr Williams helps people with {{17}}"
+            ]
+          ],
+          "answers": {
+            "13": [
+              "6",
+              "six"
+            ],
+            "14": [
+              "better"
+            ],
+            "15": [
+              "elderly",
+              "old",
+              "older"
+            ],
+            "16": [
+              "4",
+              "four"
+            ],
+            "17": [
+              "back trouble",
+              "back problems"
+            ]
+          }
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Question 18\nComplete the sentence below.\nWrite NO MORE THAN TWO WORDS OR A NUMBER for the answer.",
+          "content": "- Doctors start seeing patients at the Health Centre from {{18}} o'clock.",
+          "answers": {
+            "18": [
+              "9",
+              "nine"
+            ]
+          }
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Question 19\nChoose TWO letters, A–E.",
+          "ids": [
+            19
+          ],
+          "max": 2,
+          "text": "Which TWO groups of patients receive free medication?",
+          "options": [
+            "A people over 17 years old",
+            "B unemployed people",
+            "C non-UK residents",
+            "D people over 60 years old",
+            "E pregnant women"
+          ],
+          "answer": [
+            "B",
+            "E"
+          ]
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Question 20\nComplete the sentence below.\nWrite NO MORE THAN TWO WORDS OR A NUMBER for the answer.",
+          "content": "- The charge for one item of medication is about £{{20}}",
+          "answers": {
+            "20": [
+              "5",
+              "five"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 2. You are going to hear a conversation between two women about the health system in England. First, you have some time to look at questions 11 to 17. Now listen to the first part of the conversation, and answer questions 11 to 17.\nMRS SMITH: Hello, Mrs Sutton. Come in. How are you settling in next door? Have all your things from Canada arrived yet? I thought I saw a removals van outside your house yesterday afternoon.\nMRS SUTTON: Yes, they came yesterday. We spent all day yesterday arranging them. It's beginning to feel a bit more like home now.\nMRS SMITH: Oh, that's good. Look, come in and sit down. Are you all right? You look a bit worried.\nMRS SUTTON: Well, I am a bit. I'm sorry to bother you so early, Mrs Smith, but I wonder if you could help me. Could you tell me how I can get hold of a doctor? Our daughter, Anna, isn't very well this morning, and I may have to call somebody out. She keeps being sick, and I am beginning to get a bit worried. I just don't know how the health system works here in England. All I know is that it's very different from ours back in Canada.\nMRS SMITH: Well, uh, I don't know really where to start. Let me think. Well, the first thing you have to do is find a family doctor.\nMRS SUTTON: Uh huh.\nMRS SMITH: Sometimes we call them general practitioners as well.\nMRS SUTTON: Right.\nMRS SMITH: And register with him or her. If you live here, you've got to be on a doctor's list. If you're not, things can be a bit difficult. Nobody will come out to you if you're not registered. Anyway, they work in things called practices. Sort of small groups of family doctors all working together in the same building. Now what you've got to do this morning is register with one of them. There are two practices near here, so we're quite well off for doctors in this part of Manchester. There's the Dean End Health Center, about 10 minutes' walk away. And there's another practice in South Hay. That's about 5 minutes away, going towards the town center.\nMRS SUTTON: Uh huh.\nMRS SMITH: We are registered at the Dean End one. But they're both OK. There are about six doctors in our practice and four in the other, so ours is quite big in comparison. And the building and everything's a bit more modern. South Hay is a bit old-fashioned, but the doctors are OK. Their only problem is that they don't have a proper appointment system. Sometimes you have to wait for ages there to see someone. Anyway, you go to the receptionist in whichever health center, and ask her to register you with a doctor there. You have to fill in a form, but it doesn't take long. Ours is called Dr Jones, and we've been going to him for years, ever since we moved here 15 years ago. I wouldn't say he's brilliant, but I suppose he's all right really. We're used to him now. They say he's very good with elderly people, but he does tend to get a bit impatient with children. Listen, the one who's supposed to be really good with small children is Dr Shaw. I've heard lots of people say that.\nMRS SUTTON: Uh huh.\nMRS SMITH: She's young and she's got small children of her own. So, you could try registering with her. And if her list is full, I heard somebody say the other day that there's a really nice young doctor at South Hay, a Dr Williams. He holds special clinics for people with back trouble, but that's not really your problem, is it?\nANNOUNCER: Now you have some time to look at questions 18 to 20. Now listen to the rest of the conversation, and answer questions 18 to 20.\nMRS SMITH: If you want a doctor to visit you at home, you have to ask for a home visit. You're supposed to do that before 10:30 in the morning, but obviously, if it's an emergency, you can phone at any time, night or day. It might not be your doctor that comes though. It's quite often one of the other doctors in the practice. It doesn't really seem to make much difference.\nMRS SUTTON: Right.\nMRS SMITH: Otherwise you make an appointment to see your doctor at the health center. You usually get seen the same day, not always of course, but usually as I say. They hold surgeries between 9 and 11:30 every weekday. And from 4 to 6:30 Monday to Thursday. Saturdays are only for emergencies.\nMRS SUTTON: I see.\nMRS SMITH: When the doctor sees you, he gives you a prescription. He writes what medication you need on it, and you take it to a chemist's shop. There's one opposite the center. If it's for a child under 16, you don't have to pay. So if it's for Anna, there's no problem. The same thing goes if you're unemployed or retired, or if you're pregnant, just as well, because it's not cheap. You pay the same price for each item the doctor has prescribed. At the moment, it's something like £5 per item, so you pay for the medication, but the consultation with the doctor doesn't cost you anything. It's completely free, as long as you're a resident here.\nMRS SUTTON: Uh huh.\nMRS SMITH: You're going to be here for 3 years, aren't you?\nMRS SUTTON: Uh huh.\nMRS SMITH: So, there shouldn't be any question of you paying anything to see the doctor. So that's one less problem to worry about. Look, Mrs Sutton, if you want, I'll sit with your daughter for half an hour, if you want to go down to the health center to register. It's no trouble really, don't worry.\nMRS SUTTON: Are you sure you wouldn't mind? That would really help me a lot. I'll ask them if they can send someone round later to see Anna. I think I'll try the Dean End Center.\nMRS SMITH: Good idea. Don't worry about Anna.\nMRS SUTTON: Right, I'll be back as soon as I can.\nANNOUNCER: That is the end of Section 2. You will now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "Our daughter, Anna, isn't very well this morning, and I may have to call somebody out.",
+        "12": "Anyway, they work in things called practices.",
+        "13": "There are about six doctors in our practice and four in the other, so ours is quite big in comparison.",
+        "14": "Their only problem is that they don't have a proper appointment system.",
+        "15": "They say he's very good with elderly people, but he does tend to get a bit impatient with children.",
+        "16": "There are about six doctors in our practice and four in the other, so ours is quite big in comparison.",
+        "17": "He holds special clinics for people with back trouble, but that's not really your problem, is it?",
+        "18": "They hold surgeries between 9 and 11:30 every weekday.",
+        "19": "The same thing goes if you're unemployed or retired, or if you're pregnant, just as well, because it's not cheap.",
+        "20": "At the moment, it's something like £5 per item, so you pay for the medication, but the consultation with the doctor doesn't cost you anything."
+      }
+    },
+    {
+      "part": 3,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 21–30\nComplete the notes below.\nWrite NUMBERS AND/OR NO MORE THAN THREE WORDS for each answer.",
+          "content": "# NOTES ON APPLICATION\n- Name: Jonathan Briggs\n- Degree: Economics and {{21}}\n- Teaching experience: Volunteer Teacher\n- Location: {{22}}\n- Dates: {{23}}\n- Volunteer Organisation: {{24}}\n- Type of school: {{25}}\n### Subjects taught:\n- {{26}}: Forms 1, 2 and 3\n- English: Form {{27}}\n- Agricultural Science: Form 6\n\n- Other responsibilities: ran school farm\n### Reasons for wanting to leave in first year:\n- {{28}}\n- few teaching resources\n### Reasons for wanting to extend tour:\n- success of cattle breeding project\n- obtained funds for farm buildings\n### Reasons for wanting to train to teach Geography:\n- It is his {{29}}\n- It has many {{30}}",
+          "answers": {
+            "21": [
+              "Politics"
+            ],
+            "22": [
+              "West Africa"
+            ],
+            "23": [
+              "1990 to 1992",
+              "1990-1992",
+              "1990–1992",
+              "1990-92",
+              "1990 - 1992"
+            ],
+            "24": [
+              "Teach South"
+            ],
+            "25": [
+              "rural cooperative",
+              "rural co-operative",
+              "a rural cooperative"
+            ],
+            "26": [
+              "Geography"
+            ],
+            "27": [
+              "5",
+              "five"
+            ],
+            "28": [
+              "homesick",
+              "homesickness",
+              "missed his family"
+            ],
+            "29": [
+              "favourite subject",
+              "favorite subject"
+            ],
+            "30": [
+              "useful applications",
+              "applications"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 3. You're going to hear a university tutor interviewing a candidate for a place on a postgraduate diploma course in teaching geography. First, you have some time to look at questions 21 to 27. Now listen carefully to the first part of the interview, and answer questions 21 to 27.\nTUTOR: Hello, Jonathan Briggs, isn't it?\nJB: Yes, that's right.\nTUTOR: Do come in and sit down.\nJB: Thanks.\nTUTOR: Right, well, Jonathan, as we explained in your letter, in this part of the interview, we like to talk through your application form, your experience to date, et cetera. And then in the second part, you go for a group interview.\nJB: Group interview, yes, I understand.\nTUTOR: So your first degree was in Economics.\nJB: Yes, but I also did Politics as a major strand.\nTUTOR: And you graduated in 1989 and I see you've been doing some teaching.\nJB: Yes, I worked as a volunteer teacher in West Africa. I was there for almost three years in total from 1990 to 1992.\nTUTOR: How interesting. What organization was that with?\nJB: It's not one of the major ones, it's called Teach South.\nTUTOR: Oh, right. Yes, I have heard of it. It operates in several African countries, doesn't it? And what kind of school was it?\nJB: A rural cooperative.\nTUTOR: Oh, a rural cooperative, how interesting. And what did you teach?\nJB: A variety of things in different years. Um. I did with forms 1 to 3, mainly geography. And some English with form 5, then in my final year, I took on some agricultural science with the top year, that's form 6.\nTUTOR: Right. Quite a variety then.\nJB: I also ran the school farm.\nTUTOR: How interesting.\nANNOUNCER: Before the interview continues, you have some time to look at questions 28 to 30. Now listen to the rest of the interview, and answer questions 28 to 30.\nTUTOR: And how did you find the whole experience?\nJB: I'll be honest with you. At the end of the first year, I really wanted to leave and come home.\nTUTOR: Why was that?\nJB: Well, I was very homesick at first, and missed my family.\nTUTOR: Oh, yes, I can understand that.\nJB: And I also found it frustrating to have so few teaching resources. But I did decide to stay, and in the end, I extended my tour to a third year.\nTUTOR: Right. Things must have looked up then.\nJB: Yes, we set up a very successful project breeding cattle to sell locally.\nTUTOR: Really?\nJB: And then after a lot of hard work, we finally got funds for new farm buildings.\nTUTOR: And you wanted to see things through.\nJB: Uh-huh.\nTUTOR: And that's why you want to train to teach geography.\nJB: Yes, I've had a couple of jobs since then, but I now realize I like teaching best. And I chose geography because it's my favorite subject. And also because I think it has so many useful applications.\nTUTOR: Well, you certainly have had some interesting work experience. I'll ask you now to go on to the next stage of the interview.\nANNOUNCER: That is the end of Section 3. You will now have half a minute to check your answers.",
+      "answerQuotes": {
+        "21": "Yes, but I also did Politics as a major strand.",
+        "22": "Yes, I worked as a volunteer teacher in West Africa.",
+        "23": "I was there for almost three years in total from 1990 to 1992.",
+        "24": "It's not one of the major ones, it's called Teach South.",
+        "25": "A rural cooperative.",
+        "26": "I did with forms 1 to 3, mainly geography.",
+        "27": "And some English with form 5, then in my final year, I took on some agricultural science with the top year, that's form 6.",
+        "28": "Well, I was very homesick at first, and missed my family.",
+        "29": "And I chose geography because it's my favorite subject.",
+        "30": "And also because I think it has so many useful applications."
+      }
+    },
+    {
+      "part": 4,
+      "groups": [
+        {
+          "type": "map",
+          "instruction": "Question 31\nChoose the correct letter, A, B or C.",
+          "title": "People with back pain (UK daily figures)",
+          "image": "/assets/maps/listening/cambridge-3-test-1-part-4.jpg",
+          "options": [
+            "A",
+            "B",
+            "C"
+          ],
+          "questions": [
+            {
+              "id": 31,
+              "text": "Which column of the bar chart represents the figures quoted?",
+              "answer": [
+                "A"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "instruction": "Questions 32–36\nChoose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 32,
+              "text": "According to the speaker, the main cause of back pain in women is",
+              "options": [
+                "A pregnancy.",
+                "B osteoporosis.",
+                "C lack of exercise."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 33,
+              "text": "As treatment for back pain the Clinic mainly recommends",
+              "options": [
+                "A pain killers.",
+                "B relaxation therapy.",
+                "C exercise routines."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 34,
+              "text": "The back is different from other parts of the body because",
+              "options": [
+                "A it is usually better at self-repair.",
+                "B a back injury is usually more painful.",
+                "C its response to injury often results in more damage."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 35,
+              "text": "Bed rest is advised",
+              "options": [
+                "A for a maximum of two days.",
+                "B for extreme pain only.",
+                "C for pain lasting more than two days."
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 36,
+              "text": "Being overweight",
+              "options": [
+                "A is a major source of back pain.",
+                "B worsens existing back pain.",
+                "C reduces the effectiveness of exercise."
+              ],
+              "answer": [
+                "B"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "instruction": "Questions 37–40\nWhat does the speaker say about each of the following?\nChoose A (Strongly recommended), B (Recommended in certain circumstances) or C (Not recommended).",
+          "questions": [
+            {
+              "id": 37,
+              "text": "Buy special orthopaedic chairs",
+              "options": [
+                "A Strongly recommended",
+                "B Recommended in certain circumstances",
+                "C Not recommended"
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 38,
+              "text": "Buy shock-absorbing inserts",
+              "options": [
+                "A Strongly recommended",
+                "B Recommended in certain circumstances",
+                "C Not recommended"
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 39,
+              "text": "Wear flat shoes",
+              "options": [
+                "A Strongly recommended",
+                "B Recommended in certain circumstances",
+                "C Not recommended"
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 40,
+              "text": "Buy TENS machine",
+              "options": [
+                "A Strongly recommended",
+                "B Recommended in certain circumstances",
+                "C Not recommended"
+              ],
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 4. You are going to hear a radio talk on back pain, given by Doctor Paula Clayberg of Liverpool's Wilton clinic. First, you have some time to look at questions 31 to 40. Now listen carefully to the talk, and answer questions 31 to 40.\nPRESENTER: Today's Health Counsel is presented by Paula Clayburg, who is the chief counselor at Liverpool's famous pain clinic, the Wilton Clinic. Uh. Paula.\nPAULA CLAYBURG: Do you know what Prince Charles, Seve Ballesteros, and Elizabeth Taylor have in common? They all suffer from chronic back pain. In fact, bad backs are one of the most common health problems today, affecting people in all walks of life. The most recent available figures show that about a quarter of a million people are incapacitated with back pain every day. And many sufferers don't know the cause or the solution to their problem. The majority of our patients at the clinic tend to be women. They are especially vulnerable because of pregnancy, but also because of osteoporosis. Which I personally believe to be the major cause of problems for women. I have many women patients who say they have completely given up exercise, because the pain makes them so miserable. But of course, that starts up a vicious circle. Bed rest, giving up exercise, and pain killers are traditional responses to back pain but, although there are many excellent drugs on the market, at our clinic, we're beginning to realize the unique benefits of relaxation therapy. Other specialists in the field make a strong case for certain types of exercise, but in our experience, they are easily mishandled, and can lead to more harm than good. Now let's look at some of the reasons why back pain is developing into such a unique menace. In general, the body is pretty good at self repair. A strain or a blow to a limb, though painful at the time, generally resolves itself. But the body's response to back injury can be very counterproductive. When pain strikes, we attempt to keep the back as immobile as possible, which makes the muscles tense up. Research shows that they often go into spasm, which causes further twisting of the spine; a vicious circle is underway. The second mistake we often make when stricken with extreme back pain is to go to bed and stay there. Although at the clinic, we recognize that a short rest in bed can be helpful. Up to 2 days, any longer makes our back muscles become weaker and unable to hold up our spine. The pain therefore becomes worse. Another problem is being overweight. Anyone a stone or more overweight, who already has back pain, is not doing himself any favors. Though it won't actually set it off in the first place, the weight will increase the strain and make things worse. The British diet could be partially to blame for the increase in back pain. Over the last 10 years, the average weight of men has risen by 11 pounds. And of women by 9 pounds. So much for the causes and aggravations of pain, but what can we do to help? There are many ways in which simple day to day care can make all the difference. The first point to watch of course is weight. If you are overweight, a diet will make all the difference. Also, studies have shown that just 1 hour sitting in a slouched position can strain ligaments in the back which can take months to heal. At the clinic, we have come to the conclusion that the major cause of the problem is not with the design of chairs, as some have suggested, but in the way we sit in them. It can be useful to get special orthopedic chairs, but remember the most important improvement should be in our posture. Another enemy of your back is of course your beds. If your bed doesn't give enough support, back muscles and ligaments work all night trying to correct spinal alignment. So you wake up with a tired aching back. Try out an orthopedic mattress or a spring slatted bed. Research shows that both can be beneficial for certain types of back pain. Another hazard for your back are the shock waves which travel up your spine when you walk, known as heel strike. A real find for our patients has been the shock absorbing shoe insert, a cheap but very effective solution. And you might be better off avoiding shoes with heels higher than one and a half inches. Though absolutely flat shoes can be a solution for some, others find their posture suffers. Finally, a word about the state-of-the-art relief, the TENS machine, a small battery-powered gadget, which delivers subliminal electrical pulses to the skin. Our experience indicates that your money is better spent on the more old-fashioned remedies.\nANNOUNCER: That is the end of Section 4. You will now have half a minute to check your answers.",
+      "answerQuotes": {
+        "31": "The most recent available figures show that about a quarter of a million people are incapacitated with back pain every day.",
+        "32": "Which I personally believe to be the major cause of problems for women.",
+        "33": "the unique benefits of relaxation therapy",
+        "34": "But the body's response to back injury can be very counterproductive.",
+        "35": "Up to 2 days, any longer makes our back muscles become weaker and unable to hold up our spine.",
+        "36": "Though it won't actually set it off in the first place, the weight will increase the strain and make things worse.",
+        "37": "It can be useful to get special orthopedic chairs, but remember the most important improvement should be in our posture.",
+        "38": "A real find for our patients has been the shock absorbing shoe insert, a cheap but very effective solution.",
+        "39": "Though absolutely flat shoes can be a solution for some, others find their posture suffers.",
+        "40": "Our experience indicates that your money is better spent on the more old-fashioned remedies."
+      }
+    }
+  ]
+}

@@ -1,0 +1,472 @@
+{
+  "book": 3,
+  "test": 2,
+  "parts": [
+    {
+      "part": 1,
+      "groups": [
+        {
+          "type": "table-completion",
+          "instruction": "Questions 1–5\nComplete the table below.\nWrite NO MORE THAN THREE WORDS OR A NUMBER for each answer.",
+          "columns": [
+            "Time",
+            "Place",
+            "Event"
+          ],
+          "rows": [
+            [
+              "Example: 10.00",
+              "{{1}}",
+              "Meet the Principal and staff"
+            ],
+            [
+              "10.15",
+              "(as above)",
+              "Talk by {{2}}"
+            ],
+            [
+              "10.45",
+              "(as above)",
+              "Talk by {{3}}"
+            ],
+            [
+              "{{4}}",
+              "Classroom 5",
+              "{{5}} test"
+            ]
+          ],
+          "answers": {
+            "1": [
+              "Main Hall",
+              "the Main Hall"
+            ],
+            "2": [
+              "Director of Studies",
+              "the Director of Studies"
+            ],
+            "3": [
+              "Student Adviser",
+              "the Student Adviser",
+              "Student Advisor"
+            ],
+            "4": [
+              "11.00",
+              "11:00",
+              "11",
+              "11 o'clock",
+              "11.00 am",
+              "11 am"
+            ],
+            "5": [
+              "placement"
+            ]
+          },
+          "title": "Programme of Activities for First Day"
+        },
+        {
+          "type": "map",
+          "instruction": "Questions 6–10\nLabel the rooms on the map below.\nChoose your answers from the box and write the letters A–H next to Questions 6–10.\nA Computer Laboratory · B Director's Office · C Library · D Main Hall · E Storeroom · F Self Access Room · G Student Common Room · H Staff Room",
+          "title": "School map",
+          "image": "/assets/maps/listening/cambridge-3-test-2-part-1.jpg",
+          "options": [
+            "A Computer Laboratory (CL)",
+            "B Director's Office (DO)",
+            "C Library (L)",
+            "D Main Hall (MH)",
+            "E Storeroom (S)",
+            "F Self Access Room (SAR)",
+            "G Student Common Room (SCR)",
+            "H Staff Room (SR)"
+          ],
+          "questions": [
+            {
+              "id": 6,
+              "text": "Room 6",
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 7,
+              "text": "Room 7",
+              "answer": [
+                "D"
+              ]
+            },
+            {
+              "id": 8,
+              "text": "Room 8",
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 9,
+              "text": "Room 9",
+              "answer": [
+                "H"
+              ]
+            },
+            {
+              "id": 10,
+              "text": "Room 10",
+              "answer": [
+                "G"
+              ]
+            }
+          ]
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 1. You will hear a conversation between the receptionist of a language school and a student who has just arrived for the first morning of his English course. First you have some time to look at questions 1 to 5. You will see that there is an example which has been done for you. On this occasion only, the conversation relating to this will be played first.\nRECEPTIONIST: Sorry to keep you waiting. Well, firstly, let me give you this booklet. It tells you a bit more about the school, the courses and the social activities we offer. Now, on the first page, there's an outline of this morning's activities. There, you see, the program starts at 10 o'clock. Try not to be late, as it's a very full day.\nANNOUNCER: The program begins at 10 o'clock, so 10 o'clock has been written against the answer. Now, we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Listen carefully to the first part of the conversation, and answer questions 1 to 5.\nRECEPTIONIST: Sorry to keep you waiting. Well, firstly, let me give you this booklet. It tells you a bit more about the school, the courses, and the social activities we offer. Now, on the first page, there's an outline of this morning's activities. There, you see, the program starts at 10 o'clock. Try not to be late, as it's a very full day. At 10 o'clock, all the new students will gather in the Main Hall to meet the Principal and the rest of the staff. In fact, you spend most of the morning in the Main Hall.\nSTUDENT: Where's that?\nRECEPTIONIST: I'll show you in a minute. Just let me quickly run through this morning's events first, and then I'll explain how to get there.\nSTUDENT: Yes, OK.\nRECEPTIONIST: Right, where were we? Yes, so the Principal's talk will last about 15 minutes, and then the Director of Studies will talk to you for half an hour about the courses and the different requirements for each. After that, the Student Adviser will tell you about the various services and activities we offer to students. Any questions?\nSTUDENT: So all of this is in the Main Hall?\nRECEPTIONIST: That's right. And then you'll go next door to Classroom 5 at 11 o'clock.\nSTUDENT: What happens there?\nRECEPTIONIST: You'll have a test.\nSTUDENT: Test? I don't like the sound of that. What sort of test?\nRECEPTIONIST: Oh, it's nothing to worry about. It's just a placement test to help us find your level of English, so that we can put you in the right class. It won't last long.\nANNOUNCER: You now have some time to read questions 6 to 10. Now listen carefully, and answer questions 6 to 10.\nSTUDENT: But how do I find the Main Hall?\nRECEPTIONIST: Right, if you look on the back of the booklet I gave you, you'll see a map of the school. Let me show you. Look, you came in through the Main Entrance, here. And now we're here at Reception. Now to get to the Main Hall, you walk on to the end of this corridor in front of you, and then you turn left, walk along past the Language Laboratory. And then past the library, which is next to the Language Lab, on the same side, and facing you is the Main Hall, at the end of the corridor, you can't miss it.\nSTUDENT: So it's next to the library, in fact.\nRECEPTIONIST: Yes, that's right.\nSTUDENT: I should be able to find that. And do you have a Computer Laboratory?\nRECEPTIONIST: Yes, we do.\nSTUDENT: Could you tell me where that is?\nRECEPTIONIST: Certainly, yes. You go down to the end of this corridor again, but this time don't turn left, turn right away from the Main Hall. The Computer Lab is immediately on your right. OK?\nSTUDENT: And where's the staff room, in case I need to find a teacher at some stage.\nRECEPTIONIST: The staff room is near the Main Entrance on the left over there, just opposite the Reception desk. In a day or two, I'm sure you'll find your way around very easily.\nSTUDENT: Oh, one last thing, is there a student common room?\nRECEPTIONIST: Oh, yes, I forgot to mention that. Uh. It's this area here, very close to where we are now, to the right of the Reception desk as you come in the Main Entrance. There's tea and coffee facilities there.\nSTUDENT: Great, thank you very much.\nRECEPTIONIST: You're welcome.\nANNOUNCER: That is the end of section 1. You will now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "At 10 o'clock, all the new students will gather in the Main Hall to meet the Principal and the rest of the staff.",
+        "2": "Yes, so the Principal's talk will last about 15 minutes, and then the Director of Studies will talk to you for half an hour about the courses and the different requirements for each.",
+        "3": "After that, the Student Adviser will tell you about the various services and activities we offer to students.",
+        "4": "And then you'll go next door to Classroom 5 at 11 o'clock.",
+        "5": "It's just a placement test to help us find your level of English, so that we can put you in the right class.",
+        "6": "past the library, which is next to the Language Lab",
+        "7": "facing you is the Main Hall",
+        "8": "The Computer Lab is immediately on your right",
+        "9": "The staff room is near the Main Entrance on the left over there, just opposite the Reception desk.",
+        "10": "It's this area here, very close to where we are now, to the right of the Reception desk as you come in the Main Entrance."
+      }
+    },
+    {
+      "part": 2,
+      "groups": [
+        {
+          "type": "table-completion",
+          "instruction": "Questions 11–15\nComplete the table below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "columns": [
+            "TYPE OF HELP",
+            "EXAMPLES"
+          ],
+          "rows": [
+            [
+              "FINANCIAL",
+              "grants; {{11}}"
+            ],
+            [
+              "{{12}}",
+              "childcare; nurseries"
+            ],
+            [
+              "ACADEMIC",
+              "{{13}}; using the library"
+            ],
+            [
+              "{{14}}",
+              "individual interests; {{15}}"
+            ]
+          ],
+          "answers": {
+            "11": [
+              "fees",
+              "course fees"
+            ],
+            "12": [
+              "domestic"
+            ],
+            "13": [
+              "deadlines",
+              "essay deadlines"
+            ],
+            "14": [
+              "social"
+            ],
+            "15": [
+              "outings",
+              "trips",
+              "outings or trips",
+              "outings and trips"
+            ]
+          }
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 16–20\nComplete the notes below.\nWrite NUMBERS OR NO MORE THAN THREE WORDS for each answer.",
+          "content": "# HELPLINE DETAILS\n- Officer: Jackie {{16}}\n- Address: Student Welfare Office, 13 Marshall Road\n- Telephone number: {{17}}\n### Opening hours\n- 9.30am – 6pm (weekdays)\n- {{18}} (Saturdays)\n- Ring or visit office for {{19}}\n- N.B. At peak times there may be a {{20}}",
+          "answers": {
+            "16": [
+              "Kouachi"
+            ],
+            "17": [
+              "3269940",
+              "326 9940"
+            ],
+            "18": [
+              "10 to 4",
+              "10-4",
+              "10 am to 4 pm",
+              "10am-4pm",
+              "10–4",
+              "10 am - 4 pm"
+            ],
+            "19": [
+              "appointment",
+              "an appointment",
+              "appointments"
+            ],
+            "20": [
+              "waiting list"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 2. You will hear a talk given to new students about a university advisory service. First, you have some time to look at questions 11 to 15. Now listen carefully to the first part of the talk, and answer questions 11 to 15.\nSPEAKER: Hello, everybody, and welcome to this informal meeting about the University helpline. The helpline was set up 10 years ago by the students' union. And it aims to provide new students at the university with a service that they can use, if they need information about practical areas of student life that they're unfamiliar with. Let me give you some examples of the type of help we can offer. We can provide information on financial matters. Uh. For example, you may feel that your grant is insufficient to see you through college life. Or you may have some queries regarding the fees you're paying, if you're an overseas student. In both cases, the help line would be able to go through things with you. And see what the outcome might be. Another area we can help with is what we generally term the domestic area, things such as childcare and the availability of nursery provision for example come under this. Then there's academic issues that may arise while you're in the early stages of your course that you may not know what to do about. Uh. You may wish to know more about essay deadlines for example. Or how to use the library. There are all kinds of questions you will find yourself asking, and not knowing where to get quick answers from. The help line would be able to provide these. The last example I've given here is simply termed social, and yes, there is a lot of social life here, but you may have a particular interest you wish to pursue. Or you may wish to participate in outings or trips, if you don't know many people at the moment.\nANNOUNCER: Before you hear the rest of the talk, you have some time to look at questions 16 to 20. Now listen and answer questions 16 to 20.\nSPEAKER: Let me give you some details so that you know where to go and who to see if you want to pay us a visit. Generally, you'll see our helpline Officer Jackie Kouachi. That's KOUACHI. Jackie is a full-time employee of the student union, and she works in the Student Welfare office. That's the office that deals with all matters related to student welfare, and it's located at 13 Marshall Road. I have some maps here for those of you who haven't been there yet. If you wish to ring the office, the number is 3269940. That's 3269940. The office is open between 9:30 and 6:00 on weekdays. And from 10 to 4 on Saturdays, and there'll be somebody there, usually Jackie or myself between those times. If you want to make an appointment, you can phone or call at the office in person. Please note that it may not be possible for anyone to see you straight away, particularly if it's a busy time, lunchtime for example, and you may have to go on the waiting list, and then come back later. Well, enough from me. Any questions?\nANNOUNCER: That is the end of Section 2. You will now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "Or you may have some queries regarding the fees you're paying, if you're an overseas student.",
+        "12": "Another area we can help with is what we generally term the domestic area, things such as childcare and the availability of nursery provision for example come under this.",
+        "13": "You may wish to know more about essay deadlines for example.",
+        "14": "The last example I've given here is simply termed social, and yes, there is a lot of social life here, but you may have a particular interest you wish to pursue.",
+        "15": "Or you may wish to participate in outings or trips, if you don't know many people at the moment.",
+        "16": "Generally, you'll see our helpline Officer Jackie Kouachi.",
+        "17": "If you wish to ring the office, the number is 3269940.",
+        "18": "And from 10 to 4 on Saturdays, and there'll be somebody there, usually Jackie or myself between those times.",
+        "19": "If you want to make an appointment, you can phone or call at the office in person.",
+        "20": "Please note that it may not be possible for anyone to see you straight away, particularly if it's a busy time, lunchtime for example, and you may have to go on the waiting list, and then come back later."
+      }
+    },
+    {
+      "part": 3,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 21–24\nChoose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 21,
+              "text": "At the start of the tutorial, the tutor emphasises the importance of",
+              "options": [
+                "A interviews.",
+                "B staff selection.",
+                "C question techniques."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 22,
+              "text": "An example of a person who doesn't 'fit in' is someone who",
+              "options": [
+                "A is over-qualified for the job.",
+                "B lacks experience of the tasks set.",
+                "C disagrees with the rest of the group."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 23,
+              "text": "An important part of teamwork is having trust in your",
+              "options": [
+                "A colleagues' ability.",
+                "B employer's directions.",
+                "C company training."
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 24,
+              "text": "The tutor says that finding out personal information is",
+              "options": [
+                "A a skill that needs practice.",
+                "B avoided by many interviewers.",
+                "C already a part of job interviews."
+              ],
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 25–29\nComplete the notes below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "# Personality Questionnaires\n- completed during {{25}}\n- used in the past by the {{26}} and the {{27}}\n- nowadays used by {{28}} of large employers\n- questions about things like: working under pressure or keeping deadlines\n- written by {{29}} who say candidates tend to be truthful",
+          "answers": {
+            "25": [
+              "selection",
+              "selection procedure",
+              "the selection procedure"
+            ],
+            "26": [
+              "Chinese",
+              "ancient Chinese"
+            ],
+            "27": [
+              "military",
+              "the military"
+            ],
+            "28": [
+              "two thirds",
+              "two-thirds",
+              "2/3",
+              "almost two thirds"
+            ],
+            "29": [
+              "experts"
+            ]
+          }
+        },
+        {
+          "type": "mcq",
+          "instruction": "Question 30\nChoose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 30,
+              "text": "What is the tutor trying to do in the tutorial?",
+              "options": [
+                "A describe one selection technique",
+                "B criticise traditional approaches to interviews",
+                "C illustrate how she uses personality questionnaires"
+              ],
+              "answer": [
+                "A"
+              ]
+            }
+          ]
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 3. You will hear the beginning of a tutorial on a business studies course. The tutor is discussing job interviews with two students, Muriel and Dave. First look at questions 21 to 24. Now listen carefully and answer questions 21 to 24.\nTUTOR: Good morning.\nMURIEL: Good morning.\nDAVE: Morning.\nTUTOR: So we've looked at various aspects of staff selection this term, and I think by now you should be beginning to see how much more there is to it than just putting applicants through a short interview or asking the right questions. Yeah, so, I think you should be ready for today's tutorial on 'matching the person to the job'. We're going to talk today about the importance of choosing that all round right person.\nMURIEL: Right, so we have to put ourselves into the role of the manager or supervisor.\nTUTOR: Yes. And then we're going to imagine how different applicants would fit into the team or group they have to work with. Uh. We'll look at some examples later.\nMURIEL: It's just theoretical at the moment.\nTUTOR: Yes. The point is, you can select someone - even a friend - who has all the right qualifications... degree... certificates, whatever. You can also check that they have a lot of experience. That they've done the sort of tasks that you want them to do in your office already, in a similar environment. But if they start work, and you realize that they just don't get along with everybody else, that... say, they've got sharply contrasting views on how something will work. Well, with the best will in the world, you may be backing a loser.\nDAVE: Wouldn't it be just a question of company training though?\nTUTOR: Not always. Particularly in a team situation, and I think it's important to think in terms of that type of working environment. People have to have faith in each other's ability to carry out the task their boss has set them. They have to trust that everyone will do their part of the job, and you can't necessarily train people for this.\nDAVE: But it's like trying to find out what someone's personality is like in a job interview, I mean you just can't do that. Even if you try, you won't find out what they're really like until they actually start work.\nTUTOR: Well, in most interviews, you usually ask candidates questions about their hobbies and what they like doing in their spare time, that sort of thing. So, employers are already involved in the practice of... well, doing part of the task.\nDAVE: But it doesn't tell you anything, it doesn't tell you if they're easygoing or hate smokers or whatever.\nTUTOR: Well, arguably, it does give you a bit of information about an applicant's character.\nANNOUNCER: Now look at questions 25 to 30. Now as the tutorial continues, listen and answer questions 25 to 30.\nTUTOR: Well, arguably it does give you a bit of information about an applicant's character, but also, more and more employers around the world are making use of what are called personality questionnaires to help them select new staff and...\nMURIEL: What's it called?\nTUTOR: Uh. A personality questionnaire. They have to be filled out by the candidates sometime during the selection procedure, often just before an interview. The idea is actually quite old, apparently they were used by the ancient Chinese for picking out clerks and civil servants, and then later they were used by the military to put people in appropriate areas of work. They've gained a lot of ground since then, and there are about 80,000 different tests available now, and almost two thirds of the large employers use them.\nMURIEL: Which makes you think that there must be something in them.\nTUTOR: That's right. They ask the sort of questions that you might expect, like, do you like working under pressure, or, are you good at keeping deadlines?\nDAVE: And what if people can see through them and just write what they think the employer wants to see?\nMURIEL: Well, that's always a possibility.\nDAVE: I mean it's human nature to lie, isn't it?\nTUTOR: Well, that's the point, apparently it isn't. These tests are compiled by experts, and they believe that the answers can provide a few simple indicators, as to roughly the type of person that you are. That people will generally be truthful in that situation.\nMURIEL: And then you can go some way towards finding out whether someone's say, forward-looking... a go-ahead type of person... or resistant to change.\nTUTOR: Yes, and there are all kinds of other methods which can...\nANNOUNCER: That is the end of section 3. You will now have half a minute to check your answers.",
+      "answerQuotes": {
+        "21": "Yeah, so, I think you should be ready for today's tutorial on 'matching the person to the job'.",
+        "22": "But if they start work, and you realize that they just don't get along with everybody else, that...",
+        "23": "People have to have faith in each other's ability to carry out the task their boss has set them.",
+        "24": "Well, in most interviews, you usually ask candidates questions about their hobbies and what they like doing in their spare time, that sort of thing.",
+        "25": "They have to be filled out by the candidates sometime during the selection procedure, often just before an interview.",
+        "26": "The idea is actually quite old, apparently they were used by the ancient Chinese for picking out clerks and civil servants, and then later they were used by the military to put people in appropriate areas of work.",
+        "27": "The idea is actually quite old, apparently they were used by the ancient Chinese for picking out clerks and civil servants, and then later they were used by the military to put people in appropriate areas of work.",
+        "28": "almost two thirds of the large employers",
+        "29": "These tests are compiled by experts, and they believe that the answers can provide a few simple indicators, as to roughly the type of person that you are.",
+        "30": "Well, arguably it does give you a bit of information about an applicant's character, but also, more and more employers around the world are making use of what are called personality questionnaires to help them select new staff and..."
+      }
+    },
+    {
+      "part": 4,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 31 and 32\nComplete the notes below.\nWrite NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
+          "content": "# HAT-MAKING PROJECT\n### Project Profile\n- Example: Name of student: Vivian\n- Type of school: {{31}}\n- Age of pupils: {{32}}",
+          "answers": {
+            "31": [
+              "secondary",
+              "secondary school"
+            ],
+            "32": [
+              "14",
+              "14 year olds",
+              "14 years",
+              "14-year-olds",
+              "fourteen"
+            ]
+          }
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Question 33\nLabel the diagram.\nWrite NO MORE THAN THREE WORDS for the answer.",
+          "content": "- First hat: cut into centre and {{33}} the cut",
+          "answers": {
+            "33": [
+              "overlap",
+              "overlapping"
+            ]
+          },
+          "image": "/assets/maps/listening/cambridge-3-test-2-part-4-1.jpg"
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Question 34\nLabel the diagram.\nWrite NO MORE THAN THREE WORDS for the answer.",
+          "content": "- Second hat: stick flaps to {{34}} of circle",
+          "answers": {
+            "34": [
+              "underside",
+              "the underside"
+            ]
+          },
+          "image": "/assets/maps/listening/cambridge-3-test-2-part-4-2.jpg"
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 35–37\nComplete the notes below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "# DESIGN PHASE\n- Stage A: Refer to research and design a hat {{35}}\n- Stage B: Make a small-scale {{36}} hat\n### Constraints\n- material: paper\n- colours: {{37}}\n- glue: must not show",
+          "answers": {
+            "35": [
+              "on paper"
+            ],
+            "36": [
+              "three-dimensional",
+              "three dimensional",
+              "3-dimensional",
+              "3 dimensional",
+              "3D",
+              "3-D"
+            ],
+            "37": [
+              "white, grey, brown",
+              "white, gray, brown",
+              "white grey brown",
+              "white gray brown",
+              "white, grey or brown",
+              "white, gray or brown"
+            ]
+          }
+        },
+        {
+          "type": "map",
+          "instruction": "Questions 38–40\nIndicate who made the hats below.\nWrite the correct letter, A–E, next to Questions 38–40.",
+          "title": "Hats",
+          "image": "/assets/maps/listening/cambridge-3-test-2-part-4-3.jpg",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "questions": [
+            {
+              "id": 38,
+              "text": "Theresa",
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 39,
+              "text": "Muriel",
+              "answer": [
+                "D"
+              ]
+            },
+            {
+              "id": 40,
+              "text": "Fabrice",
+              "answer": [
+                "A"
+              ]
+            }
+          ]
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 4, you're going to hear a talk given by a student to a tutor and a group of fellow students in a seminar. First, you have some time to read questions 31 to 34. Now as you listen to the beginning of the talk, answer questions 31 to 34.\nTUTOR: Uh. Right, are we all here? OK, as you know, today Vivien is going to do a presentation on the hat making project. She did with her class during her last teaching practice, so, over to you Vivien.\nVIVIEN: Thanks. Um. Mr Yardley has asked me to describe to you the project I did as a student teacher. At a secondary school in London. I was at this school for six weeks, and I taught a variety of subjects to a class of 14 year old pupils. The project I chose to do was a hat making project, and I think this project could easily be adapted to suit any age. So to explain the project, after we'd done the research, we went back to the classroom to make two basic hat shapes using rolls of old wallpaper. We each made first of all, a conical hat, by well, if I show you now, cutting out a circle, and then making one cut up to the center. And then overlapping the cut like this, a conical hat that sits on your head. Ha. The other hat we made was a little more complicated. Um. First of all, we cut out a circle again, like this. Then you need a long piece with flaps on it. I've already made that bit which I have here. You bend the flaps over and stick them with glue or Pritt stick. To the underside of the circle, like this. Again, I've prepared this, so that I don't get glue everywhere. Ha. The pupils do of course, so you need plenty of covers for the table. And there you have a pill box hat, as in pill and box. Now variations and combinations of these two hat shapes form the basis of the pupils' final designs.\nANNOUNCER: Now you have some time to look at questions 35 to 40. Now listen and answer questions 35 to 40.\nVIVIEN: The next stage of the project was the design phase, and this involved first of all, using their pages of research to draw a design of their hat on paper. That's the easy part. They then had to translate their two dimensional design into a form to fit their head. I encouraged them to make a small scale three dimensional hat first, so that they could experiment with how to achieve the form they required, and I imposed certain constraints on them to keep things simple. For example, they had to use paper, not card. Paper is more pliable and easier to handle. They also had to limit their colors to white, gray or brown shades of paper, which reflected the colors of the buildings they were using as a model for their hats. And they had to make sure their glue didn't show. Well, it was very enjoyable, and just to give you an idea of what they produced, I brought along three hats to show you. This one here is based on a circular stairway in an old building in London. It uses 3 pillbox hats one on top of the other. This was designed by Theresa. Here's another one that has a simple strip going round the base of the hat, but has then gone on to add strips of paper that come out from the base, and that meet at the top of the hat. Rather like a crown, making a fairly tall hat. This was made by Muriel. And lastly, there's a combination of the pillbox or single strip around the base. And then the conical hat shape on top to form a castle turret. This was made by Fabrice, and there are many more that I could have brought.\nTUTOR: Thank you Vivien, that was most interesting. Now, what we can learn from this is that...\nANNOUNCER: That is the end of Section 4. You will now have half a minute to check your answers.",
+      "answerQuotes": {
+        "31": "At a secondary school in London.",
+        "32": "a class of 14 year old pupils",
+        "33": "overlapping the cut",
+        "34": "To the underside of the circle",
+        "35": "The next stage of the project was the design phase, and this involved first of all, using their pages of research to draw a design of their hat on paper.",
+        "36": "I encouraged them to make a small scale three dimensional hat first, so that they could experiment with how to achieve the form they required, and I imposed certain constraints on them to keep things simple.",
+        "37": "They also had to limit their colors to white, gray or brown shades of paper, which reflected the colors of the buildings they were using as a model for their hats.",
+        "38": "It uses 3 pillbox hats one on top of the other.",
+        "39": "Here's another one that has a simple strip going round the base of the hat, but has then gone on to add strips of paper that come out from the base, and that meet at the top of the hat.",
+        "40": "And lastly, there's a combination of the pillbox or single strip around the base."
+      }
+    }
+  ]
+}
