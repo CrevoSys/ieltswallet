@@ -1,0 +1,401 @@
+{
+  "book": 8,
+  "test": 1,
+  "parts": [
+    {
+      "part": 1,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 1 and 2\nChoose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 1,
+              "text": "In the lobby of the library George saw",
+              "options": [
+                "A a group playing music.",
+                "B a display of instruments.",
+                "C a video about the festival."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 2,
+              "text": "George wants to sit at the back so they can",
+              "options": [
+                "A see well.",
+                "B hear clearly.",
+                "C pay less."
+              ],
+              "answer": [
+                "B"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 3–5\nComplete the form below.\nWrite NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+          "content": "# SUMMER MUSIC FESTIVAL BOOKING FORM\n- NAME: George O'Neill\n- ADDRESS: {{3}}, Westsea\n- POSTCODE: {{4}}\n- TELEPHONE: {{5}}",
+          "answers": {
+            "3": [
+              "48 North Avenue"
+            ],
+            "4": [
+              "WS6 2YH",
+              "WS62YH"
+            ],
+            "5": [
+              "01674 553242",
+              "01674553242"
+            ]
+          }
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 6–9\nComplete the table below.\nWrite NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+          "columns": [
+            "Date",
+            "Event",
+            "Price per ticket",
+            "No. of tickets"
+          ],
+          "rows": [
+            [
+              "5 June",
+              "Instrumental group – Guitarrini",
+              "£7.50",
+              "2"
+            ],
+            [
+              "17 June",
+              "Singer (price includes {{6}} in the garden)",
+              "£6",
+              "2"
+            ],
+            [
+              "22 June",
+              "{{7}} (Anna Ventura)",
+              "£7.00",
+              "1"
+            ],
+            [
+              "23 June",
+              "Spanish Dance & Guitar Concert",
+              "£{{8}}",
+              "{{9}}"
+            ]
+          ],
+          "answers": {
+            "6": [
+              "drinks"
+            ],
+            "7": [
+              "pianist"
+            ],
+            "8": [
+              "10.50"
+            ],
+            "9": [
+              "4",
+              "four"
+            ]
+          }
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Question 10\nComplete the note below.\nWrite NO MORE THAN TWO WORDS AND/OR A NUMBER for the answer.",
+          "content": "- NB: Children / Students / Senior Citizens have {{10}} discount on all tickets.",
+          "answers": {
+            "10": [
+              "50%",
+              "50 %",
+              "50 percent",
+              "50 per cent",
+              "fifty percent"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 1, you will hear a conversation between two friends called George and Nina about a summer music festival. First, you have some time to look at questions 1 and 2. You will see that there is an example that has been done for you. On this occasion only, the conversation relating to this will be played first.\nNINA: Hi, George. Glad you're back. Loads of people have phoned you.\nGEORGE: Really?\nNINA: I felt just like your secretary.\nGEORGE: Sorry. I went into the library this afternoon to have a look at a newspaper, and I came across something really interesting.\nNINA: What? A book?\nGEORGE: No, a brochure from a summer festival, mainly Spanish music. Look, I've got it here.\nANNOUNCER: George says that he found a brochure from a festival, so b has been circled as the answer. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Listen carefully and answer questions 1 and 2.\nNINA: Hi, George. Glad you're back. Loads of people have phoned you.\nGEORGE: Really?\nNINA: I felt just like your secretary.\nGEORGE: Sorry. I went into the library this afternoon to have a look at a newspaper, and I came across something really interesting.\nNINA: What? A book?\nGEORGE: No, a brochure from a summer festival, mainly Spanish music. Look, I've got it here.\nNINA: Spanish music. I really love the guitar. Hmm. Let's have a look. So what's this group 'Guitarrini'?\nGEORGE: They're really good. They had a video with all the highlights of the festival at a stand in the lobby to the library. So I heard them. They play fantastic instruments, drums and flutes and old kinds of guitars. I've never heard anything like it before.\nNINA: Sounds great.\nGEORGE: OK, shall we go then? Spoil ourselves?\nNINA: Yes, let's.\nGEORGE: The only problem is there aren't any cheap seats. It's all one price.\nNINA: Hmm. Well, in that case, we could sit right at the front. We'd have a really good view.\nGEORGE: Yeah, though, I think that if you sit at the back, you can actually hear the whole thing better.\nNINA: Hmm. Yes, anyway we can decide when we get there.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 3 to 10. Now listen and answer questions 3 to 10.\nNINA: So will you fill in the form or shall I?\nGEORGE: I'll do it. Name: George O'Neill. Address: 48 North Avenue, Westsea. Do you remember our new postcode? Still can't remember it.\nNINA: Hmm. Just a minute, I've got it written down here. WS62YH. Do you need the phone too?\nGEORGE: Please, I'm really bad at numbers.\nNINA: 01674553242. So, let's book two tickets for Guitarrini.\nGEORGE: OK, if you're sure £7.50 each is all right. How do you feel about the singer?\nNINA: Hmm. I haven't quite decided, but I've noticed something on the booking form that might just persuade me.\nGEORGE: What's that then?\nNINA: Free refreshments!\nGEORGE: Really?\nNINA: Yes, look here. Sunday, 17th of June. Singer, ticket £6.00 includes drinks in the garden.\nGEORGE: Sounds like a bargain to me.\nNINA: Yes, let's book two tickets for that. So what else? I'm feeling quite keen now. How about the pianist on the 22nd of June?\nGEORGE: Anna Ventura? I've just remembered that's my evening class night.\nNINA: Hmm. That's OK. I'll just have to go on my own. But we can go to the Spanish dance and guitar concert together, can't we?\nGEORGE: Yes, I'm sure Tom and Kieran would enjoy that too. Good heavens, £10.50 a ticket. I can see we're going to have to go without food for the rest of the week. We'll need to book four.\nNINA: Uh. Wish we were students. Look, children, students and senior citizens get a 50% discount on everything.\nGEORGE: If only.\nANNOUNCER: That is the end of section 1. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "They had a video with all the highlights of the festival at a stand in the lobby to the library.",
+        "2": "Yeah, though, I think that if you sit at the back, you can actually hear the whole thing better.",
+        "3": "Address: 48 North Avenue, Westsea.",
+        "4": "WS62YH.",
+        "5": "01674553242.",
+        "6": "Singer, ticket £6.00 includes drinks in the garden.",
+        "7": "How about the pianist on the 22nd of June?",
+        "8": "Good heavens, £10.50 a ticket.",
+        "9": "We'll need to book four.",
+        "10": "Look, children, students and senior citizens get a 50% discount on everything."
+      }
+    },
+    {
+      "part": 2,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 11–15\nComplete the sentences below.\nWrite NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+          "content": "# The Dinosaur Museum\n- The museum closes at {{11}} p.m. on Mondays.\n- The museum is not open on {{12}}.\n- School groups are met by tour guides in the {{13}}.\n- The whole visit takes 90 minutes, including {{14}} minutes for the guided tour.\n- There are {{15}} behind the museum where students can have lunch.",
+          "answers": {
+            "11": [
+              "1.30",
+              "1:30"
+            ],
+            "12": [
+              "25 December",
+              "25th December",
+              "December 25",
+              "December 25th",
+              "Christmas Day"
+            ],
+            "13": [
+              "car park",
+              "car-park"
+            ],
+            "14": [
+              "45",
+              "forty-five"
+            ],
+            "15": [
+              "tables"
+            ]
+          }
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 16–18\nChoose THREE letters, A–G.",
+          "ids": [
+            16,
+            17,
+            18
+          ],
+          "max": 3,
+          "text": "Which THREE things can students have with them in the museum?",
+          "options": [
+            "A food",
+            "B water",
+            "C cameras",
+            "D books",
+            "E bags",
+            "F pens",
+            "G worksheets"
+          ],
+          "answer": [
+            "C",
+            "F",
+            "G"
+          ]
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 19 and 20\nChoose TWO letters, A–E.",
+          "ids": [
+            19,
+            20
+          ],
+          "max": 2,
+          "text": "Which TWO activities can students do after the tour at present?",
+          "options": [
+            "A build model dinosaurs",
+            "B watch films",
+            "C draw dinosaurs",
+            "D find dinosaur eggs",
+            "E play computer games"
+          ],
+          "answer": [
+            "B",
+            "E"
+          ]
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 2. You will hear the education officer of a Dinosaur Museum giving information to some teachers who are planning a school visit. First, you have some time to look at questions 11 to 15. Now listen carefully, and answer questions 11 to 15.\nSPEAKER: Hello, and thank you for asking me to your teachers' meeting to talk about the Dinosaur Museum, and to tell you a bit about what you can do with your students there. Well, let me give you some of the basic information first. In regard to opening hours, we're open every day of the week from 9 am to 8 pm, except on Mondays, when we close at 1:30 pm. And in fact the only day in the year when we're closed is on the 25th of December. You can book a guided tour for your school group any time that we're open. If you bring a school group to the museum, when you arrive, we ask you to remain with your group in the car park. One or more of the tour guides will welcome you there, and brief you about what the tour will be about. We do this there because our entrance is quite small, and we really haven't got much room for briefing groups in the exhibition area. As far as the amount of time you'll need goes, if you bring a school group, you should plan on allowing a minimum of 90 minutes for the visit. This allows 15 minutes to get on and off the coach, 45 minutes for the guided tour, and 30 minutes for after-tour activities. If you're going to have lunch at the museum, you will of course have to allow more time. There are two cafes in the museum with seating for 80 people. If you want to eat there, you'll need to reserve some seating, as they can get quite crowded at lunchtime. Then outside the museum at the back, there are tables, and students can bring their own lunch and eat it there in the open air.\nANNOUNCER: Before you hear the rest of the talk, you have some time to look at questions 16 to 20. Now listen and answer questions 16 to 20.\nSPEAKER: When the students come into the museum foyer, we ask them to check in their backpacks with their books, lunch boxes, et cetera, at the cloakroom before they enter the museum proper. I'm afraid in the past we have had a few things gone missing after school visits, so this is a strict rule. Also some of the exhibits are fragile, and we don't want them to be accidentally knocked. But we do provide school students with handouts with questions and quizzes on them. There's so much that students can learn in the museum, and it's fun for them to have something to do. Of course they'll need to bring something to write with for these. We do allow students to take photographs. For students who are doing projects, it's useful to make some kind of visual record of what they see, that they can add to their reports. And finally, they should not bring anything to eat into the museum or drinks of any kind. There are also a few things that students can do after the tour. In the theatrette on the ground floor, there are continuous screenings of short documentaries about dinosaurs which they can see at any time. We used to have an activity room with more interactive things like making models of dinosaurs, and drawing and painting pictures, even hunting for dinosaur eggs. But unfortunately the room was damaged in a bad storm recently when water came in the roof, so that's closed at the moment. But we do have an IT center, where students have access to CD ROMs with a range of dinosaur games. These games are a lot of fun, but they also teach the students about the lives of dinosaurs, how they found food, protected their habitat, survived threats, that kind of thing. And I think that's all I have to tell you. Please feel free to ask any questions if you would like to know anything else about...\nANNOUNCER: That is the end of Section 2. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "In regard to opening hours, we're open every day of the week from 9 am to 8 pm, except on Mondays, when we close at 1:30 pm.",
+        "12": "And in fact the only day in the year when we're closed is on the 25th of December.",
+        "13": "If you bring a school group to the museum, when you arrive, we ask you to remain with your group in the car park.",
+        "14": "This allows 15 minutes to get on and off the coach, 45 minutes for the guided tour, and 30 minutes for after-tour activities.",
+        "15": "Then outside the museum at the back, there are tables, and students can bring their own lunch and eat it there in the open air.",
+        "16": "But we do provide school students with handouts with questions and quizzes on them.",
+        "17": "But we do provide school students with handouts with questions and quizzes on them.",
+        "18": "But we do provide school students with handouts with questions and quizzes on them.",
+        "19": "In the theatrette on the ground floor, there are continuous screenings of short documentaries about dinosaurs which they can see at any time.",
+        "20": "In the theatrette on the ground floor, there are continuous screenings of short documentaries about dinosaurs which they can see at any time."
+      }
+    },
+    {
+      "part": 3,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 21–24\nChoose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 21,
+              "text": "The tutor thinks that Sandra's proposal",
+              "options": [
+                "A should be re-ordered in some parts.",
+                "B needs a contents page.",
+                "C ought to include more information."
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 22,
+              "text": "The proposal would be easier to follow if Sandra",
+              "options": [
+                "A inserted subheadings.",
+                "B used more paragraphs.",
+                "C shortened her sentences."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 23,
+              "text": "What was the problem with the formatting on Sandra's proposal?",
+              "options": [
+                "A Separate points were not clearly identified.",
+                "B The headings were not always clear.",
+                "C Page numbering was not used in an appropriate way."
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 24,
+              "text": "Sandra became interested in visiting the Navajo National Park through",
+              "options": [
+                "A articles she read.",
+                "B movies she saw as a child.",
+                "C photographs she found on the internet."
+              ],
+              "answer": [
+                "B"
+              ]
+            }
+          ],
+          "title": "Field Trip Proposal"
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 25–27\nChoose THREE letters, A–G.",
+          "ids": [
+            25,
+            26,
+            27
+          ],
+          "max": 3,
+          "text": "Which THREE topics does Sandra agree to include in the proposal?",
+          "options": [
+            "A climate change",
+            "B field trip activities",
+            "C geographical features",
+            "D impact of tourism",
+            "E myths and legends",
+            "F plant and animal life",
+            "G social history"
+          ],
+          "answer": [
+            "B",
+            "C",
+            "F"
+          ]
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 28–30\nComplete the sentences below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "content": "- The tribal park covers {{28}} hectares.\n- Sandra suggests that they share the {{29}} for transport.\n- She says they could also explore the local {{30}}.",
+          "answers": {
+            "28": [
+              "12,000",
+              "12000",
+              "twelve thousand"
+            ],
+            "29": [
+              "horses"
+            ],
+            "30": [
+              "caves"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 3, you will hear a student called Sandra talking to her tutor about a draft proposal she has written for a competition. First, you have some time to look at questions 21 to 24. Now listen carefully and answer questions 21 to 24.\nTUTOR: Right, Sandra. You wanted to see me to get some feedback on your group's proposal, the one you're submitting for the Geography Society Field Trip competition. I've had a look through your proposal, and I think it's a really good choice. In fact, I only have a few things to say about it, but even in an outline document like this. You really have to be careful to avoid typos and problems with layout in the proposal, and even in the contents page. So read it through carefully before submitting it, OK?\nSANDRA: Will do.\nTUTOR: And I've made a few notes on the proposal about things which could have been better sequenced.\nSANDRA: OK.\nTUTOR: As for the writing itself, I've annotated the proposal as and where I thought it could be improved. Generally speaking, I feel you've often used complex structures and long sentences for the sake of it, and as a consequence, although your paragraphing and inclusion of subheadings help. It's quite hard to follow your train of thought at times. Oh, so cut them down a bit, can you?\nSANDRA: Really?\nTUTOR: Yes, and don't forget simple formatting like numbering.\nSANDRA: Didn't I use page numbers?\nTUTOR: I didn't mean that. Look, you've remembered to include headers and footers, which is good, but listing ideas clearly is important. Number them or use bullet points, which is even clearer. Then you'll focus the reader on your main points. I thought your suggestion to go to the Navajo tribal park was a very good idea.\nSANDRA: I've always wanted to go there. My father was a great fan of cowboy films and the Wild West, so I was subjected to seeing all the epics. Many of which were shot there. As a consequence, it feels very familiar to me, and it's awesome both geographically and visually. So it's somewhere I've always wanted to visit. The subsequent research I did, and the online photographs made me even keener.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 25 to 30. Now listen and answer questions 25 to 30.\nTUTOR: Interesting. Right, let's look at the content of your proposal now.\nSANDRA: Did you find it comprehensive enough?\nTUTOR: Well, yes and no. You've listed several different topics on your contents page. But I'm not sure they're all relevant.\nSANDRA: No? well, I thought that from the perspective of a field trip, one thing I needed to focus on was the sandstone plateau and cliffs themselves. Uh. The way they tower up from the flat landscape is just amazing. The fact that the surrounding softer rocks were eroded by wind and rain, leaving these huge outcrops high above the plain. It's hardly surprising that tourists flock to see the area.\nTUTOR: Well, yes, I'd agree with including those points.\nSANDRA: And then the fact that it's been home to Native American Navajos, and all the social history that goes with that. The hardships they endured trying to save their territory from the invading settlers, their culture is so rich, all those wonderful stories.\nTUTOR: Well, I agree it's interesting, but it's not immediately relevant to your proposal, Sandra. So, at this stage, I suggest you focus on other considerations. I think an indication of what the students on the trip could actually do when they get there should be far more central, so that certainly needs to be included, and to be expanded upon. And I'd like to see something about the local wildlife and vegetation too, not that I imagine there's much to see. Presumably the tourist invasion hasn't helped.\nSANDRA: OK, I'll do some work on those two areas as well, uh, but you're right, there's not much apart from some very shallow rooted species. Although it's cold and snowy there in the winter, the earth is baked so hard in the summer sun that rainwater can't penetrate. Hmm. So it's a case of flood or drought really.\nTUTOR: So I understand. Now, before we look at everything in more detail, I've got a few factual questions for you. It would be a good idea to include the answers in your finished proposal. Because they're missing from your draft.\nSANDRA: Fine.\nTUTOR: So you mention the monoliths and the spires which was good, but what area does the tribal park cover? Do you know?\nSANDRA: 12,000 hectares, and the plain is at about 5,850 meters above sea level.\nTUTOR: Hmm, larger than I expected. OK, where's the nearest accommodation? That's a practical detail that you haven't included. Have you done any research on that?\nSANDRA: Yes, there's nowhere to stay in the park itself. But there's an old trading post called Goulding quite near. All kinds of tours start from Goulding, too.\nTUTOR: Hmm. What kind of tours?\nSANDRA: Well the most popular are in 4 wheel drive jeeps, but I wouldn't recommend hiring those. Uh. I think the best way to appreciate the area would be to hire horses instead. And trek around on those. Biking is not allowed, and it's impossible to drive around the area in private vehicles. The tracks are too rough.\nTUTOR: OK, lastly, what else is worth visiting there?\nSANDRA: There are several caves, but I haven't looked into any details. I'll find out about them.\nTUTOR: OK, good. Now what I'd like to know is more about...\nANNOUNCER: That is the end of section 3. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "21": "And I've made a few notes on the proposal about things which could have been better sequenced.",
+        "22": "Generally speaking, I feel you've often used complex structures and long sentences for the sake of it, and as a consequence, although your paragraphing and inclusion of subheadings help.",
+        "23": "Look, you've remembered to include headers and footers, which is good, but listing ideas clearly is important.",
+        "24": "My father was a great fan of cowboy films and the Wild West, so I was subjected to seeing all the epics.",
+        "25": "well, I thought that from the perspective of a field trip, one thing I needed to focus on was the sandstone plateau and cliffs themselves.",
+        "26": "well, I thought that from the perspective of a field trip, one thing I needed to focus on was the sandstone plateau and cliffs themselves.",
+        "27": "well, I thought that from the perspective of a field trip, one thing I needed to focus on was the sandstone plateau and cliffs themselves.",
+        "28": "12,000 hectares, and the plain is at about 5,850 meters above sea level.",
+        "29": "I think the best way to appreciate the area would be to hire horses instead.",
+        "30": "There are several caves, but I haven't looked into any details."
+      }
+    },
+    {
+      "part": 4,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 31–40\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "# Geography\n### Studying geography helps us to understand:\n- the effects of different processes on the {{31}} of the Earth\n- the dynamic between {{32}} and population\n### Two main branches of study:\n- physical features\n- human lifestyles and their {{33}}\n### Specific study areas:\n- biophysical, topographic, political, social, economic, historical and {{34}} geography, and also cartography\n### Key point:\n- geography helps us to understand our surroundings and the associated {{35}}\n### What do geographers do?\n- find data – e.g. conduct censuses, collect information in the form of {{36}} using computer and satellite technology\n- analyse data – identify {{37}}, e.g. cause and effect\n- publish findings in form of:\n  - a) maps: easy to carry; can show physical features of large and small areas; BUT a two-dimensional map will always have some {{38}}\n  - b) aerial photos: can show vegetation problems, {{39}} density, ocean floor etc.\n  - c) Landsat pictures sent to receiving stations: used for monitoring {{40}} conditions etc.",
+          "answers": {
+            "31": [
+              "surface"
+            ],
+            "32": [
+              "environment"
+            ],
+            "33": [
+              "impact"
+            ],
+            "34": [
+              "urban"
+            ],
+            "35": [
+              "problems"
+            ],
+            "36": [
+              "images"
+            ],
+            "37": [
+              "patterns"
+            ],
+            "38": [
+              "distortion"
+            ],
+            "39": [
+              "traffic"
+            ],
+            "40": [
+              "weather"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 4, you will hear a lecturer's introduction to a geography module. First, you have some time to look at questions 31 to 40. Now listen carefully and answer questions 31 to 40.\nSPEAKER: So, welcome to your introductory geography lecture. We'll begin with some basics. Firstly, what do we learn by studying geography? Well, we learn a great deal about all the processes that have affected and that continue to affect the Earth's surface, but we learn far more than that. Because studying geography also informs us about the different kinds of relationships that develop between a particular environment and the people that live there. OK, we like to think of geography as having two main branches. There's the study of the nature of our planet, its physical features, what it actually looks like. And then there's the study of the ways in which we choose to live, and of the impact of those on our planet. Our current use of carbon fuels is a good example of that. But there are more specific study areas to consider too, and we'll be looking at each of these in turn throughout the semester. These include biophysical geography. By which I mean the study of the natural environment and all its living things. Then there's topography, that looks at the shapes of the land and oceans. There's the study of political geography, and social geography too, of course, which is the study of communities of people. We have economic geography. In which we examine all kinds of resources and their use, agriculture for example. Next comes historical geography, the understanding of how people and their environments, and the ways they interact have changed over a period of time. And urban geography, an aspect I'm particularly interested in, which takes as its focus the location of cities, the services that those cities provide, and migration of people to and from such cities. And lastly, we have cartography. That's the art and science of map making, you'll be doing a lot of that. So, to summarize before we continue, we now have our key answer. Studying this subject is important, because without geographical knowledge, we would know very little about our surroundings. And we wouldn't be able to identify all the problems that relate to them. So, by definition, we wouldn't be in an informed position to work out how to solve any of them. OK, now for some practicalities. What do geographers actually do? Well, we collect data to begin with. You'll be doing a lot of that on your first field trip. How do we do this? There are several means. We might for example conduct a census, count a population in a given area, perhaps. We also need images of the Earth's surface which we can produce by means of computer generation technology, or with the help of satellite relays. We've come a very long way from the early exploration of the world by sailing ships. When geographers only had pens and paper at their disposal. After we've gathered our information, we must analyze it. We need to look for patterns, most commonly those of causes and consequences. This kind of information helps us to predict and resolve problems that could affect the world we live in, but we don't keep all this information confidential. We then need to publish our findings, so that other people can access it and be informed by it. And one way in which this information can be published is in the form of maps. You'll all have used one at some stage of your life already. Let's consider the benefits of maps from a geographer's perspective. Maps can be folded and put in a pocket. And can provide a great store of reference when they're collected into an atlas. They can depict the physical features of the entire planet if necessary, or just a small part of it in much greater detail. But there is a drawback. You can't exactly replicate something that is three dimensional like our planet on a flat piece of paper, because paper has only two dimensions. And that means there'll always be a certain degree of distortion on a map. It can't be avoided. We can also use aerial photographs, pictures taken by cameras at high altitude above the earth. These are great for showing all kinds of geographical features that are not easy to see from the ground. You can easily illustrate areas of diseased trees, or how much traffic is on the roads at a given time, or information about deep seabeds for example. Then, there are landsats. These are satellites that circle the earth and transmit visual information to computers at receiving stations. They circle the earth several times a day. And can provide a mass of information. You'll all be familiar with the information they give us about the weather for example. So what we're going to do now is look at a short presentation in which you'll see all these tools.\nANNOUNCER: That is the end of Section 4. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "31": "Well, we learn a great deal about all the processes that have affected and that continue to affect the Earth's surface, but we learn far more than that.",
+        "32": "Because studying geography also informs us about the different kinds of relationships that develop between a particular environment and the people that live there.",
+        "33": "And then there's the study of the ways in which we choose to live, and of the impact of those on our planet.",
+        "34": "And urban geography, an aspect I'm particularly interested in, which takes as its focus the location of cities, the services that those cities provide, and migration of people to and from such cities.",
+        "35": "And we wouldn't be able to identify all the problems that relate to them.",
+        "36": "We also need images of the Earth's surface which we can produce by means of computer generation technology, or with the help of satellite relays.",
+        "37": "We need to look for patterns, most commonly those of causes and consequences.",
+        "38": "And that means there'll always be a certain degree of distortion on a map.",
+        "39": "You can easily illustrate areas of diseased trees, or how much traffic is on the roads at a given time, or information about deep seabeds for example.",
+        "40": "You'll all be familiar with the information they give us about the weather for example."
+      }
+    }
+  ]
+}

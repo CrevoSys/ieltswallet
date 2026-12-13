@@ -1,0 +1,444 @@
+{
+  "book": 8,
+  "test": 3,
+  "parts": [
+    {
+      "part": 1,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 1–3\nComplete the form below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "content": "# Rented Properties Customer's Requirements\n- Name: Steven Godfrey\n- Example: No. of bedrooms: four\n- Preferred location: in the {{1}} area of town\n- Maximum monthly rent: £{{2}}\n- Length of let required: {{3}}\n- Starting: September 1st",
+          "answers": {
+            "1": [
+              "central"
+            ],
+            "2": [
+              "600"
+            ],
+            "3": [
+              "2 years",
+              "two years"
+            ]
+          }
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 4–8\nComplete the table below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "columns": [
+            "Address",
+            "Rooms",
+            "Monthly rent",
+            "Problem"
+          ],
+          "rows": [
+            [
+              "Oakington Avenue",
+              "living/dining room, separate kitchen",
+              "£550",
+              "no {{4}}"
+            ],
+            [
+              "Mead Street",
+              "large living room and kitchen, bathroom and a cloakroom",
+              "£580",
+              "the {{5}} is too large"
+            ],
+            [
+              "Hamilton Road",
+              "living room, kitchen-diner, and a {{6}}",
+              "£550",
+              "too {{7}}"
+            ],
+            [
+              "Devon Close",
+              "living room, dining room, small kitchen",
+              "£{{8}}",
+              "none"
+            ]
+          ],
+          "answers": {
+            "4": [
+              "garage"
+            ],
+            "5": [
+              "garden"
+            ],
+            "6": [
+              "study"
+            ],
+            "7": [
+              "noisy"
+            ],
+            "8": [
+              "595"
+            ]
+          }
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 9 and 10\nChoose TWO letters, A–E.",
+          "ids": [
+            9,
+            10
+          ],
+          "max": 2,
+          "text": "Which TWO facilities in the district of Devon Close are open to the public at the moment?",
+          "options": [
+            "A museum",
+            "B concert hall",
+            "C cinema",
+            "D sports centre",
+            "E swimming pool"
+          ],
+          "answer": [
+            "B",
+            "E"
+          ]
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 1, you will hear an estate agent talking to a customer who wants to rent a house. First, you have some time to look at questions 1 to 8. You will see that there is an example that has been done for you. On this occasion only, the conversation relating to this will be played first.\nWOMAN: Good morning. How can I help you?\nMAN: Hello, I'm interested in renting a house somewhere in the town.\nWOMAN: Right. Uh. Could I have your name please?\nMAN: Yes, it's Steven Godfrey.\nWOMAN: And tell me how many bedrooms you're looking for.\nMAN: Well, we'd need four, because I'm going to share the house with three friends.\nANNOUNCER: The number of bedrooms needed is four, so 4 has been written in the space. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Listen carefully and answer questions 1 to 8.\nWOMAN: Good morning. How can I help you?\nMAN: Hello, I'm interested in renting a house somewhere in the town.\nWOMAN: Right, uh, could I have your name please?\nMAN: Yes, it's Steven Godfrey.\nWOMAN: And tell me how many bedrooms you're looking for.\nMAN: Well, we'd need four, because I'm going to share the house with 3 friends.\nWOMAN: OK, there are several of that size on our books. They mostly belong to families who are working abroad at the moment. What about the location?\nMAN: It'd be nice to be central.\nWOMAN: Uh. That might be difficult, as most houses of that size are in the suburbs. Still, there are a few. What's your upper limit for the rent?\nMAN: We'd like something around £500 a month, but we could go up to £600 if we have to. But we can't go beyond that.\nWOMAN: Do you know how long you want to rent the house for? The minimum let is six months as you probably realize.\nMAN: We're at college here for two years, and we don't wanna have to move during that time if we can avoid it.\nWOMAN: Right, and how soon do you want to move in? All our lets start on the 1st of the month.\nMAN: Well, as soon as possible really, so that means September 1st.\nWOMAN: OK, let me have a look at what we've got. Uh. We have photographs of all the houses on our books, so you can get an idea of what they're like. There's this one in Oakington Avenue, at £550 a month, combined living room and dining room with a separate kitchen. It doesn't have a garage, though you can park in the road.\nMAN: We'd prefer to have one if possible.\nWOMAN: Right, then have a look at this house in Mead Street. It's got a very large living room and kitchen, bathroom, cloakroom.\nMAN: How much is it?\nWOMAN: That one's 580 it's very well furnished and equipped. It also has plenty of space for parking, and it's available for a minimum of a year. Oh, and there's a big garden.\nMAN: I don't think we could cope with that to be honest. We'll be too busy to look after it.\nWOMAN: OK. Then there's this older house in Hamilton Road. Living room, kitchen, diner, and it has a study. Uh. 550 a month.\nMAN: That looks rather nice, but whereabouts in Hamilton road?\nWOMAN: Towards the western end.\nMAN: Oh, that'll be very noisy. I know the area.\nWOMAN: Yes, it's pretty lively, but some people like it though. Well, what about this house in Devon Close?\nMAN: That looks lovely.\nWOMAN: There's a big demand for houses in that area, so prices tend to be quite high, but this one hasn't been decorated for a few years, which has kept the rent down a bit. It's got a living room, dining room, and small kitchen, and it's 595 a month. I think it would suit you from what you've said.\nMAN: Hmm. It sounds fine.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 9 and 10. Now listen and answer questions 9 and 10.\nMAN: Why is that part of town so popular?\nWOMAN: Well, there's a big scheme to improve the district, and it'll soon have the best facilities for miles around.\nMAN: What sort of thing?\nWOMAN: There's a big sports center under construction, which will be very impressive when it's finished. In fact, the swimming pool already opened, ahead of schedule, and it's attracting a lot of people.\nMAN: what about cinemas? Are there any in the area?\nWOMAN: The only one closed down last year, and it's now in the process of being converted into a film museum. The local people are trying to get a new cinema added to the scheme.\nMAN: I think I heard something about a plan to replace the existing concert hall with a larger one.\nWOMAN: Oh, that's due to start next year.\nMAN: Well, it sounds an interesting area to live in. Hmm. Could I go and see the house please?\nWOMAN: Yes, of course.\nANNOUNCER: That is the end of section 1. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "It'd be nice to be central.",
+        "2": "We'd like something around £500 a month, but we could go up to £600 if we have to.",
+        "3": "We're at college here for two years, and we don't wanna have to move during that time if we can avoid it.",
+        "4": "It doesn't have a garage, though you can park in the road.",
+        "5": "Oh, and there's a big garden.",
+        "6": "Living room, kitchen, diner, and it has a study.",
+        "7": "Oh, that'll be very noisy.",
+        "8": "It's got a living room, dining room, and small kitchen, and it's 595 a month.",
+        "9": "In fact, the swimming pool already opened, ahead of schedule, and it's attracting a lot of people.",
+        "10": "In fact, the swimming pool already opened, ahead of schedule, and it's attracting a lot of people."
+      }
+    },
+    {
+      "part": 2,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 11–16\nComplete the notes below.\nWrite NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+          "content": "# THE NATIONAL ARTS CENTRE\n- Well known for: {{11}}\n### Complex consists of:\n- concert rooms, theatres, cinemas, art galleries, public library, restaurants, a {{12}}\n### Historical background:\n- 1940 – area destroyed by bombs\n- 1960s–1970s – Centre was {{13}} and built\n- in {{14}} – opened to public\n\n- Managed by: the {{15}}\n- Open: {{16}} days per year",
+          "answers": {
+            "11": [
+              "classical music"
+            ],
+            "12": [
+              "bookshop",
+              "book shop"
+            ],
+            "13": [
+              "planned"
+            ],
+            "14": [
+              "1983"
+            ],
+            "15": [
+              "City Council"
+            ],
+            "16": [
+              "363"
+            ]
+          }
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 17–20\nComplete the table below.\nWrite NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
+          "columns": [
+            "Day",
+            "Time",
+            "Event",
+            "Venue",
+            "Ticket price"
+          ],
+          "rows": [
+            [
+              "Monday and Tuesday",
+              "7.30 p.m.",
+              "'The Magic Flute' (opera by Mozart)",
+              "{{17}}",
+              "from £8.00"
+            ],
+            [
+              "Wednesday",
+              "8.00 p.m.",
+              "'{{18}}' (Canadian film)",
+              "Cinema 2",
+              "£{{19}}"
+            ],
+            [
+              "Saturday and Sunday",
+              "11 a.m. to 10 p.m.",
+              "'{{20}}' (art exhibition)",
+              "Gallery 1",
+              "free"
+            ]
+          ],
+          "answers": {
+            "17": [
+              "Garden Hall",
+              "the Garden Hall"
+            ],
+            "18": [
+              "Three Lives"
+            ],
+            "19": [
+              "4.50"
+            ],
+            "20": [
+              "Faces of China"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 2, you will hear a man talking on the radio about a national arts center. First, you have some time to look at questions 11 to 16. Now listen carefully and answer questions 11 to 16.\nDAVE GREEN: Hello, and welcome to Focus on the Arts. I'm your host, Dave Green, and this is your very own local radio program. Every Friday evening, we put the spotlight on different arts and culture facilities. And look at the shows and events that are on offer in the coming week, and today the focus is on the National Arts Center. Now, if you don't already know it yourself, I'm sure you've all heard of it. It's famous throughout the world as one of the major venues for classical music. But did you know that it's actually much more than just a place to hear concerts? The center itself is a huge complex that caters for a great range of arts. Under a single roof, it houses concert rooms, theaters, cinemas, art galleries, and a wonderful public library, as well as service facilities including 3 restaurants and a bookshop. So, at any one time, the choice of entertainment there is simply enormous. So, how did they manage to build such a big arts complex right in the heart of the city? Well, the area was completely destroyed by bombs during the war in 1940. So the opportunity was taken to create a cultural center that would be what they called: 'the City's Gift to the Nation'. Of course, it took a while for such a big project to get started, but it was planned in the 60s, built in the 70s, and eventually opened to the public in 1983. Ever since then, it has proved to be a great success. It's not privately owned, like many arts centers, but is still in public hands - it's run by the City Council. Both our National Symphony Orchestra and National Theatre Company were involved in the planning of the project. And they're now based there, giving regular performances every week. And as the center is open 363 days of the year, there are plenty of performances to choose from.\nANNOUNCER: Before you hear the rest of the broadcast, you have some time to look at question 17 to 20. Now listen and answer question 17 to 20.\nDAVE GREEN: So, to give you some idea of what's on, and to help you choose from the many possibilities, we've made a selection of the star attractions. If you're interested in classical music, then we recommend you go along to the National on either Monday or Tuesday evening at 7:30 for a spectacular production of The Magic Flute, probably the most popular of all Mozart's operas. It's in the Garden Hall, and tickets start at only £8, but you'll have to be early if you want to get them that cheap. And remember, it's only on for those two evenings. For those more interested in the cinema, you might like to see the new Canadian film, which is showing on Wednesday evening at 8 pm in Cinema 2. And that's called Three Lives. It's had fantastic reviews, and tickets cost just £4.50, which is a reduction on the usual price of £5.50. So, it's really good value, especially for such a great movie. But you can see the center's main attraction at the weekend, because on Saturday and Sunday, 11:00 am to 10:00 pm, they're showing a wonderful new exhibition that hasn't been seen anywhere else in Europe yet. It's a collection of Chinese art called 'Faces of China'. That's in Gallery 1, and it has some really fascinating paintings and sculptures by leading artists from all over China. And the good news is that it's completely free, so don't miss it. So why not go along to the National Arts Center next week for one or all of these great events? And you can always pick up a program and check out all the other performances and exhibitions on offer or coming soon on almost every day of the year. Next week, we'll be looking at the new Museum of Science.\nANNOUNCER: That is the end of Section 2. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "It's famous throughout the world as one of the major venues for classical music.",
+        "12": "Under a single roof, it houses concert rooms, theaters, cinemas, art galleries, and a wonderful public library, as well as service facilities including 3 restaurants and a bookshop.",
+        "13": "Of course, it took a while for such a big project to get started, but it was planned in the 60s, built in the 70s, and eventually opened to the public in 1983.",
+        "14": "Of course, it took a while for such a big project to get started, but it was planned in the 60s, built in the 70s, and eventually opened to the public in 1983.",
+        "15": "It's not privately owned, like many arts centers, but is still in public hands - it's run by the City Council.",
+        "16": "And as the center is open 363 days of the year, there are plenty of performances to choose from.",
+        "17": "It's in the Garden Hall, and tickets start at only £8, but you'll have to be early if you want to get them that cheap.",
+        "18": "And that's called Three Lives.",
+        "19": "It's had fantastic reviews, and tickets cost just £4.50, which is a reduction on the usual price of £5.50.",
+        "20": "It's a collection of Chinese art called 'Faces of China'."
+      }
+    },
+    {
+      "part": 3,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 21–26\nChoose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 21,
+              "text": "Paul decided to get work experience in South America because he wanted",
+              "options": [
+                "A to teach English there.",
+                "B to improve his Spanish.",
+                "C to learn about Latin American life."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 22,
+              "text": "What project work did Paul originally intend to get involved in?",
+              "options": [
+                "A construction",
+                "B agriculture",
+                "C tourism"
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 23,
+              "text": "Why did Paul change from one project to another?",
+              "options": [
+                "A His first job was not well organised.",
+                "B He found doing the routine work very boring.",
+                "C The work was too physically demanding."
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 24,
+              "text": "In the village community, he learnt how important it was to",
+              "options": [
+                "A respect family life.",
+                "B develop trust.",
+                "C use money wisely."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 25,
+              "text": "What does Paul say about his project manager?",
+              "options": [
+                "A He let Paul do most of the work.",
+                "B His plans were too ambitious.",
+                "C He was very supportive of Paul."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 26,
+              "text": "Paul was surprised to be given",
+              "options": [
+                "A a computer to use.",
+                "B so little money to live on.",
+                "C an extension to his contract."
+              ],
+              "answer": [
+                "A"
+              ]
+            }
+          ],
+          "title": "Latin American studies"
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 27–30\nWhat does Paul decide about each of the following modules?\nWrite the correct letter, A, B or C, next to Questions 27–30.",
+          "title": "Module",
+          "optionsTitle": "Decision",
+          "options": [
+            "A He will do this.",
+            "B He might do this.",
+            "C He won't do this."
+          ],
+          "questions": [
+            {
+              "id": 27,
+              "text": "Gender Studies in Latin America",
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 28,
+              "text": "Second Language Acquisition",
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 29,
+              "text": "Indigenous Women's Lives",
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 30,
+              "text": "Portuguese Language Studies",
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 3, you will hear a university tutor and a new student called Paul, discussing Paul's work experience and Latin American Studies course. First, you have some time to look at questions 21 to 26. Now listen carefully, and answer questions 21 to 26.\nWOMAN: I've been reading your personal statement, Paul. First, let's talk about your work experience in South America. What took you there? Was it to gain more fluency in Spanish?\nPAUL: Well, as I'm combining Spanish with Latin American studies, my main idea was to find out more about the way people lived there. My spoken Spanish was already pretty good, in fact.\nWOMAN: Hmm. So you weren't too worried about language barriers?\nPAUL: No. In fact, I ended up teaching English there, although that wasn't my original choice of work.\nWOMAN: I see. How did you find out about all this?\nPAUL: I found an agency that runs all kinds of voluntary projects in South America.\nWOMAN: What kind of work?\nPAUL: Well, there were several possibilities.\nWOMAN: You mean construction? Engineering work?\nPAUL: Yes, getting involved in building projects was an option. Then there was tourism. Taking tourists for walks around the volcanoes, which I actually chose to do, and then there was work with local farmers.\nWOMAN: Hmm, but you didn't continue with that project, why not?\nPAUL: Hmm, because I never really knew whether I'd be needed or not. I'd thought it might be difficult physically, but I was certainly fit enough. No, I wanted to do something that had more of a proper structure to it, I suppose. I get demotivated otherwise.\nWOMAN: What do you think you learned from your experience? It must have been a great opportunity to examine community life.\nPAUL: Yes, but it was difficult at first to be accepted by the locals. It was a very remote village, and some of them were reluctant to speak to me. Although they were always interested in my clothes, and how much I had to pay for them.\nWOMAN: Well, that's understandable.\nPAUL: Yes, but things soon improved. What struck me was that when people became more comfortable with me and less suspicious, we really connected with each other in a meaningful way.\nWOMAN: You made good friends?\nPAUL: Yes, with two of the families in particular.\nWOMAN: Good. What about management? Did you have a project manager?\nPAUL: Yes, and he gave me lots of advice and guidance.\nWOMAN: And was he good at managing too?\nPAUL: That wasn't his strong point. I think he was often more interested in the academic side of things than filing reports. He was a bit of a dreamer.\nWOMAN: Uh. And did you have a contract?\nPAUL: I had to stay for a minimum of 3 months. My parents were surprised when I asked to stay longer, 6 months in the end. I was so happy there.\nWOMAN: And did anything on the administration side of things surprise you? What was the food and lodging like?\nPAUL: Hmm. Simple. But there was plenty to eat, and I only paid $7 a day for that, which was amazing, really. And they gave me all the equipment I needed, even a laptop.\nWOMAN: You didn't expect that then?\nPAUL: No.\nWOMAN: Well, I'll look forward to hearing more.\nANNOUNCER: Before you hear the rest of the discussion, you have some time to look at questions 27 to 30. Now listen and answer questions 27 to 30.\nWOMAN: But now let's look at these modules. You'll need to start thinking about which ones you'll definitely want to study. The first one here is Gender Studies in Latin America. Hmm. It looks at how gender analysis is reconfiguring civil society in Latin America. Women are increasingly occupying positions in government, and in other elected leadership positions in Latin America. I think you'd find it interesting.\nPAUL: If it was to do with people in the villages rather than those in the public sphere, I would.\nWOMAN: OK. What about second language acquisition?\nPAUL: Do you think I'd find that useful?\nWOMAN: Well, you've had some practical experience in the field, I think it would be.\nPAUL: I hadn't thought about that. I'll put that down as a definite then.\nWOMAN: OK, what about indigenous women's lives? That sounds appropriate.\nPAUL: I thought so too, but I looked at last year's exam questions, and that changed my mind.\nWOMAN: Uh. Don't judge the value of the course on that. Maybe talk to some other students first, and we can talk about it again later. OK? Yes, and lastly, will you sign up for Portuguese lessons?\nPAUL: My Spanish is good, so would I find that module easy?\nWOMAN: Hmm. Not necessarily. Some people find that Spanish interferes with learning Portuguese, getting the accent right too. It's quite different in a lot of ways.\nPAUL: Well, I'd much sooner do something else then.\nWOMAN: All right, now what we need to do is...\nANNOUNCER: That is the end of section 3. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "21": "Well, as I'm combining Spanish with Latin American studies, my main idea was to find out more about the way people lived there.",
+        "22": "Taking tourists for walks around the volcanoes, which I actually chose to do, and then there was work with local farmers.",
+        "23": "No, I wanted to do something that had more of a proper structure to it, I suppose.",
+        "24": "What struck me was that when people became more comfortable with me and less suspicious, we really connected with each other in a meaningful way.",
+        "25": "Yes, and he gave me lots of advice and guidance.",
+        "26": "And they gave me all the equipment I needed, even a laptop.",
+        "27": "If it was to do with people in the villages rather than those in the public sphere, I would.",
+        "28": "I'll put that down as a definite then.",
+        "29": "Maybe talk to some other students first, and we can talk about it again later.",
+        "30": "Well, I'd much sooner do something else then."
+      }
+    },
+    {
+      "part": 4,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 31–34\nChoose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 31,
+              "text": "Compared to introducing new business processes, attempts to copy existing processes are",
+              "options": [
+                "A more attractive.",
+                "B more frequent.",
+                "C more straightforward."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 32,
+              "text": "Most research into the repetition of success in business has",
+              "options": [
+                "A been done outside the United States.",
+                "B produced consistent findings.",
+                "C related to only a few contexts."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 33,
+              "text": "What does the speaker say about consulting experts?",
+              "options": [
+                "A Too few managers ever do it.",
+                "B It can be useful in certain circumstances.",
+                "C Experts are sometimes unwilling to give advice."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 34,
+              "text": "An expert's knowledge about a business system may be incomplete because",
+              "options": [
+                "A some details are difficult for workers to explain.",
+                "B workers choose not to mention certain details.",
+                "C details are sometimes altered by workers."
+              ],
+              "answer": [
+                "A"
+              ]
+            }
+          ],
+          "title": "Trying to repeat success"
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 35–40\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "# Setting up systems based on an existing process\n### Two mistakes – Manager tries to:\n- improve on the original process\n- create an ideal {{35}} from the best parts of several processes\n### Cause of problems\n- information was inaccurate\n- comparison between the business settings was invalid\n- disadvantages were overlooked, e.g. effect of changes on {{36}}\n### Solution\n- change {{37}}\n- impose rigorous {{38}}\n- copy original very closely:\n  - physical features of the {{39}}\n  - the {{40}} of original employees",
+          "answers": {
+            "35": [
+              "combination"
+            ],
+            "36": [
+              "safety"
+            ],
+            "37": [
+              "attitudes"
+            ],
+            "38": [
+              "controls"
+            ],
+            "39": [
+              "factory"
+            ],
+            "40": [
+              "skills"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 4, you will hear a lecture about success in business systems. First, you have some time to look at questions 31 to 40. Now listen carefully and answer questions 31 to 40.\nSPEAKER: Good morning everyone. In the last few lectures, I've been dealing with business finance, but now I'm going to move on to business systems. And in today's lecture, I'm going to talk about what can go wrong when businesses try to copy their own best practices. Once a business has successfully introduced a new process, managing a branch bank say, or selling a new product, the parent organization naturally wants to repeat that success. And capture it if possible on a bigger scale. The goal then is to utilize existing knowledge, and not to generate new knowledge. It's a less glamorous activity than pure innovation, but it actually happens more often as a matter of fact. However surprisingly getting things right the second time is not necessarily any simpler than it was the first time. Now, there's been a lot of research into how companies can repeat their previous successes. And it certainly hasn't been confined to the United States. It seems that most large industries are trying to repeat their own successes. And manage the knowledge they've acquired. But even so, it has been shown that the overwhelming majority of attempts fail. A host of studies confirm this, covering a wide range of business settings, branch banks, retail stores, real estate agencies, factories, call centers, to name but a few. So why do so few managers get things right the second or third time? Let's consider one reason for failure. Placing too much trust in the people who are running the successful operation, the experts, shall we say? Managers who want to apply existing knowledge typically start off by going to an expert, uh, such as the person who designed and is running a successful department store. And picking their brains. Now this approach can be used if you want to gain a rough understanding of a particular system, or understand smaller isolated problems. The trouble is, even the expert doesn't fully grasp the whole thing, because when it comes to complex systems, the individual components of the process are interwoven with one another. The expert never has complete access to the necessary information, and the situation's complicated even further by the fact that experts are usually not aware of their own ignorance. The ignorance can take various forms, uh, for instance, a lot of details of the system are invisible to managers. Some may be difficult to describe, learned on the job, and well known by workers perhaps, but impossible to describe in a way that's helpful. And there are some things that people know or do that they're not even aware of. Now, let's consider two types of mistake that can occur when a manager actually starts to set up a duplicate system to replicate a successful process. Firstly, perhaps he forgets that he was just trying to copy another process, and starts trying to improve on it. Another mistake is trying to use the best parts of various different systems in the hope of creating the perfect combination. Unfortunately, attempts like these usually turn out to be misguided and lead to problems. Why? Uh. Well for various reasons. Perhaps there weren't really any advantages after all, because the information wasn't accurate, or perhaps the business settings weren't really comparable. More typically, the advantages are real enough, but there are also disadvantages that have been overlooked. Uh. For example. The modifications might compromise safety in some way. So what's the solution? Well, I don't intend to suggest that it's easy to get things right the second time. It's not, but the underlying problem has more to do with attitudes than the actual difficulty of the task, and there are ways of getting it right. These involve adjusting attitudes first of all, being more realistic and cautious really. Secondly, they involve exerting strict controls on the organizational and operational systems, and this in turn means copying the original as closely as possible, not merely duplicating the physical characteristics of the factory, but also duplicating the skills that the original employees had. Reliance on a template like this offers the huge advantage of built-in consistency.\nANNOUNCER: That is the end of Section 4. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "31": "It's a less glamorous activity than pure innovation, but it actually happens more often as a matter of fact.",
+        "32": "A host of studies confirm this, covering a wide range of business settings, branch banks, retail stores, real estate agencies, factories, call centers, to name but a few.",
+        "33": "Now this approach can be used if you want to gain a rough understanding of a particular system, or understand smaller isolated problems.",
+        "34": "Some may be difficult to describe, learned on the job, and well known by workers perhaps, but impossible to describe in a way that's helpful.",
+        "35": "Another mistake is trying to use the best parts of various different systems in the hope of creating the perfect combination.",
+        "36": "The modifications might compromise safety in some way.",
+        "37": "These involve adjusting attitudes first of all, being more realistic and cautious really.",
+        "38": "Secondly, they involve exerting strict controls on the organizational and operational systems, and this in turn means copying the original as closely as possible, not merely duplicating the physical characteristics of the factory, but also duplicating the skills that the original employees had.",
+        "39": "Secondly, they involve exerting strict controls on the organizational and operational systems, and this in turn means copying the original as closely as possible, not merely duplicating the physical characteristics of the factory, but also duplicating the skills that the original employees had.",
+        "40": "Secondly, they involve exerting strict controls on the organizational and operational systems, and this in turn means copying the original as closely as possible, not merely duplicating the physical characteristics of the factory, but also duplicating the skills that the original employees had."
+      }
+    }
+  ]
+}
