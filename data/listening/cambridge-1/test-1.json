@@ -1,0 +1,491 @@
+{
+  "book": 1,
+  "test": 1,
+  "parts": [
+    {
+      "part": 1,
+      "groups": [
+        {
+          "type": "map",
+          "instruction": "Question 1\nChoose the correct picture, A, B, C or D.",
+          "title": "What does her briefcase look like?",
+          "image": "/assets/maps/listening/cambridge-1-test-1-part-1-1.jpg",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "questions": [
+            {
+              "id": 1,
+              "text": "What does her briefcase look like?",
+              "answer": [
+                "A"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "map",
+          "instruction": "Question 2\nChoose the correct picture, A, B, C or D.",
+          "title": "Which picture shows the distinguishing features?",
+          "image": "/assets/maps/listening/cambridge-1-test-1-part-1-2.jpg",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "questions": [
+            {
+              "id": 2,
+              "text": "Which picture shows the distinguishing features?",
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "instruction": "Question 3\nChoose the correct letter, A, B, C or D.\nExample: What has the woman lost? A (a briefcase)",
+          "questions": [
+            {
+              "id": 3,
+              "text": "What did she have inside her briefcase?",
+              "options": [
+                "A wallet, pens and novel",
+                "B papers and wallet",
+                "C pens and novel",
+                "D papers, pens and novel"
+              ],
+              "answer": [
+                "D"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "map",
+          "instruction": "Question 4\nChoose the correct picture, A, B, C or D.",
+          "title": "Where was she standing when she lost her briefcase?",
+          "image": "/assets/maps/listening/cambridge-1-test-1-part-1-3.jpg",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "questions": [
+            {
+              "id": 4,
+              "text": "Where was she standing when she lost her briefcase?",
+              "answer": [
+                "D"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "map",
+          "instruction": "Question 5\nChoose the correct picture, A, B, C or D.",
+          "title": "What time was it when she lost her briefcase?",
+          "image": "/assets/maps/listening/cambridge-1-test-1-part-1-4.jpg",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "questions": [
+            {
+              "id": 5,
+              "text": "What time was it when she lost her briefcase?",
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 6–10\nComplete the form below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "# PERSONAL DETAILS FORM\n- Name: Mary {{6}}\n- Address: Flat 2, {{7}} {{8}} Road, Canterbury\n- Telephone: {{9}}\n- Estimated value of lost item: £{{10}}",
+          "answers": {
+            "6": [
+              "Prescott"
+            ],
+            "7": [
+              "41"
+            ],
+            "8": [
+              "Fountain"
+            ],
+            "9": [
+              "752239"
+            ],
+            "10": [
+              "65"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 1, you will hear a telephone conversation between a woman and a police officer. First look at questions 1 to 5. For each of the questions, four alternatives are given. Decide which of the alternatives a, b, c or d. Best fits what you hear on the tape, and circle the appropriate letter. You will see that there is an example which has been done for you. On this occasion only, the conversation relating to the example will be played first.\nReceptionist: Good evening, City Police Station. Can I help you?\nWoman: Oh, hello. I'd like to report a stolen briefcase, please.\nReceptionist: Just a minute, and I'll put you through.\nANNOUNCER: The woman says she wants to report a stolen briefcase, so a has been circled. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Now listen carefully to the first part of the conversation, and answer questions 1 to 5.\nReceptionist: Good evening, City Police Station. Can I help you?\nWoman: Oh, hello. I'd like to report a stolen briefcase, please.\nReceptionist: Just a minute, and I'll put you through.\nPolice Officer: Lost property, can I help you?\nWoman: Oh, yes. I've had my briefcase stolen.\nPolice Officer: OK, I'll take some details. Tell me what it looks like first of all.\nWoman: Well, it's a soft leather one, you know, not a heavy box type like a man's.\nPolice Officer: Hmm. And how does it close?\nWoman: It's got buckles at the front, two of them, they're gold plated ones.\nPolice Officer: Fine. Uh. Was it locked?\nWoman: No, I'm afraid not.\nPolice Officer: Never mind. Any distinguishing features?\nWoman: Pardon?\nPolice Officer: Any marks or badges on it that make it stand out?\nWoman: Uh. Only the brand name.\nPolice Officer: And where's that?\nWoman: It's on the back, at the bottom, in the left-hand corner. It's Sagi. Oh, and there's a scratch. It's quite bad, but small, directly above the brand name. I did it recently putting it on my bike.\nPolice Officer: Right, got that. So, what did you have inside the briefcase?\nWoman: Well, all my papers from college. It's so frustrating, but thank goodness for computers, I haven't lost them completely.\nPolice Officer: Yes, you're lucky.\nWoman: I had my wallet in my pocket, so I didn't lose that. But there were also my pens which I got for my birthday, and a novel I was planning to read on the train.\nPolice Officer: Right, where exactly did you lose the briefcase?\nWoman: Well, I couldn't believe it. I was standing on the platform, it was right next to me.\nPolice Officer: You were holding it?\nWoman: I just put it down on the floor, but I could almost feel it beside me. I was watching for my tram because sometimes it comes early, and then next time I looked, my briefcase wasn't there.\nPolice Officer: And what time was this?\nWoman: It was it must have been about 5:20 no, a bit later. I'd say 5:30, because it was just getting crowded, and the train normally comes at about 5:35 (twenty-five to six).\nANNOUNCER: Before they continue their conversation, look at questions 6 to 10. As you listen to the rest of the conversation, complete the form by filling in the numbered spaces 6 to 10.\nPolice Officer: Right, if you'll just give me some personal details.\nWoman: Yes.\nPolice Officer: What name is it?\nWoman: I'm Mary Prescott.\nPolice Officer: Can you spell that?\nWoman: Yes, it's PRESCOTT.\nPolice Officer: And your address?\nWoman: Flat 2, 41, Fountain Road, Canterbury.\nPolice Officer: Fountain Road, yes, No. 41. And have you got a contact telephone number?\nWoman: Yes, it's 752239.\nPolice Officer: 752239. Fine. Uh. One last question, what would you say the value of your briefcase is?\nWoman: Including the contents?\nPolice Officer: Yes. Just a rough estimate is fine.\nWoman: Oh, I'm not sure. Well, the briefcase itself is quite new. I bought it last month for £40 I suppose about 65 pounds. The contents are worth about 20 or 25 pounds at least.\nPolice Officer: That's fine. Well, um, if you could come down to the station tomorrow, you can sign this form and have a look at what we've got here.\nWoman: OK, thanks. Bye.\nPolice Officer: Goodbye.\nANNOUNCER: That is the end of section 1. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "Well, it's a soft leather one, you know, not a heavy box type like a man's.",
+        "2": "It's on the back, at the bottom, in the left-hand corner.",
+        "3": "Well, all my papers from college.",
+        "4": "I was standing on the platform, it was right next to me.",
+        "5": "I'd say 5:30, because it was just getting crowded, and the train normally comes at about 5:35 (twenty-five to six).",
+        "6": "Yes, it's PRESCOTT.",
+        "7": "Flat 2, 41, Fountain Road, Canterbury.",
+        "8": "Flat 2, 41, Fountain Road, Canterbury.",
+        "9": "Yes, it's 752239.",
+        "10": "I bought it last month for £40 I suppose about 65 pounds."
+      }
+    },
+    {
+      "part": 2,
+      "groups": [
+        {
+          "type": "checkbox",
+          "instruction": "Questions 11–13\nTick the THREE other items which are mentioned in the news headlines.\nExample: ✓ Money promised for drought victims.",
+          "ids": [
+            11,
+            12,
+            13
+          ],
+          "max": 3,
+          "text": "Which THREE items are mentioned in the news headlines?",
+          "options": [
+            "A Rivers flood in the north",
+            "B Nurses on strike in Melbourne",
+            "C Passengers rescued from ship",
+            "D Passengers rescued from plane",
+            "E Bus and train drivers national strike threat",
+            "F Teachers demand more pay",
+            "G New uniform for QANTAS staff",
+            "H National airports under new management"
+          ],
+          "answer": [
+            "D",
+            "E",
+            "G"
+          ]
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 14–21\nComplete the summary below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "The Government plans to give $ {{14}} to assist the farmers. This money was to be spent on improving Sydney's {{15}} but has now been re-allocated. Australia has experienced its worst drought in over fifty years. Farmers say that the money will not help them because it is {{16}}.\n\nAn aeroplane which was carrying a group of {{17}} was forced to land just {{18}} minutes after take-off. The passengers were rescued by {{19}}. The operation was helped because of the good weather. The passengers thanked the {{20}} for saving their lives but unfortunately they lost their {{21}}.",
+          "answers": {
+            "14": [
+              "250 million",
+              "250,000,000",
+              "250000000"
+            ],
+            "15": [
+              "road system",
+              "roads"
+            ],
+            "16": [
+              "too late"
+            ],
+            "17": [
+              "school children",
+              "schoolchildren",
+              "children"
+            ],
+            "18": [
+              "3",
+              "three"
+            ],
+            "19": [
+              "boats",
+              "boats and pleasure craft"
+            ],
+            "20": [
+              "pilot",
+              "the pilot"
+            ],
+            "21": [
+              "musical instruments",
+              "instruments"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 2, now listen to the news headlines, and tick the three other items which are mentioned.\nNewsreader: This is the 6 o'clock news for Tuesday the 25th of November. And first the headlines. The Prime Minister has promised to help the drought stricken farmers in the northern part of the country who haven't seen rain for nearly two years. And in Sydney, a group of school children are successfully rescued from a plane which landed in the sea shortly after takeoff. Transport workers are on strike in Melbourne, over a pay claim, and the strike looks set to spread to other states. And on a fashionable note, there's to be a new look for the staff of QANTAS, Australia's national airline.\nANNOUNCER: Now you have some time to look at questions 14 to 21. As you listen to the rest of the news, complete the notes in the spaces provided.\nNewsreader: The Prime Minister has pledged today that he will make $250 million available to help the drought stricken farmers who have not seen rain for years get through the next five years. Money that was to have been spent on the restructuring of Sydney's road system has been reallocated to what the Prime Minister described as 'a more worthy cause'. Farmers are to receive financial assistance to help see them through the worst drought in over 50 years. Many farmers feel that while the money is welcome, it has come too late to save them and their farms from financial ruin, and are angry that the government did not act sooner. A group of school children who were traveling in a privately chartered airplane from Sydney to Queensland to take part in a musical concert found themselves swimming for the shore when their airplane had to land in the sea, just three minutes after taking off from Sydney airport. The pilot managed to bring the aircraft and its 50 passengers down safely in the calm waters of Botany Bay, where boats and pleasure craft were able to come to the rescue of the boys. The fact that it was a weekend meant that there were hundreds of boats in the bay enjoying the good weather, and this undoubtedly helped the rescue operation. 'We owe our lives to the skill of the pilot,' said one of the boys, but the pilot replied modestly that it was 'all part of a day's work'. However, all their musical instruments were lost, and they never got to play at the concert.\nANNOUNCER: That is the end of Section 2. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "And in Sydney, a group of school children are successfully rescued from a plane which landed in the sea shortly after takeoff.",
+        "12": "Transport workers are on strike in Melbourne",
+        "13": "a new look for the staff of QANTAS",
+        "14": "The Prime Minister has pledged today that he will make $250 million available to help the drought stricken farmers who have not seen rain for years get through the next five years.",
+        "15": "Money that was to have been spent on the restructuring of Sydney's road system has been reallocated to what the Prime Minister described as 'a more worthy cause'.",
+        "16": "Many farmers feel that while the money is welcome, it has come too late to save them and their farms from financial ruin, and are angry that the government did not act sooner.",
+        "17": "A group of school children who were traveling in a privately chartered airplane from Sydney to Queensland to take part in a musical concert found themselves swimming for the shore when their airplane had to land in the sea, just three minutes after taking off from Sydney airport.",
+        "18": "just three minutes after taking off",
+        "19": "boats and pleasure craft were able to come to the rescue",
+        "20": "'We owe our lives to the skill of the pilot,' said one of the boys,",
+        "21": "However, all their musical instruments were lost, and they never got to play at the concert."
+      }
+    },
+    {
+      "part": 3,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 22–25\nChoose the correct letter, A, B, C or D.\nExample: The student is looking for the School of Economics (C).",
+          "questions": [
+            {
+              "id": 22,
+              "text": "The orientation meeting",
+              "options": [
+                "A took place recently.",
+                "B took place last term.",
+                "C will take place tomorrow.",
+                "D will take place next week."
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 23,
+              "text": "Attendance at lectures is",
+              "options": [
+                "A optional after 4 pm.",
+                "B closely monitored.",
+                "C difficult to enforce.",
+                "D sometimes unnecessary."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 24,
+              "text": "Tutorials take place",
+              "options": [
+                "A every morning.",
+                "B twice a week.",
+                "C three mornings a week.",
+                "D three afternoons a week."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 25,
+              "text": "The lecturer's name is",
+              "options": [
+                "A Roberts.",
+                "B Rawson.",
+                "C Rogers.",
+                "D Robertson."
+              ],
+              "answer": [
+                "A"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 26–31\nComplete the notes below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "# Course requirements\n### Tutorial paper:\nA piece of work on a given topic. Students must:\n- {{26}} for 25 minutes\n- {{27}}\n- give to lecturer for marking\n### Essay topic:\n- Usually {{28}}\n### Type of exam:\n- {{29}}\n### Library:\n- Important books are in {{30}}.\n### Focus of course:\n- Focus on {{31}}.",
+          "answers": {
+            "26": [
+              "give a talk",
+              "give a small talk",
+              "talk"
+            ],
+            "27": [
+              "write up work",
+              "write up your work",
+              "write it up",
+              "write up the work"
+            ],
+            "28": [
+              "can choose",
+              "choose",
+              "student's choice",
+              "chosen by students",
+              "your choice"
+            ],
+            "29": [
+              "open book exam",
+              "open book",
+              "open-book exam"
+            ],
+            "30": [
+              "Closed Reserve",
+              "the Closed Reserve"
+            ],
+            "31": [
+              "vocational",
+              "employment",
+              "vocational focus"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 3, in this section, you will hear a conversation between a university student and a university lecturer. Look at questions 22 to 25 for each of the questions, four alternatives are given. Decide which of the alternatives best fits what you hear on the tape. And circle the appropriate letter.\nmale student: Hello, uh, can I come in?\nfemale lecturer: Oh, yes, come in. How can I help you?\nmale student: I was looking for the economics office. I've been all over the Arts Faculty building looking for it. But I could only find the school of accounting and economic history. Is this the right place?\nfemale lecturer: Yes, this is the School of Economics.\nmale student: Oh, good. Um. I'm a new student, and I was wondering if someone could give me some information.\nfemale lecturer: Well, I might be able to help. I lecture on that program. What do you need to know?\nmale student: Oh, quite a few things actually. Firstly, how many lectures a week do I have to attend?\nfemale lecturer: Oh, well, the Economics 1 course is a double unit, so there are two lectures a week and one tutorial. Oh, the lectures are scheduled for Tuesday and Thursday.\nmale student: What time?\nfemale lecturer: Uh. Let me see. Um. You know this information is all in the handout which you should have received yesterday at the orientation meeting.\nmale student: Uh. Oh, was there was there a meeting yesterday? I didn't know about that.\nfemale lecturer: Um. No one yes, ha ha, there was, but never mind. Now the lectures are at 4 in the afternoon.\nmale student: Oh, four's a bit late. I've got a part-time job that starts at 4:30.\nfemale lecturer: Well, you can't be in two places at once, can you? And attendance at lectures is necessary. We expect at least 90% attendance at this university, you know?\nmale student: 90 percent, that's high. Do they enforce that rule?\nfemale lecturer: Yes we do. We're pretty strict about it actually.\nmale student: And what times have been set down for the tutorials? Do you have that information?\nfemale lecturer: That's a very well attended course, so there's a number of tutorial times, um, Monday, Wednesday and Friday, all at 9:00. Yours will be allocated at the first lecture.\nmale student: Can't I choose the time?\nfemale lecturer: Maybe maybe not, you'll have to talk to the lecturer on the course. Dr. Roberts is his name.\nmale student: Oh. OK.\nANNOUNCER: Now look at questions 26 to 31. As the conversation continues, complete the notes in the spaces provided.\nfemale lecturer: Anything else I can help you with while you're here?\nmale student: Well, yes, actually. Do you know what the course requirements are? I mean, how much work is expected for this course?\nfemale lecturer: Well, you have to complete a tutorial paper.\nmale student: What does that involve?\nfemale lecturer: Well, it's a piece of work on a given topic, based on some set reading texts. You'll have to give a small talk to your tutorial group.\nmale student: Hmm, how long does that have to be?\nfemale lecturer: Oh, about 25 minutes usually.\nmale student: I have to talk for 25 minutes.\nfemale lecturer: Yes, that's right. And then you have to write up your piece of work, and give it to the lecturer to be marked.\nmale student: Right, uh, and is that all?\nfemale lecturer: No, you also have to complete a 3,000 word essay on a topic.\nmale student: Can I choose the topic?\nfemale lecturer: Yes, usually you can.\nmale student: Right, huh, that shouldn't be too bad.\nfemale lecturer: And in addition to that, there is an exam.\nmale student: An exam! What sort of exam?\nfemale lecturer: Well, it's an open book exam.\nmale student: Does that mean I can have the textbook with me during the exam?\nfemale lecturer: Yes, that's right.\nmale student: And can you give me any idea about the content of the first year of economics, so that I can get into some reading?\nfemale lecturer: Well, you'll be getting the reading list next week when lectures start. All the books are in the library.\nmale student: Yes, but won't everyone else take them out as soon as they get the reading list too?\nfemale lecturer: Well, yes, they might. But most of the important ones are held in Closed Reserve. That's a part of the library where you can go to read books, but you can't take them out of the building.\nmale student: What did you call that section of the library?\nfemale lecturer: Closed Reserve. However, we do recommend that you buy the core books. You'll find them useful, and you'll need them for the exam.\nmale student: Yes, I suppose I will. But what is the focus of the course?\nfemale lecturer: Well, the course at this university has a vocational focus. That is a focus on preparing its graduates for work, so we're oriented very much towards employment.\nmale student: Oh, so my chances of getting a job are good?\nfemale lecturer: Well, provided you get good results.\nmale student: Well look, thanks for your time. You've been really helpful.\nfemale lecturer: Ha ha, that's fine. See you next week then.\nANNOUNCER: That is the end of Section 3. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "22": "You know this information is all in the handout which you should have received yesterday at the orientation meeting.",
+        "23": "We're pretty strict about it actually",
+        "24": "That's a very well attended course, so there's a number of tutorial times, um, Monday, Wednesday and Friday, all at 9:00.",
+        "25": "Roberts is his name.",
+        "26": "You'll have to give a small talk to your tutorial group.",
+        "27": "And then you have to write up your piece of work, and give it to the lecturer to be marked.",
+        "28": "Yes, usually you can.",
+        "29": "Well, it's an open book exam.",
+        "30": "But most of the important ones are held in Closed Reserve.",
+        "31": "Well, the course at this university has a vocational focus."
+      }
+    },
+    {
+      "part": 4,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 32 and 33\nChoose the correct letter, A, B, C or D.",
+          "questions": [
+            {
+              "id": 32,
+              "text": "The speaker works within the Faculty of",
+              "options": [
+                "A Science and Technology.",
+                "B Arts and Social Sciences.",
+                "C Architecture.",
+                "D Law."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 33,
+              "text": "The Faculty consists firstly of",
+              "options": [
+                "A subjects.",
+                "B degrees.",
+                "C divisions.",
+                "D departments."
+              ],
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 34–36\nComplete the notes below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "- The subjects taken in the first semester in this course are psychology, sociology, {{34}}.\n- Students may have problems with {{35}} and {{36}}.",
+          "answers": {
+            "34": [
+              "history and economics",
+              "economics and history"
+            ],
+            "35": [
+              "deadlines",
+              "meeting deadlines",
+              "attendance"
+            ],
+            "36": [
+              "attendance",
+              "deadlines",
+              "meeting deadlines"
+            ]
+          }
+        },
+        {
+          "type": "mcq",
+          "instruction": "Questions 37–41\nChoose the correct letter, A, B, C or D.",
+          "questions": [
+            {
+              "id": 37,
+              "text": "The speaker says students can visit her",
+              "options": [
+                "A every morning.",
+                "B some mornings.",
+                "C mornings only.",
+                "D Friday morning."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 38,
+              "text": "According to the speaker, a tutorial",
+              "options": [
+                "A is a type of lecture.",
+                "B is less important than a lecture.",
+                "C provides a chance to share views.",
+                "D provides an alternative to groupwork."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 39,
+              "text": "When writing essays, the speaker advises the students to",
+              "options": [
+                "A research their work well.",
+                "B name the books they have read.",
+                "C share work with their friends.",
+                "D avoid using other writers' ideas."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 40,
+              "text": "The speaker thinks that plagiarism is",
+              "options": [
+                "A a common problem.",
+                "B an acceptable risk.",
+                "C a minor concern.",
+                "D a serious offence."
+              ],
+              "answer": [
+                "D"
+              ]
+            },
+            {
+              "id": 41,
+              "text": "The speaker's aims are to",
+              "options": [
+                "A introduce students to university expectations.",
+                "B introduce students to the members of staff.",
+                "C warn students about the difficulties of studying.",
+                "D guide students round the university"
+              ],
+              "answer": [
+                "A"
+              ]
+            }
+          ]
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 4, you will hear a talk given by a university lecturer about the structure of the university. First, look at questions 32 to 36. Now listen and answer questions 32 to 36.\nLecturer: Good morning, and welcome to the University of Westlands. Uh. My name is Marcia Mayhew. And I'm the coordinator of the Bachelor of Social Science degree. Uh. This morning, I'd like to tell you about the structure of the university, and s- about some of the requirements of the degree that you're about to enter. The Bachelor of Social Science is in one faculty within the university. That is the faculty where I work, known as Arts and Social Sciences. Here on this campus we also have the faculties of Architecture, Law, and Science and Technology among others. Uh. It's important to know something about the structure of the faculty because as you go through your course, you may need to call on members of the staff to help you. At the top of the faculty, we have a dean, and below the dean we have three divisions. Each division has a divisional head, and your degree is located in the division of Social Sciences. Within each of the divisions there are the departments, and each of these offers the different degrees. For instance, two of the departments which offer the major subjects for your award are sociology and psychology. Each has a departmental head, but for practical purposes, the people you are going to see the most of are myself as coordinator of the social sciences degree, and the actual lecturers who are teaching the subjects that you are taking. For instance, in the first semester, you'll be doing four subjects, psychology, sociology, history and economics. If you have any problems or difficulties, uh, not that I'm anticipating you will, but you never know. Then you should go and see your lecturers. For instance, you may find that you can't meet a deadline for an essay, or perhaps you're having problems with attendance. Uh. These seem to be the two most common problems that students face.\nANNOUNCER: Now look at questions 37 to 41. As you listen to the rest of the talk, answer the questions 37 to 41.\nLecturer: If your lecturers are unavailable, you can always come and see me in my office. I'm available on Wednesday and Thursday mornings, and on Friday afternoons. Outside these hours, uh, perhaps you could ring the secretary and make an appointment. Now you'll note that all of the subjects which you undertake in the first year are composed of lectures and tutorials. A lecture is about an hour long, and a tutorial usually runs for about 2 hours. A lecture is rather like what I'm doing now, where one person will talk to all of you together on a subject. Now, we do ask you to try to attend the lectures. A tutorial is perhaps where most of the learning occurs at a university. You will be divided into groups of between 12 and 15 students, and each week one of you will have to present a piece of work to the group as a whole. And then the group will discuss what you've said. It's this discussion, this exchange of ideas which really constitutes the basis of university learning in my view. Listening to lectures in many ways is just giving you information that you could access for yourself in the library, but the discussion at the tutorial is very important. This doesn't mean that you shouldn't go to the lectures though. Other factors to be particularly concerned about are the structure of essays and delivery of written material. And in particular, I would like to mention the question of plagiarism. Plagiarism is taking other people's work. Without acknowledging it. That is without saying where it comes from. Now, of course, all essays are based on research done by other people, but you must remember to attribute the work to the original writer. And while it's a good idea to work with other people, don't hand in work which is exactly the same as your friends' work, because we will notice. If you don't acknowledge the source of your information, then you run the risk of failing the subject or in very serious cases. You might be denied entry to the university. Last but not least, stay in touch with us. If things are getting you down, don't go and hide, come and talk to us about it. That's what we're here for. Right. Um. Thank you very much for coming along today.\nANNOUNCER: That is the end of Section 4. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "32": "That is the faculty where I work, known as Arts and Social Sciences.",
+        "33": "At the top of the faculty, we have a dean, and below the dean we have three divisions.",
+        "34": "For instance, in the first semester, you'll be doing four subjects, psychology, sociology, history and economics.",
+        "35": "For instance, you may find that you can't meet a deadline for an essay, or perhaps you're having problems with attendance.",
+        "36": "problems with attendance",
+        "37": "I'm available on Wednesday and Thursday mornings, and on Friday afternoons.",
+        "38": "It's this discussion, this exchange of ideas which really constitutes the basis of university learning in my view.",
+        "39": "attribute the work to the original writer",
+        "40": "If you don't acknowledge the source of your information, then you run the risk of failing the subject or in very serious cases.",
+        "41": "This morning, I'd like to tell you about the structure of the university, and s- about some of the requirements of the degree that you're about to enter."
+      }
+    }
+  ]
+}

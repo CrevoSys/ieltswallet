@@ -4,10 +4,10 @@ import { findQuote, splitTranscript } from "@/lib/ielts/transcript";
 // Zod schemas are the source of truth; the TS types below are inferred from them.
 // Shape and examples: README → "How to add a real test".
 
-export const BOOKS = Array.from({ length: 20 }, (_, i) => 2 + i); // Cambridge 2–21
+export const BOOKS = Array.from({ length: 21 }, (_, i) => 1 + i); // Cambridge 1–21
 export const TESTS = [1, 2, 3, 4];
-/** Reading also has Cambridge 1 (no listening data for it). */
-export const READING_BOOKS = [1, ...BOOKS];
+/** Reading and listening cover the same books. */
+export const READING_BOOKS = BOOKS;
 
 /** Year each Cambridge IELTS book came out. */
 export const BOOK_YEAR: Record<number, number> = {
@@ -16,8 +16,8 @@ export const BOOK_YEAR: Record<number, number> = {
 };
 export const PARTS = [1, 2, 3, 4];
 
-// 41: Cambridge 1 Reading Test 2 has 41 questions.
-const id = z.number().int().min(1).max(41);
+// 41–42: Cambridge 1 has tests with 41 (reading, listening) and 42 (listening) questions.
+const id = z.number().int().min(1).max(42);
 /** Accepted alternatives, e.g. ["15", "15th", "fifteen"]. */
 const accepted = z.array(z.string().min(1)).min(1);
 /** "A some text" or, for matching headings, "iv some text": the first word is what the user picks. */
@@ -163,7 +163,7 @@ export function groupIds(g: Group): number[] {
 
 export const TestSchema = z
   .object({
-    book: z.number().int().min(2).max(21),
+    book: z.number().int().min(1).max(21),
     test: z.number().int().min(1).max(4),
     parts: z.array(PartSchema).length(4),
   })
@@ -199,7 +199,11 @@ export const TestSchema = z
         }
       });
     });
-    const missing = Array.from({ length: 40 }, (_, i) => i + 1).filter((n) => !seen.has(n));
+    // 40 questions, except Cambridge 1, whose tests have 40–42.
+    const total = Math.max(0, ...seen);
+    if (total !== 40 && !(t.book === 1 && total >= 40 && total <= 42))
+      ctx.addIssue({ code: "custom", path: ["parts"], message: `expected 40 questions, last is ${total}` });
+    const missing = Array.from({ length: total }, (_, i) => i + 1).filter((n) => !seen.has(n));
     if (missing.length) ctx.addIssue({ code: "custom", path: ["parts"], message: `missing questions: ${missing.join(", ")}` });
   });
 

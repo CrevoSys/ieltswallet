@@ -1,0 +1,384 @@
+{
+  "book": 1,
+  "test": 2,
+  "parts": [
+    {
+      "part": 1,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 1–10\nComplete the notes below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "### KATE\n- Example: Her first impressions of the town: Quiet\n- Type of accommodation: {{1}}\n- Her feelings about the accommodation: {{2}}\n- Her feelings about the other students: {{3}}\n- Name of course: Environmental Studies\n- Difficulties experienced on the course: {{4}}\n- Suggestions for improving the course: {{5}}\n### LUKI\n- First type of accommodation: {{6}}\n- Problem with the first accommodation: {{7}}\n- Second type of accommodation: {{8}}\n- Name of course: {{9}}\n- Comments about the course: Computer room busy\n- Suggestions for improving the course: {{10}}",
+          "answers": {
+            "1": [
+              "student accommodation",
+              "student hostel",
+              "hostel"
+            ],
+            "2": [
+              "awful food",
+              "food awful",
+              "food is awful",
+              "the food was awful"
+            ],
+            "3": [
+              "not friendly",
+              "unfriendly",
+              "not very friendly",
+              "keep to themselves"
+            ],
+            "4": [
+              "lecturers busy",
+              "lecturers too busy",
+              "not enough contact with lecturers",
+              "contact with lecturers"
+            ],
+            "5": [
+              "regular meetings",
+              "meetings with lecturers",
+              "fortnightly meetings"
+            ],
+            "6": [
+              "with a family",
+              "a family",
+              "family",
+              "homestay"
+            ],
+            "7": [
+              "difficult to study",
+              "hard to study",
+              "couldn't study"
+            ],
+            "8": [
+              "student house",
+              "a student house"
+            ],
+            "9": [
+              "Computing",
+              "Bachelor of Computing"
+            ],
+            "10": [
+              "reserve computer time",
+              "book computer time",
+              "reserve computers"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 1. In this section, you will hear two overseas students, Kate and Luki, being interviewed by a university counselor. First look at questions 1 to 5. You will see that there is an example which has been done for you. On this occasion only, the conversation relating to the example will be played first.\nCounsellor: Hi, there, Kate. Come on in. How are you today?\nKate: Fine, thanks.\nCounsellor: Hi, Luki. How's things?\nLuki: OK.\nCounsellor: Well, as I explained on the phone, I'm a counselor here at the Student Services section of the university. And I'm interviewing overseas students to help me draw up a guide for new students. So, I'd be grateful if you could tell me a little about your time since you've been here in Cambridge.\nKate: Right.\nCounsellor: Now, Kate, let's start with you. OK, um, this is your 2nd semester, isn't it? Could you tell us something about your first impressions of the town when you arrived?\nKate: Uh. Yeah, well, first of all, I was struck by how quiet it is here in the evening.\nANNOUNCER: Kate's first impression of the town is that it is quiet in the evening. So, quiet is the answer. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Now listen to the first interview with Kate, and complete the notes by filling in the numbered spaces 1 to 5.\nCounsellor: Hi, there, Kate. Come on in. How are you today?\nKate: Fine, thanks.\nCounsellor: Hi, Luki. How's things?\nLuki: OK.\nCounsellor: Well, as I explained on the phone, I'm a counselor here at the Student Services section of the university. And I'm interviewing overseas students to help me draw up a guide for new students. So, I'd be grateful if you could tell me a little about your time since you've been here in Cambridge.\nKate: Right.\nCounsellor: Now, Kate, let's start with you. OK, um, this is your 2nd semester, isn't it? Could you tell us something about your first impressions of the town when you arrived?\nKate: Uh. Yeah, well, first of all I was struck by how quiet it is here in the evening.\nCounsellor: Yeah, I suppose Cambridge is a quiet place. Um. Where did you live when you first arrived?\nKate: Well, I went straight into student accommodation. It was a kind of student hostel.\nCounsellor: All right, so, uh, you didn't have to worry about doing your own cooking or anything like that.\nKate: No. But sometimes I wished I had, the food at the hostel was awful.\nCounsellor: Oh, dear. But how were the other students?\nKate: Ha, to be honest, I haven't managed to make many friends, even though the place is full. People seem to keep to themselves. They're not really very friendly.\nCounsellor: Oh, I'm sorry to hear that. Um. Well, what about the actual course? You're studying... um...\nKate: I'm doing a master's by course work in environmental studies.\nCounsellor: All right, and how are you finding that?\nKate: Yeah, well, it's been pretty good really. I've enjoyed the course, but I feel there hasn't been enough contact with the lecturers. Uh. They all seem to be incredibly busy. The only chance I've really had to talk to them was on the field trip.\nCounsellor: Well, that's no good. Uh huh. Um, could anything be done to improve the course in your opinion?\nKate: Well. I think it would be helpful to have meetings with lecturers on the course, say once a fortnight - something like that.\nCounsellor: Regular meetings. Yes, that could certainly help. Now Kate we'll come back to you in a minute, but I'd just like to ask Luki some questions.\nANNOUNCER: Before they continue the interview, look at questions 6 to 10. As you listen to the rest of the interview, complete the notes.\nCounsellor: Luki, where are you from?\nLuki: I am from Indonesia.\nCounsellor: And how did you find Cambridge when you first arrived?\nLuki: Well, I like it here. I think the city is very beautiful.\nCounsellor: What about your accommodation? Was that OK?\nLuki: Yes, OK. At first, I stayed with a family for 3 months. They were very kind to me, but they had three young children, and I found it difficult to study.\nCounsellor: Right, I see.\nLuki: So, after 3 months, I moved out, and now I live with two other students in a student house. It's much cheaper, and we like it there.\nCounsellor: Good. And then, what about your studies? What are you studying?\nLuki: I'm doing a Bachelor of Computing.\nCounsellor: Computing, I see. Um, apart from the language difficulties, if you can separate them, how have you found the course?\nLuki: OK, but...\nCounsellor: Yes, go on.\nLuki: Well the main difficulty for me is getting time on the computers in the computer room. It's always busy, and this makes it very hard to do my practical work.\nCounsellor: Yes. I'm sure it would. Can you reserve time in the computer room?\nLuki: No, you can't. But it would certainly help if we could reserve computer time.\nCounsellor: Yes. I'll look into that and see if something can be done to improve things over there. Now, let's go back to Kate...\nANNOUNCER: That is the end of section 1. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "Well, I went straight into student accommodation.",
+        "2": "But sometimes I wished I had, the food at the hostel was awful.",
+        "3": "Ha, to be honest, I haven't managed to make many friends, even though the place is full.",
+        "4": "I've enjoyed the course, but I feel there hasn't been enough contact with the lecturers.",
+        "5": "I think it would be helpful to have meetings with lecturers on the course, say once a fortnight - something like that.",
+        "6": "At first, I stayed with a family for 3 months.",
+        "7": "They were very kind to me, but they had three young children, and I found it difficult to study.",
+        "8": "So, after 3 months, I moved out, and now I live with two other students in a student house.",
+        "9": "I'm doing a Bachelor of Computing.",
+        "10": "But it would certainly help if we could reserve computer time."
+      }
+    },
+    {
+      "part": 2,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 11–20\nComplete the notes below.\nWrite NO MORE THAN THREE WORDS OR A NUMBER for each answer.",
+          "content": "### There are many kinds of bicycles available:\n- racing\n- touring\n- {{11}}\n- ordinary\n\n- They vary in price and {{12}}.\n- Prices range from $50.00 to ${{13}}.\n- Single speed cycles are suitable for {{14}}.\n- Three speed cycles are suitable for {{15}}.\n- Five and ten speed cycles are suitable for longer distances, hills and {{16}}.\n- Ten speed bikes are better because they are {{17}} price but {{18}}.\n- Buying a cycle is like {{19}}.\n- The size of the bicycle is determined by the size of the {{20}}.",
+          "answers": {
+            "11": [
+              "mountain",
+              "mountain bikes"
+            ],
+            "12": [
+              "quality"
+            ],
+            "13": [
+              "2,000",
+              "2000"
+            ],
+            "14": [
+              "short casual rides",
+              "short rides",
+              "casual rides"
+            ],
+            "15": [
+              "town riding",
+              "shopping",
+              "going to the shops"
+            ],
+            "16": [
+              "serious touring",
+              "touring"
+            ],
+            "17": [
+              "similar",
+              "a similar"
+            ],
+            "18": [
+              "better quality",
+              "better quality components"
+            ],
+            "19": [
+              "buying clothes"
+            ],
+            "20": [
+              "frame"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 2, now listen to the first part of the talk, and complete the notes by filling in the numbered spaces 11 to 20.\nRadio presenter: Well, last week we talked about buying camping equipment, and today I'd like to talk to you about buying a bicycle. A simple enough exercise you might imagine, but there are lots of things to look out for to make sure you get the best deal for your money. Well, the range of bicycles is enormous. There are racing bikes, touring bikes, mountain bikes, or just plain ordinary bikes for riding round town. They vary enormously in two basic ways, price and quality. This means that the choice you make will probably be determined by the amount of money you want to pay, your own personal needs, what is actually available, or a compromise of all three things. However, in broad terms, you can spend anything from $50 to $2,000 on a bike. So you'll need to know what you're looking for. Single speed cycles, that is bikes with no gears, are really only suited to short casual rides. Their attraction is their simplicity and reliability. After years of neglect, they still manage to function, though not always too efficiently. If it's basic transport you're after, then you can't go wrong. 3 speed cycles on the other hand are all that is really necessary for most town riding, going to the shops and things like that. Like the single speed bike, they're simple and reliable. If you are going to be going up and down lots of hills, then you'll probably want something more efficient. 5 and 10 speed bicycles are best suited to riding over long distances or hilly terrain, and to serious touring. So, if it's serious touring you're interested in, get a 5 or 10 speed bike. However, it's worth remembering that the difference in price between a 5 and 10 speed cycle is usually very little, and so it's well worth paying that little bit extra to get the 10 speed one. So I would tend to recommend the 10 speed bike as the price is similar. However, you'll be getting better quality components. Now the next thing we need to look at is size. Buying a cycle is like buying clothes, first of all you find the right size, and then you try it on to see if it fits. Contrary to what you might imagine, the size of the cycle is not determined by the size of the wheels - except in children's cycles - but by the size of the frame. So you'll need to measure the length of your legs and arms to get a frame that is the right size for you. Well, that's all from Helpful Hints for today.\nANNOUNCER: That is the end of section 2. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "There are racing bikes, touring bikes, mountain bikes, or just plain ordinary bikes for riding round town.",
+        "12": "They vary enormously in two basic ways, price and quality.",
+        "13": "However, in broad terms, you can spend anything from $50 to $2,000 on a bike.",
+        "14": "Single speed cycles, that is bikes with no gears, are really only suited to short casual rides.",
+        "15": "3 speed cycles on the other hand are all that is really necessary for most town riding, going to the shops and things like that.",
+        "16": "5 and 10 speed bicycles are best suited to riding over long distances or hilly terrain, and to serious touring.",
+        "17": "So I would tend to recommend the 10 speed bike as the price is similar.",
+        "18": "However, you'll be getting better quality components.",
+        "19": "Buying a cycle is like buying clothes, first of all you find the right size, and then you try it on to see if it fits.",
+        "20": "Contrary to what you might imagine, the size of the cycle is not determined by the size of the wheels - except in children's cycles - but by the size of the frame."
+      }
+    },
+    {
+      "part": 3,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 21–24\nChoose the correct letter, A, B, C or D.",
+          "questions": [
+            {
+              "id": 21,
+              "text": "At first Fiona thinks that Martin's tutorial topic is",
+              "options": [
+                "A inappropriate.",
+                "B dull.",
+                "C interesting.",
+                "D fascinating."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 22,
+              "text": "According to Martin, the banana",
+              "options": [
+                "A has only recently been cultivated.",
+                "B is economical to grow.",
+                "C is good for your health.",
+                "D is his favourite food."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 23,
+              "text": "Fiona listens to Martin because she",
+              "options": [
+                "A wants to know more about bananas.",
+                "B has nothing else to do today.",
+                "C is interested in the economy of Australia.",
+                "D wants to help Martin."
+              ],
+              "answer": [
+                "D"
+              ]
+            },
+            {
+              "id": 24,
+              "text": "According to Martin, bananas were introduced into Australia from",
+              "options": [
+                "A India.",
+                "B England.",
+                "C China.",
+                "D Africa."
+              ],
+              "answer": [
+                "B"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 25–30\nComplete the notes below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "# Commercially grown banana plant\n- Each banana tree produces {{25}} of bananas.\n- On modern plantations in tropical conditions a tree can bear fruit after {{26}}.\n- Banana trees prefer to grow {{27}} and they require rich soil and {{28}}. The fruit is often protected by {{29}}.\n- Ripe bananas emit a gas which helps other {{30}}.",
+          "answers": {
+            "25": [
+              "one bunch",
+              "1 bunch",
+              "a bunch"
+            ],
+            "26": [
+              "15 months",
+              "fifteen months"
+            ],
+            "27": [
+              "uphill",
+              "on hillsides",
+              "on hills"
+            ],
+            "28": [
+              "plenty of water",
+              "lots of water",
+              "water"
+            ],
+            "29": [
+              "plastic bags"
+            ],
+            "30": [
+              "bananas ripen",
+              "bananas to ripen"
+            ]
+          }
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 31 and 32\nChoose TWO letters, A–E.",
+          "ids": [
+            31,
+            32
+          ],
+          "max": 2,
+          "text": "Consumption of Australian bananas: which TWO places are mentioned?",
+          "options": [
+            "A Europe",
+            "B Asia",
+            "C New Zealand",
+            "D Australia",
+            "E Other"
+          ],
+          "answer": [
+            "C",
+            "D"
+          ]
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 3, in this section, you will hear a conversation between two students, Fiona and Martin, talking about a tutorial topic. First look at questions 21 to 24. Now listen and answer questions 21 to 24.\nFiona: Hi there, Martin. How are you going with your Australian studies tutorial paper?\nMartin: Oh, good. I've finished it actually.\nFiona: Lucky you. What did you do it on? I'm still trying to find an interesting topic.\nMartin: Well, after some consideration, I decided to look at the history of banana growing in Australia.\nFiona: (surprised) Banana growing!\nMartin: Yes, banana growing.\nFiona: (sarcastically) Fascinating, I'm sure.\nMartin: Well... Not as boring as you'd think. And I wanted to tie it in to the work I've been doing on primary industries and the economy. Anyway, I bet there are a few things you didn't know about bananas!\nFiona: Such as?\nMartin: Such as the fact that bananas were among the first plants ever to be domesticated.\nFiona: Oh, really?\nMartin: Yes, they're an extremely nourishing food.\nFiona: I suppose you're going to tell me the whole history of banana growing now, aren't you?\nMartin: Well... It'll be a good practice run for my tutorial next week. I'll do the same for you sometime.\nFiona: OK. Fire away. So where were these bananas first domesticated?\nMartin: According to my research, the Cavendish banana, which is a type of banana, and the first type to be cultivated here, actually originated in China, but they had a fairly roundabout route before they got to Australia.\nFiona: You mean they didn't go straight from China to Australia?\nMartin: No, they didn't. It seems that in 1826 bananas were taken from South China to England.\nFiona: I suppose they would have made a welcome addition to the English diet.\nMartin: Yes, I'm sure. Well, apparently there was an English Duke who was particularly fond of bananas, and he used to cultivate them in his hothouse, which is where you have to grow them in England, of course, because of the cool climate, and they became quite popular in the UK. So, he was the one responsible for cultivating the Cavendish banana, which was then introduced into Australia.\nFiona: I see, and we've been growing them ever since.\nMartin: Yes.\nANNOUNCER: Now look at questions 25 to 32. As the conversation continues, complete Martin's notes.\nFiona: Are they hard to grow?\nMartin: Well, yes and no. To grow them in your garden, no, not really, but to grow them commercially, you need to know what you're doing. You see, you only get one bunch of bananas per tree, and it can take up to 3 years for a tree to bear fruit, if you don't do anything special to it. But this period is greatly reduced with modern growing methods. Particularly in plantations where you have perfect tropical conditions.\nFiona: Right. So what are you looking at? One year, two years?\nMartin: No, no, around 15 months in good conditions for a tree to produce a bunch of bananas. And once you've got your bunch, you cut the bunch and the plant down.\nFiona: So how do the trees reproduce then?\nMartin: Well bananas are normally grown from suckers which spring up around the parent plant, usually just above the plant. They tend to like to grow uphill, at least, that's the common wisdom.\nFiona: So, that's why banana plantations are usually on hillsides, is it?\nMartin: Yeah, they grow best like that.\nFiona: That's interesting.\nMartin: If you plant them in rich soil and give them plenty of water at the beginning of summer, then they should be well advanced by the beginning of winter, when growth virtually stops. But in a country like England, they're hard to grow, although you can grow them in a hothouse.\nFiona: But in Australia, it's not difficult?\nMartin: No, though, even here, the growers put plastic bags around the bunches to protect them and keep them warm. If you go up to the banana growing districts, you'll see all these banana trees with plastic bags on them.\nFiona: But how do they stop the bananas going bad before they reach the shops?\nMartin: Well, the banana bunches are picked well before the fruit is ripe. Once you cut the bunch, the bananas stop growing, but they do continue to ripen. The interesting thing is that once one banana ripens, it gives off a gas which then helps all the others to ripen. So they pretty much all ripen within a few hours of each other.\nFiona: Amazing. So do we export lots of bananas overseas to Europe and Asia for instance?\nMartin: Well, oddly enough, no. I believe New Zealand takes a small proportion of the crop, but otherwise they're mostly grown for the domestic market, which is surprising when you think about it, because we grow an enormous number of bananas each year.\nFiona: Yes, well, thank you for all that information. I'm sure the tutorial paper will go really well. You certainly seem to have done your research on the subject.\nMartin: Let's hope so.\nANNOUNCER: That is the end of section 3. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "21": "(sarcastically) Fascinating, I'm sure.",
+        "22": "Yes, they're an extremely nourishing food.",
+        "23": "It'll be a good practice run for my tutorial next week.",
+        "24": "So, he was the one responsible for cultivating the Cavendish banana, which was then introduced into Australia.",
+        "25": "You see, you only get one bunch of bananas per tree, and it can take up to 3 years for a tree to bear fruit, if you don't do anything special to it.",
+        "26": "No, no, around 15 months in good conditions for a tree to produce a bunch of bananas.",
+        "27": "They tend to like to grow uphill, at least, that's the common wisdom.",
+        "28": "If you plant them in rich soil and give them plenty of water at the beginning of summer, then they should be well advanced by the beginning of winter, when growth virtually stops.",
+        "29": "No, though, even here, the growers put plastic bags around the bunches to protect them and keep them warm.",
+        "30": "The interesting thing is that once one banana ripens, it gives off a gas which then helps all the others to ripen.",
+        "31": "I believe New Zealand takes a small proportion of the crop, but otherwise they're mostly grown for the domestic market, which is surprising when you think about it, because we grow an enormous number of bananas each year.",
+        "32": "mostly grown for the domestic market"
+      }
+    },
+    {
+      "part": 4,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 33–35\nChoose the correct letter, A, B, C or D.",
+          "questions": [
+            {
+              "id": 33,
+              "text": "According to the first speaker: The focus of the lecture series is on",
+              "options": [
+                "A organising work and study.",
+                "B maintaining a healthy lifestyle.",
+                "C coping with homesickness.",
+                "D settling in at university."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 34,
+              "text": "According to the first speaker: The lecture will be given by",
+              "options": [
+                "A the president of the Union.",
+                "B the campus doctor.",
+                "C a sports celebrity.",
+                "D a health expert."
+              ],
+              "answer": [
+                "D"
+              ]
+            },
+            {
+              "id": 35,
+              "text": "According to the second speaker: This week's lecture is on",
+              "options": [
+                "A campus food.",
+                "B dieting.",
+                "C sensible eating.",
+                "D saving money."
+              ],
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 36–39\nComplete the notes below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "### A balanced diet\n- A balanced diet will give you enough vitamins for normal daily living.\n- Vitamins in food can be lost through {{36}}.\n- Types of vitamins:\n  - (a) Fat soluble vitamins are stored by the body.\n  - (b) Water soluble vitamins – not stored, so you need a {{37}}.\n### Getting enough vitamins\n- Eat {{38}} of foods.\n- Buy plenty of vegetables and store them in {{39}}.",
+          "answers": {
+            "36": [
+              "cooking"
+            ],
+            "37": [
+              "daily intake",
+              "regular daily intake"
+            ],
+            "38": [
+              "a variety",
+              "variety"
+            ],
+            "39": [
+              "the fridge",
+              "fridge",
+              "a cool dark place",
+              "cool dark place",
+              "the fridge or a cool dark place",
+              "a fridge"
+            ]
+          }
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 40 and 41\nComplete the diagram.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "- Example: Try to avoid – sugar, salt and butter\n- {{40}} – milk, lean meat, fish, nuts, eggs\n- {{41}} – bread, vegetables and fruit",
+          "answers": {
+            "40": [
+              "eat in moderation",
+              "in moderation"
+            ],
+            "41": [
+              "eat lots of",
+              "eat lots",
+              "eat plenty of"
+            ]
+          },
+          "image": "/assets/maps/listening/cambridge-1-test-2-part-4.jpg"
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 4. You are going to hear part of a public lecture for new students. First, look at questions 33 to 35. Now listen and answer questions 33 to 35.\nJohn: Uh. Good morning. Good morning everyone. And welcome to our regular lecture on health issues. Um. The series of lectures is organized by the Students' union, and is part of the union's attempt to help you. The students of this university to stay healthy while coping with study and social life at the same time. So it's a great pleasure for me to welcome back Ms Diane Greenbaum. Who is a professional dietician, and who has been kind enough to give up her time, in what I know is a very hectic schedule, to come along and talk to us today.\nDiane Greenbaum: Thank you, thank you very much, John. May I say it's a pleasure to be back. Now stresses at university, being away from home and having to look after yourselves, uh, learning your way around the campus. All contribute to making it quite hard sometimes to ensure that your diet is adequate. So today, I'm going to talk about ways of making sure that you eat well, while at the same time staying within your budget.\nANNOUNCER: Now look at questions 36 to 41. As you listen to the second part of the lecture, complete the notes and diagram in the spaces provided.\nDiane Greenbaum: If you have a well balanced diet, then you should be getting all the vitamins that you need for normal daily living. However, sometimes we think we're eating the right foods, but the vitamins are escaping. Perhaps as a result of cooking, and anyway we're not getting the full benefit of them. Now if you lack vitamins in any way, the solution isn't to rush off and take vitamin pills, though they they can sometimes help. No, it's far better to look at your diet and how you prepare your food. So, what are vitamins? Well, the dictionary tells us they are \"food factors essential in small quantities to maintain life\". Now, there are fat soluble vitamins which can be stored for quite some time by the body. And there are water soluble vitamins which are removed more rapidly from the body, and so a regular daily intake of these ones is needed. OK, so how can you ensure that your diet contains enough of the vitamins you need? Well, first of all, you may have to establish some new eating habits. No more chips at the uni canteen, I'm afraid. Now firstly, you must eat a variety of foods. Then you need to ensure that you eat at least 4 servings of fruit and vegetables daily. Now you'll need to shop two or three times a week to make sure that they're fresh, and store your vegetables in the fridge or in a cool dark place. Now, let's just refresh our memories by looking at the healthy diet pyramid. OK, can you all see that?\nJohn: Hmm. Yep.\nDiane Greenbaum: Good. Well now as you see, we've got three levels to our pyramid, at the top, in the smallest area. Are the things which we should really be trying to avoid as much as possible, things like yes, sugar, salt, butter, all that sort of thing. Uh. Next on the middle of our pyramid, we find the things that we can eat in moderation, uh, not too much though, and that's where we find milk, lean meat, fish, nuts, eggs. And then at the bottom of the pyramid are the things that you can eat lots of, because they're the things that are really good for you. Uh. Here we have bread, vegetables, and fruit. So, don't lose sight of your healthy diet pyramid when you do your shopping.\nANNOUNCER: That is the end of section 4. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "33": "The students of this university to stay healthy while coping with study and social life at the same time.",
+        "34": "Who is a professional dietician, and who has been kind enough to give up her time, in what I know is a very hectic schedule, to come along and talk to us today.",
+        "35": "So today, I'm going to talk about ways of making sure that you eat well, while at the same time staying within your budget.",
+        "36": "Perhaps as a result of cooking, and anyway we're not getting the full benefit of them.",
+        "37": "And there are water soluble vitamins which are removed more rapidly from the body, and so a regular daily intake of these ones is needed.",
+        "38": "Now firstly, you must eat a variety of foods.",
+        "39": "in the fridge or in a cool dark place",
+        "40": "Next on the middle of our pyramid, we find the things that we can eat in moderation, uh, not too much though, and that's where we find milk, lean meat, fish, nuts, eggs.",
+        "41": "And then at the bottom of the pyramid are the things that you can eat lots of, because they're the things that are really good for you."
+      }
+    }
+  ]
+}

@@ -19,7 +19,7 @@ export default function Results({ score, band, results, onRetry }: Props) {
           </p>
           <p className="mt-1 text-4xl font-black">
             {score}
-            <span className="text-xl text-muted-foreground">/40</span>
+            <span className="text-xl text-muted-foreground">/{results.length}</span>
           </p>
         </div>
         <div className="rounded-xl border border-border bg-card p-5 text-center">

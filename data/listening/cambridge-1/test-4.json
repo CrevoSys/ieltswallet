@@ -1,0 +1,432 @@
+{
+  "book": 1,
+  "test": 4,
+  "parts": [
+    {
+      "part": 1,
+      "groups": [
+        {
+          "type": "map",
+          "instruction": "Question 1\nChoose the correct picture, A, B, C or D.",
+          "title": "Where is the administration building?",
+          "image": "/assets/maps/listening/cambridge-1-test-4-part-1-1.jpg",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "questions": [
+            {
+              "id": 1,
+              "text": "Where is the administration building?",
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "instruction": "Question 2\nChoose the correct letter, A, B, C or D.\nExample: What are the students looking for? A (Main Hall)",
+          "questions": [
+            {
+              "id": 2,
+              "text": "How many people are waiting in the queue?",
+              "options": [
+                "A 50",
+                "B 100",
+                "C 200",
+                "D 300"
+              ],
+              "answer": [
+                "A"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "map",
+          "instruction": "Question 3\nChoose the correct picture, A, B, C or D.",
+          "title": "What does the woman order for lunch?",
+          "image": "/assets/maps/listening/cambridge-1-test-4-part-1-2.jpg",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "questions": [
+            {
+              "id": 3,
+              "text": "What does the woman order for lunch?",
+              "answer": [
+                "B"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "map",
+          "instruction": "Question 4\nChoose the correct picture, A, B, C or D.",
+          "title": "What does the woman order to drink?",
+          "image": "/assets/maps/listening/cambridge-1-test-4-part-1-3.jpg",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "questions": [
+            {
+              "id": 4,
+              "text": "What does the woman order to drink?",
+              "answer": [
+                "D"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "instruction": "Question 5\nChoose the correct letter, A, B, C or D.",
+          "questions": [
+            {
+              "id": 5,
+              "text": "How much money does the woman give the man?",
+              "options": [
+                "A $2.00",
+                "B $3.00",
+                "C $3.50",
+                "D $5.00"
+              ],
+              "answer": [
+                "D"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 6–10\nComplete the form below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "# Registration Form\n- Name of student: {{6}}\n- Address: Flat 5, {{7}}\n- Town: {{8}}\n- Tel: {{9}}\n- Course: {{10}}",
+          "answers": {
+            "6": [
+              "Julia Perkins"
+            ],
+            "7": [
+              "15 Waratah Road"
+            ],
+            "8": [
+              "Brisbane"
+            ],
+            "9": [
+              "to be advised",
+              "TBA"
+            ],
+            "10": [
+              "First Year Law",
+              "Law",
+              "1st Year Law"
+            ]
+          }
+        },
+        {
+          "type": "map",
+          "instruction": "Question 11\nChoose the correct picture, A, B, C or D.",
+          "title": "What did the man buy for her to eat?",
+          "image": "/assets/maps/listening/cambridge-1-test-4-part-1-4.jpg",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "questions": [
+            {
+              "id": 11,
+              "text": "What did the man buy for her to eat?",
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "instruction": "Question 12\nChoose the correct letter, A, B, C or D.",
+          "questions": [
+            {
+              "id": 12,
+              "text": "What must the students do as part of registration at the university?",
+              "options": [
+                "A Check the notice board in the Law Faculty.",
+                "B Find out about lectures.",
+                "C Organise tutorial groups.",
+                "D Pay the union fees."
+              ],
+              "answer": [
+                "D"
+              ]
+            }
+          ]
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 1. Two students meet on the university campus. They start a conversation together. First, look at questions 1 to 5. For each of the questions, four alternatives are given. Decide which of the alternatives a, b, c or d best fits what you hear on the tape. And circle the appropriate letter. You will see that there is an example which has been done for you. On this occasion only, the conversation relating to the example will be played first.\nFemale student: Excuse me, um, can you help me? I was looking for the main hall.\nMale student: Maybe I can, actually. I'm looking for the main hall too. Uh. I think it's in the administration building. Are you a new student?\nFemale student: Yeah, I am.\nANNOUNCER: The man says he's looking for the main hall too, so a has been circled. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Now listen carefully to the first conversation, and answer questions 1 to 5.\nFemale student: Excuse me, um, can you help me? I was looking for the main hall.\nMale student: Maybe I can, actually. I'm looking for the main hall too. Uh. I think it's in the administration building. Are you a new student?\nFemale student: Yeah, I am.\nMale student: Yeah, I thought you looked as lost as me. So, I'm trying to find the admin building too, so I can register for my course. I don't seem to be having much luck.\nFemale student: Well, um, look, according to this map of the campus here, you go straight up the steps, uh huh, turn left. And the building on the right. OK, let's see if we can find it.\nMale student: Oh, this looks right. Yeah, yeah, it must be. Look, there are hundreds of other people here.\nFemale student: Oh, there must be at least 50 people in the queue. We'll be here till gone 2:00 at this rate.\nMale student: Yeah, I'm starving.\nFemale student: So am I.\nMale student: Actually, I was on my way to the canteen to get something for lunch. Uh. Why don't I go to the canteen and buy something, and you stay here and wait?\nFemale student: Good idea.\nMale student: What would you like? Pizza, sandwich, hot dog, fried rice, they do everything.\nFemale student: Oh, something easy. Takeaway fried rice sounds good.\nMale student: OK, fried rice.\nFemale student: No, no, on on second thoughts, I'll have a cheese and tomato sandwich.\nMale student: Right, 1 cheese and tomato. Anything to drink?\nFemale student: Yeah, get me a coffee, would you?\nMale student: Uh. Hot coffee is a bit hard to carry. What about a Coke or an orange juice?\nFemale student: Um. Get me an orange juice then. Look, here's five dollars.\nMale student: Oh, take two dollars back, it shouldn't cost me more than three dollars.\nFemale student: Well, keep the five and we'll sort it out later. Oh, and could you give me an apple as well?\nMale student: OK, back in a minute.\nANNOUNCER: The woman speaks to the clerk about registering at university. Look at questions 6 to 10. As you listen, complete the form by filling in the numbered spaces 6 to 10.\nFemale student: Oh, hello. I'm here to register for the first year law course.\nClerk: Oh, I'll just have to fill out this form for our records. Um. What's your name?\nFemale student: Julia Perkins.\nClerk: Can you spell it for me?\nFemale student: Yeah, that's um, JULIA PERKINS.\nClerk: Address?\nFemale student: Flat 5, 15 Waratah Road, that's WARATAH, Brisbane.\nClerk: Brisbane. Oh, and your telephone number?\nFemale student: Oh, we haven't got the phone on yet. We've only just moved in.\nClerk: OK, well can you let us have the number once the phone's connected, and I'll make a note here to be advised. And the course?\nFemale student: I beg your pardon?\nClerk: What course are you doing?\nFemale student: Oh, um, First Year Law.\nClerk: Right. Well, you'll have to go across to the Law Faculty, and get this card stamped, and then you come back here with it and pay your union fee.\nFemale student: Oh, thanks very much.\nANNOUNCER: The man and the woman meet up again. Look at questions 11 and 12, and circle the correct answer.\nMale student: Oh, there you are.\nFemale student: Oh, thought you were never gonna come back.\nMale student: Ha, ha, sorry. The canteen was absolutely packed, I had to wait for ages. And then when I got to the front of the queue, they had hardly any food left. So I had to get you a slice of pizza. I'm Sorry.\nFemale student: Oh, that's OK. I could eat anything. I'm so hungry.\nMale student: Oh, and there's your bottle of orange juice. And your apple. At least I managed that.\nFemale student: Great, thanks a lot.\nMale student: Oh, and here's your $2 back.\nFemale student: Don't worry about it. Buy me a cup of coffee later.\nMale student: Yeah, all right then. So, how did you go?\nFemale student: Oh, well, in order to register, we've got to go to the law faculty and get this card stamped. And then go back to the admin building and pay the union fees. That means we're registered. Uh huh. After that we have to go to the notice board to find out about lectures, and then we have to put our names down for tutorial groups, and go to the library.\nMale student: Great. Well, first, let's sit down and have our lunch.\nFemale student: Ha ha.\nANNOUNCER: That is the end of section 1. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "Well, um, look, according to this map of the campus here, you go straight up the steps, uh huh, turn left.",
+        "2": "Oh, there must be at least 50 people in the queue.",
+        "3": "No, no, on on second thoughts, I'll have a cheese and tomato sandwich.",
+        "4": "Get me an orange juice then.",
+        "5": "Look, here's five dollars.",
+        "6": "Yeah, that's um, JULIA PERKINS.",
+        "7": "Flat 5, 15 Waratah Road, that's WARATAH, Brisbane.",
+        "8": "Flat 5, 15 Waratah Road, that's WARATAH, Brisbane.",
+        "9": "I'll make a note here to be advised",
+        "10": "Oh, um, First Year Law.",
+        "11": "So I had to get you a slice of pizza.",
+        "12": "And then go back to the admin building and pay the union fees."
+      }
+    },
+    {
+      "part": 2,
+      "groups": [
+        {
+          "type": "table-completion",
+          "instruction": "Question 13\nComplete the table below.\nWrite NO MORE THAN THREE WORDS for the answer.",
+          "columns": [
+            "Recommended Banks",
+            "Location"
+          ],
+          "rows": [
+            [
+              "Barclays",
+              "Realty Square"
+            ],
+            [
+              "National Westminster",
+              "Example: Preston Park"
+            ],
+            [
+              "Lloyds",
+              "City Plaza"
+            ],
+            [
+              "Midland",
+              "{{13}}"
+            ]
+          ],
+          "answers": {
+            "13": [
+              "Hope Street"
+            ]
+          },
+          "title": "STUDENT BANKING"
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 14–21\nComplete the notes below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "Note: May not be allowed all facilities given to resident students.\n### Funding\n- Must provide {{14}} I can support myself.\n- Services will depend on personal circumstances and discretion of Bank Manager.\n### Opening an account\n- Take with me: {{15}} and letter of enrolment.\n- Recommended account: {{16}}\n- Bank supplies: {{17}} and chequecard which guarantees cheques.\n### Other services\n- Cashcard: (you can {{18}} cash at any time.)\n- Switch/Delta cards: (take the money {{19}} the account.)\n### Overdraft\n- Must have {{20}}.\n- Sometimes must pay interest.\n### Opening times\n- Most banks open until {{21}} during the week.\n- Some open for a limited time on Saturdays.",
+          "answers": {
+            "14": [
+              "evidence"
+            ],
+            "15": [
+              "passport",
+              "your passport"
+            ],
+            "16": [
+              "current account",
+              "student account"
+            ],
+            "17": [
+              "chequebook",
+              "cheque book",
+              "a chequebook"
+            ],
+            "18": [
+              "withdraw"
+            ],
+            "19": [
+              "right out of",
+              "directly from",
+              "out of",
+              "straight out of"
+            ],
+            "20": [
+              "permission from bank",
+              "permission",
+              "permission from the bank",
+              "bank permission",
+              "the bank's permission"
+            ],
+            "21": [
+              "4.30 or 5 pm",
+              "4.30 or 5.00 pm",
+              "4:30 or 5 pm",
+              "4:30 or 5:00 pm",
+              "4.30 or 5",
+              "4.30 or 5pm",
+              "4.30-5 pm",
+              "4.30 or 5.00"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 2, you are going to hear a talk about banks in the UK. First, you have some time to look at questions 13 to 17. Now listen to the talk and complete the notes by filling in the number spaces 13 to 17.\nSPEAKER: Uh. OK. Right. Uh. Thanks for turning up today, thanks for turning up today to this short talk, I'm going to give on student banking. Uh. Many of you are unfamiliar with the way banks work in this country, and today's talk should just give you a few starting points. Uh. I will of course answer any questions at the end. Right, well, as you probably know, you'll need to open a bank account while you're here, and it's the safest place to keep your money, and it's best to open an account with one of the major banks. You should each have a handout with the names and addresses... There's there's Barclays in Realty Square, National Westminster in Preston Park. Lloyds in City Plaza and Midland in Hope Street. OK, all these banks offer special student accounts. However, it's important to note that as an international student, you'll not necessarily be eligible for all the facilities offered to resident students. Now, as an international student, you will need to provide evidence that you can fund yourself. For however long your course lasts, um, banks have different policies, and the services that they'll offer you will depend on your individual circumstances, and on the discretion of the bank manager involved. So, um, it's a matter of going there and finding out about your own particular situation. Right. Um. When you do go to open a bank account, you should take some documentation with you. Uh. I've already mentioned that you must be able to support yourself. In addition to this, most banks ask you to bring your passport and your letter or certificate of enrollment. OK, now, by far the most useful type of account to open is a current account. When you do this, you will actually get what is called a student account, which is a current account with special concessions for students. When you open the account, the bank will give you a chequebook, and you can use this to draw money out as you need it. If you need to write cheques in shops. You'll also need a cheque card. This is really an identity card, which guarantees that correctly written cheques up to the value stated on the card will be honored by the bank. OK?\nANNOUNCER: Now look at questions 18 to 21. As you listen to the rest of the talk, complete the rest of the notes in the spaces numbered 18 to 21.\nSPEAKER: Right, uh, if you want to draw out cash for yourself, you can make the cheque payable in your own name or to cash. Uh. You can also withdraw cash from a cash point machine. With a cash card. Now, these are extremely useful as they enable you to withdraw cash from your account during the day or at night. Um. There is also another card called Switch or Delta, and you can use this to pay for things in shops. Um. It takes the money right out of your account, so you don't need your chequebook. Now, you may want to take more money out of the bank than you have in it. Huh, yeah, this is called having an overdraft. Be very careful with this, you should not do this without permission from your bank. Overdrafts usually incur charges, though some banks offer interest free overdrafts to some students, but find out before you get one, right? Well, that just leaves opening times. Ha, when can you go? Banks used to be open from 9:30 am until 3:30 pm from Monday to Friday. But many main branches are now open until 4:30 or 5:00 pm on weekdays, and some of the bigger branches in London and other major cities are now open for a limited time on Saturdays. OK, um, any questions?\nANNOUNCER: That is the end of section 2. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "13": "Lloyds in City Plaza and Midland in Hope Street.",
+        "14": "Now, as an international student, you will need to provide evidence that you can fund yourself.",
+        "15": "In addition to this, most banks ask you to bring your passport and your letter or certificate of enrollment.",
+        "16": "OK, now, by far the most useful type of account to open is a current account.",
+        "17": "When you open the account, the bank will give you a chequebook, and you can use this to draw money out as you need it.",
+        "18": "Now, these are extremely useful as they enable you to withdraw cash from your account during the day or at night.",
+        "19": "It takes the money right out of your account, so you don't need your chequebook.",
+        "20": "Be very careful with this, you should not do this without permission from your bank.",
+        "21": "But many main branches are now open until 4:30 or 5:00 pm on weekdays, and some of the bigger branches in London and other major cities are now open for a limited time on Saturdays."
+      }
+    },
+    {
+      "part": 3,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 22–25\nComplete the notes below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "# FACTSHEET – Aluminium Cans\n- {{22}} produced every day in the US – more cans produced than nails or {{23}}\n- each can weighs 0.48 ounces — thinner than two {{24}}\n- can take more than 90 pounds of pressure per square inch – over {{25}} the pressure of a car tyre",
+          "answers": {
+            "22": [
+              "300 million",
+              "300,000,000",
+              "300000000"
+            ],
+            "23": [
+              "paper clips",
+              "paperclips"
+            ],
+            "24": [
+              "pieces of paper",
+              "sheets of paper"
+            ],
+            "25": [
+              "three times",
+              "3 times"
+            ]
+          }
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 26–31\nLabel the aluminium can.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "- Body: {{26}} at base\n- {{27}}: reflective surface of aluminium can easily be decorated\n- Base: shaped like {{28}} to withstand pressure\n- {{29}}\n- Lid: makes up {{30}} of total weight\n- {{31}}",
+          "answers": {
+            "26": [
+              "thicker"
+            ],
+            "27": [
+              "label"
+            ],
+            "28": [
+              "a dome",
+              "dome"
+            ],
+            "29": [
+              "flange"
+            ],
+            "30": [
+              "25%",
+              "25 %",
+              "25 percent",
+              "25 per cent",
+              "a quarter"
+            ],
+            "31": [
+              "scored opening"
+            ]
+          },
+          "image": "/assets/maps/listening/cambridge-1-test-4-part-3.jpg"
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 3. Two students, Dawn and Ilmar, are discussing a project that they are working on together. First, you have some time to look at questions 22 to 25. Now listen to the first part of the conversation, and complete the fact sheet by filling in the numbered spaces 22 to 25.\nIlmar: Hi, Dawn.\nDawn: Oh, hi, Ilmar.\nIlmar: I'm glad I bumped into you. I've just found a great idea for the presentation we've got to do for Dr Banks next month.\nDawn: What, the one on everyday objects?\nIlmar: Yes... Look at this article. It's really interesting.\nDawn: Uh. The aluminum Coke can.\nIlmar: You know, uh, Coca Cola can, soft drink cans. Look, let's sit down here. Have you got a minute?\nDawn: Uh. Sure, I'll just get my bag. OK, so you think we can get a presentation out of this article?\nIlmar: I'm sure we can. First of all, we can provide some interesting facts about the aluminum cans that we drink out of every day.\nDawn: Like?\nIlmar: Well, here it says that in the Us, they produce 300 million aluminum drink cans each day.\nDawn: Wow, three hundred million.\nIlmar: Exactly. That's an enormous number. It says here outstrips the production of nails or paper clips. And they say that the manufacturers of these cans exercise as much attention and precision in producing them as aircraft manufacturers do when they make the wing of an aircraft.\nDawn: Really? Let's have a look.\nIlmar: They're trying to produce the perfect can, as thin but as strong as possible.\nDawn: Mmm... this bit's interesting... \"today's can weighs about 0.48 (nought point four eight) ounces: thinner than two pieces of paper...\" from this magazine says.\nIlmar: Yeah, and yet it can take a lot of weight.\nDawn: More than 90 pounds of pressure per square inch, three times the pressure of a car tyre. OK, I agree. It's a good topic.\nANNOUNCER: Now look at the diagram of the aluminum can, and at questions 26 to 31. As the conversation continues, label the can by completing the notes in the numbered spaces 26 to 31.\nIlmar: What I thought was that we could do a large picture of a Coke can, and label it, and then talk about the different parts. Look, I've done a rough picture here.\nDawn: OK, so where should we start?\nIlmar: Well, the lid is complicated. Let's start with the body first. I'll do a line from the center of the can. Like this, and label it \"body\". What does it say?\nDawn: It's made of aluminum, of course, and it's thicker at the bottom.\nIlmar: Right. So that it can take all that pressure.\nDawn: And then I think you should draw another line from the body for the label.\nIlmar: Right. Label. The aluminum is ironed out until it's so thin that it produces what does it say?\nDawn: Uh. A reflective surface suitable for decoration.\nIlmar: That's right. Apparently it helps advertisers too.\nDawn: Yes, because it's so attractively decorated.\nIlmar: Good. And then there's the base.\nDawn: Yes, it says the bottom of the can is shaped like a dome, so that it can resist the internal pressure.\nIlmar: That's interesting. I didn't know that.\nDawn: Nor did I. OK, so going up to the lid, there are several things we can label here. There's the rim around the edge which seals the can.\nIlmar: Got that. And there's a funny word for the seal, isn't there?\nDawn: Yes, it's a flange.\nIlmar: What does it say about it?\nDawn: Well, the can's filled with Coke or whatever. And after that, the top of the can is trimmed, and then bent over to secure the lid.\nIlmar: That's right. It looks like a seam. We could even do a blowup of it like this. FLANGE.\nDawn: Yes, that would be clearer. I think we should label the lid itself. And say that it constitutes 25% of the total weight.\nIlmar: 25 percent. So it's stronger than the body of the can.\nDawn: Hmm. So to save money, manufacturers make it smaller than the rest of the can.\nIlmar: Didn't know that either. So, how do we open a can of coke?\nDawn: Hmm. First of all, there's the tab, which we pull up to open the can. And that's held in place by a rivet.\nIlmar: Hmm, I think that's too small for us to include.\nDawn: I agree, but we can talk about it in the presentation. We can show the opening though.\nIlmar: That's the bit of the can that drops down into the drink when we pull the tab.\nDawn: Yeah, hopefully. Sometimes the tab just breaks off.\nIlmar: I know.\nDawn: Anyway, the opening is scored, so that it pushes in easily, but doesn't detach itself.\nIlmar: OK, we can show that by drawing a shadow of it inside the can, like this, I'll label it scored opening. Great, well, I think we've got the basis of a really interesting presentation. Let's go and photocopy the article.\nDawn: Fine, I'll take it home and study it some more.\nANNOUNCER: That is the end of section 3. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "22": "Well, here it says that in the Us, they produce 300 million aluminum drink cans each day.",
+        "23": "It says here outstrips the production of nails or paper clips.",
+        "24": "\"today's can weighs about 0.48 (nought point four eight) ounces: thinner than two pieces of paper...\"",
+        "25": "More than 90 pounds of pressure per square inch, three times the pressure of a car tyre.",
+        "26": "It's made of aluminum, of course, and it's thicker at the bottom.",
+        "27": "A reflective surface suitable for decoration.",
+        "28": "Yes, it says the bottom of the can is shaped like a dome, so that it can resist the internal pressure.",
+        "29": "Yes, it's a flange.",
+        "30": "And say that it constitutes 25% of the total weight.",
+        "31": "I'll label it scored opening"
+      }
+    },
+    {
+      "part": 4,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 32–42\nComplete the notes below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "### Purpose of the mini lecture\n- To experience {{32}}\n- To find out about {{33}}\n### The three strands of Sports Studies are:\n- a. Sports psychology\n- b. Sports {{34}}\n- c. Sports physiology\n### Details of each strand\n#### a\n- The psychologists work with {{35}}\n- They want to discover what {{36}}\n#### b\n- Sports marketing looks at {{37}}\n- Sport now competes with {{38}}\n- Spectators want {{39}}\n#### c\n- Sports physiology is also known as {{40}}\n- Macro levels look at {{41}}\n- Micro level looks at {{42}}",
+          "answers": {
+            "32": [
+              "a university lecture",
+              "university lecture",
+              "a lecture"
+            ],
+            "33": [
+              "Sports Studies",
+              "the Sports Studies program",
+              "Sports Studies program"
+            ],
+            "34": [
+              "management"
+            ],
+            "35": [
+              "top athletes"
+            ],
+            "36": [
+              "makes them win",
+              "makes athletes win"
+            ],
+            "37": [
+              "market forces"
+            ],
+            "38": [
+              "leisure activities",
+              "other leisure activities"
+            ],
+            "39": [
+              "entertainment",
+              "to be entertained"
+            ],
+            "40": [
+              "exercise science"
+            ],
+            "41": [
+              "fitness testing",
+              "fitness testing, body measurements"
+            ],
+            "42": [
+              "cellular research",
+              "changes in body cells",
+              "body cells"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 4. You are going to hear part of a short university lecture. First, look at questions 32 to 42. Now listen and complete the lecture notes in the spaces numbered 32 to 42.\nLecturer: Uh. Good morning and welcome to the University's open day, and to our mini lecture from the Sports Studies department. Now, the purpose of this lecture is two fold. One, we want you to experience a university lecture to give you a taste of what listening to a university lecture is like. And two, we want you to find out something about the sports Studies program at this university. So feel free to ask any questions during the talk, and I'll do my best to answer them. All right, so what does a course in sports studies involve? Well, you wouldn't be blamed for not knowing the answer to this question, because sports studies as a discipline is still comparatively new. But it's a growing area, and one which is now firmly established at our university. Now, there are three distinct strands to sport studies, and you'd need to choose fairly early on just which direction you wanted to follow, and I'll just run over these now. Firstly, we've got the sports psychology strand, secondly we've got the sports management strand, and last but not least, there's the sports physiology strand. So just to recap, there's sports psychology, sports management, and sports physiology. Uh. Let's look first at psychology. Now the people who study Sports Psych want to work with top athletes, and they're looking at what will take those athletes that 1% extra. What makes them win, when all other things are equal, physically all other things are equal, they want to know what are the mental factors involved. The sports psychologist works closely with the athlete through his or her training program, and becomes an integral part of the team. In fact you could say that they play just as important a role as the coach. So if you're interested in what makes people win, this could be the area for you. Now secondly, we've got the strand which I refer to as sports management, and this goes hand in hand with the area of sports marketing, so you might like to think of this area as having two branches. Management and marketing. On the management side, we look at issues relating to the running of sports clubs, management of athletes that sort of thing. But then on the other side, we've got sports marketing. And this is the side that interests me more, because here we will look at the market forces behind sport, questions like why do people spend their money on a football match or a tennis game rather than say on buying a CD or going to the cinema. What are those market forces? Sport used to just compete with sport. Nowadays, it competes with other leisure activities. The spectators go to sport to be entertained rather than out of loyalty to a team. They want to have an evening out, and they don't want the cheap seats anymore. They want good seats, they want entertainment. And the professional sportsmen and women respond to this without question. They are there to give a performance, they provide the entertainment. So in the marketing course, we address all these commercial issues, and we look at how this hooks back into the management of sport. Now the third branch of Sport Studies sometimes comes under another name, and is also known as exercise science. And again here, we find that there are two distinct types of exercise science. The first is working very much at the macro level, what I call the huffing and puffing people. So this looks at fitness testing, body measurements, all that sort of thing. But the more interesting side of sports physiology, at least in my view, is the side that looks at the micro level, looking at cellular change. They're doing cellular research, looking at changes in body cells when the body is under stress. So that just about brings us to the end of our mini lecture for today. I hope you found it interesting, I look forward to seeing you all on our course next year. But feel free to come and talk to me if you want any more information. Um. I'll be over at that notice board near the main entrance. Thank you very much.\nANNOUNCER: That is the end of section 4. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "32": "One, we want you to experience a university lecture to give you a taste of what listening to a university lecture is like.",
+        "33": "And two, we want you to find out something about the sports Studies program at this university.",
+        "34": "Firstly, we've got the sports psychology strand, secondly we've got the sports management strand, and last but not least, there's the sports physiology strand.",
+        "35": "Now the people who study Sports Psych want to work with top athletes, and they're looking at what will take those athletes that 1% extra.",
+        "36": "What makes them win, when all other things are equal, physically all other things are equal, they want to know what are the mental factors involved.",
+        "37": "And this is the side that interests me more, because here we will look at the market forces behind sport, questions like why do people spend their money on a football match or a tennis game rather than say on buying a CD or going to the cinema.",
+        "38": "Nowadays, it competes with other leisure activities.",
+        "39": "The spectators go to sport to be entertained rather than out of loyalty to a team.",
+        "40": "Now the third branch of Sport Studies sometimes comes under another name, and is also known as exercise science.",
+        "41": "So this looks at fitness testing, body measurements, all that sort of thing.",
+        "42": "They're doing cellular research, looking at changes in body cells when the body is under stress."
+      }
+    }
+  ]
+}

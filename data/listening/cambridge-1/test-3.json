@@ -1,0 +1,428 @@
+{
+  "book": 1,
+  "test": 3,
+  "parts": [
+    {
+      "part": 1,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 1–3\nChoose the correct letter, A, B, C or D.\nExample: How does the woman travel every day? C (on foot)",
+          "questions": [
+            {
+              "id": 1,
+              "text": "What are the parking regulations on campus?",
+              "options": [
+                "A undergraduate parking allowed",
+                "B postgraduate parking allowed",
+                "C staff parking only allowed",
+                "D no student parking allowed"
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 2,
+              "text": "The administration office is in",
+              "options": [
+                "A Block B.",
+                "B Block D.",
+                "C Block E.",
+                "D Block G."
+              ],
+              "answer": [
+                "D"
+              ]
+            },
+            {
+              "id": 3,
+              "text": "If you do not have a parking sticker, the following action will be taken:",
+              "options": [
+                "A wheel clamp your car.",
+                "B fine only.",
+                "C tow away your car and fine.",
+                "D tow away your car only."
+              ],
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "map",
+          "instruction": "Question 4\nChoose the correct picture, A, B, C or D.",
+          "title": "Which picture shows the correct location of the Administration office?",
+          "image": "/assets/maps/listening/cambridge-1-test-3-part-1.jpg",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "questions": [
+            {
+              "id": 4,
+              "text": "Which picture shows the correct location of the Administration office?",
+              "answer": [
+                "A"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 5–10\nComplete the form below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "# Application for parking sticker\n- Name: {{5}}\n- Address: Flat 13 {{6}}\n- Suburb: {{7}}\n- Faculty: {{8}}\n- Registration number: {{9}}\n- Make of car: {{10}}",
+          "answers": {
+            "5": [
+              "Richard Lee"
+            ],
+            "6": [
+              "30 Enmore Road"
+            ],
+            "7": [
+              "Newport"
+            ],
+            "8": [
+              "Architecture"
+            ],
+            "9": [
+              "LJX058K",
+              "LJX 058K",
+              "LJX 058 K"
+            ],
+            "10": [
+              "Ford"
+            ]
+          }
+        },
+        {
+          "type": "mcq",
+          "instruction": "Question 11\nChoose the correct letter, A, B, C or D.",
+          "questions": [
+            {
+              "id": 11,
+              "text": "Cashier's office opens at",
+              "options": [
+                "A 12.15",
+                "B 2.00",
+                "C 2.15",
+                "D 4.30"
+              ],
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Question 12\nAnswer the question below.\nWrite WORDS OR NUMBERS for the answer.",
+          "content": "- Where must the sticker be displayed? {{12}}",
+          "answers": {
+            "12": [
+              "front windscreen",
+              "windscreen",
+              "on the front windscreen",
+              "window",
+              "front window"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 1, you will hear a student inquiring about parking facilities. First, look at questions 1 to 4. For each of the questions, four alternatives are given. Decide which of the alternatives a, b, c or d best fits what you hear on the tape. And circle the appropriate letter. You will see that there is an example which has been done for you. On this occasion only, the conversation relating to the example will be played first.\nMale student: How do you come to the university each day? Train or bus or do you have a car?\nFemale student: Oh, I always walk. I haven't got a car, and anyway, I live quite close.\nANNOUNCER: The woman says she always walks, so C has been circled. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Now listen carefully to the first conversation, and answer questions 1 to 4.\nMale student: How do you come to the university each day? Train or bus or do you have a car?\nFemale student: Oh, I always walk. I haven't got a car, and anyway, I live quite close.\nMale student: Do you know anything about parking rights on the campus? I was wondering whether students are allowed to park their cars on campus or not.\nFemale student: Um. Yes. I think it's possible for postgraduate students, but not for undergraduate students.\nMale student: That doesn't seem very fair.\nFemale student: No, I suppose not, but there simply isn't enough room on the campus for everyone to park.\nMale student: Hmm. Do you need a parking permit?\nFemale student: Yeah, I believe you do.\nMale student: Where do I get that from?\nFemale student: Um. I think you can get a parking sticker from the administration office.\nMale student: Where's that?\nFemale student: It's in the building called Block G, right next to Block E.\nMale student: Block G?\nFemale student: Yeah.\nMale student: Oh right. And what happens to you if you don't buy a sticker? Do they clamp your wheels or give you a fine?\nFemale student: No, I think they tow your car away.\nMale student: Oh, really?\nFemale student: Yeah, yeah, yeah. And then they fine you as well, because you have to pay to get the car back.\nMale student: I'd better get the sticker then.\nFemale student: Yeah.\nMale student: Where exactly is the administration office again? I'm new to this university, and I'm still trying to find my way around.\nFemale student: Right. You go along Library Road, past the tennis courts on your left, and the swimming pool on your right, yeah, and the administration office is opposite the car park on the left, you can't miss it.\nMale student: So, it's up Library Road, past the swimming pool, opposite the car park. Right, I'll go straight over there. Bye, and thanks for the help.\nANNOUNCER: Now you have some time to look at questions 5 to 12. As you listen to the next conversation, complete the application form in the spaces numbered 5 to 10, and answer the questions numbers 11 to 12.\nClerk: Good morning. Can I help you?\nMale student: Yes, I was told to come over here to get a parking sticker. Is this the right place?\nClerk: Uh. Yes, it is. Um. Are you a postgraduate student?\nMale student: Yes, I am.\nClerk: OK, well I'll just need to take some details. Uh. Your name?\nMale student: Richard Lee, that's spelt L double E.\nClerk: Richard Lee. And the address?\nMale student: Flat 13, 30 Enmore Road.\nClerk: How do you spell Enmore?\nMale student: ENMORE. And that's in the suburb of Newport: NEWPORT.\nClerk: Hmm. Faculty?\nMale student: I beg your pardon?\nClerk: Uh. Which faculty are you in? Oh.\nMale student: Architecture, the Faculty of Architecture.\nClerk: Right, and the registration number of your car.\nMale student: Uh. Let me see, um, LXJ50... oh, no, sorry. I always get that wrong. It's LJX058K.\nClerk: LJX508K.\nMale student: No, 058K. Ah.\nClerk: Um. And what make is the car?\nMale student: It's a Ford.\nClerk: A Ford. Fine. Well, um, I'll just get you to sign here, and when you've paid the cashier, I'll be able to issue you with a sticker.\nMale student: Oh, oh, where do I pay?\nClerk: Uh. Just across the corridor in the cashier's office. Oh, but it's, uh, it's 12:30 now, and they close at 12:15 for lunch. Uh. But they open again at a 2:15 until 4:30.\nMale student: Oh, and they're not open till 2:15, no.\nClerk: Uh. When you get your sticker, you must attach it to the front windscreen of your car. I'm afraid it's not valid if you don't have it stuck on the window.\nMale student: Right, I see. Thanks very much. I'll, um, I'll just wait here then.\nANNOUNCER: That is the end of section 1. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "I think it's possible for postgraduate students, but not for undergraduate students.",
+        "2": "It's in the building called Block G, right next to Block E.",
+        "3": "No, I think they tow your car away.",
+        "4": "You go along Library Road, past the tennis courts on your left, and the swimming pool on your right, yeah, and the administration office is opposite the car park on the left, you can't miss it.",
+        "5": "Richard Lee, that's spelt L double E.",
+        "6": "Flat 13, 30 Enmore Road.",
+        "7": "And that's in the suburb of Newport:",
+        "8": "Architecture, the Faculty of Architecture.",
+        "9": "It's LJX058K.",
+        "10": "It's a Ford.",
+        "11": "But they open again at a 2:15 until 4:30.",
+        "12": "When you get your sticker, you must attach it to the front windscreen of your car."
+      }
+    },
+    {
+      "part": 2,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 13–23\nComplete the notes below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "- Date the museum was opened: {{13}}\n- The museum consists of a building and {{14}}\n- Example: Handicapped toilet door shows a wheelchair\n- The Education Centre is signposted by {{15}}\n- If you lose your friends, meet at the {{16}}\n- Warning about \"The Vampire\": {{17}}\n- How often are the tours of \"The Vampire\"? {{18}}\n- Person featured in today's video: {{19}}\n- The Leisure Gallery shows how Australian culture is influenced by {{20}}\n- The Picture Gallery contains pictures by {{21}}\n- Cost of family membership of the museum: {{22}}\n- \"Passengers and the Sea\" includes a collection of {{23}}",
+          "answers": {
+            "13": [
+              "November 1991",
+              "Nov 1991"
+            ],
+            "14": [
+              "historic ships",
+              "ships"
+            ],
+            "15": [
+              "green arrows"
+            ],
+            "16": [
+              "information desk"
+            ],
+            "17": [
+              "lots of stairs",
+              "stairs",
+              "many stairs",
+              "lots of stairs to climb"
+            ],
+            "18": [
+              "every hour",
+              "hourly",
+              "on the hour"
+            ],
+            "19": [
+              "Captain Cook"
+            ],
+            "20": [
+              "the sea",
+              "sea"
+            ],
+            "21": [
+              "Australian artists"
+            ],
+            "22": [
+              "$70",
+              "70",
+              "70 dollars"
+            ],
+            "23": [
+              "souvenirs"
+            ]
+          },
+          "title": "Maritime Museum"
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 2, you will hear a talk given by a guide showing a group of people round a museum. First, you have some time to look at questions 13 to 18. Now listen to the guide, and complete the notes by filling in the numbered spaces 13 to 18.\nGuide: Uh. Good morning everyone, and welcome to the Maritime Museum. Now, before we commence our tour, I'd just like to tell you a little bit about the history of the museum. As you can see, it's a very modern building, built in the post modern style, and it was in fact opened by the Prime Minister of Australia. In November 1991, it's been designed with a nautical flavor in mind to remind us of our links with the sea, but the museum isn't only housed in this building. There are a number of historic ships docked outside in the harbor, which form part of the museum, and which you are also free to visit, and we'll be coming to them shortly. Ha. I'd just like to point out one or two things of general interest while we're here. Um. Handicapped toilets are located on this floor, and the door shows a wheelchair. Uh. The cloakroom where you can hang your coat or leave your bags. Is just behind us here. Uh. The education center is on the top floor, and there's a good little library in there, which you might like to use. Follow the signs to the education center, yeah, you'll see a lot of little green arrows on the wall. Uh. The green arrows will take you there. Ha ha ha. The information desk marked with the small letter 'i' on your plan is located right here in the foyer. So, if you get separated from your friends, I suggest you make your way back to the information desk, because we'll be returning to this spot at the end of the tour. All right, now, uh huh, if you look out this window, you should be able to see where the museum's ships are docked. If you want to go on a tour of the old ship, the Vampire, she's docked over there, and you should meet outside on the quay. However. A word of warning, I don't recommend it for the grandmas and grandpas, because there are lots of stairs to climb. Uh. Right now, um, let's move on. Oh, I almost forgot to give you the times for that tour. Now tours of the Vampire run on the hour, every hour. All right?\nANNOUNCER: Now look at questions 19 to 23. As you listen to the rest of the talk, complete the notes in the numbered spaces 19 to 23.\nGuide: Uh. Let's take a walk around the museum now. The first room we're coming to is the theater. This room is used to screen videos of special interest, and we also use it for lectures. There is a continuous video showing today about the voyages of Captain Cook, so come back here later on, if you want to learn more about Captain Cook. Now we're moving along the gallery known as the Leisure Gallery. Uh. This is one of our permanent exhibitions, and here we try to give you an idea of the many different ways in which Australians have enjoyed their time by the sea. Um. Surfing, swimming, life saving clubs, uh, that's all very much a part of Australian culture. At the end of this section, we'll come to the picture gallery, where we've got a marvelous collection of paintings, all by Australian artists. I think you can buy reproductions of some of these paintings in the museum shop, that's well worth a good look. Uh. Now we're coming to the members lounge. Now as a member of the museum, you would be entitled to use the Members' lounge for refreshments. Uh. Membership costs $50 a year or $70 for all the family, so it's quite good value, because entry to the museum is then free. And down at the far end of this floor, you'll find the section which we've called passengers and the sea. In this part of the museum, we've gathered together a wonderful collection of souvenirs from the old days when people traveled by ship. You'll find all sorts of things there, old suitcases, ships' crockery, uh, first class cabins, decorated in the fashion of the day. Just imagine what it must have been like to travel first class. Now, I'm going to leave you to walk around the museum on your own for a while, and we'll all meet back again at the information desk in three quarters of an hour's time. I hope you enjoy your time with us at the museum today. Thank you.\nANNOUNCER: That is the end of Section 2. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "13": "In November 1991, it's been designed with a nautical flavor in mind to remind us of our links with the sea, but the museum isn't only housed in this building.",
+        "14": "There are a number of historic ships docked outside in the harbor, which form part of the museum, and which you are also free to visit, and we'll be coming to them shortly.",
+        "15": "Follow the signs to the education center, yeah, you'll see a lot of little green arrows on the wall.",
+        "16": "So, if you get separated from your friends, I suggest you make your way back to the information desk, because we'll be returning to this spot at the end of the tour.",
+        "17": "A word of warning, I don't recommend it for the grandmas and grandpas, because there are lots of stairs to climb.",
+        "18": "Now tours of the Vampire run on the hour, every hour.",
+        "19": "There is a continuous video showing today about the voyages of Captain Cook, so come back here later on, if you want to learn more about Captain Cook.",
+        "20": "This is one of our permanent exhibitions, and here we try to give you an idea of the many different ways in which Australians have enjoyed their time by the sea.",
+        "21": "At the end of this section, we'll come to the picture gallery, where we've got a marvelous collection of paintings, all by Australian artists.",
+        "22": "Membership costs $50 a year or $70 for all the family, so it's quite good value, because entry to the museum is then free.",
+        "23": "In this part of the museum, we've gathered together a wonderful collection of souvenirs from the old days when people traveled by ship."
+      }
+    },
+    {
+      "part": 3,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 24–27\nChoose the correct letter, A, B, C or D.",
+          "questions": [
+            {
+              "id": 24,
+              "text": "Mark is going to talk briefly about",
+              "options": [
+                "A marketing new products.",
+                "B pricing strategies.",
+                "C managing large companies.",
+                "D setting sales targets."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 25,
+              "text": "According to Susan, air fares are lowest when they",
+              "options": [
+                "A include weekend travel.",
+                "B are booked well in advance.",
+                "C are non-refundable.",
+                "D are for business travel only."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 26,
+              "text": "Mark thinks revenue management is",
+              "options": [
+                "A interesting.",
+                "B complicated.",
+                "C time-consuming.",
+                "D reasonable."
+              ],
+              "answer": [
+                "D"
+              ]
+            },
+            {
+              "id": 27,
+              "text": "The airline companies want to",
+              "options": [
+                "A increase profits.",
+                "B benefit the passenger.",
+                "C sell cheap seats.",
+                "D improve the service."
+              ],
+              "answer": [
+                "A"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 28–32\nComplete the notes below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "- Two reasons for the new approach to pricing are: {{28}} and {{29}}.\n- In future people will be able to book airline tickets {{30}}. Also being marketed in this way are {{31}} and {{32}}.",
+          "answers": {
+            "28": [
+              "law has changed",
+              "law changed",
+              "change in law",
+              "powerful computer programs",
+              "computer programs"
+            ],
+            "29": [
+              "powerful computer programs",
+              "computer programs",
+              "law has changed",
+              "law changed",
+              "change in law"
+            ],
+            "30": [
+              "from home",
+              "at home",
+              "from their home computer",
+              "from home computers"
+            ],
+            "31": [
+              "hotel beds",
+              "hotels",
+              "hire cars"
+            ],
+            "32": [
+              "hire cars",
+              "hotel beds",
+              "hotels"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 3. In this section, you will hear a university student Mark talking to a tutor and another student about a topic he has studied. Now look at questions 24 to 32. Now listen to the conversation and answer questions 24 to 32.\nTutor: OK, everybody. Um, oh, ha, good morning.\nMark: Good morning.\nTutor: Uh. It's Mark's turn to talk to us today, so Mark, I'll ask you to get straight down to business.\nMark: Right.\nTutor: Now following on from what we were discussing last week in Susan's tutorial on approaches to marketing, uh, you were going to give us a quick rundown on a new strategy for pricing, which is now being used by many large companies known as revenue management. Uh. Before we go on to your actual tutorial paper on sales targets, uh, is that correct?\nMark: Yeah, OK, well.\nTutor: So, what exactly is revenue management?\nMark: Well, it's a way of managing your pricing by treating things like airline tickets and hotel rooms, rather more as if they were perishable goods.\nSusan: Yeah, I just tried to book a ticket yesterday for perth. And would you believe there are 3 different prices for the flight?\nMark: Right. And what was the rationale for that?\nSusan: Well, the travel agent said it depended on when you book, and the length of the stay. Like it's cheap if you stay away for a Saturday night, presumably because this isn't business travel, and even cheaper if you buy a ticket where you can't get a refund if you have to cancel. In that case the ticket costs about half the price. You wouldn't think it would make that much difference, would you?\nMark: Well it does, and that's basically because the airlines are now treating their seats like a commodity. You see, if you want a seat today, then you pay far more for it than if you want it in 3 weeks' time.\nSusan: That seems rather unfair.\nMark: Well, not really. When you think about it, that's just common sense, isn't it?\nSusan: I suppose so.\nTutor: Uh. What this actually means is that in the same row of seats on the same flight, you could have three people who have all paid a different price for their tickets.\nSusan: And is this just happening in Australia?\nMark: No, no, it's the same all over the world. Airlines are able to market a seat as a perishable product with different values at different stages of its life.\nSusan: Well like mangoes or apples at the market.\nMark: Yeah, it's exactly like that. The fact is that the companies are not actually interested in selling you a cheap flight! They're interested in selling the seats and flying aeroplanes that are full.\nTutor: Uh. Mark, uh, why do you think revenue management has come about?\nMark: Well, as far as I can see, there are two basic reasons. Firstly, because the law has been changed to allow the companies to do this. You see, in the past, they didn't have the right to keep changing the prices of the tickets. And secondly, we now have very powerful computer programs to do the calculations, and so the prices can be changed at a moment's notice.\nSusan: So you mean 10 minutes could be critical when you're buying a plane ticket?\nMark: Absolutely.\nTutor: That's right.\nMark: And I understand we've almost reached the stage where these computer programs that the airlines are using will eventually be available to consumers to find the best deals for their travel plans from their home computer.\nSusan: Heavens, what a thought. So the travel agent could easily become a thing of the past if you could book your airline tickets from home. Are there any other industries using this system? Or is it restricted to the airline business?\nMark: No, many of the big hotel groups are doing it now. That's why the price of a bed in a hotel can also vary so much, depending on when and where you book it.\nTutor: It's all a bit of a gamble really.\nMark: Yeah, and hire car companies are also using revenue management to set their tariffs, because they're also dealing with a commodity. If you like, so the cost of hiring a car will depend on demand.\nTutor: Well, uh, thank you Mark for that overview, that was well researched. Now, uh, let's get on with your main topic for today.\nANNOUNCER: That is the end of section 3. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "24": "Now following on from what we were discussing last week in Susan's tutorial on approaches to marketing, uh, you were going to give us a quick rundown on a new strategy for pricing, which is now being used by many large companies known as revenue management.",
+        "25": "Like it's cheap if you stay away for a Saturday night, presumably because this isn't business travel, and even cheaper if you buy a ticket where you can't get a refund if you have to cancel.",
+        "26": "When you think about it, that's just common sense, isn't it?",
+        "27": "The fact is that the companies are not actually interested in selling you a cheap flight!",
+        "28": "Firstly, because the law has been changed to allow the companies to do this.",
+        "29": "And secondly, we now have very powerful computer programs to do the calculations, and so the prices can be changed at a moment's notice.",
+        "30": "And I understand we've almost reached the stage where these computer programs that the airlines are using will eventually be available to consumers to find the best deals for their travel plans from their home computer.",
+        "31": "No, many of the big hotel groups are doing it now.",
+        "32": "Yeah, and hire car companies are also using revenue management to set their tariffs, because they're also dealing with a commodity."
+      }
+    },
+    {
+      "part": 4,
+      "groups": [
+        {
+          "type": "table-completion",
+          "instruction": "Questions 33–37\nComplete the table below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "columns": [
+            "RESEARCH METHOD",
+            "INFORMATION PROVIDED"
+          ],
+          "rows": [
+            [
+              "Questionnaires",
+              "what customers think about {{33}}"
+            ],
+            [
+              "{{34}}",
+              "how customers move around supermarket aisles"
+            ],
+            [
+              "Eye movement {{35}}",
+              "the most eye-catching areas of the shop"
+            ],
+            [
+              "Computer programs e.g. {{36}}",
+              "the best {{37}} for an article in the shop"
+            ]
+          ],
+          "answers": {
+            "33": [
+              "displays and products",
+              "products and displays"
+            ],
+            "34": [
+              "hidden television cameras",
+              "hidden cameras",
+              "hidden TV cameras",
+              "television cameras"
+            ],
+            "35": [
+              "recorder"
+            ],
+            "36": [
+              "Spaceman"
+            ],
+            "37": [
+              "position"
+            ]
+          },
+          "title": "SPACE MANAGEMENT"
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 38–42\nLabel the diagram.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "# A SUPERMARKET AISLE\n### ENTRANCE\n- First shelves – customers usually {{38}} these.\n### AISLE\n- Products placed here sell well particularly if they are placed {{39}}.\n- These areas are known as {{40}}.\n### EXIT\n- Gondola end – often find {{41}} displayed here.\n- Checkout – often used to sell {{42}}.",
+          "answers": {
+            "38": [
+              "walk past",
+              "walk straight past",
+              "ignore"
+            ],
+            "39": [
+              "at eye level",
+              "eye level"
+            ],
+            "40": [
+              "hot spots",
+              "hotspots"
+            ],
+            "41": [
+              "special offers"
+            ],
+            "42": [
+              "chocolates",
+              "chocolate"
+            ]
+          },
+          "image": "/assets/maps/listening/cambridge-1-test-3-part-4.jpg"
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 4. Now listen to the first part of the talk, and complete the table by filling in the numbered spaces 33 to 37.\nMarketing Consultant: Good morning. Welcome to this talk on space management, and today I'm going to look particularly at space management in the supermarket. Uh. Now since the time supermarkets began, marketing consultants like us have been gathering information about customers' shopping habits. Uh. To date, various research methods have been used to help promote the sales of supermarket products. Uh. There is for example the simple and direct questionnaire. Which provides information from customers about their views on displays and products, and then helps retailers make decisions about what to put where. Uh. Another method to help managers understand just how shoppers go around their stores are the hidden television cameras that film us as we shop. And monitor our physical movement around the supermarket aisles. Hmm. Where do we start? Uh. What do we buy last? What attracts us, et cetera. Uh. More sophisticated techniques now include video surveillance and such devices as the eye movement recorder. Uh. This is a device which shoppers volunteer to wear taped into a headband. And which traces their eye movements as they walk around the shop, recording the most eye-catching areas of shelves and aisles. But with today's technology, space management is now a highly sophisticated method of manipulating the way we shop to ensure maximum profit. Supermarkets are able to invest millions of pounds in powerful computers which tell them what sells best and where. Now an example of this is spaceman, which is a computer program that helps the retailer to decide which particular product sells best in which part of the store. Now, Spaceman works by receiving information from the electronic checkouts where customers pay. On how well a product is selling in a particular position. Spaceman then suggests the most profitable combination of an article and its position in the store.\nANNOUNCER: Now you have some time to look at questions 38 to 42. As you listen to the rest of the talk, label the diagram by filling in the numbered spaces 38 to 42.\nMarketing Consultant: So, let's have a look at what we know about supermarkets, and the way people behave when they walk down the aisles and take the articles they think they need from the shelves. Now here's a diagram of one supermarket aisle and two rows of shelves. Here's the entrance at the top left-hand corner. Now products placed here at the beginning of aisles don't sell well. In tests, secret fixed cameras have filmed shoppers' movements around a store over a seven-day period. When the film is speeded up, it clearly shows that we walk straight past these areas on our way to the center of an aisle. Items placed here just don't attract people. When we finally stop at the center of an aisle, we pause and take stock, casting our eyes along the length of it. Now products displayed here sell well and do even better if they're placed at eye level, so that the customer's eyes hit upon them instantly. Uh. Products here are snapped up, and manufacturers pay a lot for these shelf areas. Which are known in the trade as hot spots. Naturally everyone wants their products to be in a hot spot. Hmm. But the prime positions in the store are the ends of the aisles, otherwise known as gondola ends. Now these stand out and grab our attention. For this reason, many new products are launched in these positions, and manufacturers are charged widely varying prices for this privileged spot. Also, um, the end of an aisle may be used for promoting special offers, which are frequently found waiting for us as we turn the corner of an aisle. Well, now, eventually, of course we have to pay. Uh huh. Any spot where a supermarket can be sure we are going to stand still and concentrate for more than a few seconds is good for sales. That's why the shelves at the checkout have long been a favorite for manufacturers of chocolates. Perhaps the most sure fire impulse food of all.\nANNOUNCER: That is the end of section 4. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "33": "Which provides information from customers about their views on displays and products, and then helps retailers make decisions about what to put where.",
+        "34": "Another method to help managers understand just how shoppers go around their stores are the hidden television cameras that film us as we shop.",
+        "35": "More sophisticated techniques now include video surveillance and such devices as the eye movement recorder.",
+        "36": "Now an example of this is spaceman, which is a computer program that helps the retailer to decide which particular product sells best in which part of the store.",
+        "37": "Spaceman then suggests the most profitable combination of an article and its position in the store.",
+        "38": "When the film is speeded up, it clearly shows that we walk straight past these areas on our way to the center of an aisle.",
+        "39": "Now products displayed here sell well and do even better if they're placed at eye level, so that the customer's eyes hit upon them instantly.",
+        "40": "Which are known in the trade as hot spots.",
+        "41": "Also, um, the end of an aisle may be used for promoting special offers, which are frequently found waiting for us as we turn the corner of an aisle.",
+        "42": "That's why the shelves at the checkout have long been a favorite for manufacturers of chocolates."
+      }
+    }
+  ]
+}
