@@ -49,6 +49,8 @@ export const AuthPage = () => {
   const [success, setSuccess] = useState(false);
   // Email that was just registered and must be verified before logging in.
   const [verifyEmail, setVerifyEmail] = useState("");
+  // true when the code screen opened from a refused login, so it must send the code itself.
+  const [sendCodeOnOpen, setSendCodeOnOpen] = useState(false);
   // Set (possibly to "") while the forgot-password flow is open; holds the email to pre-fill.
   // The reset email's button links here with ?reset=1&email=…&code=…, which opens that flow pre-filled.
   const [forgotEmail, setForgotEmail] = useState<string | null>(() =>
@@ -146,6 +148,7 @@ export const AuthPage = () => {
         const data = await res.json().catch(() => ({}));
         if (res.ok) {
           // Password stays in memory only until the code is verified, to sign straight in.
+          setSendCodeOnOpen(false); // register already sent the code
           setVerifyEmail(email);
         } else {
           setError(data.message || "Registration failed");
@@ -179,12 +182,8 @@ export const AuthPage = () => {
     setEmail(loginEmail);
     setPassword(loginPassword);
     setError("");
+    setSendCodeOnOpen(true);
     setVerifyEmail(loginEmail);
-    fetch("/api/verify-email/resend", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: loginEmail }),
-    }).catch(() => {});
   };
 
   // Password reset worked: sign in with the new password straight away.
@@ -329,7 +328,9 @@ export const AuthPage = () => {
                   <CheckEmailView
                     email={verifyEmail}
                     onVerified={handleVerified}
+                    sendOnOpen={sendCodeOnOpen}
                     onBackToLogin={() => {
+                      setSendCodeOnOpen(false);
                       setVerifyEmail("");
                       setPassword("");
                       setSignupStep("details");

@@ -17,6 +17,16 @@ export function rateLimit(key: string, limit: number, windowMs: number): boolean
   return entry.count <= limit;
 }
 
+/** Login-style limits that only count failures: check with isLimited, count with recordFailure. */
+export function isLimited(key: string, limit: number): boolean {
+  const entry = hits.get(key);
+  return !!entry && entry.resetAt > Date.now() && entry.count >= limit;
+}
+
+export function recordFailure(key: string, windowMs: number): void {
+  rateLimit(key, Infinity, windowMs);
+}
+
 /** Client IP from proxy headers (Vercel/Nginx set x-forwarded-for). */
 export function clientIp(headers: Headers | Record<string, unknown> | undefined): string {
   const get = (name: string) =>

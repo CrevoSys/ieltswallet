@@ -9,12 +9,13 @@ import { timingSafeEqual } from "crypto";
 import { Adapter } from "next-auth/adapters";
 import { ObjectId } from "mongodb";
 import { syncUserData, getUserProfile } from "@/lib/auth/user-service";
-import { rateLimit, clientIp } from "@/lib/auth/rate-limit";
+import { isLimited, recordFailure, clientIp } from "@/lib/auth/rate-limit";
 import { isBcrypt, looksLikeOtherHash, isSessionRevoked, EMAIL_NOT_VERIFIED } from "@/lib/auth/password-rules";
 
 // Same message for unknown email and wrong password, so attackers cannot tell which emails exist.
 const INVALID_LOGIN = "Invalid email or password";
 // Shown instead of raw DB errors (next-auth passes authorize()'s error message straight to the form).
+const LOGIN_WINDOW_MS = 15 * 60 * 1000; // failed-login counting window
 const LOGIN_UNAVAILABLE = "Couldn't sign in right now. Please try again in a moment.";
 
 
@@ -61,10 +62,9 @@ export const authOptions: NextAuthOptions = {
         const emailKey = email.toLowerCase();
         // Per IP+email stops one attacker; per email alone stops one spread across many IPs.
         // The per-email cap is higher so an attacker can't easily lock a real user out.
-        if (
-          !rateLimit(`login:${clientIp(req?.headers)}:${emailKey}`, 10, 15 * 60 * 1000) ||
-          !rateLimit(`login-email:${emailKey}`, 30, 15 * 60 * 1000)
-        ) {
+        // Only wrong passwords count, so a user who logs in often never hits these.
+        const limitKeys = [`login:${clientIp(req?.headers)}:${emailKey}`, `login-email:${emailKey}`];
+        if (isLimited(limitKeys[0], 10) || isLimited(limitKeys[1], 30)) {
           throw new Error("Too many login attempts. Please try again in 15 minutes.");
         }
 
@@ -72,10 +72,14 @@ export const authOptions: NextAuthOptions = {
         try {
           const client = await getMongoClient();
           const db = client.db();
-          // New accounts are stored lowercase; older ones may keep their original casing.
-          user = await db.collection("users").findOne({
-            email: { $in: [email, email.toLowerCase()] },
-          });
+          // New accounts are stored lowercase; older ones may keep any casing, so match case-insensitively
+          // (same collation as register/forgot/reset). If two accounts differ only by case, prefer the exact one.
+          const matches = await db
+            .collection("users")
+            .find({ email }, { collation: { locale: "en", strength: 2 } })
+            .limit(2)
+            .toArray();
+          user = matches.find((u) => u.email === email) ?? matches.find((u) => u.email === emailKey) ?? matches[0];
 
           if (!user || !user.password) {
             await bcrypt.compare(credentials.password, DUMMY_HASH);
@@ -112,7 +116,11 @@ export const authOptions: NextAuthOptions = {
           });
         } catch (err) {
           // Our own messages go to the user as-is; anything else is a DB/driver error: log it, show a friendly one.
-          if (err instanceof Error && [INVALID_LOGIN, EMAIL_NOT_VERIFIED].includes(err.message)) throw err;
+          if (err instanceof Error && err.message === INVALID_LOGIN) {
+            for (const key of limitKeys) recordFailure(key, LOGIN_WINDOW_MS);
+            throw err;
+          }
+          if (err instanceof Error && err.message === EMAIL_NOT_VERIFIED) throw err;
           console.error("Login error:", err);
           throw new Error(LOGIN_UNAVAILABLE);
         }

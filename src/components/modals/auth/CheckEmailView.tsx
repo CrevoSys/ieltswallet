@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Lock, LockOpen, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -14,6 +14,8 @@ interface CheckEmailViewProps {
   /** Called once the code is accepted; the parent signs the user in. */
   onVerified: () => Promise<void> | void;
   onBackToLogin: () => void;
+  /** Send a fresh code when the screen opens (login refused for an unverified email), showing any send error here. */
+  sendOnOpen?: boolean;
 }
 
 /** Lock badge with soft pulsing rings; swaps to an open lock when verified. */
@@ -54,7 +56,7 @@ export const LockBadge = ({ unlocked }: { unlocked: boolean }) => (
   </div>
 );
 
-export const CheckEmailView = ({ email, onVerified, onBackToLogin }: CheckEmailViewProps) => {
+export const CheckEmailView = ({ email, onVerified, onBackToLogin, sendOnOpen = false }: CheckEmailViewProps) => {
   const [digits, setDigits] = useState<string[]>(emptyOtp);
   const [isVerifying, setIsVerifying] = useState(false);
   const [unlocked, setUnlocked] = useState(false);
@@ -121,6 +123,15 @@ export const CheckEmailView = ({ email, onVerified, onBackToLogin }: CheckEmailV
       setError("Could not send a new code. Please try again.");
     }
   };
+
+  // Ref, not state: StrictMode re-runs effects in dev, and each send counts against the resend rate limit.
+  const sentOnOpen = useRef(false);
+  useEffect(() => {
+    if (!sendOnOpen || sentOnOpen.current) return;
+    sentOnOpen.current = true;
+    resend();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per open
+  }, [sendOnOpen]);
 
   return (
     <motion.div
