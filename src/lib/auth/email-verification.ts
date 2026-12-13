@@ -1,8 +1,10 @@
 import { Resend } from "resend";
+import nodemailer from "nodemailer";
 import { getMongoClient } from "@/lib/db/mongodb-client";
 import { generateOtp, hashOtp, OTP_TTL_MS, OTP_FIELDS, type OtpPurpose } from "@/lib/auth/otp";
 
-// Sent through Resend from the server: the code must never reach the browser.
+// Sent from the server (the code must never reach the browser) through Gmail when GMAIL_USER is set,
+// otherwise Resend (needs a domain verified in Resend).
 
 const EMAILS: Record<OtpPurpose, { label: string; subject: (code: string) => string; title: string; intro: string; ignore: string }> = {
   verify: {
@@ -48,9 +50,8 @@ export async function sendCode(email: string, purpose: OtpPurpose) {
       ? `${process.env.NEXTAUTH_URL || "http://localhost:3000"}/login?${new URLSearchParams({ reset: "1", email, code })}`
       : undefined;
 
-  const apiKey = process.env.RESEND_API_KEY;
-  // onboarding@resend.dev is Resend's test sender: it only delivers to your own Resend account email.
-  const from = process.env.EMAIL_FROM || (process.env.NODE_ENV === "production" ? "" : "IELTS Wallet <onboarding@resend.dev>");
+  const subjectLine = subject(code);
+  const html = emailHtml(purpose, userName, code, resetUrl);
 
   // Not configured yet: in development print the code instead of blocking sign-ups.
   const devFallback = (reason: string) => {
@@ -58,10 +59,32 @@ export async function sendCode(email: string, purpose: OtpPurpose) {
     console.log(`[dev] ${label} code for ${email}: ${code}  (${reason})`);
   };
 
-  if (!apiKey || !from) return devFallback("Resend not configured: set RESEND_API_KEY and EMAIL_FROM (on a domain verified in Resend)");
+  const gmailUser = process.env.GMAIL_USER;
+  if (gmailUser) {
+    const pass = process.env.GMAIL_APP_PASSWORD;
+    if (!pass) return devFallback("Gmail not configured: set GMAIL_APP_PASSWORD (a Google App Password)");
+    // shortcut: Gmail allows ~500 emails/day and may land in spam; move to Resend with a verified domain when you grow.
+    const gmail = nodemailer.createTransport({ service: "gmail", auth: { user: gmailUser, pass: pass.replace(/\s/g, "") } });
+    try {
+      const info = await gmail.sendMail({ from: `IELTS Wallet <${gmailUser}>`, to: email, subject: subjectLine, html });
+      console.log(`${label} email sent via Gmail: ${info.messageId}`);
+      return;
+    } catch (err) {
+      // Most common cause: a normal Google password instead of an App Password (535 "Username and Password not accepted").
+      const message = err instanceof Error ? err.message : String(err);
+      console.error(`Gmail refused the ${label.toLowerCase()} email to ${email}: ${message}`);
+      return devFallback(`Gmail error: ${message}`);
+    }
+  }
+
+  const apiKey = process.env.RESEND_API_KEY;
+  // onboarding@resend.dev is Resend's test sender: it only delivers to your own Resend account email.
+  const from = process.env.EMAIL_FROM || (process.env.NODE_ENV === "production" ? "" : "IELTS Wallet <onboarding@resend.dev>");
+
+  if (!apiKey || !from) return devFallback("Email not configured: set GMAIL_USER + GMAIL_APP_PASSWORD, or RESEND_API_KEY + EMAIL_FROM");
 
   const resend = new Resend(apiKey);
-  const payload = { from, to: email, subject: subject(code), html: emailHtml(purpose, userName, code, resetUrl) };
+  const payload = { from, to: email, subject: subjectLine, html };
   // One key per issued code: a retry after a network error can't send the email twice.
   const idempotencyKey = `${purpose}-email/${hashOtp(email, code, otpSecret()).slice(0, 40)}`;
 
