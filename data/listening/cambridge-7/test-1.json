@@ -1,0 +1,387 @@
+{
+  "book": 7,
+  "test": 1,
+  "parts": [
+    {
+      "part": 1,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 1–5\nComplete the notes below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "# Transport from Airport to Milton\n- Example: Distance: 147 miles\n### Options:\n- Car hire: don't want to drive\n- {{1}}: expensive\n- Greyhound bus: $15 single, $27.50 return; direct to the {{2}}; long {{3}}\n- Airport Shuttle: {{4}} service; every 2 hours; $35 single, $65 return; need to {{5}}",
+          "answers": {
+            "1": [
+              "taxi",
+              "cab",
+              "taxi/cab"
+            ],
+            "2": [
+              "city centre",
+              "city center"
+            ],
+            "3": [
+              "wait"
+            ],
+            "4": [
+              "door-to-door",
+              "door to door"
+            ],
+            "5": [
+              "reserve",
+              "reserve a seat",
+              "book",
+              "book a seat"
+            ]
+          }
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 6–10\nComplete the form below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "content": "# AIRPORT SHUTTLE BOOKING FORM\n- To: Milton\n- Date: {{6}}\n- No. of passengers: One\n- Bus Time: {{7}} pm\n- Type of ticket: Single\n- Name: Janet {{8}}\n- Flight No: {{9}}\n- From: London Heathrow\n- Address in Milton: Vacation Motel, 24, Kitchener Street\n- Fare: $35\n- Credit Card No: (Visa) {{10}}",
+          "answers": {
+            "6": [
+              "17 October",
+              "17th October",
+              "October 17",
+              "October 17th",
+              "17/10",
+              "17.10"
+            ],
+            "7": [
+              "12.30",
+              "12:30"
+            ],
+            "8": [
+              "Thomson"
+            ],
+            "9": [
+              "AC936"
+            ],
+            "10": [
+              "3303845020456837",
+              "3303 8450 2045 6837"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 1. You will hear a telephone conversation between a passenger and an official at the Land Transport Information Service at Toronto Airport. First, you have some time to look at questions 1 to 5. You will see that there is an example that has been done for you. On this occasion only, the conversation relating to this will be played first.\nMAN: Hello, this is Land Transport Information at Toronto Airport. How may I help you?\nWOMAN: Oh, good morning. Um. I'm flying to Toronto airport next week, and I need to get to a town called Milton, could you tell me how I can get there?\nMAN: Milton, did you say? Let me see, I think that's about 150 miles southwest of here. In fact, it's 147 miles to be exact. So it'll take you at least say three to four hours by road.\nANNOUNCER: The distance from the airport to Milton is 147 miles, so 147 has been written in the space. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Listen carefully. And answer questions 1 to 5.\nMAN: Hello, this is Land Transport Information at Toronto Airport. How may I help you?\nWOMAN: Oh, good morning. Um. I'm flying to Toronto airport next week, and I need to get to a town called Milton, could you tell me how I can get there?\nMAN: Milton, did you say? Let me see, I think that's about 150 miles southwest of here. In fact, it's 147 miles to be exact. So it'll take you at least say three to four hours by road.\nWOMAN: Wow! Is it as far as that?\nMAN: Yes, I'm afraid so, but you have a number of options to get you there, and you can always rent a car right here at the airport of course.\nWOMAN: Right, well, I don't really want to drive myself, so I'd like more information about public transport.\nMAN: OK, in that case the quickest and most comfortable is a cab, and of course there are always plenty available, but it'll cost you. You can also take a Greyhound bus or there's an airport shuttle service to Milton.\nWOMAN: Hmm. I think for that kind of distance, a cab would be way beyond my budget. But the bus sounds OK. Can you tell me how much that would cost?\nMAN: Sure. Let's see, that would be $15 one way. Or $27.50 return. Uh. That's on the Greyhound.\nWOMAN: Ah, that's quite cheap, great. Uh. Whereabouts does it stop in Milton?\nMAN: It goes directly from the airport here to the city center, and it's pretty fast. But you have to bear in mind that there is only one departure a day, so it depends what time your flight gets in.\nWOMAN: Oh, of course. Hang on, we're due to get there at 11:30 am.\nMAN: Hmm. Too bad, the bus leaves at 3:45, so you would have quite a wait, more than 4 hours.\nWOMAN: Oh, I see. Well, what about the shuttle you mentioned?\nMAN: OK, that's the airport shuttle that will take you from the airport right to your hotel or private address. It's a door to door service, and it would suit you much better, because there's one every two hours.\nWOMAN: So how much does that cost?\nMAN: Let's see yeah, that's $35 one way, $65 return. So I guess it's a bit more expensive than the Greyhound.\nWOMAN: Oh, that doesn't sound too bad. Especially if it'll take me straight to the hotel.\nMAN: But you do need to reserve a seat.\nWOMAN: OK, is it possible to make a booking right now through you?\nMAN: Hmm, sure.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 6 to 10. Now listen and answer questions 6 to 10.\nMAN: OK, I just have to fill this form out for you. So, what date do you want to book this for?\nWOMAN: The 16th of October. Oh no. Sorry, that's my departure date. I arrive on the 17th, so book it for then, please.\nMAN: So that's the Toronto Airport Shuttle to Milton. And this is for just one person or...\nWOMAN: Yes, just me, please.\nMAN: Right. And you said your expected time of arrival was 11:30, so if I book your shuttle for after 12, let's say 12:30, that should give you plenty of time to you know collect your baggage, maybe grab a coffee.\nWOMAN: Yeah, that sounds fine, as long as we land on time.\nMAN: Well, we'll take your flight details, so you don't need to worry too much about that. What about the fare? What sort of ticket do you want? One way or...\nWOMAN: Yes, that'll be fine, provided I can book the return trip once I'm there.\nMAN: No problem. Just allow a couple of days in advance to make sure you get a seat. And what is your name please?\nWOMAN: Janet, Janet Thomson.\nMAN: Is that Thompson spelled with a 'p'?\nWOMAN: No, it's THOMSON.\nMAN: OK, and you'll be coming from the UK. Uh. What flight will you be traveling on?\nWOMAN: Oh, uh, it's Air Canada flight number AC936 from London Heathrow.\nMAN: Right. Now, do you know where you'll be staying? We need to give the driver an address.\nWOMAN: Yes, it's called the Vacation Motel, and I think it's near the town center. Anyway, the address is 24, Kitchener Street, that's KITCHENER Street.\nMAN: That's fine. Right, so that's $35 to pay please. Have you got your credit card number there?\nWOMAN: Yes, it's a visa card, and the number is 3303845020456837.\nMAN: OK, well that seems to be everything. Have a good trip, and we'll see you in Toronto next week.\nWOMAN: Yes, bye. Oh, thanks for your help.\nANNOUNCER: That is the end of section 1. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "OK, in that case the quickest and most comfortable is a cab, and of course there are always plenty available, but it'll cost you.",
+        "2": "It goes directly from the airport here to the city center, and it's pretty fast.",
+        "3": "Too bad, the bus leaves at 3:45, so you would have quite a wait, more than 4 hours.",
+        "4": "It's a door to door service, and it would suit you much better, because there's one every two hours.",
+        "5": "But you do need to reserve a seat.",
+        "6": "I arrive on the 17th, so book it for then, please.",
+        "7": "And you said your expected time of arrival was 11:30, so if I book your shuttle for after 12, let's say 12:30, that should give you plenty of time to you know collect your baggage, maybe grab a coffee.",
+        "8": "No, it's THOMSON.",
+        "9": "Oh, uh, it's Air Canada flight number AC936 from London Heathrow.",
+        "10": "Yes, it's a visa card, and the number is 3303845020456837."
+      }
+    },
+    {
+      "part": 2,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 11–16\nChoose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 11,
+              "text": "PS Camping has been organising holidays for",
+              "options": [
+                "A 15 years.",
+                "B 20 years.",
+                "C 25 years."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 12,
+              "text": "The company has most camping sites in",
+              "options": [
+                "A France.",
+                "B Italy.",
+                "C Switzerland."
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 13,
+              "text": "Which organised activity can children do every day of the week?",
+              "options": [
+                "A football",
+                "B drama",
+                "C model making"
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 14,
+              "text": "Some areas of the sites have a 'no noise' rule after",
+              "options": [
+                "A 9.30 p.m.",
+                "B 10.00 p.m.",
+                "C 10.30 p.m."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 15,
+              "text": "The holiday insurance that is offered by PS Camping",
+              "options": [
+                "A can be charged on an annual basis.",
+                "B is included in the price of the holiday.",
+                "C must be taken out at the time of booking."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 16,
+              "text": "Customers who recommend PS Camping to friends will receive",
+              "options": [
+                "A a free gift.",
+                "B an upgrade to a luxury tent.",
+                "C a discount."
+              ],
+              "answer": [
+                "A"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 17–20\nWhat does the speaker say about the following items?\nWrite the correct letter, A, B or C, next to Questions 17–20.",
+          "title": "Items",
+          "optionsTitle": "Statements",
+          "options": [
+            "A They are provided in all tents.",
+            "B They are found in central areas of the campsite.",
+            "C They are available on request."
+          ],
+          "questions": [
+            {
+              "id": 17,
+              "text": "barbecues",
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 18,
+              "text": "toys",
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 19,
+              "text": "cool boxes",
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 20,
+              "text": "mops and buckets",
+              "answer": [
+                "B"
+              ]
+            }
+          ]
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 2, you will hear a representative from a holiday company called PS Camping, giving a talk about the holidays the company organizes. First, you have some time to look at questions 11 to 16. Now listen and answer questions 11 to 16.\nSPEAKER: Thank you all for coming to my talk this evening. It's nice to see so many people in the audience. For those of you who don't know very much about PS Camping, let me start by giving you some background information about the company. The company started 25 years ago. It actually opened as a retail chain selling camping equipment, and then 20 years ago, it bought a small number of camp sites in the UK. And began offering camping holidays. The company grew rapidly, and has been providing holidays in continental Europe for the last 15 years. If you book a camping holiday with us, you'll have a choice of over 300 sites. In Italy, we now have some 64 sites that we either own or have exclusive use of. France is where we have the majority of sites, and we currently have a project to expand into Switzerland. We also have a number of sites in northern Spain, particularly in the mountainous region of Picos de Europa. We've upgraded all these Spanish sites, and improved them considerably from their original 3 star rating. We believe our holidays offer superb facilities for the whole family. Parents who want their children to be fully occupied for all or part of the day can take advantage of our children's activities. These are organized by our well qualified and enthusiastic staff. Each day kicks off with a sports match. Perhaps football or volleyball, followed by an hour of drama for everyone. This may include singing or dancing, MIME or other activities. In the afternoon, there's a different art activity for each day of the week, including a poster competition or model making. What's more, our sites are truly child friendly, and with this in mind, we operate a no noise rule in the evenings. Children's evening activities usually finish at 9:30 or occasionally 10, and from 10:30 holiday makers are expected to be quiet. In the areas where there are tents. We want nothing to go wrong on a PS Camping holiday, but if it does, we also want all our customers to be insured. If you haven't organized an annual insurance policy of your own, you'll need to take out the low cost cover we offer, and we require that you arrange this when you make your holiday reservation. There are many advantages to choosing PS Camping. And to recommending it to others, as a regular customer, you'll be kept informed of special offers, and your friends can benefit from 10% off their holiday. Or book a luxury tent for the price of a standard one. In return, we'll send you a thank you present, which you can choose from a list of high quality items.\nANNOUNCER: Before you hear the rest of the talk, you have some time to look at questions 17 to 20. Now listen and answer questions 17 to 20.\nSPEAKER: When it comes to our tents, these are equipped to the highest standard. We really do think of every essential detail, from an oven and cooking rings fueled by bottled gas. To mirrors in the bedroom areas. If you don't want to cook indoors, you can borrow a barbecue. If you ask in advance for one to be made available, and there's even a picnic blanket to sit on outside your tent. Inside, a box of games and toys can be found, and children's tents can be hired if required. All tents have a fridge, and if you want to spend the day on the beach for example, ask for a specially designed PS Camping cool box, which will keep your food and drinks chilled. There are excellent washing facilities at all our sites. With washing machines and clothes lines in the central areas, along with mops and buckets, in case your tent needs cleaning during your stay. All sites have a cafe and/or a shop. For those who'd rather eat in than dine at a local restaurant.\nANNOUNCER: That is the end of section 2. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "20 years ago, it bought a small number of camp sites in the UK",
+        "12": "France is where we have the majority of sites, and we currently have a project to expand into Switzerland.",
+        "13": "Perhaps football or volleyball, followed by an hour of drama for everyone.",
+        "14": "Children's evening activities usually finish at 9:30 or occasionally 10, and from 10:30 holiday makers are expected to be quiet.",
+        "15": "you'll need to take out the low cost cover we offer, and we require that you arrange this when you make your holiday reservation.",
+        "16": "In return, we'll send you a thank you present, which you can choose from a list of high quality items.",
+        "17": "If you don't want to cook indoors, you can borrow a barbecue.",
+        "18": "Inside, a box of games and toys can be found, and children's tents can be hired if required.",
+        "19": "All tents have a fridge, and if you want to spend the day on the beach for example, ask for a specially designed PS Camping cool box, which will keep your food and drinks chilled.",
+        "20": "With washing machines and clothes lines in the central areas, along with mops and buckets, in case your tent needs cleaning during your stay."
+      }
+    },
+    {
+      "part": 3,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 21–23\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "# DIFFERENCES BETWEEN INDIVIDUALS IN THE WORKPLACE\n- Individuals bring different: ideas; {{21}}; learning experiences\n- Work behaviour differences are due to: personality; {{22}}\n### Effects of diversity on companies:\n- Advantage: diversity develops {{23}}\n- Disadvantage: diversity can cause conflict",
+          "answers": {
+            "21": [
+              "attitudes"
+            ],
+            "22": [
+              "gender"
+            ],
+            "23": [
+              "creativity"
+            ]
+          }
+        },
+        {
+          "type": "mcq",
+          "instruction": "Questions 24–27\nChoose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 24,
+              "text": "Janice thinks that employers should encourage workers who are",
+              "options": [
+                "A potential leaders.",
+                "B open to new ideas.",
+                "C good at teamwork."
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 25,
+              "text": "Janice suggests that managers may find it difficult to",
+              "options": [
+                "A form successful groups.",
+                "B balance conflicting needs.",
+                "C deal with uncooperative workers."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 26,
+              "text": "Janice believes employers should look for job applicants who",
+              "options": [
+                "A can think independently.",
+                "B will obey the system.",
+                "C can solve problems."
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 27,
+              "text": "Janice believes managers should",
+              "options": [
+                "A demonstrate good behaviour.",
+                "B encourage co-operation early on.",
+                "C increase financial incentives."
+              ],
+              "answer": [
+                "B"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 28–30\nComplete the sentences below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "- All managers need to understand their employees and recognise their company's {{28}}.\n- When managing change, increasing the company's {{29}} may be more important than employee satisfaction.\n- During periods of change, managers may have to cope with increased amounts of {{30}}.",
+          "answers": {
+            "28": [
+              "culture"
+            ],
+            "29": [
+              "profit",
+              "profits"
+            ],
+            "30": [
+              "stress"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 3, you will hear a tutor talking to two business students called Philip and Janice about their research on managing individuals. First, you have some time to look at questions 21 to 23. Now listen carefully and answer questions 21 to 23.\nTUTOR: Well, you've both been looking at different styles of managing individuals in companies and the workplace. How's the research going, Philip?\nPHILIP: Well I've been looking at why individualism, I mean individual differences are such an important area of management studies. When you think about any organization, be it a family business or a multinational company. They're all fundamentally a group of people working together, but it's what these individuals contribute to their places of work that makes you realize how important they are. Of course, they bring different ideas. But it's also their attitudes and their experiences of learning. Diversity is important in these areas too.\nTUTOR: So, why do people behave so differently from one another at work?\nPHILIP: There are lots of reasons, but research has shown that a lot of it comes down to personality, and the other factor is gender. It's a well-known fact that men and women do lots of things in different ways. And the workplace is no different.\nTUTOR: Did you look at the effects of this variation on companies?\nPHILIP: Yes, I did. On the positive side, exposure to such diversity helps encourage creativity, which is generally an asset to a company. But unfortunately, individual differences are also the root of conflict between staff, and they can lead to difficulties for management, which can sometimes be serious.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 24 to 30. Now listen and answer questions 24 to 30.\nTUTOR: Thanks, Philip. So now I guess the two main things to remember here are to identify individual talent, and then to utilize it. So Janice, you were looking at identifying different talents in workers. Do you think this is easy for managers to do?\nJANICE: Well currently teamwork is in fashion in the workplace. And in my opinion, the importance of the individual is generally neglected. What managers should be targeting is those employees who can take the lead in a situation, and are not afraid to accept the idea of responsibility.\nTUTOR: Hmm, that's true, Janice, but unfortunately, many managers think the entire notion of encouraging individuality amongst their staff is far too hard.\nJANICE: Yes, that may be true, but I think one of the most important tasks of managers is to consider the needs of the individual on one hand, and group cooperation and conformity on the other. It requires creative thinking on the part of management to avoid tension.\nTUTOR: So Janice, what kind of people do you think companies should be looking for?\nJANICE: Well, uh, it has to start from the very beginning, when companies are looking for new employees. When the personnel department is choosing between applicants, they need to look for someone who's broken the mold, and can think for themselves. Instead, people making these decisions often use a range of psychological tests to see if a person is a problem solver, or will do as they're told. I'm not convinced these qualities are actually the most important.\nTUTOR: So do you think being a good team player is overrated?\nJANICE: No, it's not overrated. You do need to learn the rules and learn them fast. No individual can get around this if they're working in an organization.\nTUTOR: So how should managers deal with this?\nJANICE: Rewards, when an individual demonstrates the behavior the organization expects, some kind of incentive can be given. What's important here is that this happens right at the beginning. So new recruits learn the rules of the system immediately. Also the incentive should be something the individual actually wants, and this isn't always just money.\nTUTOR: To come back to you, Philip. You were saying that recognition of good performers is essential. What else should managers be looking for?\nPHILIP: Well, managing people means you not only have an understanding of your employees. But you also recognize the culture of the organization. In fact, for some organizations creativity and individuality may be the last thing they want to see during working hours.\nTUTOR: Very true.\nPHILIP: Yes, but managing people isn't as easy as it looks. For example, change in the workplace can be quite tricky, especially if there's a need to increase profit. And at times like these, managers may have to give priority to profit rather than individual staff needs.\nTUTOR: Hmm. Yes, and that creates difficult situations for people.\nPHILIP: Yes. But what's important is that managers are able to deal with quite high levels of personal stress. During times of change, they should be thinking not only about the strain on their staff, but take time out to think of themselves.\nTUTOR: Absolutely. So what are the implications of that for...\nANNOUNCER: That is the end of Section 3. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "21": "it's also their attitudes",
+        "22": "There are lots of reasons, but research has shown that a lot of it comes down to personality, and the other factor is gender.",
+        "23": "On the positive side, exposure to such diversity helps encourage creativity,",
+        "24": "What managers should be targeting is those employees who can take the lead in a situation, and are not afraid to accept the idea of responsibility.",
+        "25": "Yes, that may be true, but I think one of the most important tasks of managers is to consider the needs of the individual on one hand, and group cooperation and conformity on the other.",
+        "26": "When the personnel department is choosing between applicants, they need to look for someone who's broken the mold, and can think for themselves.",
+        "27": "What's important here is that this happens right at the beginning.",
+        "28": "But you also recognize the culture of the organization.",
+        "29": "And at times like these, managers may have to give priority to profit rather than individual staff needs.",
+        "30": "But what's important is that managers are able to deal with quite high levels of personal stress."
+      }
+    },
+    {
+      "part": 4,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 31–35\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "# SEMINAR ON ROCK ART\n- Preparation for fieldwork trip to Namibia in {{31}}\n- Rock art in Namibia may be: paintings; engravings\n### Earliest explanation of engravings of animal footprints\n- They were used to help {{32}} learn about tracking\n### But:\n- Why are the tracks usually {{33}}?\n- Why are some engravings realistic and others unrealistic?\n- Why are the unrealistic animals sometimes half {{34}}?\n### More recent explanation:\n- Wise men may have been trying to control wild animals with {{35}}.\n### Comment:\n- Earlier explanation was due to scholars over-generalising from their experience of a different culture.",
+          "answers": {
+            "31": [
+              "April"
+            ],
+            "32": [
+              "children"
+            ],
+            "33": [
+              "repeated"
+            ],
+            "34": [
+              "human"
+            ],
+            "35": [
+              "magic"
+            ]
+          }
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 36–40\nComplete the sentences below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "- If you look at a site from a {{36}}, you reduce visitor pressure.\n- To camp on a site may be disrespectful to people from that {{37}}.\n- Undiscovered material may be damaged by {{38}}.\n- You should avoid {{39}} or tracing rock art as it is so fragile.\n- In general, your aim is to leave the site {{40}}.",
+          "answers": {
+            "36": [
+              "distance"
+            ],
+            "37": [
+              "culture"
+            ],
+            "38": [
+              "fires",
+              "fire"
+            ],
+            "39": [
+              "touching"
+            ],
+            "40": [
+              "intact"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 4, you will hear part of a lecture about cave paintings and other types of rock art. First, you have some time to look at questions 31 to 40. Now listen carefully, and answer questions 31 to 40.\nSPEAKER: Good afternoon everyone. This is the first seminar in preparation for our archaeological fieldwork in Namibia. We are fantastically lucky to have received partial research funding for this trip from our institute. So I shall expect 200% attention and participation from you all. First in this seminar, I'm going to give a brief introduction to contemporary research on rock art, and in the second part, I'm going to give you some do's and don'ts for our field work trip in April. So please listen very carefully. I'm first going to focus on the interpretation of rock art in Namibia. We are very fortunate to be going to an area where you can find some of the most important sites in the entire world. And I hope to show you how easy it is for everyone to make mistakes in looking at cultures which are different from our own, the first and most important lesson we have to learn. In Namibia, there are both paintings and engravings. That's where the surface of the rock is cut out. Many of the engravings show footprints of animals, and most scholars used to think that the purpose of these was simple and obvious. This rock art was like a school book with pictures to teach children about tracks, which track belonged to which animal, giraffe, lion, and so on. But there were some mysteries. First, when you look at a typical Namibian painting or engraving, you see the tracks are repeated. There are dozens of tracks for the same animal. Well, you'd expect just one clear illustration if the reason - the aim - was to teach tracking. Now, there were two more problems. Why are some of the engravings of animals very accurate as you'd expect? All clearly identifiable, and others quite unrealistic. And another mystery, some of these unrealistic animals that's in the engravings seem to be half human. Some for example have got human faces. Many researchers now think that these were pictures the wise men engraved of themselves. They believe they could use magic to control the animals they had drawn, so the hunters could then catch them for food. This shows you some of the dangers of coming from one culture to another, as we'll be doing without understanding it fully. Scholars imagined that children looked at rock art pictures to learn to track. Just because they themselves had learned skills from pictures. Many researchers now believe that rock art had a much more complex purpose, and we'll talk more about it next week. Now, before I invite you to join in a discussion in this second part of the seminar, I'd like to make some very important points about our field work, and in fact any field trip to look at rock art. We're going to a number of sites, and we won't always be together. The single largest problem faced by people who manage the sites is, yes, I'm sure you've guessed, damage caused by visitors. Even though it's usually unintentional. Whenever you do go to a site, don't forget you can learn many things from observing at a distance, instead of walking all over it. This can really help to reduce visitor pressure. People often say, well there's only two of us, and just this one time, but maybe thousands of people are saying the same thing. And then some basic rules to guide you. We'll have our own camp near a village, but remember never to camp on a site if you go on your own. It may be disrespectful to the people of that culture. And certainly don't make fires, however romantic it may seem. It's really dangerous in dry areas, and you can easily burn priceless undiscovered material by doing so. So, how are we going to enjoy the rock art on our field trip? By looking at it, drawing it, and photographing it, never by touching it or even tracing it. Rock art is fragile and precious. Remember that climbing on rocks and in caves can destroy in a moment what has lasted for centuries. So, no heroics in Namibia please. Try to be extra careful and help others to be too. Oh, and lastly, please don't even move rocks or branches to take photographs. You should leave the site intact. I'm sure I can rely on you to do that. Well, that's about all I want to say before today's first discussion, but if you have any questions, please ask them now. Oh, and don't forget you'll find some fascinating information about worldwide sites on the Internet. Right, first question then.\nANNOUNCER: That is the end of Section 4. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "31": "First in this seminar, I'm going to give a brief introduction to contemporary research on rock art, and in the second part, I'm going to give you some do's and don'ts for our field work trip in April.",
+        "32": "This rock art was like a school book with pictures to teach children about tracks, which track belonged to which animal, giraffe, lion, and so on.",
+        "33": "First, when you look at a typical Namibian painting or engraving, you see the tracks are repeated.",
+        "34": "And another mystery, some of these unrealistic animals that's in the engravings seem to be half human.",
+        "35": "They believe they could use magic to control the animals they had drawn, so the hunters could then catch them for food.",
+        "36": "Whenever you do go to a site, don't forget you can learn many things from observing at a distance, instead of walking all over it.",
+        "37": "It may be disrespectful to the people of that culture.",
+        "38": "It's really dangerous in dry areas, and you can easily burn priceless undiscovered material by doing so.",
+        "39": "By looking at it, drawing it, and photographing it, never by touching it or even tracing it.",
+        "40": "You should leave the site intact."
+      }
+    }
+  ]
+}

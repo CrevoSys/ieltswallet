@@ -1,0 +1,497 @@
+{
+  "book": 7,
+  "test": 3,
+  "parts": [
+    {
+      "part": 1,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 1 and 2\nComplete the notes below.\nWrite NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
+          "content": "- Example: Type of job required: Part-time\n- Student is studying {{1}}.\n- Student is in the {{2}} year of the course.",
+          "answers": {
+            "1": [
+              "business",
+              "business studies"
+            ],
+            "2": [
+              "third",
+              "3rd"
+            ]
+          }
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 3–5\nComplete the table below.\nWrite NO MORE THAN TWO WORDS for each answer.",
+          "columns": [
+            "Position Available",
+            "Where",
+            "Problem"
+          ],
+          "rows": [
+            [
+              "Receptionist",
+              "in the {{3}}",
+              "evening lectures"
+            ],
+            [
+              "{{4}}",
+              "in the Child Care Centre",
+              "too early"
+            ],
+            [
+              "Clerical Assistant",
+              "in the {{5}}",
+              "evening lectures"
+            ]
+          ],
+          "answers": {
+            "3": [
+              "Sports Centre",
+              "Sports Center"
+            ],
+            "4": [
+              "cleaner"
+            ],
+            "5": [
+              "library"
+            ]
+          }
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 6–10\nComplete the form below.\nWrite NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
+          "columns": [
+            "STUDENT DETAILS",
+            ""
+          ],
+          "rows": [
+            [
+              "Name:",
+              "Anita Newman"
+            ],
+            [
+              "Address:",
+              "{{6}}, Room No. {{7}}"
+            ],
+            [
+              "Other skills:",
+              "Speaks some Japanese"
+            ],
+            [
+              "Position available:",
+              "{{8}} at the English Language Centre"
+            ],
+            [
+              "Duties:",
+              "Respond to enquiries and {{9}}"
+            ],
+            [
+              "Time of interview:",
+              "Friday at {{10}} a.m."
+            ]
+          ],
+          "answers": {
+            "6": [
+              "International House"
+            ],
+            "7": [
+              "B659"
+            ],
+            "8": [
+              "office assistant"
+            ],
+            "9": [
+              "answer the phone",
+              "answer the phones",
+              "answer the telephone",
+              "answer phone",
+              "answer phones"
+            ],
+            "10": [
+              "11.30",
+              "11:30"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 1, you will hear a conversation between a student and a job advisor. First, you have some time to look at questions 1 to 5. You will see that there is an example that has been done for you. On this occasion only, the conversation relating to this will be played first.\nAGENT: Good morning.\nSTUDENT: Oh, good morning. Is this... er... room number 26?\nAGENT: Yes, that's right.\nSTUDENT: So, is this the Student Job Center?\nAGENT: It certainly is. How can I help you?\nSTUDENT: Well, actually, I'm looking for a job.\nAGENT: Uh huh.\nSTUDENT: A part-time job. Do you have anything available at the moment?\nANNOUNCER: The student is looking for a part-time job, so part-time has been written in the space. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Listen carefully, and answer questions 1 to 5.\nAGENT: Good morning.\nSTUDENT: Oh, good morning. Is this... er... room number 26?\nAGENT: Yes, that's right.\nSTUDENT: So, is this the Student Job Center?\nAGENT: It certainly is. How can I help you?\nSTUDENT: Well, actually, I'm looking for a job.\nAGENT: Uh huh.\nSTUDENT: A part-time job. Do you have anything available at the moment?\nAGENT: Uh. Yes. Are you a registered student? I'm afraid this service is only available to full-time students.\nSTUDENT: Yes, I am. I'm doing a degree in business studies. Uh. Here's my student card.\nAGENT: Which year are you in?\nSTUDENT: Well, I've been at uni for 4 years, but I'm in the 3rd year because I took last year off.\nAGENT: Right, well, let's just have a look at what positions are available at the moment. Uh. There's a job working at the reception desk at the Sports Center for three evenings a week. That's Wednesdays, Thursdays and Fridays.\nSTUDENT: Hmm. That sounds like fun, but unfortunately I have evening lectures, so that's not possible I'm afraid. Is there anything during the day?\nAGENT: OK, that's no good then. Um. What about cleaning? There's a position for a cleaner. At the childcare center.\nSTUDENT: Right.\nAGENT: But you'd need to be there at 6:00 am. Does that appeal?\nSTUDENT: 6 o'clock in the morning? Oh, that's far too early for me. I'm afraid I'd never make it that early in the morning.\nAGENT: Hmm, well, there was a position going in the computer lab for 3 days a week that might be OK. Ah, here it is. No, it's in the library, not the lab. Uh. Clerical assistant required, I think it mostly involves putting the books back on the shelves. Oh no, hang on. It's for Wednesday and Friday evenings again.\nSTUDENT: No, I can't manage that because of the lectures.\nAGENT: OK, I'm getting the idea. Uh. Look, I'll just get a few details from you anyway, and then we can check through the list and see what comes up.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 6 to 10. Now listen and answer questions 6 to 10.\nAGENT: We'll fill in the personal details on this application form first, if that's OK.\nSTUDENT: Yeah, that's fine.\nAGENT: Now, what's your name again?\nSTUDENT: Anita Newman. Uh. That's NEWMAN.\nAGENT: And your address, Anita?\nSTUDENT: I'm in one of the halls of residence for postgraduate students, you know International House.\nAGENT: OK, that's easy. Uh. What's your room number there?\nSTUDENT: Room B 5 6 9, uh, no, sorry, B 6 5 9. I always get that wrong. I haven't been living there very long.\nAGENT: Do you have any other skills? Typing, languages, that sort of thing?\nSTUDENT: Well, I speak some Japanese.\nAGENT: Right, I'll make a note of that. Now, let's see what else is available. Uh. What do you think of administrative work? There's a position for an office assistant at the English Language Center.\nSTUDENT: Hmm, that sounds interesting.\nAGENT: It's for three days a week, Monday, Friday, and Saturday mornings. Interested?\nSTUDENT: Hmm. I was hoping to have Saturdays free, but I need the work, so, uh huh, can you tell me what the job involves?\nAGENT: Yep, sure. It says here that you'll be required to deal with student inquiries and answer the phone.\nSTUDENT: Oh, I'm sure I can handle all that without a problem.\nAGENT: Great. Well, would you like me to arrange an interview for you? Say Friday morning around 10.\nSTUDENT: Oh, uh, can we make it a bit later? Unfortunately, I've got something to do at 10. Would that be OK?\nAGENT: Not a problem. How about 11:30. Hope it works out for you, Anita.\nSTUDENT: Me too, and thanks for all your help.\nANNOUNCER: That is the end of section 1. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "I'm doing a degree in business studies.",
+        "2": "Well, I've been at uni for 4 years, but I'm in the 3rd year because I took last year off.",
+        "3": "There's a job working at the reception desk at the Sports Center for three evenings a week.",
+        "4": "There's a position for a cleaner.",
+        "5": "No, it's in the library, not the lab.",
+        "6": "I'm in one of the halls of residence for postgraduate students, you know International House.",
+        "7": "Room B 5 6 9, uh, no, sorry, B 6 5 9.",
+        "8": "There's a position for an office assistant at the English Language Center.",
+        "9": "It says here that you'll be required to deal with student inquiries and answer the phone.",
+        "10": "How about 11:30."
+      }
+    },
+    {
+      "part": 2,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 11–16\nChoose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 11,
+              "text": "On the holiday, you will be walking for",
+              "options": [
+                "A 6 days.",
+                "B 8 days.",
+                "C 10 days."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 12,
+              "text": "What proportion of the sponsorship money goes to charity?",
+              "options": [
+                "A 35%",
+                "B 50%",
+                "C 65%"
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 13,
+              "text": "Each walker's sponsorship money goes to one",
+              "options": [
+                "A student.",
+                "B teacher.",
+                "C school."
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 14,
+              "text": "When you start the trek you must be",
+              "options": [
+                "A interested in getting fit.",
+                "B already quite fit.",
+                "C already very fit."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 15,
+              "text": "As you walk you will carry",
+              "options": [
+                "A all of your belongings.",
+                "B some of your belongings.",
+                "C none of your belongings."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 16,
+              "text": "The Semira Region has a long tradition of",
+              "options": [
+                "A making carpets.",
+                "B weaving blankets.",
+                "C carving wood."
+              ],
+              "answer": [
+                "A"
+              ]
+            }
+          ],
+          "title": "SPONSORED WALKING HOLIDAY"
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 17–20\nComplete the table below.\nWrite ONE WORD ONLY for each answer.",
+          "columns": [
+            "Day",
+            "Itinerary"
+          ],
+          "rows": [
+            [
+              "Day 1",
+              "arrive in Kishba"
+            ],
+            [
+              "Day 2",
+              "rest day"
+            ],
+            [
+              "Day 3",
+              "spend all day in a {{17}}"
+            ],
+            [
+              "Day 4",
+              "visit a school"
+            ],
+            [
+              "Day 5",
+              "rest day"
+            ],
+            [
+              "Day 6",
+              "see a {{18}} with old carvings"
+            ],
+            [
+              "Day 7",
+              "rest day"
+            ],
+            [
+              "Day 8",
+              "swim in a {{19}}"
+            ],
+            [
+              "Day 9",
+              "visit a {{20}}"
+            ],
+            [
+              "Day 10",
+              "depart from Kishba"
+            ]
+          ],
+          "answers": {
+            "17": [
+              "forest"
+            ],
+            "18": [
+              "temple"
+            ],
+            "19": [
+              "waterfall"
+            ],
+            "20": [
+              "village"
+            ]
+          },
+          "title": "ITINERARY"
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 2, you will hear a talk given by a group offering a walking holiday to raise money for charity. First, you have some time to look at questions 11 to 16. Now listen carefully and answer questions 11 to 16.\nSPEAKER: Good morning, I'm very pleased to have been invited along to your club to talk about our charity sponsored walking holiday for education aid. I'll start by giving you a brief overview of what it entails. Uh. First of all, let me explain what we mean by sponsored here. This is where people promise to donate money to the charity if you achieve your goal, in this case to walk a certain number of miles. Basically we are organizing a 10 day holiday, from the 6th to the 16th of November, with eight days actual walking, trekking in the Semira mountains. Let's have a look at some of the details. We require you to raise sponsorship money of at least $3,200 paying $250 of it upfront as a deposit. And the rest in stages throughout the year. Out of this about 35% will go on your expenses, and that leaves 65% guaranteed to go to the charity. Which brings me to the most important part. This trek is being specifically organized to help education in the Semira region. Last year, we helped train teachers for the disabled. And this year we're focusing on the pupils. Each of the walkers' sponsorship money will go to help an individual special needs pupil in one of the mountain schools. In the second part of the talk, I'll be giving you a lot more details. But back to the basic information. Age limits. This is the second time we've run this kind of holiday, and on the first we even had an 80 year old, but we found it was wise to establish limits this time. You have to be at least 18, and the top limit is now 70. Though you need to obtain a health certificate from your doctor if you are over 60 years old. Now, the Semira Mountains are among the highest in the world, but you mustn't be too daunted. We will mainly be trekking in the foothills only, although there will be spectacular views even in the foothills. However, you will need to be extremely fit, if you aren't now, and you're interested in coming with us. You have plenty of time to get into shape. You'll be sleeping in tents, so you must have quite a bit of equipment with you, but you will be helped by local assistants. Your bedding and so forth will be carried by them. We ask that you only walk with a small rucksack with needs for the day. I don't think I've really said enough about the marvelous area you'll be walking in. Let's have a look at some of the sights you'll be seeing. Apart from these spectacular snow covered peaks and valleys, there are marvelous historic villages. The area has been famous for centuries for making beautiful carpets, although recently there has been a trend to move into weaving blankets and wood carving. The people are extremely friendly and welcoming. We deliberately keep the parties small in size to minimize disruption to people and landscape.\nANNOUNCER: Before you hear the rest of the talk, you have some time to look at questions 17 to 20. Now listen and answer questions 17 to 20.\nSPEAKER: I hope that there are still some people interested. I will be distributing leaflets at the end where you can find out more information, but just for the moment, I'll outline the itinerary, the main high points of the holiday. Obviously you'll start by flying out to Kishba, the capital city on day one. After a couple of days to acclimatize yourself. You'll start the trek on day 3, walking through the enormous Katiba forest, which will take the whole of the day. Day 4 takes us higher up, going through the foothills, past a number of villages. And visiting a school for the disabled in Sohan. Then you have a rest day, that's day 5, before going to the spectacular Kumi temple, with twelfth-century carvings. Set in a small forest by a lake, and that's day 6, the highlight for many. We stay near there for day 7, because then comes the hardest day, walking through very mountainous country, but culminating in a swim in the Parteh Falls. This is the highest waterfall in the region. Day 9 is much easier with part of the day spent in a village where they make some of the gorgeous red blankets, then back down to Kishba, and the journey home. So you can see it's a pretty packed timetable.\nANNOUNCER: That is the end of section 2. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "Basically we are organizing a 10 day holiday, from the 6th to the 16th of November, with eight days actual walking, trekking in the Semira mountains.",
+        "12": "Out of this about 35% will go on your expenses, and that leaves 65% guaranteed to go to the charity.",
+        "13": "Each of the walkers' sponsorship money will go to help an individual special needs pupil in one of the mountain schools.",
+        "14": "However, you will need to be extremely fit, if you aren't now, and you're interested in coming with us.",
+        "15": "We ask that you only walk with a small rucksack with needs for the day.",
+        "16": "The area has been famous for centuries for making beautiful carpets, although recently there has been a trend to move into weaving blankets and wood carving.",
+        "17": "You'll start the trek on day 3, walking through the enormous Katiba forest, which will take the whole of the day.",
+        "18": "Then you have a rest day, that's day 5, before going to the spectacular Kumi temple, with twelfth-century carvings.",
+        "19": "We stay near there for day 7, because then comes the hardest day, walking through very mountainous country, but culminating in a swim in the Parteh Falls.",
+        "20": "Day 9 is much easier with part of the day spent in a village where they make some of the gorgeous red blankets, then back down to Kishba, and the journey home."
+      }
+    },
+    {
+      "part": 3,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 21 and 22\nComplete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "content": "# OCEAN RESEARCH\n### The Robotic Float Project\n- Float is shaped like a {{21}}\n- Scientists from {{22}} have worked on the project so far",
+          "answers": {
+            "21": [
+              "cigar"
+            ],
+            "22": [
+              "13 countries",
+              "thirteen countries"
+            ]
+          }
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 23–25\nComplete the diagram below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "content": "- Float dropped into ocean and {{23}} by satellite\n- Average distance travelled: {{24}}\n- Float records changes in salinity and {{25}}",
+          "answers": {
+            "23": [
+              "activated"
+            ],
+            "24": [
+              "50 km",
+              "50km",
+              "50 kilometres",
+              "50 kilometers",
+              "fifty kilometres"
+            ],
+            "25": [
+              "temperature",
+              "temperatures"
+            ]
+          },
+          "title": "THE OPERATIONAL CYCLE",
+          "image": "/assets/maps/listening/cambridge-7-test-3-part-3.jpg"
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 26–30\nIn what time period can data from the float projects help with the following things?\nWrite the correct letter, A, B or C, next to Questions 26–30.",
+          "title": "Uses of float data",
+          "optionsTitle": "Time period",
+          "options": [
+            "A At present",
+            "B In the near future",
+            "C In the long-term future"
+          ],
+          "questions": [
+            {
+              "id": 26,
+              "text": "understanding of El Niño",
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 27,
+              "text": "understanding of climate change",
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 28,
+              "text": "naval rescues",
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 29,
+              "text": "sustainable fishing practices",
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 30,
+              "text": "crop selection",
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 3. You will hear part of a seminar on ocean research given by a climate scientist. First, you have some time to look at questions 21 to 25. Now listen carefully, and answer questions 21 to 25.\nSIMON: Thanks to all of you for coming along today to hear about how the Robotic Float project is helping with ocean research. Well, first of all, we'll look at what a robotic float does and its use. So let's start with the device itself. It looks a bit like a cigar, and it's about one and a half meters long. More importantly, it's full of equipment that's designed to collect data. So it can help us in building up a profile of different factors which work together within the world's oceans.\nSTUDENT: Sounds like a big project, isn't it too big for one country to undertake?\nSIMON: That's quite true, but this project is a really good example of international cooperation. Over the last five years, scientists from 13 countries have been taking part in the project, and launching floats in their area of ocean control. And next year, this number will rise to 14 when Indonesia joins the project.\nSTUDENT: That's impressive.\nSIMON: But let's move on to how floats work. The operational cycle goes like this, each of the floats is dropped in the ocean from a boat at a set point and activated from a satellite. Then the float immediately sinks about 2,000 meters. That's two whole kilometers down in the water. It stays at this depth for about 10 days, and is carried around by the currents which operate in the ocean at this level. During this time, it's possible for it to cover quite large distances, but the average is 50 km.\nSTUDENT: So, what is it actually recording?\nSIMON: Well, at this stage nothing. But as it rises to the surface, it collects all sorts of data. Most importantly variations in salinity, that's salt levels, and the changes in temperature, a bit like underwater weather balloons. Then, when it gets back to the surface, all the data it's collected is beamed up to the satellite. After about 5 hours on the surface, the float automatically sinks, beginning the whole process again.\nSTUDENT: What happens to the data?\nSIMON: Well, the information is transferred direct to onshore meteorological stations, like our one in Hobart, and within four hours the findings can be on computers. And they can be mapped and analyzed.\nANNOUNCER: Before you hear the rest of the seminar, you have some time to look at questions 26 to 30. Now listen and answer questions 26 to 30.\nSTUDENT: You say you're building models of the world's ocean systems, but how're they going to be used, and more importantly when?\nSIMON: Uh. Some of the data has already helped in completing projects. For example, our understanding of the underlying causes of El Nino events is being confirmed by float data. Another way we are using float data is to help us to understand the mechanics of climate change. Like global warming and ozone depletion. That's part of an ongoing variability study, but the results are still a long way off. However, this is not the case with our ocean weather forecasting. Because we know from the floats what the prevailing weather conditions will be in certain parts of the ocean, we can advise the navy on search and rescue missions. That's happening right now. And many yachtsmen owe their lives to the success of this project. In addition, the float data can help us to look at the biological implications of ocean processes.\nSTUDENT: Would that help with preserving fish stocks?\nSIMON: Yes, and advising governments on fisheries legislation. We're well on the way to completing a project on this. We hope it will help to bring about more sustainable fishing practices. We'll be seeing the results of that quite soon.\nSTUDENT: It sounds like the data from floats has lots of applications.\nSIMON: Yes, it does. It's also a powerful agricultural tool. If we were aware of what the weather would be like, say next year, we could make sure that the farmers planted appropriate grain varieties to produce the best yield from the available rainfall.\nSTUDENT: That sounds a bit like science fiction. Especially when now we can't even tell them when a drought will break.\nSIMON: I agree that this concept is still a long way in the future, but it will come eventually. And the float data will have made a contribution.\nANNOUNCER: That is the end of Section 3. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "21": "It looks a bit like a cigar, and it's about one and a half meters long.",
+        "22": "Over the last five years, scientists from 13 countries have been taking part in the project, and launching floats in their area of ocean control.",
+        "23": "The operational cycle goes like this, each of the floats is dropped in the ocean from a boat at a set point and activated from a satellite.",
+        "24": "During this time, it's possible for it to cover quite large distances, but the average is 50 km.",
+        "25": "Most importantly variations in salinity, that's salt levels, and the changes in temperature, a bit like underwater weather balloons.",
+        "26": "For example, our understanding of the underlying causes of El Nino events is being confirmed by float data.",
+        "27": "That's part of an ongoing variability study, but the results are still a long way off.",
+        "28": "Because we know from the floats what the prevailing weather conditions will be in certain parts of the ocean, we can advise the navy on search and rescue missions.",
+        "29": "We'll be seeing the results of that quite soon.",
+        "30": "I agree that this concept is still a long way in the future, but it will come eventually."
+      }
+    },
+    {
+      "part": 4,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 31–34\nChoose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 31,
+              "text": "According to the speaker, how might a guest feel when staying in a luxury hotel?",
+              "options": [
+                "A impressed with the facilities",
+                "B depressed by the experience",
+                "C concerned at the high costs"
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 32,
+              "text": "According to recent research, luxury hotels overlook the need to",
+              "options": [
+                "A provide for the demands of important guests.",
+                "B create a comfortable environment.",
+                "C offer an individual and personal welcome."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 33,
+              "text": "The company focused their research on",
+              "options": [
+                "A a wide variety of hotels.",
+                "B large, luxury hotel chains.",
+                "C exotic holiday hotels."
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 34,
+              "text": "What is the impact of the outside environment on a hotel guest?",
+              "options": [
+                "A It has a considerable effect.",
+                "B It has a very limited effect.",
+                "C It has no effect whatsoever."
+              ],
+              "answer": [
+                "C"
+              ]
+            }
+          ],
+          "title": "Hotels and the tourist industry"
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 35–40\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "### A company providing luxury serviced apartments aims to:\n- cater specifically for {{35}} travellers\n- provide a stylish {{36}} for guests to use\n- set a trend throughout the {{37}} which becomes permanent\n### Traditional holiday hotels attract people by:\n- offering the chance to {{38}} their ordinary routine life\n- making sure that they are cared for in all respects – like a {{39}}\n- leaving small treats in their rooms – e.g. cosmetics or {{40}}",
+          "answers": {
+            "35": [
+              "business"
+            ],
+            "36": [
+              "kitchen"
+            ],
+            "37": [
+              "world"
+            ],
+            "38": [
+              "escape"
+            ],
+            "39": [
+              "baby"
+            ],
+            "40": [
+              "chocolate",
+              "chocolates"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 4, you will hear part of a lecture about hotels and the tourist industry. First, you have some time to look at questions 31 to 40. Now listen carefully, and answer questions 31 to 40.\nLECTURER: Good morning everyone. Today's lecture forms part of the hospitality and tourism module. Last week I looked at the economy end of the hotel business, this week I'm going to discuss the luxury end of the market. Let's consider the following scenario. You wake up in the middle of the night. In a strange hotel, miles away from home, disoriented most probably from jet lag, when even the most expensive surroundings can seem empty and dispiriting. You have paid a great deal of money to stay in this first class hotel with its contemporary technology, but according to recent research carried out by an international travel and public relations company. All is not well. The research suggests that even the most opulent, luxurious hotels seem to have underestimated the most basic needs of their customers. Be they traveling for work or pleasure, the need to feel at home in surroundings which are both familiar and inviting. Do these findings, however, apply only to hotels situated in particular areas? Is it possible that the external environment can affect a guest's well-being? The company's research covered a whole range of different hotel types, both independent hotels and those which are part of large chains. They investigated chic, so called boutique hotels in the heart of downtown business districts, stately mansions located in the depths of beautiful countryside. And plush hotels built at the edge of tropical beaches surrounded by palm trees and idyllic blue ocean. And the research concluded that what was outside the hotel building simply didn't matter. This is a fascinating revelation, and those of you hoping to move into careers in the travel and leisure industry would be well advised to look at the findings in more detail. But back to the main point of this lecture, the need to feel at home. What can the hotel industry do about it? And is the very idea so subjective that it's impossible to do anything about it on a global basis? However, nothing stands still in this world. One company has come up with a slogan, 'Take Your Home With You', and aims to provide clients with luxury serviced apartments. Those in the business travel industry maintain that these serviced apartments dispense with all the unwanted and expensive hotel services that business travelers don't want. While maximizing the facilities they do want. For example, not only sleeping and living accommodation, but also a sleek modern kitchen. That allows guests to cook and entertain if they wish at no additional cost. The attractions of such facilities are obvious, and it'll be interesting to see whether the company manages to establish a trend all over the world and make a lasting impact on the luxury accommodation market. Now finally, I want to consider the psychology underpinning the traditional holiday hotel industry. As a hotelier, how do you go about attracting people to give up the security of their own home, and entrust themselves to staying in a completely strange place? And sleeping in an unfamiliar bed. Firstly, hotels exploit people's need to escape the predictability of their everyday lives. For a few days, people can pretend they are free of responsibilities. And can indulge themselves. Secondly, there is something very powerful in our need to be pampered and looked after. It's almost as if we return to being a baby when everything was done for us, and we felt safe. And secure, and not far removed from this is the pleasure in being spoiled and given little treats, like the minuscule bottles of shampoo and tiny bars of soap. The chocolate on your pillow at night, and we actually forget that we are paying for it all. Next week, I'm gonna look at eco-hotels, a fairly new phenomenon, but increasingly popular...\nANNOUNCER: That is the end of section 4. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "31": "In a strange hotel, miles away from home, disoriented most probably from jet lag, when even the most expensive surroundings can seem empty and dispiriting.",
+        "32": "The research suggests that even the most opulent, luxurious hotels seem to have underestimated the most basic needs of their customers.",
+        "33": "The company's research covered a whole range of different hotel types, both independent hotels and those which are part of large chains.",
+        "34": "And the research concluded that what was outside the hotel building simply didn't matter.",
+        "35": "Those in the business travel industry maintain that these serviced apartments dispense with all the unwanted and expensive hotel services that business travelers don't want.",
+        "36": "For example, not only sleeping and living accommodation, but also a sleek modern kitchen.",
+        "37": "The attractions of such facilities are obvious, and it'll be interesting to see whether the company manages to establish a trend all over the world and make a lasting impact on the luxury accommodation market.",
+        "38": "Firstly, hotels exploit people's need to escape the predictability of their everyday lives.",
+        "39": "It's almost as if we return to being a baby when everything was done for us, and we felt safe.",
+        "40": "The chocolate on your pillow at night, and we actually forget that we are paying for it all."
+      }
+    }
+  ]
+}

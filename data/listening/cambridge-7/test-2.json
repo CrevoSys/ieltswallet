@@ -1,0 +1,455 @@
+{
+  "book": 7,
+  "test": 2,
+  "parts": [
+    {
+      "part": 1,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 1–10\nComplete the form below.\nWrite NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
+          "content": "# CAR INSURANCE\n- Example: Name: Patrick Jones\n- Address: {{1}}, Greendale\n- Contact number: 730453\n- Occupation: {{2}}\n- Size of car engine: 1200cc\n- Type of car: Manufacturer: Hewton; Model: {{3}}; Year: 1997\n- Previous insurance company: {{4}}\n- Any insurance claims in the last five years? YES ✓ NO\n- If yes, give brief details: Car was {{5}} in 1999\n- Name(s) of other driver(s): Simon {{6}}\n- Relationship to main driver: {{7}}\n- Uses of car: social; {{8}}\n- Start date: 31 January\n### Recommended insurance arrangement\n- Name of company: {{9}}\n- Annual cost: ${{10}}",
+          "answers": {
+            "1": [
+              "27 Bank Road"
+            ],
+            "2": [
+              "dentist"
+            ],
+            "3": [
+              "Sable"
+            ],
+            "4": [
+              "Northern Star"
+            ],
+            "5": [
+              "stolen"
+            ],
+            "6": [
+              "Paynter"
+            ],
+            "7": [
+              "brother-in-law",
+              "brother in law"
+            ],
+            "8": [
+              "travel to work",
+              "travelling to work",
+              "to travel to work",
+              "work"
+            ],
+            "9": [
+              "Red Flag"
+            ],
+            "10": [
+              "450"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 1, you will hear a telephone conversation between a customer and a representative of an insurance company. First, you have some time to look at questions 1 to 5. You will see that there is an example that has been done for you. On this occasion only, the conversation relating to this will be played first.\nWOMAN: Hello, motor insurance department.\nMAN: Oh, hello. I'd like to ask about insurance for my car.\nWOMAN: Yes, of course. I'll just take a few details. Uh. What's your name?\nMAN: Patrick Jones.\nANNOUNCER: The customer's name is Patrick Jones, so Patrick Jones has been written in the space. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Listen carefully, and answer questions 1 to 5.\nWOMAN: Hello, motor insurance department.\nMAN: Oh, hello, I'd like to ask about insurance for my car.\nWOMAN: Yes, of course. I'll just take a few details. Uh. What's your name?\nMAN: Patrick Jones.\nWOMAN: And your address?\nMAN: It's 27 Bank Road.\nWOMAN: 27 Bank Road. Is that in Greendale?\nMAN: Yes.\nWOMAN: And what's your daytime phone number?\nMAN: My work number is 7 3 0 4 5 3.\nWOMAN: And could I ask what your occupation is?\nMAN: Dentist.\nWOMAN: OK. Now a few details about your car. What size is the engine?\nMAN: It's 1200 ccs.\nWOMAN: Thank you. And the make and model?\nMAN: It's a Hewton Sable.\nWOMAN: Could you spell the model name please?\nMAN: Yes, SABLE.\nWOMAN: Oh, yes, uh, thanks, and when was it made?\nMAN: 1997.\nWOMAN: Lovely. I presume you've had a previous insurer.\nMAN: Yes.\nWOMAN: Right. We need to know the name of the company.\nMAN: Yes, it was Northern Star.\nWOMAN: Thank you. And have you made any insurance claims in the last five years?\nMAN: Yes, uh, 1 in 1999.\nWOMAN: And what was the problem?\nMAN: It was stolen, but...\nWOMAN: That's fine, Mr Jones. That's all we need to know at the moment.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 6 to 10. Now listen and answer questions 6 to 10.\nWOMAN: And will there be any other named drivers?\nMAN: Just the one.\nWOMAN: And his name?\nMAN: Simon Paynter.\nWOMAN: Could you spell the surname please?\nMAN: PAYNTER.\nWOMAN: OK, thank you. And what relationship is he to you?\nMAN: He's my brother-in-law.\nWOMAN: And what will you or Mr Paynter be using the car for?\nMAN: Well, um mainly for social use.\nWOMAN: Social use. Will you be using it to travel to work?\nMAN: Yes, sometimes.\nWOMAN: Travel to work. Anything else?\nMAN: No, that's it.\nWOMAN: And finally, when would you like to start the insurance?\nMAN: I'll need it from the 31st of January.\nWOMAN: Right. Mr Jones, I'm getting a couple of quotes coming up on the computer now, and best bet looks like being with a company called Red Flag.\nMAN: Yeah.\nWOMAN: And that comes out at $450 per year.\nMAN: Oh, well, that seems OK. Ha, it's quite a bit lower than I've been paying up to now.\nWOMAN: Great, so would you like me to go ahead with that?\nMAN: Sure, why not?\nWOMAN: How would you like to pay?\nANNOUNCER: That is the end of section 1. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "It's 27 Bank Road.",
+        "2": "Dentist.",
+        "3": "Yes, SABLE.",
+        "4": "Yes, it was Northern Star.",
+        "5": "It was stolen, but...",
+        "6": "PAYNTER.",
+        "7": "He's my brother-in-law.",
+        "8": "Well, um mainly for social use.",
+        "9": "Mr Jones, I'm getting a couple of quotes coming up on the computer now, and best bet looks like being with a company called Red Flag.",
+        "10": "And that comes out at $450 per year."
+      }
+    },
+    {
+      "part": 2,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 11 and 12\nLabel the map below.\nWrite NO MORE THAN TWO WORDS for each answer.",
+          "content": "- STOP B: {{11}}\n- STOP D: {{12}}",
+          "answers": {
+            "11": [
+              "City Bridge"
+            ],
+            "12": [
+              "Newtown"
+            ]
+          },
+          "title": "Boat Trip",
+          "image": "/assets/maps/listening/cambridge-7-test-2-part-2.jpg"
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 13–18\nComplete the table below.\nWrite NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+          "columns": [
+            "",
+            "Attraction",
+            "Further Information"
+          ],
+          "rows": [
+            [
+              "STOP A: Main Booking Office. First boat: 8 a.m.; Last boat: {{13}} p.m.",
+              "Palace",
+              "has lovely {{14}}"
+            ],
+            [
+              "STOP B",
+              "{{15}}",
+              "has good {{16}} of city centre"
+            ],
+            [
+              "STOP C",
+              "Museum",
+              "bookshop specialising in the {{17}} of the local area"
+            ],
+            [
+              "STOP D",
+              "Entertainment Complex",
+              "{{18}} cinema; bowling alley; video games arcade"
+            ]
+          ],
+          "answers": {
+            "13": [
+              "6.30",
+              "6:30"
+            ],
+            "14": [
+              "gardens"
+            ],
+            "15": [
+              "Tower Restaurant"
+            ],
+            "16": [
+              "views",
+              "view"
+            ],
+            "17": [
+              "history"
+            ],
+            "18": [
+              "seven-screen",
+              "7-screen",
+              "seven screen",
+              "7 screen"
+            ]
+          }
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 19 and 20\nAnswer the questions below.\nWrite NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
+          "content": "- How often do the Top Bus Company tours run? {{19}}\n- Where can you catch a Number One Sightseeing Tour from? {{20}}",
+          "answers": {
+            "19": [
+              "every 20 minutes",
+              "every twenty minutes",
+              "20 minutes"
+            ],
+            "20": [
+              "Central Station",
+              "the Central Station"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 2, you will hear a recorded message giving tourists' travel information in a large city. First, you have some time to look at questions 11 to 18. Now listen carefully, and answer questions 11 to 18.\nSPEAKER: Thank you for calling the tourist line. There are many different ways of getting round the city, and we'd like to suggest some you may not have thought of. How about a city trip by boat? There are four main stopping points, from west to east. Stop A, Green Banks, stop B, City Bridge. Stop C, Roman Landing, and stop D, Newtown. You can find the main booking office at stop A. The first boat leaves at 8 am, and the last one at 6:30 pm. There are also many attractions you can visit along the river. At stop A, if you have time, you can visit the fine 16th century palace here, built for the king with its beautiful formal gardens. It's very near the booking office. Now you can enjoy every corner of this superb residence. Stop B, why don't you visit Tower Restaurant with its wide range of refreshments? This is a place where you can sit and enjoy the wonderful views over the old commercial and banking center of the city. Stop C, is the area where in the first century AD, invading soldiers crossed the river. This was much shallower than it is now. That's why this area is called Roman Landing. There's an interactive museum to visit here, with a large shop, which has a good range of local history books. At the furthest point of the trip, stop D, the most exciting place to visit is the new entertainment complex with seven-screen cinema, bowling alley, and video games arcade.\nANNOUNCER: Before you hear the rest of the message, you have some time to look at questions 19 and 20. Now listen and answer questions 19 and 20.\nSPEAKER: Besides the boat tours, there are city buses. Two companies offer special services. The top bus company runs all its tours with a live commentary in English. Tours leave from 8:30 a.m. every 20 minutes. There are departures from Central Station, Castle Hill and Long Walk. This is a hop-on hop-off service, and tickets are valid for 24 hours. For further details call Top Bus on 02089447810. The Number One Sightseeing Tour is available with a commentary in eight languages. Buses depart from Central Station every five to six minutes from about 9 a.m. With the last bus at around 7 p.m. There are also Number One services with an English-speaking...\nANNOUNCER: That is the end of Section 2. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "Stop A, Green Banks, stop B, City Bridge.",
+        "12": "Stop C, Roman Landing, and stop D, Newtown.",
+        "13": "The first boat leaves at 8 am, and the last one at 6:30 pm.",
+        "14": "At stop A, if you have time, you can visit the fine 16th century palace here, built for the king with its beautiful formal gardens.",
+        "15": "Stop B, why don't you visit Tower Restaurant with its wide range of refreshments?",
+        "16": "This is a place where you can sit and enjoy the wonderful views over the old commercial and banking center of the city.",
+        "17": "There's an interactive museum to visit here, with a large shop, which has a good range of local history books.",
+        "18": "At the furthest point of the trip, stop D, the most exciting place to visit is the new entertainment complex with seven-screen cinema, bowling alley, and video games arcade.",
+        "19": "every 20 minutes.",
+        "20": "Buses depart from Central Station every five to six minutes from about 9 a."
+      }
+    },
+    {
+      "part": 3,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 21–26\nChoose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 21,
+              "text": "The Antarctic Centre was established in Christchurch because",
+              "options": [
+                "A New Zealand is a member of the Antarctic Treaty.",
+                "B Christchurch is geographically well positioned.",
+                "C the climate of Christchurch is suitable."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 22,
+              "text": "One role of the Antarctic Centre is to",
+              "options": [
+                "A provide expeditions with suitable equipment.",
+                "B provide researchers with financial assistance.",
+                "C ensure that research is internationally relevant."
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 23,
+              "text": "The purpose of the Visitors' Centre is to",
+              "options": [
+                "A provide accommodation.",
+                "B run training sessions.",
+                "C show people what Antarctica is like."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 24,
+              "text": "Dr Merrywhether says that Antarctica is",
+              "options": [
+                "A unlike any other country.",
+                "B extremely beautiful.",
+                "C too cold for tourists."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 25,
+              "text": "According to Dr Merrywhether, Antarctica is very cold because",
+              "options": [
+                "A of the shape of the continent.",
+                "B it is surrounded by a frozen sea.",
+                "C it is an extremely dry continent."
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 26,
+              "text": "Dr Merrywhether thinks Antarctica was part of another continent because",
+              "options": [
+                "A he has done his own research in the area.",
+                "B there is geological evidence of this.",
+                "C it is very close to South America."
+              ],
+              "answer": [
+                "B"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 27 and 28\nComplete the table below.\nWrite ONE WORD AND/OR TWO NUMBERS for each answer.",
+          "columns": [
+            "Date",
+            "Event"
+          ],
+          "rows": [
+            [
+              "1870",
+              "Polar Research meeting"
+            ],
+            [
+              "{{27}} (… to …)",
+              "1st International Polar Year"
+            ],
+            [
+              "1957",
+              "Antarctic Treaty was proposed"
+            ],
+            [
+              "1959",
+              "Antarctic Treaty was {{28}}"
+            ]
+          ],
+          "answers": {
+            "27": [
+              "1882 to 1883",
+              "1882-1883",
+              "1882–1883",
+              "1882 1883",
+              "1882 and 1883"
+            ],
+            "28": [
+              "signed"
+            ]
+          },
+          "title": "ANTARCTIC TREATY"
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 29 and 30\nChoose TWO letters, A–E.",
+          "ids": [
+            29,
+            30
+          ],
+          "max": 2,
+          "text": "Which TWO achievements of the Antarctic Treaty are mentioned by the speakers?",
+          "options": [
+            "A no military use",
+            "B animals protected",
+            "C historic sites preserved",
+            "D no nuclear testing",
+            "E fishing rights protected"
+          ],
+          "answer": [
+            "A",
+            "D"
+          ]
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 3. You will hear a seminar with Dr Martin Merryweather of the Antarctic Center in Christchurch, New Zealand. First, you have some time to look at questions 21 to 26. Now listen carefully, and answer questions 21 to 26.\nINTERVIEWER: We're pleased to welcome Dr Martin Merryweather of the Antarctic Center in Christchurch, New Zealand, who has come along to talk to us today about the role of the center and the Antarctic Treaty. Now my first question is about the choice of location for the center. Why Christchurch? Was it because of the climate?\nDOCTOR: Well, actually New Zealand is the second closest country to Antarctica. And Christchurch is often used on Antarctic expeditions.\nINTERVIEWER: Right. So it's because of where we are, coupled with our historical role. So tell us. What is the main purpose of the center?\nDOCTOR: Oh, well, we have two complementary roles. One is as a scientific base for expeditions and research, and the other is as an information center.\nINTERVIEWER: Tell us something about the role as a scientific base.\nDOCTOR: Well, we're able to provide information about what scientists should take with them to the South Pole. For example, the center contains a clothing warehouse where expeditions are supplied with suitable clothing for the extreme conditions.\nINTERVIEWER: I suppose you need a bit more than your normal winter coat.\nDOCTOR: Yes, exactly. And then there's also the specialist library and mapping services.\nINTERVIEWER: Right, and which countries are actually located at the center?\nDOCTOR: Well, the center houses research programs for New Zealand, for the United States as well as for Italy. There's even a US Post Office at the American Air Force Base here.\nINTERVIEWER: Really? And what does the visitor center offer?\nDOCTOR: Well, since very few people will ever experience the Antarctic firsthand, the visitor center aims to recreate the atmosphere of Antarctica. There's a mock campsite where you can see inside an Antarctic tent and imagine yourself sleeping there. And the center also acts as a showcase for the unique international cooperation which exists in Antarctica today.\nINTERVIEWER: What is it actually like at the South Pole? I know you've been there on a number of occasions.\nDOCTOR: Yes, I have, and each time I'm struck by the awesome beauty of the place. It's magnificent, but you can really only visit it in the summer months.\nINTERVIEWER: October to March.\nDOCTOR: Yes, because it's completely dark for four months of the year. And in addition, it has to be the coldest place on earth.\nINTERVIEWER: Uh. Colder than the North Pole. Why is that?\nDOCTOR: Ah. Well, unlike the North Pole, which is actually a frozen sea, Antarctica is a land mass shaped like a dome, with the result that the winds blow down the slopes at speeds of up to 150 km an hour and that's what makes it so cold.\nINTERVIEWER: Oh.\nDOCTOR: And one other interesting thing is that Antarctica is the driest continent on earth, surprisingly. And so you have to drink large amounts of water when you're there.\nINTERVIEWER: How old is Antarctica?\nDOCTOR: Oh, we're pretty sure it was part of a larger landmass, but it broke away from the rest of the continent 170 million years ago.\nINTERVIEWER: How can you be certain of this?\nDOCTOR: Because fossils and rocks have been discovered in Antarctica, which are the same as those found in places such as Africa and Australia.\nINTERVIEWER: Amazing to think that it was once attached to Africa.\nANNOUNCER: Before you hear the rest of the interview, you have some time to look at questions 27 to 30. Now listen and answer questions 27 to 30.\nINTERVIEWER: Now, let's just have a look at the Antarctic Treaty. How far back does the idea of an international treaty go?\nDOCTOR: Well, as far back as the 19th century. When 11 nations organized an international event.\nINTERVIEWER: When was that exactly?\nDOCTOR: In 1870 and it was called the Polar Research Meeting. And then, not long after that, they organized something called the First International Polar Year.\nINTERVIEWER: And that took place when exactly?\nDOCTOR: Over two years from 1882 to 1883. But it wasn't until the 1950s that the idea of an international treaty was proposed, and in 1959 the treaty was actually signed.\nINTERVIEWER: What do you see as the main achievements of the treaty?\nDOCTOR: Well, firstly, it means that the continent is reserved for peaceful use.\nINTERVIEWER: That's Article 1, isn't it?\nDOCTOR: Yes.\nINTERVIEWER: That's important since the territory belongs to everyone.\nDOCTOR: Yes, but not as important as Article 5, which prohibits any nuclear explosions or waste disposal.\nINTERVIEWER: Which is marvelous. Well, I'm afraid we're going to have to stop there, because I'm afraid we've run out of time. Thanks for coming along today and telling us all about the center and its work.\nANNOUNCER: That is the end of section 3. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "21": "Well, actually New Zealand is the second closest country to Antarctica.",
+        "22": "For example, the center contains a clothing warehouse where expeditions are supplied with suitable clothing for the extreme conditions.",
+        "23": "Well, since very few people will ever experience the Antarctic firsthand, the visitor center aims to recreate the atmosphere of Antarctica.",
+        "24": "Yes, I have, and each time I'm struck by the awesome beauty of the place.",
+        "25": "Well, unlike the North Pole, which is actually a frozen sea, Antarctica is a land mass shaped like a dome, with the result that the winds blow down the slopes at speeds of up to 150 km an hour and that's what makes it so cold.",
+        "26": "Because fossils and rocks have been discovered in Antarctica, which are the same as those found in places such as Africa and Australia.",
+        "27": "Over two years from 1882 to 1883.",
+        "28": "But it wasn't until the 1950s that the idea of an international treaty was proposed, and in 1959 the treaty was actually signed.",
+        "29": "Well, firstly, it means that the continent is reserved for peaceful use.",
+        "30": "Well, firstly, it means that the continent is reserved for peaceful use."
+      }
+    },
+    {
+      "part": 4,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 31–35\nChoose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 31,
+              "text": "Anita first felt the Matthews article was of value when she realised",
+              "options": [
+                "A how it would help her difficulties with left-handedness.",
+                "B the relevance of connections he made with music.",
+                "C the impressive size of his research project."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 32,
+              "text": "Anita feels that the findings on handedness will be of value in",
+              "options": [
+                "A helping sportspeople identify their weaknesses.",
+                "B aiding sportspeople as they plan tactics for each game.",
+                "C developing suitable training programmes for sportspeople."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 33,
+              "text": "Anita feels that most sports coaches",
+              "options": [
+                "A know nothing about the influence of handedness.",
+                "B focus on the wrong aspects of performance.",
+                "C underestimate what science has to offer sport."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 34,
+              "text": "A German study showed there was greater 'mixed handedness' in musicians who",
+              "options": [
+                "A started playing instruments in early youth.",
+                "B play a string instrument such as the violin.",
+                "C practise a great deal on their instrument."
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 35,
+              "text": "Studies on ape behaviour show that",
+              "options": [
+                "A apes which always use the same hand to get food are most successful.",
+                "B apes have the same proportion of left- and right-handers as humans.",
+                "C more apes are left-handed than right-handed."
+              ],
+              "answer": [
+                "A"
+              ]
+            }
+          ],
+          "title": "Left and Right Handedness in Sport"
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 36–40\nComplete the table below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "columns": [
+            "Sport",
+            "Best laterality",
+            "Comments"
+          ],
+          "rows": [
+            [
+              "Hockey",
+              "mixed laterality",
+              "hockey stick has to be used in {{36}}; mixed-handed players found to be much more {{37}} than others"
+            ],
+            [
+              "Tennis",
+              "single laterality",
+              "gives a larger relevant field of {{38}}; cross-lateral players make {{39}} too late"
+            ],
+            [
+              "Gymnastics",
+              "cross laterality",
+              "gymnasts' {{40}} is important for performances"
+            ]
+          ],
+          "answers": {
+            "36": [
+              "two directions",
+              "2 directions"
+            ],
+            "37": [
+              "confident"
+            ],
+            "38": [
+              "vision"
+            ],
+            "39": [
+              "corrections"
+            ],
+            "40": [
+              "balance"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 4, you will hear a presentation given by a sport science student on her project on left and right handedness in sport. First, you have some time to look at questions 31 to 40. Now listen carefully and answer questions 31 to 40.\nSPEAKER: My topic is handedness, whether in different sports, it is better to be left or right sided, or whether a more balanced approach is more successful. I'm left-handed myself, and I actually didn't see any relevance to my own life when I happened to start reading an article by a sports psychologist called Peter Matthews. He spent the first part of the article talking about handedness in music instead of sport, which I have to say almost put me off from reading further. But what I soon became struck by, was the sheer volume of both observation and investigation he had done in many different sports. And I felt persuaded that what he had to say would be of real interest. I think Matthews' findings will be beneficial, not so much in helping sports people to work on their weaker side. But more that they can help them identify the most suitable strategies to use in a given game, although most trainers know how important handedness is. At present, they are rather reluctant to make use of the insights scientists like Matthews can give, which I think is rather shortsighted, because focusing on individual flexibility is only part of the story. Anyway, back to the article. Matthews found a German study, which looked at what he called 'mixed-handedness'. Uh. That is the capacity to use both left and right hands equally. It looked at mixed-handedness in 40 musicians on a variety of instruments. Researchers examined a number of variables, for example, type of instrument played, regularity of practice undertaken, and length of time playing instrument. And found the following: keyboard players had high levels of mixed-handedness, whereas string players like cellists and violinists strongly favored one hand. Also, those who started younger were more mixed-handed. Matthews also reports studies of handedness in apes. Apes get a large proportion of their food by fishing ants from ant hills. The studies show that apes like humans show handedness, though for them right and left-handedness is about equal, whereas about 85% of humans are right-handed. Studies showed that apes consistently using the same hand fished out 30% more ants than those varying between the two. Matthews started researching several different sports, and found different types of handedness in each. Uh. By the way, he uses handedness to refer to the dominant side for feet and eyes as well as hands. Anyway, his team measured the hand, feet and eyes of 2,611 players, and found that there were really three main types of laterality: mixed - you work equally well on both sides - both hand and eye; single - you tend to favor one side but both hand and eye favor the same side; and cross-laterality - a player's hands and eyes favor only one side but they are opposite sides. Let's start with hockey. Matthews found that it was best to be mixed-handed. This is because a hockey stick must be deployed in two directions. It would be a drawback to have hand or eye favoring one side. An interesting finding is that mixed-handed hockey players were significantly more confident than their single-handed counterparts. Things are slightly different in racket sports like tennis. Here, the important thing is to have the dominant hand and eye on the one side. This means that there is a bigger area of vision on the side where most of the action occurs. If a player is cross lateral, the racket is invisible from the dominant eye for much of the swing. It means that they can only make corrections much later, and often the damage has been done by then. And moving to a rather different type of sport, which involves large but precise movements, gymnastics. It's been found that cross hand-eye favoring is best. The predominant reason for this is because it aids balance, which is of course absolutely central to performance in this sport.\nANNOUNCER: That is the end of Section 4. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "31": "But what I soon became struck by, was the sheer volume of both observation and investigation he had done in many different sports.",
+        "32": "But more that they can help them identify the most suitable strategies to use in a given game, although most trainers know how important handedness is.",
+        "33": "At present, they are rather reluctant to make use of the insights scientists like Matthews can give, which I think is rather shortsighted, because focusing on individual flexibility is only part of the story.",
+        "34": "Also, those who started younger were more mixed-handed.",
+        "35": "Studies showed that apes consistently using the same hand fished out 30% more ants than those varying between the two.",
+        "36": "This is because a hockey stick must be deployed in two directions.",
+        "37": "An interesting finding is that mixed-handed hockey players were significantly more confident than their single-handed counterparts.",
+        "38": "This means that there is a bigger area of vision on the side where most of the action occurs.",
+        "39": "It means that they can only make corrections much later, and often the damage has been done by then.",
+        "40": "The predominant reason for this is because it aids balance, which is of course absolutely central to performance in this sport."
+      }
+    }
+  ]
+}

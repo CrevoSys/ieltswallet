@@ -4,10 +4,10 @@ import { findQuote, splitTranscript } from "@/lib/ielts/transcript";
 // Zod schemas are the source of truth; the TS types below are inferred from them.
 // Shape and examples: README → "How to add a real test".
 
-export const BOOKS = Array.from({ length: 14 }, (_, i) => 8 + i); // Cambridge 8–21
+export const BOOKS = Array.from({ length: 15 }, (_, i) => 7 + i); // Cambridge 7–21
 export const TESTS = [1, 2, 3, 4];
-/** Reading also has Cambridge 1–7 (no listening data for them). */
-export const READING_BOOKS = [1, 2, 3, 4, 5, 6, 7, ...BOOKS];
+/** Reading also has Cambridge 1–6 (no listening data for them). */
+export const READING_BOOKS = [1, 2, 3, 4, 5, 6, ...BOOKS];
 
 /** Year each Cambridge IELTS book came out. */
 export const BOOK_YEAR: Record<number, number> = {
@@ -163,7 +163,7 @@ export function groupIds(g: Group): number[] {
 
 export const TestSchema = z
   .object({
-    book: z.number().int().min(8).max(21),
+    book: z.number().int().min(7).max(21),
     test: z.number().int().min(1).max(4),
     parts: z.array(PartSchema).length(4),
   })
