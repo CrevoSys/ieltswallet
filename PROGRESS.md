@@ -27,6 +27,8 @@ Last updated: **2026-12-13**
 
 *Done 13 Dec (`c230f52`): items 1–5, the likely causes of "login failed, try again"*: failed DB connects are no longer cached (`getMongoClient()`), 5 s DB timeouts, no duplicate sync on credentials login, friendly message instead of raw DB errors, and the login form requires `result.ok`. Not tested yet with the DB down or on Vercel.
 
+*Done 13 Dec (`c445ef8`): items 7–9*: case-insensitive login lookup, the code screen sends the code and shows send errors, login limits count only wrong passwords. Item 7 still open for production: check for mixed-case emails in the prod DB (the local DB has none).
+
 *Still to do*
 6. **Check Atlas Network Access.** Vercel uses changing IPs. If the allow-list isn't `0.0.0.0/0` (or Vercel's IP ranges), connections fail only on some instances. That looks random.
 
@@ -256,3 +258,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-13 | Listening C2 Tests 1–4 from jumpinto (answers from its explanations; check against the book); `BOOKS` 2–21; room-number and pie-chart images. No audio/cues yet. **Listening 80 tests** | `d18e2e5` |
 | 2026-12-13 | Listening C1 Tests 1–4 from jumpinto (answers from its explanations; check against the book); `BOOKS` 1–21; 41/42-question tests now allowed for book 1, results show the real total. No audio/cues yet. **Listening 84 tests** | `8113ba5` |
 | 2026-12-13 | Auth fixes 1–5: failed Mongo connect not cached (`getMongoClient()` replaces `clientPromise`), 5 s DB timeouts, `events.signIn` skips credentials and catches errors, precomputed `DUMMY_HASH`, friendly login error for DB failures, LoginForm/AuthPage require `result.ok` | `c230f52` |
+| 2026-12-13 | Auth fixes 7–9: case-insensitive email in `authorize()`, unverified-login code screen sends the code and shows errors (`sendOnOpen`), login rate limit counts only failed attempts (`isLimited`/`recordFailure`) | `c445ef8` |
