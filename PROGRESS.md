@@ -23,21 +23,11 @@ Last updated: **2026-12-13**
 
 ## Next up
 
-**Tomorrow, 13 Dec: auth bugs** (audit of `main` on 12 Dec; the `ieltswallet/auth` branch is old, so fix these on `main`)
+**Auth bugs** (audit of `main` on 12 Dec; the `ieltswallet/auth` branch is old, so fix these on `main`)
 
-*Likely causes of "login failed, try again" (do these first)*
-1. **A failed DB connection is cached forever.** `src/lib/db/mongodb-client.ts` stores the first `connect()` promise. If it rejects once (Atlas blip, cold start, DNS), every later login on that server instance fails until a restart or redeploy; in dev the whole server stays broken. Fix: on rejection, clear the cached promise so the next request reconnects (`dbConnect.ts` already does this for mongoose).
-2. **Logins can hang past the server time limit.** The driver waits 30 s by default for Atlas, longer than Vercel's function limit, so the request dies with an HTML 504. `signIn()` can't parse that, and LoginForm shows "An error occurred. Please try again." Fix: set `serverSelectionTimeoutMS: 5000` and `connectTimeoutMS` in the client options.
-3. **Too many DB round trips per login.**
-   - Login does a `findOne`, then `syncUserData` (find + update), then `events.signIn` runs `syncUserData` again.
-   - `events.signIn` isn't wrapped in try/catch, so a DB error after the password was accepted returns a 500, which shows as "try again".
-   - Fix: skip `events.signIn` for credentials (authorize already synced) and wrap it in try/catch for OAuth.
-   - Also: `DUMMY_HASH` uses `hashSync` at import, which blocks every cold start; precompute it as a constant string.
-4. **Raw DB errors are shown to the user.**
-   - `authorize()` doesn't catch DB errors.
-   - next-auth passes their message to the client, and LoginForm displays any `result.error` as-is (e.g. "Server selection timed out…").
-   - Fix: try/catch the DB part of `authorize()`, log it, and throw a friendly "Couldn't sign in right now, please try again".
-5. **LoginForm treats "no error" as success** without checking `result.ok`. A CSRF failure, or a `NEXTAUTH_URL` / domain mismatch (www vs bare domain), comes back with no `error`, so the form "succeeds" but there's no session. Fix: require `result?.ok && !result.error`, else show an error. Check that `NEXTAUTH_URL` on Vercel is the exact domain users open, and redirect the other host to it.
+*Done 13 Dec (`c230f52`): items 1–5, the likely causes of "login failed, try again"*: failed DB connects are no longer cached (`getMongoClient()`), 5 s DB timeouts, no duplicate sync on credentials login, friendly message instead of raw DB errors, and the login form requires `result.ok`. Not tested yet with the DB down or on Vercel.
+
+*Still to do*
 6. **Check Atlas Network Access.** Vercel uses changing IPs. If the allow-list isn't `0.0.0.0/0` (or Vercel's IP ranges), connections fail only on some instances. That looks random.
 
 *Other auth bugs*
@@ -265,3 +255,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-13 | Listening C3 Tests 1–4 from jumpinto (answers from its explanations; check against the book); `BOOKS` 3–21; nine maps/diagrams, map answers use the book's option letters. No audio/cues yet. **Listening 76 tests** | `2a031b6` |
 | 2026-12-13 | Listening C2 Tests 1–4 from jumpinto (answers from its explanations; check against the book); `BOOKS` 2–21; room-number and pie-chart images. No audio/cues yet. **Listening 80 tests** | `d18e2e5` |
 | 2026-12-13 | Listening C1 Tests 1–4 from jumpinto (answers from its explanations; check against the book); `BOOKS` 1–21; 41/42-question tests now allowed for book 1, results show the real total. No audio/cues yet. **Listening 84 tests** | `8113ba5` |
+| 2026-12-13 | Auth fixes 1–5: failed Mongo connect not cached (`getMongoClient()` replaces `clientPromise`), 5 s DB timeouts, `events.signIn` skips credentials and catches errors, precomputed `DUMMY_HASH`, friendly login error for DB failures, LoginForm/AuthPage require `result.ok` | `c230f52` |
