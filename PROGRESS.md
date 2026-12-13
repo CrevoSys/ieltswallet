@@ -5,7 +5,7 @@
 estimates. Listening is planned to finish by **8 Dec** (about 10 tests a day); later phases assume the usual
 pace of about 2 tests a day (see Cambridge 20 on 30 Nov – 1 Dec).
 
-Last updated: **2026-12-12**
+Last updated: **2026-12-13**
 
 ---
 
@@ -13,7 +13,7 @@ Last updated: **2026-12-12**
 
 | Module | Engine | Cambridge content | Notes |
 | --- | --- | --- | --- |
-| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **48 / 48** tests: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×4, C14 ×4, C13 ×4, C12 ×4, C11 ×4, C10 ×4 | Answer finder (`answerQuotes`) on every test added so far |
+| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **52** tests: C21 ×4 … C10 ×4, plus C9 ×4 (no audio or cues yet) | Answer finder (`answerQuotes`) on every test added so far |
 | 📖 Reading | ✅ `/reading` (JSON-driven, Show answers in passage, Dictionary mode, band score, progress API, Study/Exam mode with 60-minute timer) | **48 / 48**: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×4, C14 ×4, C13 ×4, C12 ×4, C11 ×4, C10 ×4 | No resizable split yet |
 | ✍️ Writing | ⚠️ Free essay checker at `/writing-lab` (AI eval + rewrite) | 0 / 48 | No Cambridge Task 1/Task 2 prompts yet |
 | 🗣️ Speaking | ⚠️ AI examiner at `/speaking-practice` (Vapi) | 0 / 48 | No Cambridge Part 1–3 questions; minutes spoken not saved |
@@ -60,6 +60,10 @@ Last updated: **2026-12-12**
     - Google login
     - settings password change (`SecurityTab` re-signs in)
     - login while the DB is down: must show a friendly message, then work once it's back
+
+**Cambridge 9 listening** (added 13 Dec, no audio yet)
+1. Upload the C9 audio to R2 as `cambridge-9/test-N/part-N.mp3`, then run `scripts/align-transcript.py` on each test for cues
+2. Check the C9 answer keys against the book (taken from jumpinto's explanations)
 
 **Next session** (Listening 48 / 48 🎉, Phase 1 done)
 1. Phase 2 QA: recheck the answer keys for C10–C17, open every book, submit one test per book, check the band score and dashboard progress
@@ -251,3 +255,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-12 | Reading C2 Tests 1–4 from jumpinto (answers from its explanations; check against the book); `READING_BOOKS` 2–21; examples inside gap groups. **Reading 80 tests** | `b656237` |
 | 2026-12-12 | Reading C1 Tests 1–4 from jumpinto (answers from its explanations; check against the book); `READING_BOOKS` 1–21; 38–41-question tests. **Reading 84 tests** | `2409796` |
 | 2026-12-12 | Matching drop-downs sit beside the statement; book cards restyled as covers with the book's year (`BOOK_YEAR`) | `53a390e` |
+| 2026-12-13 | Listening C9 Tests 1–4 from jumpinto (answers from its explanations; check against the book); `BOOKS` 9–21; park map and water-heater diagram. No audio/cues yet. **Listening 52 tests** | `b759108` |
