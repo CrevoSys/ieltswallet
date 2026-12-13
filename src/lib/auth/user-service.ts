@@ -1,5 +1,5 @@
 import { WithId, Document } from "mongodb";
-import clientPromise from "@/lib/db/mongodb-client";
+import { getMongoClient } from "@/lib/db/mongodb-client";
 
 export interface UserUpdateData {
   credits?: number;
@@ -42,7 +42,7 @@ export const DEFAULT_USER_DATA = {
 };
 
 export async function syncUserData(email: string, partialData: UserUpdateData = {}): Promise<UserDocument | null> {
-  const client = await clientPromise;
+  const client = await getMongoClient();
   const db = client.db();
   
   const user = await db.collection("users").findOne({ email }) as UserDocument | null;
@@ -81,13 +81,13 @@ export async function syncUserData(email: string, partialData: UserUpdateData = 
 }
 
 export async function getUserProfile(email: string): Promise<UserDocument | null> {
-  const client = await clientPromise;
+  const client = await getMongoClient();
   const db = client.db();
   return await db.collection("users").findOne({ email }) as UserDocument | null;
 }
 
 export async function updateUserProfile(email: string, data: UserUpdateData) {
-  const client = await clientPromise;
+  const client = await getMongoClient();
   const db = client.db();
   return await db.collection("users").updateOne(
     { email },
@@ -96,7 +96,7 @@ export async function updateUserProfile(email: string, data: UserUpdateData) {
 }
 
 export async function createUser(data: UserUpdateData & { email: string }) {
-  const client = await clientPromise;
+  const client = await getMongoClient();
   const db = client.db();
   
   const newUser = {

@@ -164,7 +164,8 @@ export const AuthPage = () => {
     const result = await signIn("credentials", { email: verifyEmail, password, redirect: false });
     setVerifyEmail("");
     setPassword("");
-    if (result?.error) {
+    // !ok without an error = no session was made (CSRF / domain mismatch), so treat it as a failure too.
+    if (result?.error || !result?.ok) {
       setMode("login");
       setError("Email verified! Please log in.");
       return;
@@ -191,7 +192,7 @@ export const AuthPage = () => {
     const result = await signIn("credentials", { email: resetEmail, password: newPassword, redirect: false });
     setForgotEmail(null);
     setMode("login");
-    if (result?.error) {
+    if (result?.error || !result?.ok) {
       setError("Password updated! Please log in.");
       return;
     }

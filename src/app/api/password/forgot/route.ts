@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import clientPromise from "@/lib/db/mongodb-client";
+import { getMongoClient } from "@/lib/db/mongodb-client";
 import { sendCode, EmailSendError } from "@/lib/auth/email-verification";
 import { rateLimit, clientIp } from "@/lib/auth/rate-limit";
 
@@ -23,7 +23,7 @@ export async function POST(req: Request) {
     }
 
     // Case-insensitive: older accounts may be stored as "Name@Gmail.com".
-    const user = await (await clientPromise)
+    const user = await (await getMongoClient())
       .db()
       .collection("users")
       .findOne({ email }, { collation: { locale: "en", strength: 2 }, projection: { email: 1 } });

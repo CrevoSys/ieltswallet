@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { ObjectId } from "mongodb";
-import clientPromise from "@/lib/db/mongodb-client";
+import { getMongoClient } from "@/lib/db/mongodb-client";
 import { otpSecret } from "@/lib/auth/email-verification";
 import { checkOtp, type OtpRecord } from "@/lib/auth/otp";
 import { rateLimit, clientIp } from "@/lib/auth/rate-limit";
@@ -25,7 +25,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ message: "Enter the 6-digit code" }, { status: 400 });
     }
 
-    const users = (await clientPromise).db().collection("users");
+    const users = (await getMongoClient()).db().collection("users");
     const user = await users.findOne<OtpRecord & { _id: ObjectId }>({ email, emailVerified: null, password: { $exists: true } });
     // Unknown or already-verified emails get the same answer as a wrong code (no account probing).
     const result = user ? checkOtp(user, "verify", email, code, otpSecret()) : "invalid";

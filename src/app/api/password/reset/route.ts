@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { ObjectId } from "mongodb";
-import clientPromise from "@/lib/db/mongodb-client";
+import { getMongoClient } from "@/lib/db/mongodb-client";
 import { otpSecret } from "@/lib/auth/email-verification";
 import { checkOtp, OTP_FIELDS, type OtpRecord } from "@/lib/auth/otp";
 import { rateLimit, clientIp } from "@/lib/auth/rate-limit";
@@ -34,7 +34,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ message: "New password must be 8 to 72 characters" }, { status: 400 });
     }
 
-    const users = (await clientPromise).db().collection("users");
+    const users = (await getMongoClient()).db().collection("users");
     const user = await users.findOne<OtpRecord & { _id: ObjectId; email: string; emailVerified?: Date | null }>(
       { email },
       { collation: { locale: "en", strength: 2 } }

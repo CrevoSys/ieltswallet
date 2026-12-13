@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth/auth";
 import dbConnect from "@/lib/db/dbConnect";
-import clientPromise from "@/lib/db/mongodb-client";
+import { getMongoClient } from "@/lib/db/mongodb-client";
 import TestResult from "@/models/TestResult";
 import AIReview from "@/models/AIReview";
 import { addDays, buildFullPlan, type ModuleStat, type StoredPlanDay } from "@/lib/ielts/study-plan";
@@ -47,7 +47,7 @@ Return a JSON array of exactly ${weeks.length} strings, in week order.`);
   }
 }
 
-const users = async () => (await clientPromise).db().collection<UserDoc>("users");
+const users = async () => (await getMongoClient()).db().collection<UserDoc>("users");
 
 // The client sends its local "today"; allow it to be up to a day off the server's UTC date (timezones).
 const plausibleToday = (d: unknown): d is string => {

@@ -55,6 +55,9 @@ export const LoginForm = ({
       } else if (result?.error) {
         // Our authorize() messages are safe to show (e.g. the rate-limit one); anything else gets the generic text.
         setError(result.error === "CredentialsSignin" ? "Invalid email or password" : result.error);
+      } else if (!result?.ok) {
+        // No error but no session either (e.g. a CSRF failure or a NEXTAUTH_URL / domain mismatch).
+        setError("Couldn't sign in. Please refresh the page and try again.");
       } else {
         onSuccess();
       }

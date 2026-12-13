@@ -4,7 +4,7 @@ import { authOptions } from "@/lib/auth/auth";
 import dbConnect from "@/lib/db/dbConnect";
 import AIReview from "@/models/AIReview";
 import { GoogleGenerativeAI } from "@google/generative-ai";
-import clientPromise from "@/lib/db/mongodb-client";
+import { getMongoClient } from "@/lib/db/mongodb-client";
 import { rateLimit } from "@/lib/auth/rate-limit";
 import { GEMINI_MODEL } from "@/lib/ai/gemini";
 
@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Atomic: take one credit only if the user has one (no check-then-write race).
-    const db = (await clientPromise).db();
+    const db = (await getMongoClient()).db();
     const charged = await db.collection("users").findOneAndUpdate(
       { email, credits: { $gt: 0 } },
       { $inc: { credits: -1 } }
@@ -110,7 +110,7 @@ Return ONLY a JSON object matching this schema:
     // Give the credit back if we took it but could not deliver an evaluation.
     if (creditTaken && email) {
       try {
-        const db = (await clientPromise).db();
+        const db = (await getMongoClient()).db();
         await db.collection("users").updateOne({ email }, { $inc: { credits: 1 } });
       } catch (refundError) {
         console.error("Credit refund failed:", refundError);

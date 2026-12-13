@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { createUser } from "@/lib/auth/user-service";
-import clientPromise from "@/lib/db/mongodb-client";
+import { getMongoClient } from "@/lib/db/mongodb-client";
 import { sendCode, EmailSendError } from "@/lib/auth/email-verification";
 import { rateLimit, clientIp } from "@/lib/auth/rate-limit";
 
@@ -41,7 +41,7 @@ export async function POST(req: Request) {
     }
 
     // Case-insensitive: older accounts may be stored as "Name@Gmail.com"; don't create a second one.
-    const users = (await clientPromise).db().collection("users");
+    const users = (await getMongoClient()).db().collection("users");
     const existingUser = await users.findOne(
       { email },
       { collation: { locale: "en", strength: 2 }, projection: { _id: 1, emailVerified: 1, password: 1 } }

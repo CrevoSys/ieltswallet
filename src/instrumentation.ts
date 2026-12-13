@@ -16,8 +16,8 @@ export async function register() {
     };
 
     try {
-      const clientPromise = (await import("@/lib/db/mongodb-client")).default;
-      await clientPromise;
+      const { getMongoClient } = await import("@/lib/db/mongodb-client");
+      await getMongoClient();
       const dbConnect = (await import("@/lib/db/dbConnect")).default;
       await dbConnect();
       console.log("\x1b[32m%s\x1b[0m", "==================================================");

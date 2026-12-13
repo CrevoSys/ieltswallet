@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth/auth";
-import clientPromise from "@/lib/db/mongodb-client";
+import { getMongoClient } from "@/lib/db/mongodb-client";
 import { dailyWords, type VocabWord } from "@/lib/ielts/vocab";
 
 const DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
@@ -16,7 +16,7 @@ export async function GET(req: Request) {
   if (!email) return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
 
   try {
-    const client = await clientPromise;
+    const client = await getMongoClient();
     // Named explicitly: the connection string has no database, so db() would default to "test".
     const vocabulary = client.db("ielts-wallet").collection("vocabulary");
     const day = new URL(req.url).searchParams.get("day")?.match(DAY);

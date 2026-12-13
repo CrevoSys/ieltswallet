@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import clientPromise from "@/lib/db/mongodb-client";
+import { getMongoClient } from "@/lib/db/mongodb-client";
 import { sendCode, EmailSendError } from "@/lib/auth/email-verification";
 import { rateLimit, clientIp } from "@/lib/auth/rate-limit";
 
@@ -22,7 +22,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ message: "Too many requests. Please try again later." }, { status: 429 });
     }
 
-    const db = (await clientPromise).db();
+    const db = (await getMongoClient()).db();
     const user = await db.collection("users").findOne({ email, emailVerified: null, password: { $exists: true } });
     if (user) await sendCode(email, "verify");
 

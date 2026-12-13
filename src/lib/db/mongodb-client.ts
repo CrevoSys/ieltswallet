@@ -10,6 +10,10 @@ const options = {
   // Two drivers (this + mongoose in dbConnect.ts) each keep a pool per server instance;
   // cap both so serverless instances don't exhaust the Atlas connection limit.
   maxPoolSize: 10,
+  // Fail fast: the driver's 30 s default outlasts Vercel's function limit, so a slow Atlas
+  // turned into an HTML 504 that the login form can't read.
+  serverSelectionTimeoutMS: 5000,
+  connectTimeoutMS: 5000,
   serverApi: {
     version: ServerApiVersion.v1,
     strict: true,
@@ -29,24 +33,22 @@ async function connectToMongo(): Promise<MongoClient> {
   }
 }
 
-let clientPromise: Promise<MongoClient>
-
-if (process.env.NODE_ENV === "development") {
-  // In development mode, use a global variable so that the value
-  // is preserved across module reloads caused by HMR (Hot Module Replacement).
-  const globalWithMongo = global as typeof globalThis & {
-    _mongoClientPromise?: Promise<MongoClient>
-  }
-
-  if (!globalWithMongo._mongoClientPromise) {
-    globalWithMongo._mongoClientPromise = connectToMongo()
-  }
-  clientPromise = globalWithMongo._mongoClientPromise
-} else {
-  // In production mode, it's best to not use a global variable.
-  clientPromise = connectToMongo()
+// Kept on global so dev HMR reloads reuse one client (and one pool per serverless instance in prod).
+const globalWithMongo = global as typeof globalThis & {
+  _mongoClientPromise?: Promise<MongoClient>
 }
 
-// Export a module-scoped MongoClient promise. By doing this in a
-// separate module, the client can be shared across functions.
-export default clientPromise
+/**
+ * The shared, connected MongoClient. A failed connect is not cached: the next call tries again,
+ * so one Atlas blip or cold-start DNS miss can't break every later request until a restart.
+ */
+export function getMongoClient(): Promise<MongoClient> {
+  if (!globalWithMongo._mongoClientPromise) {
+    const p = connectToMongo()
+    globalWithMongo._mongoClientPromise = p
+    p.catch(() => {
+      if (globalWithMongo._mongoClientPromise === p) globalWithMongo._mongoClientPromise = undefined
+    })
+  }
+  return globalWithMongo._mongoClientPromise
+}

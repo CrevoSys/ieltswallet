@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth/auth";
 import { stripe } from "@/lib/payments/stripe";
-import clientPromise from "@/lib/db/mongodb-client";
+import { getMongoClient } from "@/lib/db/mongodb-client";
 import { activateOrder } from "@/lib/payments/payments";
 
 export async function POST(req: Request) {
@@ -50,7 +50,7 @@ export async function POST(req: Request) {
 
     if (!order) {
       // Order may have already been completed by the webhook
-      const db = (await clientPromise).db();
+      const db = (await getMongoClient()).db();
       const completedOrder = await db.collection("orders").findOne({
         tran_id: tranId,
         email: session.user.email,

@@ -3,7 +3,7 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
 import FacebookProvider from "next-auth/providers/facebook";
 import { MongoDBAdapter } from "@auth/mongodb-adapter";
-import clientPromise from "@/lib/db/mongodb-client";
+import { getMongoClient } from "@/lib/db/mongodb-client";
 import bcrypt from "bcryptjs";
 import { timingSafeEqual } from "crypto";
 import { Adapter } from "next-auth/adapters";
@@ -14,6 +14,8 @@ import { isBcrypt, looksLikeOtherHash, isSessionRevoked, EMAIL_NOT_VERIFIED } fr
 
 // Same message for unknown email and wrong password, so attackers cannot tell which emails exist.
 const INVALID_LOGIN = "Invalid email or password";
+// Shown instead of raw DB errors (next-auth passes authorize()'s error message straight to the form).
+const LOGIN_UNAVAILABLE = "Couldn't sign in right now. Please try again in a moment.";
 
 
 function safeEqual(a: string, b: string) {
@@ -23,7 +25,8 @@ function safeEqual(a: string, b: string) {
 }
 
 // Compared against when the email is unknown, so both paths take the same bcrypt time (no email probing by timing).
-const DUMMY_HASH = bcrypt.hashSync("dummy-password-for-timing", 10);
+// Precomputed bcrypt (cost 10) of a throwaway string: hashSync at import blocked every cold start.
+const DUMMY_HASH = "$2b$10$/gP43BUIbotk638uvgG1gOrigk0gqwsPuL.5HGSw7vlqs8bILRkqm";
 
 const SESSION_MAX_AGE = 7 * 24 * 60 * 60; // seconds; renewed while the user stays active
 // shortcut: a revoked session (password changed / account taken over) keeps working for up to this long,
@@ -31,7 +34,7 @@ const SESSION_MAX_AGE = 7 * 24 * 60 * 60; // seconds; renewed while the user sta
 const RECHECK_MS = 5 * 60 * 1000;
 
 export const authOptions: NextAuthOptions = {
-  adapter: MongoDBAdapter(clientPromise) as Adapter,
+  adapter: MongoDBAdapter(getMongoClient) as Adapter,
   providers: [
     GoogleProvider({
       clientId: process.env.GOOGLE_CLIENT_ID!,
@@ -65,42 +68,54 @@ export const authOptions: NextAuthOptions = {
           throw new Error("Too many login attempts. Please try again in 15 minutes.");
         }
 
-        const client = await clientPromise;
-        const db = client.db();
-        // New accounts are stored lowercase; older ones may keep their original casing.
-        const user = await db.collection("users").findOne({
-          email: { $in: [email, email.toLowerCase()] },
-        });
+        let user, syncedUser;
+        try {
+          const client = await getMongoClient();
+          const db = client.db();
+          // New accounts are stored lowercase; older ones may keep their original casing.
+          user = await db.collection("users").findOne({
+            email: { $in: [email, email.toLowerCase()] },
+          });
 
-        if (!user || !user.password) {
-          await bcrypt.compare(credentials.password, DUMMY_HASH);
-          throw new Error(INVALID_LOGIN);
+          if (!user || !user.password) {
+            await bcrypt.compare(credentials.password, DUMMY_HASH);
+            throw new Error(INVALID_LOGIN);
+          }
+
+          const isHashed = isBcrypt(user.password);
+          // Legacy accounts may hold a plain-text password: accept it once, then store the bcrypt hash.
+          const isPasswordCorrect = isHashed
+            ? await bcrypt.compare(credentials.password, user.password)
+            : !looksLikeOtherHash(user.password) && safeEqual(credentials.password, user.password);
+
+          if (!isPasswordCorrect) {
+            throw new Error(INVALID_LOGIN);
+          }
+
+          // Only checked after the password, so this message doesn't reveal which emails exist.
+          // null = signed up after verification was added and not verified yet; older accounts have no field.
+          if (user.emailVerified === null) {
+            throw new Error(EMAIL_NOT_VERIFIED);
+          }
+
+          if (!isHashed) {
+            await db.collection("users").updateOne(
+              { _id: user._id },
+              { $set: { password: await bcrypt.hash(credentials.password, 10) } }
+            );
+          }
+
+          // Password is already accepted: a sync failure must not fail the login, so fall back to the stored values.
+          syncedUser = await syncUserData(user.email).catch((err) => {
+            console.error("Login sync error:", err);
+            return null;
+          });
+        } catch (err) {
+          // Our own messages go to the user as-is; anything else is a DB/driver error: log it, show a friendly one.
+          if (err instanceof Error && [INVALID_LOGIN, EMAIL_NOT_VERIFIED].includes(err.message)) throw err;
+          console.error("Login error:", err);
+          throw new Error(LOGIN_UNAVAILABLE);
         }
-
-        const isHashed = isBcrypt(user.password);
-        // Legacy accounts may hold a plain-text password: accept it once, then store the bcrypt hash.
-        const isPasswordCorrect = isHashed
-          ? await bcrypt.compare(credentials.password, user.password)
-          : !looksLikeOtherHash(user.password) && safeEqual(credentials.password, user.password);
-
-        if (!isPasswordCorrect) {
-          throw new Error(INVALID_LOGIN);
-        }
-
-        // Only checked after the password, so this message doesn't reveal which emails exist.
-        // null = signed up after verification was added and not verified yet; older accounts have no field.
-        if (user.emailVerified === null) {
-          throw new Error(EMAIL_NOT_VERIFIED);
-        }
-
-        if (!isHashed) {
-          await db.collection("users").updateOne(
-            { _id: user._id },
-            { $set: { password: await bcrypt.hash(credentials.password, 10) } }
-          );
-        }
-
-        const syncedUser = await syncUserData(user.email);
 
         return {
           id: user._id.toString(),
@@ -178,7 +193,7 @@ export const authOptions: NextAuthOptions = {
     // have pre-registered it: drop the password and log out every existing session.
     async linkAccount({ user }) {
       if (!ObjectId.isValid(user.id)) return;
-      const db = (await clientPromise).db();
+      const db = (await getMongoClient()).db();
       await db.collection("users").updateOne(
         { _id: new ObjectId(user.id), password: { $exists: true }, emailVerified: null },
         { $unset: { password: "" }, $set: { emailVerified: new Date(), passwordChangedAt: new Date() } }
@@ -187,7 +202,7 @@ export const authOptions: NextAuthOptions = {
     async createUser({ user }) {
       // Created through Google/Facebook, which already verified the email.
       if (ObjectId.isValid(user.id)) {
-        const db = (await clientPromise).db();
+        const db = (await getMongoClient()).db();
         await db.collection("users").updateOne(
           { _id: new ObjectId(user.id), emailVerified: null },
           { $set: { emailVerified: new Date() } }
@@ -197,12 +212,17 @@ export const authOptions: NextAuthOptions = {
         await syncUserData(user.email);
       }
     },
-    async signIn({ user }) {
-      if (user.email) {
+    async signIn({ user, account }) {
+      // Credentials logins were already synced in authorize().
+      if (!user.email || account?.provider === "credentials") return;
+      try {
         await syncUserData(user.email, {
           name: user.name ?? undefined,
           image: user.image ?? undefined,
         });
+      } catch (err) {
+        // The user is already signed in; a failed profile sync must not turn that into a 500.
+        console.error("Sign-in sync error:", err);
       }
     }
   },

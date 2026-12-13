@@ -1,4 +1,4 @@
-import clientPromise from "@/lib/db/mongodb-client";
+import { getMongoClient } from "@/lib/db/mongodb-client";
 import { generateOtp, hashOtp, OTP_TTL_MS, OTP_FIELDS, type OtpPurpose } from "@/lib/auth/otp";
 
 // Sent through EmailJS's REST API from the server: the code must never reach the browser.
@@ -24,7 +24,7 @@ export class EmailSendError extends Error {}
 export async function sendCode(email: string, purpose: OtpPurpose) {
   const code = generateOtp();
   const f = OTP_FIELDS[purpose];
-  const db = (await clientPromise).db();
+  const db = (await getMongoClient()).db();
   const user = await db.collection("users").findOneAndUpdate(
     { email },
     { $set: { [f.hash]: hashOtp(email, code, otpSecret()), [f.expires]: new Date(Date.now() + OTP_TTL_MS), [f.attempts]: 0 } },
