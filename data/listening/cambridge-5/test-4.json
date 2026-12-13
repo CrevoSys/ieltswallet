@@ -1,0 +1,449 @@
+{
+  "book": 5,
+  "test": 4,
+  "parts": [
+    {
+      "part": 1,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 1–10\nComplete the form below.\nWrite NO MORE THAN THREE WORDS AND/OR NUMBERS for each answer.",
+          "content": "# HOST FAMILY APPLICANT\n- Example: Name: Jenny Chan\n- Present address: Sea View Guest House, {{1}}\n- Daytime phone number: 2237676 [N.B. Best time to contact is {{2}} am]\n- Age: 19\n- Intended length of stay: {{3}}\n- Occupation while in UK: student\n- General level of English: {{4}}\n- Preferred location: in the {{5}}\n- Special diet: {{6}}\n- Other requirements: own facilities; own television; {{7}}; to be {{8}}\n- Maximum price: £{{9}} a week\n- Preferred starting date: {{10}}",
+          "answers": {
+            "1": [
+              "14 Hill Road"
+            ],
+            "2": [
+              "9-9.30",
+              "9–9.30",
+              "9 to 9.30",
+              "9-9:30",
+              "9 to 9:30",
+              "9.00-9.30"
+            ],
+            "3": [
+              "a year",
+              "one year",
+              "1 year",
+              "12 months"
+            ],
+            "4": [
+              "intermediate"
+            ],
+            "5": [
+              "North-West",
+              "northwest",
+              "north west"
+            ],
+            "6": [
+              "vegetarian"
+            ],
+            "7": [
+              "a real garden",
+              "real garden",
+              "garden"
+            ],
+            "8": [
+              "the only guest",
+              "only guest"
+            ],
+            "9": [
+              "100"
+            ],
+            "10": [
+              "23rd March",
+              "23 March",
+              "March 23rd",
+              "March 23",
+              "23/3"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 1, you will hear a conversation between a student looking for a host family and a housing advisor. First, you have some time to look at questions 1 to 5. You will see that there is an example which has been done for you. On this occasion only, the conversation relating to this will be played first.\nADVISER: Good morning. How can I help you?\nSTUDENT: Good morning. Um. I understand you help fix up students with host families.\nADVISER: That's right. Are you interested in...?\nSTUDENT: Yes.\nADVISER: Oh. Well, please sit down, and I'll just take a few details.\nSTUDENT: Thank you.\nADVISER: Right, now, what name is it?\nSTUDENT: Jenny Chan.\nADVISER: Can you spell that please?\nSTUDENT: Yes, JENNY CHAN.\nADVISER: Right. And what is your present address?\nANNOUNCER: The student's name is Jenny Chan. So Jenny Chan has been written on the form. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Listen carefully, and answer questions 1 to 5.\nADVISER: Good morning. How can I help you?\nSTUDENT: Good morning. Um. I understand you help fix up students with host families.\nADVISER: That's right. Are you interested in...?\nSTUDENT: Yes.\nADVISER: Well, please sit down, and I'll just take a few details.\nSTUDENT: Thank you.\nADVISER: Right, now, what name is it?\nSTUDENT: Jenny Chan.\nADVISER: Can you spell that please?\nSTUDENT: Yes, JENNY CHAN.\nADVISER: Right. And what is your present address?\nSTUDENT: Sea View Guest House, 14 Hill Road.\nADVISER: OK, and do you know the phone number there?\nSTUDENT: Yes, I have it here.  uh, 2 2 3 7 6 7 6, but I'm only there after about 7 pm.\nADVISER: So when would be the best time to catch you?\nSTUDENT: I suppose between 9 and let me see, half past, before I leave for the college.\nADVISER: Great, and can I ask you your age?\nSTUDENT: I've just had my 19th birthday.\nADVISER: And how long would you want to stay with the host family?\nSTUDENT: I'm planning on staying a year, but at the moment, I'm definitely here for 4 months only. I have to get an extension to my permit.\nADVISER: You're working on it?\nSTUDENT: Mhm!\nADVISER: Fine. And what will be your occupation while you're in the UK?\nSTUDENT: Studying English?\nADVISER: And what would you say your level of English is?\nSTUDENT: Ha, um, good, I think I'd like to say advanced, but my written work is below the level of my spoken. So, I suppose it's intermediate.\nADVISER: Hmm. Certainly your spoken English is advanced. Anyway, which area do you think you would prefer?\nSTUDENT: Ummm, well, I'm studying right in the center, but I'd really like to live in the northwest.\nADVISER: That shouldn't be a great problem. We usually have lots of families up there.\nANNOUNCER: Uh. And before you hear the rest of the conversation, you have some time to look at questions 6 to 10. Now listen and answer questions 6 to 10.\nADVISER: And do you have any particular requirements for diet?\nSTUDENT: Well, I'm nearly a vegetarian, not quite.\nADVISER: Shall I say you are? It's probably easier that way.\nSTUDENT: Yeah, that would be best.\nADVISER: Anything about your actual room?\nSTUDENT: Uh. I would prefer my own facilities - 'en suite', is that right?\nADVISER: Hmm.\nSTUDENT: And also, if it's possible a TV. And I'd also like the house to have a real garden, rather than just a yard. Somewhere I could sit and be peaceful.\nADVISER: Is that all?\nSTUDENT: Well, I'm really serious about improving my English, so I'd prefer to be the only guest, if that's possible.\nADVISER: No other guests. Yes, you get more practice that way. Anyway, obviously all this is partly dependent on how much you're willing to pay. What did you have in mind?\nSTUDENT: I was thinking in terms of about 60 to 80 pounds a week, but I'd go up to 100 if it was something special.\nADVISER: Well, I don't think we'd have any problems finding something for you.\nSTUDENT: Oh, good.\nADVISER: And when would you want it for?\nSTUDENT: I'd like to move in approximately two weeks.\nADVISER: Let me see, it's the 10th today, so if we go for the Monday, it's the 23rd of March. Yes, right, good, and if I could ask one last question.\nANNOUNCER: That is the end of section 1. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "Sea View Guest House, 14 Hill Road.",
+        "2": "I suppose between 9 and let me see, half past, before I leave for the college.",
+        "3": "I'm planning on staying a year, but at the moment, I'm definitely here for 4 months only.",
+        "4": "So, I suppose it's intermediate.",
+        "5": "Ummm, well, I'm studying right in the center, but I'd really like to live in the northwest.",
+        "6": "Well, I'm nearly a vegetarian, not quite.",
+        "7": "And I'd also like the house to have a real garden, rather than just a yard.",
+        "8": "Well, I'm really serious about improving my English, so I'd prefer to be the only guest, if that's possible.",
+        "9": "I was thinking in terms of about 60 to 80 pounds a week, but I'd go up to 100 if it was something special.",
+        "10": "Let me see, it's the 10th today, so if we go for the Monday, it's the 23rd of March."
+      }
+    },
+    {
+      "part": 2,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 11–13\nComplete the sentences below.\nWrite NO MORE THAN TWO WORDS for each answer.",
+          "content": "- The next meeting of the soccer club will be in the {{11}} in King's Park on 2 July.\n- The first event is a {{12}}.\n- At the final dinner, players receive {{13}}.",
+          "answers": {
+            "11": [
+              "clubhouse"
+            ],
+            "12": [
+              "picnic"
+            ],
+            "13": [
+              "prizes"
+            ]
+          }
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 14–17\nComplete the table below.\nWrite NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
+          "columns": [
+            "Competition",
+            "Number of Teams",
+            "Games Begin",
+            "Training Session (in King's Park)"
+          ],
+          "rows": [
+            [
+              "Junior",
+              "{{14}}",
+              "8.30 am",
+              "{{15}}"
+            ],
+            [
+              "Senior",
+              "{{16}}",
+              "2.00 pm",
+              "{{17}}"
+            ]
+          ],
+          "answers": {
+            "14": [
+              "10",
+              "ten"
+            ],
+            "15": [
+              "Wednesday afternoons",
+              "Wednesday afternoon",
+              "Wednesdays"
+            ],
+            "16": [
+              "4",
+              "four"
+            ],
+            "17": [
+              "Sunday afternoons",
+              "Sunday afternoon",
+              "Sundays"
+            ]
+          }
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 18–20\nComplete the table below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "columns": [
+            "Name of Office Bearer",
+            "Responsibility"
+          ],
+          "rows": [
+            [
+              "Robert Young: President",
+              "to manage meetings"
+            ],
+            [
+              "Gina Costello: Treasurer",
+              "to {{18}}"
+            ],
+            [
+              "David West: Secretary",
+              "to {{19}}"
+            ],
+            [
+              "Jason Dokic: Head Coach",
+              "to {{20}}"
+            ]
+          ],
+          "answers": {
+            "18": [
+              "collect fees",
+              "collect the fees"
+            ],
+            "19": [
+              "send out newsletters",
+              "send newsletters"
+            ],
+            "20": [
+              "supervise the teams",
+              "supervise teams"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 2, you will hear a speech by an official at a meeting of a local football club, at the start of a new football season. First you have some time to look at questions 11 to 17. Now listen carefully, and answer questions 11 to 17.\nSPEAKER: Good evening everyone, and thank you for coming to the soccer club meeting. It's good to see so many parents and children here tonight, and I know you're looking forward to a great football season. Now, I'd like to take a few minutes to tell you about some changes to the soccer club for the coming season. Now this season, we'll be playing all our matches for both the junior and senior competitions at King's Park. Instead of Royal Park, which was used last season. Now for meetings, we're going to use the clubhouse in King's Park, and the next meeting will be held in the clubhouse on the 2nd of July. As usual, we hope to begin the season with a picnic next Saturday at the clubhouse. Uh. Please try and come to the picnic, as it's always good fun. The last week of the season, we usually have a dinner and presentation of prizes to the players. And more information about this will be given to you later in the season. This season, we have more teams than ever. We hope to have 10 teams instead of five in the junior competition. And they'll play on Saturday mornings, beginning at 8:30 a.m. Training sessions will be held in King's Park on Wednesday afternoons for the juniors and they will be wearing red shirts again this year. In the senior competition, there will be four teams, the same as last year, and their games will be played on Saturday afternoons, starting at 2:30, no, sorry, it will be a 2:00 start, and the training session for seniors is planned for Sunday afternoons.\nANNOUNCER: Before you hear the rest of the speech, you have some time to look at questions 18 to 20. Now listen and answer questions 18 to 20.\nSPEAKER: Now, I'd like to introduce you to the new committee for the soccer club for this season. Uh. Firstly, let me welcome Robert Young, the new president, who will manage the meetings for the next 2 years. Robert's son has been playing football with the club for over five years now, and many thanks to Robert for taking on the job of president. Next we have Gina Costello. She's the treasurer, and she'll collect the fees from you for the season. Uh. Please try and give Gina your fees as early as possible in the season. As the club needs the money to buy some new equipment. Then there's David West, who's volunteered to be the club secretary, and one of the many jobs he'll have is to send out newsletters to you regularly. If you have any information that may be useful, please let David know, so that it can be included in these newsletters. Also, I'd like to introduce you to Jason Dokic, who is the Head Coach. For all the new members here tonight, this is the third year that Jason has been with us as head coach, and we're very lucky to have such an experienced coach and former player at our club. He will continue to supervise the teams at training sessions and on match days. Now, before we finish and have some refreshments, does anyone have any questions they'd like to ask the new committee?\nANNOUNCER: That is the end of Section 2. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "Now for meetings, we're going to use the clubhouse in King's Park, and the next meeting will be held in the clubhouse on the 2nd of July.",
+        "12": "As usual, we hope to begin the season with a picnic next Saturday at the clubhouse.",
+        "13": "The last week of the season, we usually have a dinner and presentation of prizes to the players.",
+        "14": "We hope to have 10 teams instead of five in the junior competition.",
+        "15": "Training sessions will be held in King's Park on Wednesday afternoons for the juniors and they will be wearing red shirts again this year.",
+        "16": "In the senior competition, there will be four teams, the same as last year, and their games will be played on Saturday afternoons, starting at 2:30, no, sorry, it will be a 2:00 start, and the training session for seniors is planned for Sunday afternoons.",
+        "17": "In the senior competition, there will be four teams, the same as last year, and their games will be played on Saturday afternoons, starting at 2:30, no, sorry, it will be a 2:00 start, and the training session for seniors is planned for Sunday afternoons.",
+        "18": "She's the treasurer, and she'll collect the fees from you for the season.",
+        "19": "Then there's David West, who's volunteered to be the club secretary, and one of the many jobs he'll have is to send out newsletters to you regularly.",
+        "20": "He will continue to supervise the teams at training sessions and on match days."
+      }
+    },
+    {
+      "part": 3,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 21–24\nComplete the notes below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "# Box Telecom\n### Problems: been affected by\n- drop in {{21}}\n- growing {{22}}\n- delays due to a strike\n### Causes of problems:\n- high {{23}}\n- lack of good {{24}}",
+          "answers": {
+            "21": [
+              "sales"
+            ],
+            "22": [
+              "competition"
+            ],
+            "23": [
+              "interest rates"
+            ],
+            "24": [
+              "training"
+            ]
+          }
+        },
+        {
+          "type": "mcq",
+          "instruction": "Questions 25–27\nChoose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 25,
+              "text": "What does Karin think the company will do?",
+              "options": [
+                "A look for private investors",
+                "B accept a takeover offer",
+                "C issue some new shares"
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 26,
+              "text": "How does the tutor suggest the company can recover?",
+              "options": [
+                "A by appointing a new managing director",
+                "B by changing the way it is organised",
+                "C by closing some of its retail outlets"
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 27,
+              "text": "The tutor wants Jason and Karin to produce a report which",
+              "options": [
+                "A offers solutions to Box Telecom's problems.",
+                "B analyses the UK market.",
+                "C compares different companies."
+              ],
+              "answer": [
+                "A"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 28–30\nWhich opinion does each person express about Box Telecom?\nChoose THREE answers from the box and write the correct letter, A–F, next to Questions 28–30.",
+          "title": "People",
+          "optionsTitle": "Opinions",
+          "options": [
+            "A its workers are motivated",
+            "B it has too little investment",
+            "C it will overcome its problems",
+            "D its marketing campaign needs improvement",
+            "E it is old-fashioned",
+            "F it has strong managers"
+          ],
+          "questions": [
+            {
+              "id": 28,
+              "text": "Karin",
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 29,
+              "text": "Jason",
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 30,
+              "text": "the tutor",
+              "answer": [
+                "D"
+              ]
+            }
+          ]
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 3, you will hear a tutor and two students discussing a business case study. First, you have some time to look at questions 21 to 24. Now listen carefully and answer questions 21 to 24.\nTUTOR: Right, Jason and Karin. Now I asked you to look at the case study for Box Telecom, as part of your exam assessment. It's interesting, because they're in the middle of problems at the moment, and I want you to track how they deal with them. Um. Let's start with you, Karin. Having read through the case study, can you just summarize what the problems were that Box Telecom had to take on board?\nKARIN: Um. Yeah, um, well of course what first came to their attention was that despite a new advertising campaign, they were suffering from falling sales. And this is something that had many causes. On top of that immediate problem, what had also happened over the last two years was that although they had invested in an expansion plan, they had to face up to increased competition. And before they had a chance to get to grips with the effects of that, they were stalled by a strike. And it was just when they were thinking about making a colossal investment in new machinery for their plants. So they were really in trouble.\nTUTOR: Yes, I think that's fair. And Jason, um, now you contacted the company, didn't you? Hmm. What did the company define as the reasons for these problems?\nJASON: Well, I think they hit on the right things. It would be easy to say they had invested too heavily or at the wrong time, but in fact the signs were good, and what they were set back by was high interest rates. At the same time, their longer term problems which were affecting their market share were eventually credited to poor training, and having looked at the details in their last report, I think that's right.\nANNOUNCER: Before you hear the rest of the discussion, you have some time to look at questions 25 to 30. Now listen and answer questions 25 to 30.\nTUTOR: So, onto the larger issues then, Karin, what do you think the company will do?\nKARIN: Hmm. Well, obviously they have the choice of accepting the very favorable terms that another company - KMG Plc - have given them to buy them out. That would mean creating a new company with a new image, or they could decide on a bolder move and offer some new shares if they wanted. But I think they're much more cautious than that, and expect they will start trying to find individuals who'd be prepared to back them with some of the capital they need.\nTUTOR: Well, you mustn't always assume that dramatic problems require dramatic solutions. Sometimes there's a simple fix, such as changing the guy at the top. If they truly are cautious, then I suspect they will seek to shut down some of their shops. But a more ambitious approach, and one which I think would have more chance of success, would be to alter how they're running things - the management layers and the processes. So, in your analysis, try to think of all the options. Jason?\nJASON: Yes, it's interesting because I've found it a really useful company to study. Its problems cross all types of industries, and it's lucky it's so big. A smaller or even medium-sized company would have gone under by now.\nTUTOR: Oh, well, in fact, what I want you two to do is to go away when we've finished our discussion today. And write a report. We've looked in general at the telecommunications market in the UK over the last few sessions, and I want you to take Box Telecom as an example. And suggest some ways in which they might overcome their problems, and outline the reasons why you think as you do, but try and keep it intrinsic to the company. Rather than dragging in other examples. Is that OK, Karin?\nKARIN: Yes, I think I can do that. Uh. Personally, I've got great hopes for it. I think it will recover. That advertising campaign they did was very strong, and they're very innovative with their products. They set new trends. The company's got to recover, don't you think, Jason?\nJASON: Hmm, I'm not sure. I think it can, but it's not a foregone conclusion, unless they manage to attract the right level of investment. The company definitely needs a boost. And to attract more highly skilled workers if their recovery is to be long lasting. When I was talking to the marketing manager, he said to me that he thinks the company had got a great management team. But he would say that wouldn't he? But they are suffering from having to work with outdated production machinery, and that could cost a lot to put right.\nTUTOR: Well, personally, I think the stock market is to blame. I think they were expecting too much of the company, and then inevitably it looked bad when it didn't perform. The market should have had more realistic expectations. And I disagree with you about the advertising campaign, Karin. That's where they could do with some innovation - to get sales kick-started. Anyway, let's see what you come up with...\nANNOUNCER: That is the end of section 3. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "21": "Yeah, um, well of course what first came to their attention was that despite a new advertising campaign, they were suffering from falling sales.",
+        "22": "On top of that immediate problem, what had also happened over the last two years was that although they had invested in an expansion plan, they had to face up to increased competition.",
+        "23": "It would be easy to say they had invested too heavily or at the wrong time, but in fact the signs were good, and what they were set back by was high interest rates.",
+        "24": "At the same time, their longer term problems which were affecting their market share were eventually credited to poor training, and having looked at the details in their last report, I think that's right.",
+        "25": "But I think they're much more cautious than that, and expect they will start trying to find individuals who'd be prepared to back them with some of the capital they need.",
+        "26": "But a more ambitious approach, and one which I think would have more chance of success, would be to alter how they're running things - the management layers and the processes.",
+        "27": "And suggest some ways in which they might overcome their problems, and outline the reasons why you think as you do, but try and keep it intrinsic to the company.",
+        "28": "I think it will recover.",
+        "29": "I think it can, but it's not a foregone conclusion, unless they manage to attract the right level of investment.",
+        "30": "That's where they could do with some innovation - to get sales kick-started."
+      }
+    },
+    {
+      "part": 4,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 31–36\nChoose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 31,
+              "text": "During the first week of term, students are invited to",
+              "options": [
+                "A be shown round the library by the librarian.",
+                "B listen to descriptions of library resources.",
+                "C do an intensive course in the computer centre."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 32,
+              "text": "The speaker warns the students that",
+              "options": [
+                "A internet materials can be unreliable.",
+                "B downloaded information must be acknowledged.",
+                "C computer access may be limited at times."
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 33,
+              "text": "The library is acquiring more CDs as a resource because",
+              "options": [
+                "A they are a cheap source of information.",
+                "B they take up very little space.",
+                "C they are more up to date than the reference books."
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 34,
+              "text": "Students are encouraged to use journals online because",
+              "options": [
+                "A the articles do not need to be returned to the shelves.",
+                "B reading online is cheaper than photocopying articles.",
+                "C the stock of printed articles is to be reduced."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 35,
+              "text": "Why might some students continue to use reference books?",
+              "options": [
+                "A they can be taken away from the library",
+                "B they provide information unavailable elsewhere",
+                "C they can be borrowed for an extended loan period"
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 36,
+              "text": "What is the responsibility of the Training Supervisor?",
+              "options": [
+                "A to supervise and support library staff",
+                "B to provide orientation to the library facilities",
+                "C to identify needs and inform section managers"
+              ],
+              "answer": [
+                "B"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 37–40\nWhich section of the university will help postgraduate students with their dissertations in the following ways?\nWrite the correct letter, A, B or C, next to Questions 37–40.",
+          "title": "Help with dissertations",
+          "optionsTitle": "Sections",
+          "options": [
+            "A the postgraduate's own department or tutor",
+            "B library staff",
+            "C another section of the university"
+          ],
+          "questions": [
+            {
+              "id": 37,
+              "text": "training in specialised computer programs",
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 38,
+              "text": "advising on bibliography presentation",
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 39,
+              "text": "checking the draft of the dissertation",
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 40,
+              "text": "providing language support",
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 4, you will hear a university librarian giving a talk to new students. First, you have some time to look at questions 31 to 40. Now listen carefully and answer questions 31 to 40.\nSPEAKER: OK, are you all settled? Well, first of all, welcome to Cardiff University. I'm here to explain what we can offer you. Now, as a new student at the university, you will probably need some sort of guidance to help you to use the library effectively to study and research. Some of you have asked about a guided tour, but we find this rather muddles people. So in this first week we run a series of talks which focus on different aspects of the library and its resources. You'll also find that to get the most out of the library, you really do need to be computer literate. And so all this term we run small classes, which will bring you up to speed on how to access the computer loaded information. OK, now let me give you an outline of what's available to you. You'll find that the computers are increasingly used as a research tool. Many students do most of their research on the internet, and the library computers are permanently online. Having found what you need, you'll find you can readily save texts on your personal computer space to print off when you need. You might think that it is the fastest way to get information, but the links can be slow. Clearly, you can find lots on there, but much of it is useless information, as it is from highly debatable sources, so be critical. You'll also find that the library has loaded several CD-ROMs onto the computers from specialist reference sources. Such as the MLA. It means we can expand what we offer you at very little extra cost, and saves us having to invest in more and more books. The CD-ROMs contain exactly the same information as the reference books, as the two are updated together. Now most of you will need to refer to journal articles in your work, and you'll find you can also access these online, and we encourage you to do so. Clearly some of you will find the printed version more accessible as it sits on the shelves. But I'm afraid the intention is to phase these out eventually. However, you will still be able to print off a version of the text, rather than photocopying the journal pages. So you must get used to working online. Naturally, we do still have the full range of classic reference books, additional to the CD-ROMs for you to use. And there are several copies of each one. This is because some of you may prefer to borrow a book rather than sit in the library. There is a restricted loan time on these, so that they are not missing from the shelves for too long. Although there is a section manager for each part of the library, they are very busy, and so if you do get stuck looking for things, you should ask the relevant Cataloging Assistant. As your training supervisor, I just oversee your induction and will not be around after this initial week. Some of you may be interested to know that the library is offering specialized training sessions on writing a dissertation. Obviously, this is not relevant to those of you who are undergraduates. It is just for postgraduates. Your department will discuss the planning stage of the dissertation, i.e. what you're going to do with you, and we will focus on the structure of it. However, the training will also include some time on the computers. I realize most of you know how to organize files, but we can show you the different ways to run data programs. Your tutors will tell you at the outset how to set out the chapters they require, but you'll need to ask them how they would like you to organize the bibliography, because it varies depending on your subject area. When you've got something together, the trainer here will look through the draft version for you to see if it's OK. And one final point, for those of you who have registered from abroad, we can offer individual sessions on dissertations if you feel you need them. If you require language lessons, then they are available from the International Center next to the Law Department.\nANNOUNCER: That is the end of Section 4. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "31": "So in this first week we run a series of talks which focus on different aspects of the library and its resources.",
+        "32": "Clearly, you can find lots on there, but much of it is useless information, as it is from highly debatable sources, so be critical.",
+        "33": "It means we can expand what we offer you at very little extra cost, and saves us having to invest in more and more books.",
+        "34": "But I'm afraid the intention is to phase these out eventually.",
+        "35": "This is because some of you may prefer to borrow a book rather than sit in the library.",
+        "36": "As your training supervisor, I just oversee your induction and will not be around after this initial week.",
+        "37": "I realize most of you know how to organize files, but we can show you the different ways to run data programs.",
+        "38": "Your tutors will tell you at the outset how to set out the chapters they require, but you'll need to ask them how they would like you to organize the bibliography, because it varies depending on your subject area.",
+        "39": "When you've got something together, the trainer here will look through the draft version for you to see if it's OK.",
+        "40": "If you require language lessons, then they are available from the International Center next to the Law Department."
+      }
+    }
+  ]
+}

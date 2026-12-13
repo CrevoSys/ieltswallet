@@ -1,0 +1,396 @@
+{
+  "book": 5,
+  "test": 3,
+  "parts": [
+    {
+      "part": 1,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 1–10\nComplete the form below.\nWrite NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
+          "content": "# MINTONS CAR MART – Customer Enquiry\n- Example: Make: Lida\n- Engine size: {{1}}\n- Model: Max\n- Type of gears: {{2}}\n- Preferred colour: {{3}} blue\n### FINANCE\n- Customer wishes to arrange {{4}}\n- Part exchange? yes\n### PERSONAL DETAILS\n- Name: Wendy {{5}}\n- Title: {{6}}\n- Address: 20, Green Banks, {{7}}, Hampshire\n- Postcode: GU8 9EW\n- Contact number: (for {{8}} only) 0798 257643\n### CURRENT CAR\n- Make: Conti\n- Model: Name: {{9}}; Year: 1994\n- Mileage: maximum 70,000\n- Colour: metallic grey\n- Condition: {{10}}",
+          "answers": {
+            "1": [
+              "1.4 litres",
+              "1.4 litre",
+              "1.4",
+              "1.4 liters",
+              "1.4 l"
+            ],
+            "2": [
+              "automatic"
+            ],
+            "3": [
+              "sky"
+            ],
+            "4": [
+              "credit"
+            ],
+            "5": [
+              "Harries"
+            ],
+            "6": [
+              "Doctor",
+              "Dr",
+              "Dr."
+            ],
+            "7": [
+              "Alton"
+            ],
+            "8": [
+              "messages"
+            ],
+            "9": [
+              "Lion"
+            ],
+            "10": [
+              "reasonable"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 1, you will hear a conversation between a customer and a salesman at a car showroom. First, you have some time to look at questions 1 to 4. You will see that there is an example which has been done for you. On this occasion only, the conversation relating to this will be played first.\nMAN: Good morning. Please take a seat. How can I help you?\nWOMAN: Well, I'm thinking of buying a new car, and I'd like some advice.\nMAN: Sure, yes. Had you got any particular make in mind?\nWOMAN: I'm interested in a Lida. I've had one before and liked it, but I haven't really made up my mind.\nANNOUNCER: The customer states that she is interested in a Lide, so Lida has been written in the space. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Listen carefully, and answer questions 1 to 4.\nMAN: Good morning. Please take a seat. How can I help you?\nWOMAN: Well, I'm thinking of buying a new car, and I'd like some advice.\nMAN: Sure, yes. Had you got any particular make in mind?\nWOMAN: I'm interested in a Lida. I've had one before and liked it, but I haven't really made up my mind.\nMAN: Sure, we've got various models. Um. Right, what about the engine size? Any ideas?\nWOMAN: Uh. The one I've got at the moment's 1.2 liter engine, but I find it a bit slow on long journeys. Hmm. I'd like a bit more power this time. A 1.4 should do. I don't think I need a 1.6 or anything.\nMAN: Right. Well, I think the model you're looking at is the Max. Here's a picture.\nWOMAN: Oh, yes. Have you got one in?\nMAN: Yes, I'll take you to have a look at it in a minute. I'll just get a few more details. Uh. Is there anything else to do with the engine? What kind of gear change do you want? I presume you want a manual.\nWOMAN: I'd want automatic. I've never driven a car with manual gears.\nMAN: Right. Well now, here's the color chart for the Max. Have you given that any thought? This blue is very popular at the moment.\nWOMAN: Yes, it is nice. I like blue. Um. What's it called? Royal?\nMAN: Yes.\nWOMAN: Hmm, but actually I think I prefer this lighter shade here, sky.\nMAN: Yes, that's popular too.\nWOMAN: I think I'll go for that.\nMAN: You might have to wait a week or so for that color, but I assume that'll be OK.\nWOMAN: Oh, yes, fine.\nMAN: Well we can go outside and you can have a good look at one, and perhaps take it out. Hmm. But first, can I just ask you about finance? The cash price is going to be somewhere in the region of seven and a half thousand. How would you like to pay? Are you in a position to pay cash, or would you need credit?\nWOMAN: I'd like credit provided the terms are reasonable.\nMAN: Well, you can discuss that with my colleague in a moment. We have various arrangements, and would you be interested in us taking your present car as part exchange?\nWOMAN: Yes.\nMAN: OK, fine. So I'll just need some details from you, and then we can do a valuation... Is that OK?\nWOMAN: Fine, yes.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 5 to 10. Now listen and answer questions 5 to 10.\nMAN: Could I have your full name?\nWOMAN: Wendy Harries, that's HARRIES.\nMAN: And is that Mrs... Miss... Ms...?\nWOMAN: It's Doctor, actually.\nMAN: Oh, right. And your address?\nWOMAN: 20 Green Banks.\nMAN: Is that 'Green' spelled as in the color?\nWOMAN: Yes, that's right.\nMAN: OK.\nWOMAN: Alton.\nMAN: Is that OLTON?\nWOMAN: Not quite, it begins with an A, not an O.\nMAN: Oh, yes, that's in Hampshire, isn't it?\nWOMAN: That's right.\nMAN: And do you know your post code?\nWOMAN: Uh. Yes, it's GU89EW.\nMAN: Do you have a daytime phone number?\nWOMAN: Well, I work at the hospital, but it's a bit difficult to get hold of me. I can give you a number just for messages, and then I'll get back to you when I can. Is that OK?\nMAN: That's fine.\nWOMAN: It's 0798257643.\nMAN: Fine. And about the car you have now, what make is it?\nWOMAN: It's a Conti.\nMAN: Do you know the year or the model name?\nWOMAN: I think it's 1996 and it's called a lion, like the animal.\nMAN: Then it must be 1994 because they brought out the fox after that.\nWOMAN: Oh, right, yes.\nMAN: Mileage? Roughly?\nWOMAN: I'm not sure, I know it's less than 70,000.\nMAN: OK. What color is it?\nWOMAN: It's grey, metallic grey.\nMAN: Right. And one last thing, what sort of condition would you say it's in?\nWOMAN: I'd probably describe it as reasonable. Do you need to see it? It's parked outside.\nMAN: Not at the moment, no. Perhaps you could call in one day next week.\nANNOUNCER: That is the end of section 1. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "A 1.4 should do.",
+        "2": "I'd want automatic.",
+        "3": "Hmm, but actually I think I prefer this lighter shade here, sky.",
+        "4": "I'd like credit provided the terms are reasonable.",
+        "5": "Wendy Harries, that's HARRIES.",
+        "6": "It's Doctor, actually.",
+        "7": "Alton.",
+        "8": "I can give you a number just for messages, and then I'll get back to you when I can.",
+        "9": "I think it's 1996 and it's called a lion, like the animal.",
+        "10": "I'd probably describe it as reasonable."
+      }
+    },
+    {
+      "part": 2,
+      "groups": [
+        {
+          "type": "checkbox",
+          "instruction": "Questions 11 and 12\nChoose TWO letters, A–E.",
+          "ids": [
+            11,
+            12
+          ],
+          "max": 2,
+          "text": "What TWO advantages does the speaker say Rexford University has for the students he is speaking to?",
+          "options": [
+            "A higher than average results in examinations",
+            "B good transport links with central London",
+            "C near London Airport",
+            "D special government funding",
+            "E good links with local industry"
+          ],
+          "answer": [
+            "C",
+            "E"
+          ]
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 13–15\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "- When application is received, confirmation will be sent\n- Application processing may be slowed down by: postal problems; delays in sending {{13}}\n- University tries to put international applicants in touch with a student from the same {{14}} who can give information and advice on: academic atmosphere; leisure facilities; English {{15}} and food; what to pack",
+          "answers": {
+            "13": [
+              "references"
+            ],
+            "14": [
+              "country"
+            ],
+            "15": [
+              "weather"
+            ]
+          }
+        },
+        {
+          "type": "mcq",
+          "instruction": "Questions 16–20\nChoose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 16,
+              "text": "The speaker says international students at UK universities will be",
+              "options": [
+                "A offered accommodation with local families.",
+                "B given special help by their lecturers.",
+                "C expected to work independently."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 17,
+              "text": "What does the speaker say about university accommodation on campus?",
+              "options": [
+                "A Most places are given to undergraduates.",
+                "B No places are available for postgraduates with families.",
+                "C A limited number of places are available for new postgraduates."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 18,
+              "text": "Students wishing to live off-campus should apply",
+              "options": [
+                "A several months in advance.",
+                "B two or three weeks in advance.",
+                "C at the beginning of term."
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 19,
+              "text": "The university accommodation officer will",
+              "options": [
+                "A send a list of agents for students to contact.",
+                "B contact accommodation agencies for students.",
+                "C ensure that students have suitable accommodation."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 20,
+              "text": "With regard to their English, the speaker advises the students to",
+              "options": [
+                "A tell their lecturers if they have problems understanding.",
+                "B have private English lessons when they arrive.",
+                "C practise their spoken English before they arrive."
+              ],
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 2, you will hear an admissions officer from a UK university talking to a group of postgraduate students in a university abroad, about applying for a place at his university. First, you have some time to look at questions 11 to 15. Now listen carefully and answer questions 11 to 15.\nMAN: As I said earlier, there is I think at Rexford an excellent combination of physical and geographical advantages, as well as having a rural setting and still being close to central London. Something that will certainly be of interest to you is that Rexford is just 35 minutes from London airport. At Rexford we have a strong research capability. We came seventh out of 101 universities in last year's research assessment, carried out by a government body, and did particularly well in your particular subjects. Engineering and science. Actually, we got a top research grade of 5 for engineering, geography and computer sciences. One further point, and I know from talking to you individually that a number of you may be looking for some experience in industry after the course. Is that all our science and engineering research departments have unusually close relationships with industry in the area. Anyway, that's enough sales talk from me. I'll just take a sip of this coffee that's just arrived. Thank you. And then I'll say something about what actually happens when you apply. Right, now, if you do decide to make an application, what you do is send it directly to me in my department. I will then immediately send confirmation. And the application process begins, and I'd like to say at this point that you shouldn't worry if this process doesn't work all that quickly. I mean, occasionally there are postal problems, but most often the hold up is caused by references. The people you give as referees, uh, shall we say, take their time to reply. Anyway, it's absolutely normal for this process to take three to four months. What I do in this period is keep in touch with you and reassure you that things are moving along. One of the ways we've devised to help you decide about applying, as well as later when you've been accepted. Hopefully, is to put you in contact with, if possible, a student from your own country who is at present studying with us. What you can do is phone them up. We will, of course, liaise between you - and discuss your concerns with them. That way you can get an objective opinion of what you can expect if you come to live and study at Rexford. Not only the academic atmosphere, but important details like what the leisure facilities are like, and whether the English weather and food are really as awful as everybody says. If you decide you can face it, the contact can also help you just before you leave, with tips on what to pack and that sort of thing. At the moment, I think we've got two second-year students and one postgraduate from this country.\nANNOUNCER: Before you hear the rest of the talk, you have some time to look at questions 16 to 20. Now listen and answer questions 16 to 20.\nMAN: Now to move on to the other concerns you expressed earlier, at a UK university, as I'm sure you know, you will be in an environment where independent learning is the norm. Which takes most students a while to adjust to, and at a time when you will be separated from your normal surroundings, and in most cases your family. This can be a difficult time, but remember that something like 25% of our student body are international students like yourselves, and that there are several organizations in the university and city, whose main purpose is to offer help. And ensure that your time with us is enjoyable and useful. One or two of you touched on the subject of accommodation earlier, so I'll just add a few points. It is the University's policy to give priority in the allocation of residence places to three categories. And those are visiting students, exchange students, and new postgraduate students. However, demand exceeds supply, so there is still a need to put your name down early for campus accommodation. Particularly if your family is accompanying you. This means that the earlier you decide whether you want to study with us, and so get the procedure moving. The better it will be for everybody. Um. Yes?\nWOMAN: Uh. What if you would prefer to live outside the university?\nMAN: If you're planning to live off campus, you've got to sort things out even earlier. As with everything in short supply, the good accommodation gets snapped up months before the beginning of term. In other words, if you're starting in October, you need to be thinking about it in June, or at the very latest July. So you do need to think very carefully about what you need, how much you can afford to pay, well in advance. What you can't do is leave it until a few days before the start of term. The agencies in town are pretty good, it's just a matter of contacting them in good time. Of course we have a full-time accommodation officer available to help all students. She'll get in touch with you when you're accepted. She's got plenty of contacts in the town, and will deal with the agencies on your behalf. One or two of you asked me earlier about your level of spoken English. Obviously most of you have already achieved a lot. I wish I could speak your language half as well. Having said that though, I'm afraid the lecturers will make little or no allowance for the presence of non-native speakers in the audience. So anything you can do to improve your spoken English. Even beyond the pretty high levels most of you have already reached, will help make your stay with us that bit more fun for you. Some extra practice before you arrive is worth more than for example, private lessons afterwards when you won't really have time. Oh, and one last thing before I invite further questions, it's very important that you always...\nANNOUNCER: That is the end of section 2. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "Something that will certainly be of interest to you is that Rexford is just 35 minutes from London airport.",
+        "12": "unusually close relationships with industry",
+        "13": "I mean, occasionally there are postal problems, but most often the hold up is caused by references.",
+        "14": "Hopefully, is to put you in contact with, if possible, a student from your own country who is at present studying with us.",
+        "15": "Not only the academic atmosphere, but important details like what the leisure facilities are like, and whether the English weather and food are really as awful as everybody says.",
+        "16": "Now to move on to the other concerns you expressed earlier, at a UK university, as I'm sure you know, you will be in an environment where independent learning is the norm.",
+        "17": "And those are visiting students, exchange students, and new postgraduate students.",
+        "18": "In other words, if you're starting in October, you need to be thinking about it in June, or at the very latest July.",
+        "19": "She's got plenty of contacts in the town, and will deal with the agencies on your behalf.",
+        "20": "Some extra practice before you arrive is worth more than for example, private lessons afterwards when you won't really have time."
+      }
+    },
+    {
+      "part": 3,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 21 and 22\nComplete the form below.\nWrite NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
+          "content": "# Feedback Form\n- Course: Communication in Business\n- Course code: CB162\n- Dates: From {{21}} to {{22}}",
+          "answers": {
+            "21": [
+              "5th May",
+              "5 May",
+              "May 5th",
+              "May 5",
+              "5/5"
+            ],
+            "22": [
+              "16th July",
+              "16 July",
+              "July 16th",
+              "July 16",
+              "16/7"
+            ]
+          }
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 23–30\nComplete the form below.\nWrite NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
+          "columns": [
+            "",
+            "Good Points",
+            "Suggestions for Improvement"
+          ],
+          "rows": [
+            [
+              "Course organisation",
+              "{{23}}; useful to have {{24}} at beginning of course",
+              "too much work in {{25}} of the course – could be more evenly balanced"
+            ],
+            [
+              "Course delivery",
+              "good {{26}}",
+              "some {{27}} sessions went on too long"
+            ],
+            [
+              "Materials and equipment",
+              "good {{28}}",
+              "not enough copies of key texts available; need more computers"
+            ],
+            [
+              "Testing and evaluation",
+              "quick feedback from oral presentations; marking criteria for oral presentations known",
+              "too much {{29}}; can we know criteria for marking final exams?"
+            ],
+            [
+              "Other comments",
+              "excellent {{30}}",
+              ""
+            ]
+          ],
+          "answers": {
+            "23": [
+              "clear"
+            ],
+            "24": [
+              "course outline",
+              "a course outline"
+            ],
+            "25": [
+              "second half",
+              "the second half"
+            ],
+            "26": [
+              "standard of teaching"
+            ],
+            "27": [
+              "group discussion"
+            ],
+            "28": [
+              "handouts"
+            ],
+            "29": [
+              "written work"
+            ],
+            "30": [
+              "student support"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 3, you will hear two friends discussing a course they have just done. First, you have some time to look at questions 21 to 27. Now listen carefully and answer questions 21 to 27.\nANNIE: Oh, Ben, I just remembered, I never filled in that form for Nick.\nBEN: Ah.\nANNIE: Did you do it?\nBEN: The course feedback form?\nANNIE: Yes, if you want, we can do it together. I've got mine here.\nBEN: Is that OK?\nANNIE: Yeah.\nBEN: OK, let's have a look then. What do we have to do?\nANNIE: Let's fill in the top first. Let's see, Course, Course code...\nBEN: Uh, it's communication in business.\nANNIE: OK. Communication in business, I do know that, but what's the code?\nBEN: C B 1 6 something, C B 1 6 2, isn't it?\nANNIE: Hmm. That's it. OK, and dates. When did we start? I remember my birthday's on May 4th, and it was the day after, it must have been May 5th.\nBEN: Gosh, doesn't seem that long ago, does it?\nANNIE: No. And we finish at the end of this week on Friday, so that's July 15th?\nBEN: Er, 16th, Monday was the 12th. Right, that was the easy bit. Now let's have a look. \"Please give your comments on the following aspects of the course\". OK, what's the first one? Oh, course organization. What do you think?\nANNIE: Uh. Clear, it was, wasn't it?\nBEN: Yeah, I think the organization was clear.\nANNIE: Hmm.\nBEN: OK, anything else for course organization?\nANNIE: Um. It was a good thing he gave us the course outline at the beginning in the first session. That was useful, so I'll put that down, shall I?\nBEN: Yeah.\nANNIE: Now, going on to suggestions for improvement, one thing that wasn't so good, I think we could have done a bit more work at the beginning. I mean at the beginning, it seemed dead easy.\nBEN: Yeah.\nANNIE: I thought it was gonna be really easy, and then all of a sudden, in the second half of the course, we got a whole load of work, reading to do and essays and things.\nBEN: Yeah, it'd be better if it was more even. OK, now course delivery. Does that mean teaching?\nANNIE: Yeah, I suppose so. Well, what I thought was really good on this course was the standard of teaching. Actually, I mean some of the teachers were better than others, yeah, but the standard generally was fine, much better than other courses I've been on.\nBEN: Yeah, I agree. Hmm. Let's put that then. OK, what about suggestions for improvement?\nANNIE: I didn't think it was all that wonderful when we had great long group discussion sessions that went on for hours and hours.\nBEN: Right.\nANNIE: I don't mean we shouldn't have group discussions, just that they shouldn't go on too long.\nANNOUNCER: Before you hear the rest of the discussion, you have some time to look at questions 28 to 30. Now listen and answer questions 28 to 30.\nANNIE: Now on to materials and equipment.\nBEN: Oh, now what was good about some sessions was the handouts.\nANNIE: Yes, I thought all the handouts were good, actually, and some were great with website addresses and everything.\nBEN: Hmm. One problem though with materials was the key texts.\nANNIE: Yes. There just weren't enough copies on reserve in the library. And if you can't get the key text before the session, how are you supposed to do the reading? Yeah, and not enough computers, you have to wait ages to get one.\nBEN: OK, testing and evaluation. Well, I don't know. It's hard to say until we got our written assignments back.\nANNIE: Oh, don't talk about it. I only got mine in yesterday. It was a real struggle. Oh, I hate to think what mark I'll get.\nBEN: Yeah, but at least we've done the oral presentation. Hmm. I thought that was good, the way I got my feedback really quickly.\nANNIE: Yes, it was. And I like the way we knew what it would be evaluated on. We knew the criteria, so we knew we had to think about clarity, organization, and so on.\nBEN: Yeah, but I'm not so sure about the written work. Hmm. One thing I think is that there's just too much. It's really stressful.\nANNIE: Oh, yes, I'd agree. And I don't see why they can't let us know the criteria they use for marking.\nBEN: The written assignments? But he told us.\nANNIE: No, for the final exams. Oh. What are they looking for? What are the criteria? What makes a pass or a fail?\nBEN: Yeah, I never thought of that. It would be really useful.\nANNIE: Hmm. OK, any other comments?\nBEN: I thought student support was excellent.\nANNIE: Yeah, me too. OK. Excellent. Other comments?\nBEN: No, I can't think of anything else.\nANNIE: Hmm, nor me. OK, so that's done. Thanks, Ben.\nBEN: No. Thank you.\nANNOUNCER: That is the end of section 3. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "21": "I remember my birthday's on May 4th, and it was the day after, it must have been May 5th.",
+        "22": "Er, 16th, Monday was the 12th.",
+        "23": "Yeah, I think the organization was clear.",
+        "24": "It was a good thing he gave us the course outline at the beginning in the first session.",
+        "25": "I thought it was gonna be really easy, and then all of a sudden, in the second half of the course, we got a whole load of work, reading to do and essays and things.",
+        "26": "Well, what I thought was really good on this course was the standard of teaching.",
+        "27": "I didn't think it was all that wonderful when we had great long group discussion sessions that went on for hours and hours.",
+        "28": "Yes, I thought all the handouts were good, actually, and some were great with website addresses and everything.",
+        "29": "One thing I think is that there's just too much.",
+        "30": "I thought student support was excellent."
+      }
+    },
+    {
+      "part": 4,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 31–35\nComplete the sentences below.\nWrite NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+          "content": "# HOUSEHOLD WASTE RECYCLING\n- By 2008, carbon dioxide emissions need to be {{31}} lower than in 1990.\n- Recycling saves energy and reduces emissions from landfill sites and {{32}}.\n- People say that one problem is a lack of '{{33}}' sites for household waste. At the 'bring banks', household waste is sorted and unsuitable items removed.\n- Glass designed to be utilised for {{34}} cannot be recycled with other types of glass.\n- In the UK, {{35}} tons of glass is recycled each year.",
+          "answers": {
+            "31": [
+              "12.5%",
+              "12.5 %",
+              "12.5 percent",
+              "12.5 per cent"
+            ],
+            "32": [
+              "incineration plants"
+            ],
+            "33": [
+              "drop-off",
+              "drop off"
+            ],
+            "34": [
+              "cooking"
+            ],
+            "35": [
+              "500,000",
+              "500000",
+              "half a million"
+            ]
+          }
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 36–40\nComplete the table below.\nWrite NO MORE THAN TWO WORDS for each answer.",
+          "columns": [
+            "Material",
+            "Company",
+            "Product that the company manufactures"
+          ],
+          "rows": [
+            [
+              "glass",
+              "CLF Aggregates",
+              "material used for making {{36}}"
+            ],
+            [
+              "paper",
+              "Martin's",
+              "office stationery"
+            ],
+            [
+              "paper",
+              "Papersave",
+              "{{37}} for use on farms"
+            ],
+            [
+              "plastic",
+              "Pacrite",
+              "{{38}} for collecting waste"
+            ],
+            [
+              "plastic",
+              "Waterford",
+              "{{39}}"
+            ],
+            [
+              "plastic",
+              "Johnson & Jones",
+              "{{40}}"
+            ]
+          ],
+          "answers": {
+            "36": [
+              "roads"
+            ],
+            "37": [
+              "soil conditioner"
+            ],
+            "38": [
+              "containers"
+            ],
+            "39": [
+              "pencils"
+            ],
+            "40": [
+              "business cards"
+            ]
+          },
+          "title": "Companies working with recycled materials"
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 4. You will hear a student giving a presentation about a project on household waste recycling. First, you have some time to look at questions 31 to 40. Now listen carefully and answer questions 31 to 40.\nSTUDENT: Well, my group has been doing a project on how household waste is recycled in Britain. Uh. We were quite shocked to discover that only 9% of people here in the UK make an effort to recycle their household waste. This is a lower figure than in most other European countries, and needs to increase dramatically in the next few years, if the government is going to meet its recycling targets. The agreed targets for the UK mean that by 2008 we must reduce our carbon dioxide emissions by 12.5% compared with 1990. And recycling can help to achieve that goal in two main ways. The production of recycled glass and paper uses much less energy than producing them from virgin materials. And also recycling reduces greenhouse gas emissions from landfill sites and incineration plants. As part of our project, we carried out a survey of people in the street, and the thing that came up over and over again is that people don't think it's easy enough to recycle their waste. One problem is that there aren't enough drop off sites. That is the places where the public are supposed to take their waste. We also discovered that waste that's collected from households is taken to places called bring banks for sorting and baling into loads, one problem here is taking out everything that shouldn't have been placed in the recycling containers. People put all sorts of things into bottle banks, like plastic bags and even broken umbrellas. All this has to be removed by hand. Another difficulty is that toughened glass used for cooking doesn't fully melt at the temperature required for other glass. And so that also has to be picked out by hand. Glass is easy to recycle because it can be reused over and over again without becoming weaker. 2 million tons of glass is thrown away each year. That is 7 billion bottles and jars, but only 500,000 tons of that is collected and recycled. Oddly enough, half the glass that's collected is green, and a lot of that is imported. So more green glass is recycled than the UK needs, as a result. New uses are being developed for recycled glass, particularly green glass, for example, in fiberglass manufacture and water filtration. A company called CLF Aggregates makes a product for roads, and 30% of the material is crushed glass. For recycling paper, Britain comes second in Europe with 40 percent, behind Germany's amazing 70 percent. When recycling started, there were quality problems, so it was difficult to use recycled paper in office printers, but these problems have now been solved. And Martin's, based in South London, produces a range of office stationery which is 100% recycled, costs the same as normal paper. And is of equally high quality, but this high quality comes at a cost in terms of the waste produced during the process. Over a third of the waste paper that comes in can't be used in the recycled paper, leaving the question of what to do with it. One firm, Papersave, currently sells this to farmers as a soil conditioner, though this practice will soon be banned because of transport costs and the smell. And the company is looking into the possibility of alternative uses. Plastic causes problems, because there are so many different types of plastic in use today. And each one has to be dealt with differently. Pacrite recycles all sorts of things, from bottles to car bumpers, and one of its most successful activities is recycling plastic bottles to make containers which are used all over the country to collect waste. The Save-a-Cup scheme was set up by the vending and plastics industries to recycle as many as possible of the three-and-a-half billion polystyrene cups used each year. At the moment, 500 million polycups are collected, processed, and sold on to other businesses such as Waterford, which turns the cups into pencils. And Johnson and Jones, a Welsh based firm, which has developed a wide variety of items, including business cards. Well, to sum up, there seems to be plenty of research going on into how to reuse materials, but the biggest problem is getting people to think about recycling. Instead of throwing things away, at least doing the research made us much more careful.\nANNOUNCER: That is the end of Section 4. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "31": "The agreed targets for the UK mean that by 2008 we must reduce our carbon dioxide emissions by 12.5% compared with 1990.",
+        "32": "And also recycling reduces greenhouse gas emissions from landfill sites and incineration plants.",
+        "33": "One problem is that there aren't enough drop off sites.",
+        "34": "Another difficulty is that toughened glass used for cooking doesn't fully melt at the temperature required for other glass.",
+        "35": "That is 7 billion bottles and jars, but only 500,000 tons of that is collected and recycled.",
+        "36": "A company called CLF Aggregates makes a product for roads, and 30% of the material is crushed glass.",
+        "37": "One firm, Papersave, currently sells this to farmers as a soil conditioner, though this practice will soon be banned because of transport costs and the smell.",
+        "38": "Pacrite recycles all sorts of things, from bottles to car bumpers, and one of its most successful activities is recycling plastic bottles to make containers which are used all over the country to collect waste.",
+        "39": "At the moment, 500 million polycups are collected, processed, and sold on to other businesses such as Waterford, which turns the cups into pencils.",
+        "40": "And Johnson and Jones, a Welsh based firm, which has developed a wide variety of items, including business cards."
+      }
+    }
+  ]
+}
