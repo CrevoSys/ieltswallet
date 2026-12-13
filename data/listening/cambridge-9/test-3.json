@@ -1,0 +1,422 @@
+{
+  "book": 9,
+  "test": 3,
+  "parts": [
+    {
+      "part": 1,
+      "groups": [
+        {
+          "type": "table-completion",
+          "instruction": "Questions 1–5\nComplete the table below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "columns": [
+            "Apartments",
+            "Facilities",
+            "Other Information",
+            "Cost"
+          ],
+          "rows": [
+            [
+              "Rose Garden Apartments",
+              "studio flat",
+              "entertainment programme: Greek dancing (example)",
+              "£219"
+            ],
+            [
+              "Blue Bay Apartments",
+              "large salt-water swimming pool",
+              "just {{1}} metres from beach; near shops",
+              "£275"
+            ],
+            [
+              "{{2}} Apartments",
+              "terrace",
+              "water sports",
+              "£490"
+            ],
+            [
+              "The Grand",
+              "Greek paintings; {{3}}",
+              "overlooking {{4}}; near a supermarket and a disco",
+              "£{{5}}"
+            ]
+          ],
+          "answers": {
+            "1": [
+              "300",
+              "three hundred"
+            ],
+            "2": [
+              "Sunshade"
+            ],
+            "3": [
+              "balcony"
+            ],
+            "4": [
+              "forest",
+              "forests"
+            ],
+            "5": [
+              "319"
+            ]
+          }
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 6–10\nComplete the table below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "columns": [
+            "Insurance Benefits",
+            "Maximum Amount"
+          ],
+          "rows": [
+            [
+              "Cancellation",
+              "£{{6}}"
+            ],
+            [
+              "Hospital",
+              "£600. Additional benefit allows a {{7}} to travel to resort"
+            ],
+            [
+              "{{8}} departure",
+              "Up to £1000. Depends on reason"
+            ],
+            [
+              "Personal belongings",
+              "Up to £3000; £500 for one {{9}}"
+            ],
+            [
+              "Name of Assistant Manager",
+              "Ben {{10}}"
+            ],
+            [
+              "Direct phone line",
+              "081260 543216"
+            ]
+          ],
+          "answers": {
+            "6": [
+              "10,000",
+              "10000",
+              "ten thousand"
+            ],
+            "7": [
+              "relative"
+            ],
+            "8": [
+              "missed"
+            ],
+            "9": [
+              "item"
+            ],
+            "10": [
+              "Ludlow"
+            ]
+          },
+          "title": "GREEK ISLAND HOLIDAYS"
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 1. You will hear a telephone conversation between a travel company employee and a customer. First, you have some time to look at questions 1 to 5. You will see that there is an example that has been done for you. On this occasion only, the conversation relating to this will be played first.\nMAN: Greek Island Holidays. Can I help you?\nWOMAN: Yes, I hope so. I have a friend who's just come back from Corfu, and she's recommended some apartments in Arilas. She thought they might be on your list.\nMAN: Arilas, Arilas. Let me see, uh, can you give me the names?\nWOMAN: Yes, the first's Rose Garden Apartments. I'd like to go with another friend in the last week of October.\nMAN: Well, we've got a lovely studio flat available at that time. I'm sure you'd enjoy the entertainment program there too, with Greek dancing in the restaurant.\nANNOUNCER: The entertainment program offers Greek dancing. So, Greek dancing has been written in the space. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Listen carefully, and answer questions 1 to 5.\nMAN: Greek Island Holidays. Can I help you?\nWOMAN: Yes, I hope so. I have a friend who's just come back from Corfu, and she's recommended some apartments in Arilas. She thought they might be on your list.\nMAN: Arilas, Arilas. Let me see, uh can you give me the names?\nWOMAN: Yes, the first's Rose Garden Apartments. I'd like to go with another friend in the last week of October.\nMAN: Well, we've got a lovely studio flat available at that time. I'm sure you'd enjoy the entertainment program there too, with Greek dancing in the restaurant.\nWOMAN: And the cost for each of us?\nMAN: Two hundred and nineteen pounds.\nWOMAN: That sounds very reasonable. I'm just jotting down some notes. Now the second one she mentioned was called Blue Bay.\nMAN: Blue Bay. Yes, in fact that's very popular, and it has some special features.\nWOMAN: Really?\nMAN: The main attraction is the large swimming pool with salt water.\nWOMAN: Hmm, much healthier, I understand.\nMAN: That's right. And it isn't far from the beach either, only 300 meters, and only around half a kilometer to some shops, so you don't have to be too energetic.\nWOMAN: Is it much more expensive than the first one?\nMAN: Let me just check. I think at the time you want to go, it's around 260 pounds - no 275 pounds to be exact.\nWOMAN: Right, I've got that. Now, there are just 2 more apartments to ask you about. Um. I can't read my own writing. Something to do with sun... Sunshine, is it?\nMAN: I think you meant the Sunshade Apartments. They're on a mountainside.\nWOMAN: Any special features?\nMAN: Yes, each room has its own sun terrace, and there are shared barbecue facilities.\nWOMAN: Oh, sounds lovely.\nMAN: Yes, it is rather well equipped. It also provides water sports. It has its own beach. There are facilities for water skiing.\nWOMAN: Any kite-surfing? My friend's quite keen.\nMAN: Not at the hotel, but I'm sure you'll find some in Arilas. There's also satellite TV in the apartments.\nWOMAN: And how much is that one?\nMAN: £490 with two sharing.\nWOMAN: You mean £245 each?\nMAN: I'm afraid not. Each person has to pay that amount, and there must be at least two in an apartment.\nWOMAN: Oh, I don't think that would be within our budget unfortunately. And the last one sounds a bit expensive too, the grand.\nMAN: Actually, it's quite reasonable. It's an older style house with Greek paintings in every room, and a balcony outside.\nWOMAN: Sounds nice. What are the views like?\nMAN: Well, there are forests all round, and they hide a supermarket just down the road. So that's very useful for all your shopping needs. There's a disco in the area too.\nWOMAN: And the price?\nMAN: 319 pounds at that time. But if you leave it till November, it goes down by 40%.\nWOMAN: Too late, I'm afraid.\nMAN: Well, why don't I send you a brochure with full details, Ms...?\nWOMAN: Nash. But don't worry about that. I'm coming to Upminster soon, and I'll call and get one. I just wanted to get an idea first.\nMAN: Well, that's fine. Um. We've got plenty here when you come.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 6 to 10. Now listen and answer questions 6 to 10.\nWOMAN: If you've got a minute, could I just check a couple of points about insurance? I got one policy through the post, but I'd like to see if yours is better.\nMAN: Fine. Uh. What would you like to know?\nWOMAN: Well, the one I've got has benefits, and then the maximum amount you can claim. Is that like yours?\nMAN: Yes, that's how most of them are.\nWOMAN: Well, the first thing is cancellation. If the holiday's canceled on the policy I've got, you can claim £8,000.\nMAN: We can improve on that, Ms Nash. For Greek Island Holidays, our maximum is £10,000.\nWOMAN: That's good, of course, our holiday won't even cost £1,000 together.\nMAN: It's still sensible to have good cover. Now, if you go to hospital, we allow 600 pounds.\nWOMAN: Yes, Mine's similar.\nMAN: And we also allow a relative to travel to your holiday resort.\nWOMAN: My policy just says their representative will help you.\nMAN: You can see there's another difference there. And what happens if you don't get on the plane?\nWOMAN: Uh. Nothing as far as I can see on this form.\nMAN: Don't you have missed departure?\nWOMAN: No, I'll just jot that down.\nMAN: We pay up to £1,000 for that, depending on the reason, and we're particularly generous about loss of personal belongings up to £3,000 but not more than £500 for a single item.\nWOMAN: Then I'd better not take my laptop.\nMAN: Not unless you insure it separately.\nWOMAN: OK, thanks very much for your time. You've really been helpful. Can I get back to you? Your name is?\nMAN: Ben Ludlow. That's LUDLOW. I'm the Assistant Manager here. I'll give you my number. It's 081260543216.\nWOMAN: But didn't I phone 081260567294, that's what I've got on the paper.\nMAN: That's the main switchboard. I've given you my direct line.\nWOMAN: Right, thank you very much for your time...\nANNOUNCER: That is the end of section 1. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "And it isn't far from the beach either, only 300 meters, and only around half a kilometer to some shops, so you don't have to be too energetic.",
+        "2": "I think you meant the Sunshade Apartments.",
+        "3": "It's an older style house with Greek paintings in every room, and a balcony outside.",
+        "4": "Well, there are forests all round, and they hide a supermarket just down the road.",
+        "5": "319 pounds at that time.",
+        "6": "For Greek Island Holidays, our maximum is £10,000.",
+        "7": "And we also allow a relative to travel to your holiday resort.",
+        "8": "Don't you have missed departure?",
+        "9": "We pay up to £1,000 for that, depending on the reason, and we're particularly generous about loss of personal belongings up to £3,000 but not more than £500 for a single item.",
+        "10": "Ben Ludlow."
+      }
+    },
+    {
+      "part": 2,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 11–13\nChoose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 11,
+              "text": "Simon's idea for a theme park came from",
+              "options": [
+                "A his childhood hobby.",
+                "B his interest in landscape design.",
+                "C his visit to another park."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 12,
+              "text": "When they started, the family decided to open the park only when",
+              "options": [
+                "A the weather was expected to be good.",
+                "B the children weren't at school.",
+                "C there were fewer farming commitments."
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 13,
+              "text": "Since opening, the park has had",
+              "options": [
+                "A 50,000 visitors.",
+                "B 1,000,000 visitors.",
+                "C 1,500,000 visitors."
+              ],
+              "answer": [
+                "C"
+              ]
+            }
+          ],
+          "title": "Winridge Forest Railway Park"
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 14–18\nWhat is currently the main area of work of each of the following people?\nChoose FIVE answers from the box and write the correct letter, A–H, next to Questions 14–18.",
+          "title": "People",
+          "optionsTitle": "Area of work",
+          "options": [
+            "A advertising",
+            "B animal care",
+            "C building",
+            "D educational links",
+            "E engine maintenance",
+            "F food and drink",
+            "G sales",
+            "H staffing"
+          ],
+          "questions": [
+            {
+              "id": 14,
+              "text": "Simon (the speaker)",
+              "answer": [
+                "E"
+              ]
+            },
+            {
+              "id": 15,
+              "text": "Liz",
+              "answer": [
+                "H"
+              ]
+            },
+            {
+              "id": 16,
+              "text": "Sarah",
+              "answer": [
+                "F"
+              ]
+            },
+            {
+              "id": 17,
+              "text": "Duncan",
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 18,
+              "text": "Judith",
+              "answer": [
+                "G"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 19 and 20\nComplete the table below.\nWrite ONE WORD AND/OR NUMBERS for each answer.",
+          "columns": [
+            "Feature",
+            "Size",
+            "Biggest challenge",
+            "Target age group"
+          ],
+          "rows": [
+            [
+              "Railway",
+              "1.2 km",
+              "Making tunnels",
+              ""
+            ],
+            [
+              "Go-Kart arena",
+              "{{19}} m²",
+              "Removing mounds on the track",
+              "{{20}} year-olds"
+            ]
+          ],
+          "answers": {
+            "19": [
+              "120"
+            ],
+            "20": [
+              "5-12",
+              "5–12",
+              "5 to 12",
+              "five to twelve"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 2. You will hear a talk on local radio about a children's theme park. First, you have some time to look at questions 11 to 13. Now listen carefully and answer questions 11 to 13.\nWOMAN: For the second in our series about locally run businesses, we meet Simon Winridge, co-founder of the hugely successful Winridge Forest Railway Park. Welcome, Simon. Now perhaps you can begin by telling us a little bit about how it all started.\nMAN: Well, during the 1970s my wife Liz and I had just acquired 80 acres of sheep farming land. And we decided to settle down and have children. Pretty soon we had a daughter Sarah and a son Duncan. The place was wonderful for the kids. They particularly loved trains, and gradually built up an enormous network of miniature railway track. I began to develop larger scale models of locomotives, but we didn't think anything more of it until I went on a trip to a theme park near Birmingham, and decided we could do a much better job. So we set up a small one ourselves, based on the miniature railway, and we opened to the public for just a month that year, 1984 in July, our driest month. Because our children said they didn't want our guests to have a miserable wet visit. I dealt with park business, and Liz carried on with the farmwork. It soon became clear that we were on to a winner. We began to extend the railway track and lay it among more interesting landscape by planting trees. Which in turn attracted more wildlife, and by making cuttings through the rock. Nowadays we're open all year round, and we're pleased to say that Winridge is one of the most popular visitor attractions in the area, with 50,000 visitors a year. A million and a half people have been through our doors since we opened.\nANNOUNCER: Before you hear the rest of the talk, you have some time to look at questions 14 to 20. Now listen and answer questions 14 to 20.\nMAN: All these visitors mean we have had to expand our operation, and it's now a truly family concern. I'm near to retirement age, so I only concern myself with looking after the mechanical side of things. Keeping the trains going. Liz now devotes all her energies to recruiting and supporting the large squadron of workers, which keep the place running smoothly. We're really pleased that after some years away teaching, Sarah has now returned to the park, and makes sure the visitors are kept fed and watered, which keeps her pretty busy, as you can imagine. Our son Duncan has been a stalwart of the park for the last 10 years, taking over from me in the area of construction. And I'll say a little bit more about that in a moment. And his new wife Judith has also joined the team in charge of retail. That's becoming a tremendous growth area for us. A lot of people want to buy souvenirs.\nWOMAN: So have you finished your development of the site for the moment?\nMAN: Not at all. We are constantly looking for ways to offer more to our visitors. The railway remains the central feature, and there's now 1.2 km of the line laid, but we'd like to lay more. Because of the geology of the area, our greatest problem is digging tunnels, but we're gradually overcoming that. We're also very pleased with a new installation of the Go-Kart arena. Which is 120 square meters in area. Again the problem is the geology. We had to level the mounds on the track for safety reasons. We wanted to enable 5 to 12 year olds to use the go-karts, and the main attraction here is the Formula 1 Kart. We've known fights to break out over who gets it, ha ha ha, and then finally to our most recent development, which is the landscaped...\nANNOUNCER: That is the end of section 2. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "I began to develop larger scale models of locomotives, but we didn't think anything more of it until I went on a trip to a theme park near Birmingham, and decided we could do a much better job.",
+        "12": "So we set up a small one ourselves, based on the miniature railway, and we opened to the public for just a month that year, 1984 in July, our driest month.",
+        "13": "A million and a half people have been through our doors since we opened.",
+        "14": "I'm near to retirement age, so I only concern myself with looking after the mechanical side of things.",
+        "15": "Liz now devotes all her energies to recruiting and supporting the large squadron of workers, which keep the place running smoothly.",
+        "16": "We're really pleased that after some years away teaching, Sarah has now returned to the park, and makes sure the visitors are kept fed and watered, which keeps her pretty busy, as you can imagine.",
+        "17": "Our son Duncan has been a stalwart of the park for the last 10 years, taking over from me in the area of construction.",
+        "18": "And his new wife Judith has also joined the team in charge of retail.",
+        "19": "Which is 120 square meters in area.",
+        "20": "We wanted to enable 5 to 12 year olds to use the go-karts, and the main attraction here is the Formula 1 Kart."
+      }
+    },
+    {
+      "part": 3,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 21–30\nComplete the notes below.\nWrite NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+          "content": "# Study Skills Tutorial – Caroline Benning\n- Dissertation topic: the {{21}}\n- Strengths: {{22}}; computer modelling\n- Weaknesses: lack of background information; poor {{23}} skills\n### Possible strategy: peer group discussion\n- Benefits: increases {{24}}\n- Problems: dissertations tend to contain the same {{25}}\n### Possible strategy: use the {{26}} service\n- Benefits: provides structured programme\n- Problems: limited {{27}}\n### Possible strategy: consult study skills books\n- Benefits: are a good source of reference\n- Problems: can be too {{28}}\n### Recommendations:\n- use a card index\n- read all notes {{29}}\n\n- Next tutorial date: {{30}} January",
+          "answers": {
+            "21": [
+              "fishing industry"
+            ],
+            "22": [
+              "statistics"
+            ],
+            "23": [
+              "note-taking",
+              "note taking",
+              "notetaking"
+            ],
+            "24": [
+              "confidence"
+            ],
+            "25": [
+              "ideas"
+            ],
+            "26": [
+              "Student Support"
+            ],
+            "27": [
+              "places"
+            ],
+            "28": [
+              "general"
+            ],
+            "29": [
+              "3 times",
+              "three times"
+            ],
+            "30": [
+              "25",
+              "25th"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 3. You will hear a geography student called Caroline discussing her dissertation with her tutor. First, you have some time to look at questions 21 to 23. Now listen carefully and answer questions 21 to 23.\nTUTOR: Ah, Caroline... come on in. Sit down.\nCAROLINE: Thanks.\nTUTOR: So how's the dissertation planning going?\nCAROLINE: Ah, Well, Dr Schulmann, I'm still having a lot of trouble deciding on a title.\nTUTOR: Well, that's perfectly normal at this stage. And this is what your tutorials will help you to do.\nCAROLINE: Right.\nTUTOR: What we'll do is jot down some points that might help you in your decision. First of all you have chosen your general topic area, haven't you?\nCAROLINE: Yes, it's the fishing industry.\nTUTOR: Oh yes, that was one of the areas you mentioned. Now uh, what aspects of the course are you good at?\nCAROLINE: Well, I think I'm coping well with statistics, and I'm never bored by it.\nTUTOR: Good. Anything else?\nCAROLINE: Well, I found computer modeling fascinating. I have no problem following what's being taught, whereas quite a few of my classmates find it difficult.\nTUTOR: Well, that's very good. Do you think these might be areas you could bring into your dissertation?\nCAROLINE: Oh, yes, if possible. It's just that I'm having difficulty thinking how I can do that. You see, I feel I don't have sufficient background information.\nTUTOR: I see. Uh. Well, do you take notes?\nCAROLINE: I'm very weak at notetaking. My teachers always used to say that.\nTUTOR: Well, I think you really need to work on these weaknesses before you go any further.\nCAROLINE: What do you suggest?\nANNOUNCER: Before you hear the rest of the tutorial, you have some time to look at questions 24 to 30. Now listen and answer questions 24 to 30.\nTUTOR: Well, I can go through the possible strategies with you and let you decide where to go from there.\nCAROLINE: OK, thanks.\nTUTOR: Well, some people find it helpful to organize peer-group discussions, you know, each week a different person studies a different topic and shares it with the group.\nCAROLINE: Oh, right.\nTUTOR: It really helps build confidence.\nCAROLINE: Yeah.\nTUTOR: You know, having to present something to others.\nCAROLINE: I can see that.\nTUTOR: The drawback is that everyone in the group seems to share the same ideas. They keep being repeated in all the dissertations. OK, you could also try a service called Student Support. It's designed to give you a structured program over a number of weeks to develop your skills.\nCAROLINE: Sounds good.\nTUTOR: Yes, unfortunately there are only a few places. Ah. But it's worth looking into.\nCAROLINE: Yes, of course. I know I've got to work on my study skills.\nTUTOR: And then there are several study skills books you can consult.\nCAROLINE: Right.\nTUTOR: They'll be a good source of reference, but the problem is they are sometimes too general.\nCAROLINE: Yes, that's what I've found.\nTUTOR: Other than that, uh, I would strongly advise quite simple ideas, uh, like using a card index.\nCAROLINE: Well, yes, I've never done that before.\nTUTOR: Uh. It's simple, but it really works because you have to get points down in a small space. Another thing I always advise is don't just take your notes and forget about them. Read everything 3 times, that'll really fix them in your mind.\nCAROLINE: Yes, I can see it'd take discipline, but...\nTUTOR: Well, if you establish good study skills at this stage, they'll be with you all your life.\nCAROLINE: Oh, yes, I completely agree. It's just that I don't seem to be able to discipline myself. I need to talk things over.\nTUTOR: Well, we'll be continuing these tutorials of course. Uh. Let's arrange next month's now, let's see. Um. I can see you virtually any time during the week starting January 22nd.\nCAROLINE: What about the 24th? I'm free in the afternoon.\nTUTOR: Uh. Sorry, I'm booked then. Uh. What about the following day?\nCAROLINE: Uh. Thursday?\nTUTOR: Yeah.\nCAROLINE: I can make the morning.\nTUTOR: Fine. We'll go for the 25th then.\nCAROLINE: That's great. Thanks.\nANNOUNCER: That is the end of section 3. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "21": "Yes, it's the fishing industry.",
+        "22": "Well, I think I'm coping well with statistics, and I'm never bored by it.",
+        "23": "I'm very weak at notetaking.",
+        "24": "It really helps build confidence.",
+        "25": "The drawback is that everyone in the group seems to share the same ideas.",
+        "26": "OK, you could also try a service called Student Support.",
+        "27": "Yes, unfortunately there are only a few places.",
+        "28": "They'll be a good source of reference, but the problem is they are sometimes too general.",
+        "29": "Read everything 3 times, that'll really fix them in your mind.",
+        "30": "We'll go for the 25th then."
+      }
+    },
+    {
+      "part": 4,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 31 and 32\nChoose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 31,
+              "text": "The owners of the underground house",
+              "options": [
+                "A had no experience of living in a rural area.",
+                "B were interested in environmental issues.",
+                "C wanted a professional project manager."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 32,
+              "text": "What does the speaker say about the site of the house?",
+              "options": [
+                "A The land was quite cheap.",
+                "B Stone was being extracted nearby.",
+                "C It was in a completely unspoilt area."
+              ],
+              "answer": [
+                "A"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 33–40\nComplete the notes below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "content": "# The Underground House\n### Design\n- Built in the earth, with two floors\n- The south-facing side was constructed of two layers of {{33}}\n- Photovoltaic tiles were attached\n- A layer of foam was used to improve the {{34}} of the building\n### Special features\n- To increase the light, the building has many internal mirrors and {{35}}\n- In future, the house may produce more {{36}} than it needs\n- Recycled wood was used for the {{37}} of the house\n- The system for processing domestic {{38}} is organic\n### Environmental issues\n- The use of large quantities of {{39}} in construction was environmentally harmful\n- But the house will have paid its 'environmental debt' within {{40}}",
+          "answers": {
+            "33": [
+              "glass"
+            ],
+            "34": [
+              "insulation"
+            ],
+            "35": [
+              "windows"
+            ],
+            "36": [
+              "electricity"
+            ],
+            "37": [
+              "floor",
+              "floors"
+            ],
+            "38": [
+              "waste"
+            ],
+            "39": [
+              "concrete"
+            ],
+            "40": [
+              "15 years",
+              "fifteen years"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 4. You will hear part of a lecture about an experimental design for a house. First, you have some time to look at questions 31 to 40. Now listen carefully and answer questions 31 to 40.\nSPEAKER: Good morning. In the last few lectures, I've been talking about the history of domestic building construction, but today I want to begin looking at some contemporary experimental designs for housing. So, I'm going to start with a house which is constructed more or less under the ground. And one of the interesting things about this project is that the owners, both professionals but not architects, wanted to be closely involved, so they decided to manage the project themselves. Their chief aim was to create somewhere that was as environmentally friendly as possible, but at the same time, they wanted to live somewhere peaceful. They'd both grown up in a rural area and disliked urban life. So the first thing they did was to look for a site, and they found a disused stone quarry in a beautiful area. The price was relatively low. And they liked the idea of recycling the land, as it were, as it was, the quarry was an ugly blot on the landscape. And it wasn't productive any longer either. They consulted various architects and looked at a number of designs before finally deciding on one. As I've said, it was a design for a sort of underground house, and it was built into the earth itself, with two storeys. The north, east, and west sides were set in the earth. And only the sloping south-facing side was exposed to the light. That was made of a double layer of very strong glass. There were also photovoltaic tiles fixed to the top and bottom of this sloping wall. These are tiles that are designed to store energy from the sun. And the walls had a layer of foam around them too, to increase the insulation. Now, what is of interest to us about this project is the features which make the building energy efficient. Sunlight floods in through the glass wall. And to maximize it, there are lots of mirrors and windows inside the house. That helps to spread the light around, so that's the first thing. Light is utilized as fully as possible. In addition, the special tiles on the outside convert energy from the sun. And generate some of the house's electricity. In fact, and it is possible that in future the house may even generate an electricity surplus. And that the owners will be able to sell some to the national grid. As well as that, wherever possible, recycled materials have been used. For example, the floors are made of reclaimed wood, and the owners haven't bought a single item of new furniture. They just kept what they already had, and then there's the system for dealing with the waste produced in the house. This is dealt with organically. It's purified by being filtered through reed beds, which have been planted for that purpose in the garden. So the occupants of the house won't pollute the land or use any damaging chemicals. It's true that the actual construction of the house was harmful to the environment, mainly because they had to use massive amounts of concrete. One of the biggest sources of carbon dioxide in manufacturing, and as you know, this is very damaging to the environment. In total, the house construction has released 70 tons of carbon dioxide. Into the air. Now that's a frightening thought. However, once the initial 'debt' has been cleared, and it's been calculated that this will only take 15 years, this underground house won't cost anything, environmentally, I mean, because unlike ordinary houses, it is run in a way that is completely environmentally friendly. So, eco-housing like this is likely to become much more...\nANNOUNCER: That is the end of Section 4. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "31": "Their chief aim was to create somewhere that was as environmentally friendly as possible, but at the same time, they wanted to live somewhere peaceful.",
+        "32": "The price was relatively low.",
+        "33": "That was made of a double layer of very strong glass.",
+        "34": "And the walls had a layer of foam around them too, to increase the insulation.",
+        "35": "And to maximize it, there are lots of mirrors and windows inside the house.",
+        "36": "In fact, and it is possible that in future the house may even generate an electricity surplus.",
+        "37": "For example, the floors are made of reclaimed wood, and the owners haven't bought a single item of new furniture.",
+        "38": "They just kept what they already had, and then there's the system for dealing with the waste produced in the house.",
+        "39": "It's true that the actual construction of the house was harmful to the environment, mainly because they had to use massive amounts of concrete.",
+        "40": "However, once the initial 'debt' has been cleared, and it's been calculated that this will only take 15 years, this underground house won't cost anything, environmentally, I mean, because unlike ordinary houses, it is run in a way that is completely environmentally friendly."
+      }
+    }
+  ]
+}

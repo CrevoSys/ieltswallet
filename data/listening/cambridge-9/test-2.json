@@ -1,0 +1,379 @@
+{
+  "book": 9,
+  "test": 2,
+  "parts": [
+    {
+      "part": 1,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 1–10\nComplete the form below.\nWrite ONE WORD AND/OR A NUMBER for each answer.",
+          "content": "# Accommodation Form – Student Information\n- Example: Type of accommodation: hall of residence\n- Name: Anu {{1}}\n- Date of birth: {{2}}\n- Country of origin: India\n- Course of study: {{3}}\n- Number of years planned in hall: {{4}}\n- Preferred catering arrangement: half board\n- Special dietary requirements: no {{5}} (red)\n- Preferred room type: a single {{6}}\n- Interests: the {{7}}, badminton\n### Priorities in choice of hall:\n- to be with other students who are {{8}}\n- to live outside the {{9}}\n- to have a {{10}} area for socialising\n\n- Contact phone number: 667549",
+          "answers": {
+            "1": [
+              "Bhatt"
+            ],
+            "2": [
+              "31 March",
+              "31st March",
+              "March 31",
+              "March 31st",
+              "31/3",
+              "31.3"
+            ],
+            "3": [
+              "nursing"
+            ],
+            "4": [
+              "2",
+              "two"
+            ],
+            "5": [
+              "meat"
+            ],
+            "6": [
+              "bedsit"
+            ],
+            "7": [
+              "theatre",
+              "theater"
+            ],
+            "8": [
+              "mature",
+              "older"
+            ],
+            "9": [
+              "town"
+            ],
+            "10": [
+              "shared"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 1. You will hear a student talking to the student accommodation officer at a college. First, you have some time to look at questions 1 to 5. You will see that there is an example that has been done for you. On this occasion only, the conversation relating to this will be played first.\nMAN: Good morning. Can I help you?\nWOMAN: Yes, I've just been accepted on a course at the university, and I'd like to try and arrange accommodation in the hall of residence.\nMAN: Yes, certainly. Please sit down. What I'll do is fill in a form with you to find out a little more about your preferences and so forth.\nWOMAN: Thank you.\nANNOUNCER: The student wishes to arrange accommodation in a hall of residence, so hall has been written in the space. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Listen carefully and answer questions 1 to 5.\nMAN: Good morning. Can I help you?\nWOMAN: Yes, I've just been accepted on a course at the university, and I'd like to try and arrange accommodation in the hall of residence.\nMAN: Yes, certainly. Please sit down. What I'll do is fill in a form with you to find out a little more about your preferences and so forth.\nWOMAN: Thank you.\nMAN: So, first of all, um, can I take your name?\nWOMAN: It's Anu Bhatt.\nMAN: Could you spell your name please?\nWOMAN: Yes, ANU BHATT.\nMAN: Thanks, and could I ask your date of birth?\nWOMAN: March 31st, 1972.\nMAN: Thank you. And where are you from?\nWOMAN: India.\nMAN: Oh, right. And um what will you be studying?\nWOMAN: I'm doing a course in nursing.\nMAN: Right, thank you. And how long would you want to stay in hall do you think?\nWOMAN: Well, it'll take 3 years. But I'd only like to stay in hall for two. I'd like to think about living outside for the third year.\nMAN: Fine. And what did you have in mind for catering? Do you want to cook for yourself, or have all your meals provided, that's full board?\nWOMAN: Is there something in between?\nMAN: Yes, you can just have evening meal provided, which is half board.\nWOMAN: That's what I'd prefer.\nMAN: Yes, a lot of students opt for that. Now, with that in mind, do you have any special diet, anything we should know about?\nWOMAN: Yes, I don't take red meat.\nMAN: No red meat.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 6 to 10. Now listen and answer questions 6 to 10.\nMAN: Now, thinking about the room itself, we have a number of options. Uh. You can have a single study bedroom, or you can have a shared one. These are both what we call simple rooms. The other alternative is to opt for a single bedsit, which actually has more space and better facilities. Uh. There's about £20 a week difference between them.\nWOMAN: Well, actually my grant is quite generous, and I think the bedsit sounds the best option.\nMAN: Lovely. I'll put you down for that, and we'll see what availability is like. Now, can I ask some other personal details which we like to have on record?\nWOMAN: Yes, of course.\nMAN: I wonder if you could let us know what your interests are. This might help us get a closer match for placing you in a particular hall.\nWOMAN: Ummm. Well, I love the theater.\nMAN: Right.\nWOMAN: And I enjoy sports, uh, particularly badminton.\nMAN: Ah, that's worth knowing. Now, what we finish with on the form is really a list from you of what your priorities are in choosing a hall, and we'll do our best to take these into account.\nWOMAN: Well, the first thing is I'd prefer a hall where there are other mature students, if possible.\nMAN: Yes, we do have halls which tend to cater for slightly older students.\nWOMAN: Hmm. Uh. And I'd prefer to be out of town.\nMAN: That's actually very good for you, because we tend to have more vacancies in out-of-town halls.\nWOMAN: Ah. Lucky.\nMAN: Yes, uh, anything else?\nWOMAN: Well, I would like somewhere with a shared area, a TV room for example, or something like that. It's a good way to socialize.\nMAN: Certainly is.\nWOMAN: That's it.\nMAN: Now we just need a contact telephone number for you.\nWOMAN: Oh, sure, I'll just find it. Um. It's 667549.\nMAN: Great, so we'll be in contact with you as soon as possible.\nANNOUNCER: That is the end of section 1. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "Yes, ANU BHATT.",
+        "2": "March 31st, 1972.",
+        "3": "I'm doing a course in nursing.",
+        "4": "But I'd only like to stay in hall for two.",
+        "5": "Yes, I don't take red meat.",
+        "6": "Well, actually my grant is quite generous, and I think the bedsit sounds the best option.",
+        "7": "Well, I love the theater.",
+        "8": "Well, the first thing is I'd prefer a hall where there are other mature students, if possible.",
+        "9": "And I'd prefer to be out of town.",
+        "10": "Well, I would like somewhere with a shared area, a TV room for example, or something like that."
+      }
+    },
+    {
+      "part": 2,
+      "groups": [
+        {
+          "type": "table-completion",
+          "instruction": "Questions 11–13\nComplete the table below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "columns": [
+            "Name of place",
+            "Of particular interest",
+            "Open"
+          ],
+          "rows": [
+            [
+              "Halland Common",
+              "source of River Ouse",
+              "24 hours"
+            ],
+            [
+              "Holt Island",
+              "many different {{11}}",
+              "between {{12}} (two days: … and …)"
+            ],
+            [
+              "Longfield Country Park",
+              "reconstruction of a 2,000-year-old {{13}} with activities for children",
+              "daylight hours"
+            ]
+          ],
+          "answers": {
+            "11": [
+              "trees"
+            ],
+            "12": [
+              "Friday and Sunday",
+              "Friday to Sunday",
+              "Friday, Sunday",
+              "Friday-Sunday",
+              "Friday – Sunday"
+            ],
+            "13": [
+              "farm"
+            ]
+          },
+          "title": "Parks and open spaces"
+        },
+        {
+          "type": "mcq",
+          "instruction": "Questions 14–16\nChoose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 14,
+              "text": "As part of Monday's activity, visitors will",
+              "options": [
+                "A prepare food with herbs.",
+                "B meet a well-known herbalist.",
+                "C dye cloth with herbs."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 15,
+              "text": "For the activity on Wednesday,",
+              "options": [
+                "A only group bookings are accepted.",
+                "B visitors should book in advance.",
+                "C attendance is free."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 16,
+              "text": "For the activity on Saturday, visitors should",
+              "options": [
+                "A come in suitable clothing.",
+                "B make sure they are able to stay for the whole day.",
+                "C tell the rangers before the event what they wish to do."
+              ],
+              "answer": [
+                "A"
+              ]
+            }
+          ],
+          "title": "Longfield Park"
+        },
+        {
+          "type": "map",
+          "instruction": "Questions 17–20\nLabel the map below.\nChoose the correct letter, A–I, next to Questions 17–20.",
+          "title": "Hinchingbrooke Park",
+          "image": "/assets/maps/listening/cambridge-9-test-2-part-2.jpg",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I"
+          ],
+          "questions": [
+            {
+              "id": 17,
+              "text": "bird hide",
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 18,
+              "text": "dog-walking area",
+              "answer": [
+                "I"
+              ]
+            },
+            {
+              "id": 19,
+              "text": "flower garden",
+              "answer": [
+                "F"
+              ]
+            },
+            {
+              "id": 20,
+              "text": "wooded area",
+              "answer": [
+                "E"
+              ]
+            }
+          ]
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 2. You will hear a man giving a talk to new members of a wildlife club in the south of England. First, you have some time to look at questions 11 to 13. Now listen carefully, and answer questions 11 to 13.\nSPEAKER: Hello, I'm delighted to welcome you to our wildlife club, and very pleased that you're interested in the countryside, and the plants and creatures of this area. I think you'll be surprised at the variety we have here, even though we're not far from London. I'll start by telling you about some of the parks and open spaces nearby. One very pleasant place is Halland Common. This has been public land for hundreds of years, and what you'll find interesting is that the River Ouse, which flows into the sea 80 km away, has its source in the common. There's an information board about the plants and animals you can see here, and by the way, the common is accessible 24 hours a day. Then there's Holt Island, which is noted for its great range of trees. In the past willows were grown here commercially for basket making. And this ancient craft has recently been reintroduced. The island is only open to the public from Friday to Sunday, because it's quite small. And if there were people around every day, much of the wildlife would keep away. From there, it's just a short walk across the bridge to Longfield Country Park. Longfield has a modern replica of a farm from over 2,000 years ago. Children's activities are often arranged there, like bread making and face painting. The park is only open during daylight hours, so bear that in mind if you decide to go there.\nANNOUNCER: Before you hear the rest of the talk, you have some time to look at questions 14 to 20. Now listen and answer questions 14 to 20.\nSPEAKER: Longfield Park has a program of activities throughout the year, and to give you a sample, this is what's happening in the next few days. On Monday, you can learn about herbs and how they've been used over the centuries. You'll start with a tour of our herb garden, practice the technique of using them as color dyes for cloth, and listen to an illustrated talk about their use in cooking and medicine. Then on Wednesday, you can join local experts to discover the variety of insects and birds that appear in the evening. We keep to a small number of people in the group, so if you want to go, you'll need to phone the park ranger a few days ahead. There's a small charge which you should pay when you turn up. I'm sure you're all keen to help with the practical task of looking after the park, so on Saturday you can join a working party. You'll have a choice of all sorts of activities from planting hedges to picking up litter. So you'll be able to change from one to another when you feel like it. The rangers will be hard at work all day, but do come and join in, even for just a short while. One thing though is to make sure you're wearing something that you don't mind getting dirty or torn. And finally, I'd like to tell you about our new wildlife area, Hinchingbrooke Park, which will be opened to the public next month. This slide doesn't really indicate how big it is, but anyway, you can see the two gates into the park. And the main paths. As you can see, there's a lake in the northwest of the park, with a bird hide to the west of it, at the end of a path. So it'll be a nice quiet place for watching the birds on the lake. Fairly close to where refreshments are available, there's a dog walking area in the southern part of the park, leading off from the path. And if you just want to sit and relax, you can go to the flower garden. That's the circular area on the map, surrounded by paths. And finally, there's a wooded area in the western section of the park between two paths. OK, that's enough from me, so let's go on to...\nANNOUNCER: That is the end of section 2. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "Then there's Holt Island, which is noted for its great range of trees.",
+        "12": "The island is only open to the public from Friday to Sunday, because it's quite small.",
+        "13": "Longfield has a modern replica of a farm from over 2,000 years ago.",
+        "14": "You'll start with a tour of our herb garden, practice the technique of using them as color dyes for cloth, and listen to an illustrated talk about their use in cooking and medicine.",
+        "15": "We keep to a small number of people in the group, so if you want to go, you'll need to phone the park ranger a few days ahead.",
+        "16": "One thing though is to make sure you're wearing something that you don't mind getting dirty or torn.",
+        "17": "As you can see, there's a lake in the northwest of the park, with a bird hide to the west of it, at the end of a path.",
+        "18": "Fairly close to where refreshments are available, there's a dog walking area in the southern part of the park, leading off from the path.",
+        "19": "That's the circular area on the map, surrounded by paths.",
+        "20": "And finally, there's a wooded area in the western section of the park between two paths."
+      }
+    },
+    {
+      "part": 3,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 21–24\nChoose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 21,
+              "text": "Students want to keep the Self-Access Centre because",
+              "options": [
+                "A they enjoy the variety of equipment.",
+                "B they like being able to work on their own.",
+                "C it is an important part of their studies."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 22,
+              "text": "Some teachers would prefer to",
+              "options": [
+                "A close the Self-Access Centre.",
+                "B move the Self-Access Centre elsewhere.",
+                "C restrict access to the Self-Access Centre."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 23,
+              "text": "The students' main concern about using the library would be",
+              "options": [
+                "A the size of the library.",
+                "B difficulty in getting help.",
+                "C the lack of materials."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 24,
+              "text": "The Director of Studies is concerned about",
+              "options": [
+                "A the cost of upgrading the centre.",
+                "B the lack of space in the centre.",
+                "C the difficulty in supervising the centre."
+              ],
+              "answer": [
+                "C"
+              ]
+            }
+          ],
+          "title": "Self-Access Centre"
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 25–30\nComplete the notes below.\nWrite NO MORE THAN TWO WORDS for each answer.",
+          "content": "# Necessary improvements to the existing Self-Access Centre\n### Equipment\n- Replace computers to create more space.\n### Resources\n- The level of the {{25}} materials, in particular, should be more clearly shown.\n- Update the {{26}} collection.\n- Buy some {{27}} and divide them up.\n### Use of the room\n- Speak to the teachers and organise a {{28}} for supervising the centre.\n- Install an {{29}}.\n- Restrict personal use of {{30}} on computers.",
+          "answers": {
+            "25": [
+              "reading"
+            ],
+            "26": [
+              "CD",
+              "CDs"
+            ],
+            "27": [
+              "workbooks"
+            ],
+            "28": [
+              "timetable"
+            ],
+            "29": [
+              "alarm"
+            ],
+            "30": [
+              "email",
+              "emails",
+              "e-mail",
+              "e-mails"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 3. You will hear the director of studies in an English language center and a student representative talking about their self-access center. First, you have some time to look at questions 21 to 24. Now listen carefully, and answer questions 21 to 24.\nPAM: Hi, Jun. As you know, I've asked you here today to discuss the future of our Self-access Center. We have to decide what we want to do about this very important resource. For our English language students. So, can you tell me what the students think about this?\nJUN: Well, from the students' point of view, we would like to keep it. The majority of students say that they enjoy using it because it provides a variation on the classroom routine, and they see it as a pretty major component of their course. But we would like to see some improvements to the equipment, particularly the computers. There aren't enough for one each at the moment, and we always have to share.\nPAM: Well, yes. The teachers agree that it is a very valuable resource, but one thing we have noticed is that a lot of the students are using it to check their personal emails. We don't want to stop you students using it. But we think the computers should be used as a learning resource, not for emails. Hmm. Some of us also think that we could benefit a lot more by relocating the Self-access Center to the main university library building. How do you think the students would feel about that, Jun?\nJUN: Well, the library is big enough to incorporate the Self-access Center, but it wouldn't be like a class activity anymore. Our main worry would be not being able to go to a teacher for advice. I'm sure there would be plenty of things to do, but we really need teachers to help us choose the best activities.\nPAM: Well, there would still be a teacher present, and he or she would guide the activities of the students. We wouldn't just leave them to get on with it.\nJUN: Yes, but I think the students would be much happier keeping the existing set-up. They really like going to the Self-access Center with their teacher, and staying together as a group to do activities. If we could just improve the resources and facilities, I think it would be fine. Is the cost going to be a problem?\nPAM: It's not so much the expense that I'm worried about. And we've certainly got room to do it, but it's the problem of timetabling a teacher to be in there outside class hours. If we're going to spend a lot of money on equipment and resources. We really need to make sure that everything is looked after properly. Anyway, let's make some notes to see just what needs doing to improve the Center.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 25 to 30. Now listen and answer questions 25 to 30.\nPAM: Now what about the computers? I think it might be a good idea to install some new models. They would take up a lot less room, and so that would increase the workspace for textbooks and so on.\nJUN: That would be great. It is a bit cramped in there at times.\nPAM: What about other resources? Do you have a list of things that the students would like to see improved?\nJUN: Yes, one of the comments that students frequently make is that they find it difficult to find materials that are appropriate for their level. Especially reading resources, so I think we need to label them more clearly.\nPAM: Well that's easy enough, we can get that organized very quickly. Hmm, in fact, I think we should review all of the study resources, as some of them are looking a bit out of date.\nJUN: Definitely. The CD section especially needs to be more current. I think we should get some of the ones that go with our latest course books, and also make multiple copies.\nPAM: Good. Now, I was also thinking about some different materials that we haven't got in there at all. What do you think of the idea of introducing some workbooks? If we break them up into separate pages and laminate them, they'd be a great resource. The students could study the main course book in class, and then do follow-up practice in the Self-access Center.\nJUN: That sounds good.\nPAM: OK, now finally we need to think about how the room is used. I'll have to talk to the teachers and make sure we can all reach some agreement on a timetable to supervise the Center after class. But we also need to think about security too, especially if we're going to invest in some new equipment.\nJUN: Um. What about putting in an alarm?\nPAM: Good idea. The other thing I'd like to do is talk to our technicians and see whether we could somehow limit the access to email. I really don't want to see that resource misused.\nJUN: What about if we agree to only use it before and after class?\nPAM: Yes, that would be fine. OK, anyway, that's great for now. We'll discuss it further when we've managed to...\nANNOUNCER: That is the end of Section 3. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "21": "The majority of students say that they enjoy using it because it provides a variation on the classroom routine, and they see it as a pretty major component of their course.",
+        "22": "Some of us also think that we could benefit a lot more by relocating the Self-access Center to the main university library building.",
+        "23": "Our main worry would be not being able to go to a teacher for advice.",
+        "24": "And we've certainly got room to do it, but it's the problem of timetabling a teacher to be in there outside class hours.",
+        "25": "Especially reading resources, so I think we need to label them more clearly.",
+        "26": "The CD section especially needs to be more current.",
+        "27": "What do you think of the idea of introducing some workbooks?",
+        "28": "I'll have to talk to the teachers and make sure we can all reach some agreement on a timetable to supervise the Center after class.",
+        "29": "What about putting in an alarm?",
+        "30": "The other thing I'd like to do is talk to our technicians and see whether we could somehow limit the access to email."
+      }
+    },
+    {
+      "part": 4,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 31–40\nComplete the notes below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "# Business Cultures\n### Power culture\n- Characteristics of organisation: small; {{31}} power source; few rules and procedures; communication by {{32}}\n- Advantage: can act quickly\n- Disadvantage: might not act {{33}}\n- Suitable employee: not afraid of {{34}}; doesn't need job security\n### Role culture\n- Characteristics of organisation: large, many {{35}}; specialised departments; rules and procedures, e.g. job {{36}} and rules for discipline\n- Advantages: economies of scale; successful when {{37}} ability is important\n- Disadvantages: slow to see when {{38}} is needed; slow to react\n- Suitable employee: values security; doesn't want {{39}}\n### Task culture\n- Characteristics of organisation: project orientated; in competitive market or making product with short life; a lot of delegation\n- Advantage: {{40}}\n- Disadvantages: no economies of scale or special expertise\n- Suitable employee: likes to work in groups",
+          "answers": {
+            "31": [
+              "central"
+            ],
+            "32": [
+              "conversation",
+              "conversations"
+            ],
+            "33": [
+              "effectively"
+            ],
+            "34": [
+              "risks",
+              "risk"
+            ],
+            "35": [
+              "levels"
+            ],
+            "36": [
+              "descriptions"
+            ],
+            "37": [
+              "technical"
+            ],
+            "38": [
+              "change"
+            ],
+            "39": [
+              "responsibility"
+            ],
+            "40": [
+              "flexible",
+              "flexibility"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 4. You will hear the beginning of a lecture about business cultures. First, you have some time to look at questions 31 to 40. Now listen carefully and answer questions 31 to 40.\nSPEAKER: Good morning everyone. Now whether you're going to university to study business or some other subject, many of you will eventually end up working for a company of some kind. Now when you first start working somewhere, you will realize that the organization you've joined has certain characteristics. And we often refer to these social characteristics as the culture of the organization. This includes its unwritten ideas, beliefs, values, and things like that. One well-known writer has classified company cultures by identifying four major types. The first type is called the power culture. And it's usually found in small organizations. It's the type of culture that needs a central source of power to be effective, and because control is in the hands of just one or two people. There aren't many rules or procedures. Another characteristic is that communication usually takes the form of conversations rather than say formal meetings or written memos. Now one of the benefits of this culture is that the organization has the ability to act quickly, so it responds well to threat or danger on the one hand, and opportunity on the other. But on the negative side, this type of organization doesn't always act effectively, because it depends too much on one or two people at the top. And when these people make poor decisions, there's no one else who can influence them. And the kind of person who does well in this type of business culture is one who is happy to take risks, and for whom job security is a low priority. The next type is known as role culture. That's r o l e, not r o double L by the way. And this type is usually found in large companies. Which have lots of different levels in them. These organizations usually have separate departments that specialize in things like finance or sales or maintenance or whatever. Each one is coordinated at the top by a small group of senior managers, and typically everyone's job is controlled by sets of rules and procedures. For example, there are specific job descriptions, rules for discipline, and so on. What are the benefits of this kind of culture? Well firstly, because it's found in large organizations, its fixed costs, or overheads as they're known, are low in relation to its output, or what it produces. In other words, it can achieve economies of scale. And secondly, it is particularly successful in business markets where technical expertise is important. On the other hand, this culture is often very slow to recognize the need for change, and even slower to react. What kind of person does this type of culture suit? Well, it suits employees who value security, and who don't particularly want to have responsibility. Moving on now to task cultures, this type is found in organizations that are project oriented. You usually find it where the market for the company's product is extremely competitive. Or where the products themselves have a short lifespan. Usually top management delegates the projects, the people, and other resources, and once these have been allocated, little day-to-day control is exercised from the top. Because this would seem like 'breaking the rules'. Now one of the major benefits of this culture is that it's flexible, but it does have some major disadvantages too. For instance, it can't produce economies of scale or great depth of expertise. People who like working in groups or teams prefer this type of culture. And finally the fourth category is called the Person Culture...\nANNOUNCER: That is the end of section 4. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "31": "It's the type of culture that needs a central source of power to be effective, and because control is in the hands of just one or two people.",
+        "32": "Another characteristic is that communication usually takes the form of conversations rather than say formal meetings or written memos.",
+        "33": "But on the negative side, this type of organization doesn't always act effectively, because it depends too much on one or two people at the top.",
+        "34": "And the kind of person who does well in this type of business culture is one who is happy to take risks, and for whom job security is a low priority.",
+        "35": "Which have lots of different levels in them.",
+        "36": "For example, there are specific job descriptions, rules for discipline, and so on.",
+        "37": "And secondly, it is particularly successful in business markets where technical expertise is important.",
+        "38": "On the other hand, this culture is often very slow to recognize the need for change, and even slower to react.",
+        "39": "Well, it suits employees who value security, and who don't particularly want to have responsibility.",
+        "40": "Now one of the major benefits of this culture is that it's flexible, but it does have some major disadvantages too."
+      }
+    }
+  ]
+}

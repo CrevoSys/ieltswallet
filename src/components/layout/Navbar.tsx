@@ -96,7 +96,7 @@ const Navbar = () => {
       label: "Practice",
       icon: "",
       children: [
-        { label: "Listening", href: "/listening", icon: Headphones, description: "Cambridge 10–21 listening tests" },
+        { label: "Listening", href: "/listening", icon: Headphones, description: "Cambridge 9–21 listening tests" },
         { label: "Reading", href: "/reading", icon: NotebookPen, description: "Cambridge 10–21 reading tests" },
       ]
     },
