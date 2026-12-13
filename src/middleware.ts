@@ -1,5 +1,8 @@
 import { withAuth } from "next-auth/middleware";
 
+// Only checks that a valid JWT cookie exists. Revoked sessions are caught by the jwt callback in
+// lib/auth/auth.ts (within RECHECK_MS), which clears the cookie, after which this redirects to /login.
+
 export default withAuth({
   pages: {
     signIn: "/login",

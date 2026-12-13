@@ -30,9 +30,11 @@ function safeEqual(a: string, b: string) {
 const DUMMY_HASH = "$2b$10$/gP43BUIbotk638uvgG1gOrigk0gqwsPuL.5HGSw7vlqs8bILRkqm";
 
 const SESSION_MAX_AGE = 7 * 24 * 60 * 60; // seconds; renewed while the user stays active
-// shortcut: a revoked session (password changed / account taken over) keeps working for up to this long,
-// because the DB is only re-checked this often; lower it if instant logout matters more than DB reads.
-const RECHECK_MS = 5 * 60 * 1000;
+// A revoked session (password changed / reset, account taken over) keeps working for up to this long:
+// the DB is re-checked at most this often per session, on the next request. Once it fails, next-auth clears
+// the session cookie, and the middleware (which only decodes the JWT) then sends the user to /login.
+// shortcut: one indexed findOne per active user per minute; set to 0 for instant logout if that matters more.
+const RECHECK_MS = 60 * 1000;
 
 export const authOptions: NextAuthOptions = {
   adapter: MongoDBAdapter(getMongoClient) as Adapter,
