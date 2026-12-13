@@ -260,3 +260,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-13 | Auth fixes 1–5: failed Mongo connect not cached (`getMongoClient()` replaces `clientPromise`), 5 s DB timeouts, `events.signIn` skips credentials and catches errors, precomputed `DUMMY_HASH`, friendly login error for DB failures, LoginForm/AuthPage require `result.ok` | `c230f52` |
 | 2026-12-13 | Auth fixes 7–9: case-insensitive email in `authorize()`, unverified-login code screen sends the code and shows errors (`sendOnOpen`), login rate limit counts only failed attempts (`isLimited`/`recordFailure`) | `c445ef8` |
 | 2026-12-13 | Emails back on Resend (resend SDK, emails built in code), EmailJS removed; needs `RESEND_API_KEY` + `EMAIL_FROM` | `4c0e7ef` |
+| 2026-12-13 | Code emails sent from Gmail (`GMAIL_USER` + App Password, Nodemailer); Resend kept for when a domain is verified | `fdeec3a` |
