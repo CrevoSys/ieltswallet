@@ -1,0 +1,387 @@
+{
+  "book": 4,
+  "test": 1,
+  "parts": [
+    {
+      "part": 1,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 1–4\nComplete the notes below.\nWrite NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
+          "content": "# NOTES ON SOCIAL PROGRAMME\n- Example: Number of trips per month: 5\n### Visit places which have:\n- Historical interest\n- good {{1}}\n- {{2}}\n\n- Cost: between £5.00 and £15.00 per person\n- Note: special trips organized for groups of {{3}} people\n- Time: departure – 8.30 a.m.; return – 6.00 p.m.\n- To reserve a seat: sign name on the {{4}} 3 days in advance",
+          "answers": {
+            "1": [
+              "shopping"
+            ],
+            "2": [
+              "guided tours"
+            ],
+            "3": [
+              "more than 12",
+              "over 12",
+              "more than twelve"
+            ],
+            "4": [
+              "notice board",
+              "noticeboard"
+            ]
+          }
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 5–10\nComplete the table below.\nWrite NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
+          "columns": [
+            "Place",
+            "Date",
+            "Number of seats",
+            "Optional extra"
+          ],
+          "rows": [
+            [
+              "St Ives",
+              "{{5}}",
+              "16",
+              "Hepworth Museum"
+            ],
+            [
+              "London",
+              "16th February",
+              "45",
+              "{{6}}"
+            ],
+            [
+              "{{7}}",
+              "3rd March",
+              "18",
+              "S.S. Great Britain"
+            ],
+            [
+              "Salisbury",
+              "18th March",
+              "50",
+              "Stonehenge"
+            ],
+            [
+              "Bath",
+              "23rd March",
+              "16",
+              "{{8}}"
+            ],
+            [
+              "For further information:",
+              "Read the {{9}} or see Social Assistant: Jane {{10}}",
+              "",
+              ""
+            ]
+          ],
+          "answers": {
+            "5": [
+              "13th February",
+              "13 February",
+              "February 13th",
+              "February 13",
+              "13/2"
+            ],
+            "6": [
+              "Tower of London",
+              "the Tower of London"
+            ],
+            "7": [
+              "Bristol"
+            ],
+            "8": [
+              "American Museum",
+              "the American Museum"
+            ],
+            "9": [
+              "student newspaper",
+              "the student newspaper"
+            ],
+            "10": [
+              "Yentob"
+            ]
+          },
+          "title": "WEEKEND TRIPS"
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 1, you'll hear a young student asking the social organizer of his school for information about organized trips. First, you have some time to look at questions 1 to 4. You'll see that there is an example which has been done for you. On this occasion only, the conversation relating to this will be played first.\nMAN: Good morning.\nWOMAN: Good morning. How can I help you?\nMAN: I understand that the school organizes... umm, trips to different...\nWOMAN: Yes, we run 5 every month. 3 during weekends and two Wednesday afternoon trips.\nANNOUNCER: There are five trips every month, so 5 has been written in the notes. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Listen carefully and answer questions 1 to 4.\nMAN: Good morning.\nWOMAN: Good morning. How can I help you?\nMAN: I understand that the school organizes... umm, trips to different...\nWOMAN: Yes, we run 5 every month. 3 during weekends and 2 Wednesday afternoon trips.\nMAN: What sort of places?\nWOMAN: Well, obviously it varies, but always places of historical interest. And also which offer a variety of shopping, because our students always ask about that. And then we go for ones where we know there are guided tours, because this gives a good focus for the visit.\nMAN: Um. Do you travel far?\nWOMAN: Well, we're lucky here obviously, because we're able to say that all our visits are less than 3 hours drive.\nMAN: How much do they cost?\nWOMAN: Oh, again it varies. Between 5 and 15 pounds a head, depending on the distance. Uh huh. Oh, and we do offer to arrange special trips, if you know there are more than 12 people.\nMAN: Oh, right, I'll keep that in mind. And what are the times normally?\nWOMAN: We try to keep it pretty fixed, so that that students get to know the pattern. We leave at 8:30 am and return at 6:00 pm. We figure it's best to keep the day fairly short.\nMAN: Oh, yes. And how do we reserve a place?\nWOMAN: You sign your name on the notice board. Do you know where it is?\nMAN: Uh huh. I saw it this morning.\nWOMAN: And we do ask that you sign up 3 days in advance, so we know we've got enough people interested to run it, and we can cancel if necessary with full refund of course.\nMAN: That's fine, thanks.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 5 to 10. Now listen and answer questions 5 to 10.\nMAN: And what visits are planned for this term?\nWOMAN: Right, well, I'm afraid the schedule hasn't been printed out yet, but we have confirmed the dates and planned the optional extra visits. Which you can also book in advance if you want to.\nMAN: Oh, that's all right. If you can just give some idea of the weekend ones, so I can, you know, work out when to see friends, et cetera.\nWOMAN: Oh sure. Well, uh, the first one is Saint Ives. That's on the 13th of February, and we'll have only 16 places available, uh, cause we're going by minibus. And that's a day in town with the optional extra of visiting the Hepworth museum.\nMAN: All right, yeah, that sounds good.\nWOMAN: Um. Then there's a London trip on the 16th of February. And we'll be taking a medium sized coach, so there'll be 45 places on that. And let's see the optional extra is the tower of London.\nMAN: Oh, I've already been there.\nWOMAN: Yeah. Uh. After that, there's Bristol on the 3rd of March.\nMAN: Where?\nWOMAN: Bristol, BRISTOL.\nMAN: OK.\nWOMAN: That's in a different minibus with 18 places available. Oh, and the optional extra is a visit to the SS Great Britain.\nMAN: OK.\nWOMAN: We're going to Salisbury on the 18th of March. And that's always a popular one, because the optional extra is Stonehenge. So we're taking the large coach with 50 seats.\nMAN: Oh, good.\nWOMAN: And then the last one is to Bath on the 23rd of March.\nMAN: Oh yes, is Bath the Roman city?\nWOMAN: Yes, that's right. And that's in the 16 seater minibus.\nMAN: And where's the optional visit?\nWOMAN: It's to the American Museum, well worth a visit.\nMAN: OK, well that's great. Um. Thanks for all that.\nWOMAN: My pleasure. Oh, by the way, if you want more information about any of the trips, have a look in the student newspaper.\nMAN: OK.\nWOMAN: Or have a word with my assistant. Her name is Jane Yentob. That's YENTOB.\nMAN: All right, I've got that. Thank you very much for all your help.\nWOMAN: You're very welcome. I hope you enjoy the trips.\nANNOUNCER: That is the end of section 1. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "And also which offer a variety of shopping, because our students always ask about that.",
+        "2": "And then we go for ones where we know there are guided tours, because this gives a good focus for the visit.",
+        "3": "Oh, and we do offer to arrange special trips, if you know there are more than 12 people.",
+        "4": "You sign your name on the notice board.",
+        "5": "That's on the 13th of February, and we'll have only 16 places available, uh, cause we're going by minibus.",
+        "6": "And let's see the optional extra is the tower of London.",
+        "7": "After that, there's Bristol on the 3rd of March.",
+        "8": "It's to the American Museum, well worth a visit.",
+        "9": "Oh, by the way, if you want more information about any of the trips, have a look in the student newspaper.",
+        "10": "Her name is Jane Yentob."
+      }
+    },
+    {
+      "part": 2,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 11–13\nComplete the sentences below.\nWrite NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
+          "content": "# Riverside Industrial Village\n- Riverside Village was a good place to start an industry because it had water, raw materials and fuels such as {{11}}.\n- The metal industry was established at Riverside Village by {{12}} who lived in the area.\n- There were over {{13}} water-powered mills in the area in the eighteenth century.",
+          "answers": {
+            "11": [
+              "coal and firewood",
+              "firewood and coal",
+              "coal, firewood",
+              "coal firewood"
+            ],
+            "12": [
+              "local craftsmen",
+              "craftsmen"
+            ],
+            "13": [
+              "160"
+            ]
+          }
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 14–20\nLabel the plan below.\nWrite NO MORE THAN TWO WORDS for each answer.",
+          "content": "- {{14}} Road\n- The {{15}}\n- The {{16}}\n- The {{17}}\n- The {{18}}\n- The {{19}}\n- The {{20}} for the workers",
+          "answers": {
+            "14": [
+              "Woodside"
+            ],
+            "15": [
+              "ticket office"
+            ],
+            "16": [
+              "gift shop"
+            ],
+            "17": [
+              "workshop",
+              "main workshop"
+            ],
+            "18": [
+              "showroom"
+            ],
+            "19": [
+              "café",
+              "cafe"
+            ],
+            "20": [
+              "cottages"
+            ]
+          },
+          "image": "/assets/maps/listening/cambridge-4-test-1-part-2.jpg"
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 2. You'll hear a tour guide giving a talk about a museum center called Riverside Industrial Village. First, you have some time to look at questions 11 to 13. Now listen carefully and answer questions 11 to 13.\nSPEAKER: Good afternoon, everybody, and welcome to Riverside Industrial Village. To start your visit, I'm just going to give you a brief account of the history of the museum. Before letting you roam about on your own, I won't keep you long, OK? Now, from where we're standing, you've got a good view of the river over there. And it was because of this fast flowing water that this site was a natural place for manufacturing works. The water and the availability of raw materials in the area like minerals and iron ore. And also the abundance of local fuels like coal and firewood, all made this site suitable for industry from a very early time. Water was the main source of power for the early industries. And some of the water wheels were first established in the 12th century, would you believe? At that time, local craftsmen first built an iron forge just behind the village here on the bend in the river. By the 17th and 18th centuries, the region's rivers supported more than 160 water mills, and many of these continued to operate well into the 19th century. But then the steam engine was invented, and then the railways came, and the centers of industry were able to move away from the rivers and the countryside and into the towns. So industrial villages like this one became very rare. So, that's the history for you. If you'd like any more information, you can ask me some questions, or you can read further in our excellent guidebook.\nANNOUNCER: Before you hear the rest of the talk, you have some time to look at questions 14 to 20. Now listen and answer questions 14 to 20.\nSPEAKER: Now, I'm going to give you a plan of the site, and I'd just like to point out where everything is, and then you can take a look at everything for yourself. I've already pointed out the river. Which is on the left, and of course, running along the bottom is Woodside Road. Got it? OK, now we're standing at the entrance, see it at the bottom, and immediately to our right is the ticket office. You won't need that. Because you've got your group booking, but just past it are the toilets, always good to know where they are. In front of us is the car park, as you can see. And to the left, by the entry gate is the gift shop. That's where you can get copies of the guide like this one here. Now, beyond the car park, all the buildings are arranged in a half circle with a yard in the middle. The big stone building at the top is the main workshop. That's where the furnace is, and where all the metal was smelted, and the tools were cast, as you'll be able to see. Now in the top right-hand corner, that building with bigger windows is the showroom. Where samples of all the tools that were made through the ages are on display. In the top left corner is the grinding shop, where the tools were sharpened and finished, and on one side of that you can see the engine room, and on the other is the cafe, which isn't an antique. You'll be pleased to know, though they do serve very nice old-fashioned teas. The row of buildings you can see on the left are the cottages. These were built for the workers towards the end of the 18th century, and they're still furnished from that period, so you can get a good idea of ordinary people's living conditions. Across the yard from them, you can see the stables, where the horses were kept for transporting the products, and the separate building in front of them. Is the works office, and that still has some of the old accounts on display. Right, if anyone wants a guided tour, then I'm starting at the engine room. If you'd like to come along this way, please, ladies and gentlemen.\nANNOUNCER: That is the end of section 2. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "And also the abundance of local fuels like coal and firewood, all made this site suitable for industry from a very early time.",
+        "12": "At that time, local craftsmen first built an iron forge just behind the village here on the bend in the river.",
+        "13": "By the 17th and 18th centuries, the region's rivers supported more than 160 water mills, and many of these continued to operate well into the 19th century.",
+        "14": "Which is on the left, and of course, running along the bottom is Woodside Road.",
+        "15": "OK, now we're standing at the entrance, see it at the bottom, and immediately to our right is the ticket office.",
+        "16": "And to the left, by the entry gate is the gift shop.",
+        "17": "The big stone building at the top is the main workshop.",
+        "18": "Now in the top right-hand corner, that building with bigger windows is the showroom.",
+        "19": "on the other is the cafe",
+        "20": "The row of buildings you can see on the left are the cottages."
+      }
+    },
+    {
+      "part": 3,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 21 and 22\nChoose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 21,
+              "text": "Melanie says she has not started the assignment because",
+              "options": [
+                "A she was doing work for another course.",
+                "B it was a really big assignment.",
+                "C she hasn't spent time in the library."
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 22,
+              "text": "The lecturer says that reasonable excuses for extensions are",
+              "options": [
+                "A planning problems.",
+                "B problems with assignment.",
+                "C personal illness or accident."
+              ],
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 23–27\nWhat recommendation does Dr Johnson make about the journal articles?\nChoose your answers from the box and write the letters A–G next to Questions 23–27.\nExample: Anderson and Hawker – A",
+          "title": "Articles",
+          "optionsTitle": "Recommendations",
+          "options": [
+            "A must read",
+            "B useful",
+            "C limited value",
+            "D read first section",
+            "E read research methods",
+            "F read conclusion",
+            "G don't read"
+          ],
+          "questions": [
+            {
+              "id": 23,
+              "text": "Jackson",
+              "answer": [
+                "E"
+              ]
+            },
+            {
+              "id": 24,
+              "text": "Roberts",
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 25,
+              "text": "Morris",
+              "answer": [
+                "G"
+              ]
+            },
+            {
+              "id": 26,
+              "text": "Cooper",
+              "answer": [
+                "F"
+              ]
+            },
+            {
+              "id": 27,
+              "text": "Forster",
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "map",
+          "instruction": "Questions 28–30\nLabel the chart below.\nChoose your answers from the box and write the letters A–H next to Questions 28–30.\nPossible reasons: A uncooperative landlord · B environment · C space · D noisy neighbours · E near city · F work location · G transport · H rent",
+          "title": "Population studies: Reasons for changing accommodation",
+          "image": "/assets/maps/listening/cambridge-4-test-1-part-3.jpg",
+          "options": [
+            "A uncooperative landlord",
+            "B environment",
+            "C space",
+            "D noisy neighbours",
+            "E near city",
+            "F work location",
+            "G transport",
+            "H rent"
+          ],
+          "questions": [
+            {
+              "id": 28,
+              "text": "Bar 2",
+              "answer": [
+                "D"
+              ]
+            },
+            {
+              "id": 29,
+              "text": "Bar 4",
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 30,
+              "text": "Bar 6",
+              "answer": [
+                "B"
+              ]
+            }
+          ]
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 3, you'll hear Melanie, a student, talking to one of her lecturers about her studies. First, you have some time to look at questions 21 to 27. Now listen carefully and answer questions 21 to 27.\nMELANIE: Excuse me. Dr Johnson. May I speak to you for a minute?\nDR JOHNSON: Sure, come in.\nMELANIE: I'm Melanie Griffin. I'm taking your course in population studies.\nDR JOHNSON: Right, uh well, melanie, how can I help you?\nMELANIE: I'm having a bit of trouble with the second assignment. Hmm. And it's due in 12 days.\nDR JOHNSON: What sort of trouble are you having? Is the assignment question a problem?\nMELANIE: Well, that's part of the problem. I'm also having, I've been having trouble getting hold of the books. I've been to the library several times, and all the books are out.\nDR JOHNSON: Sounds like you should have started borrowing books a bit earlier.\nMELANIE: Well, I had a really big assignment due in for another course, and I've been spending all my time on that, and I thought.\nDR JOHNSON: Uh. You might get an extension of time to finish your assignment for me.\nMELANIE: If that's possible, but I don't know...\nDR JOHNSON: Well, yes, it is possible, but extensions are normally given only for medical or compassionate reasons. Otherwise, it's really a question of organizing your study, and we don't like giving extensions to students who simply didn't plan their work properly. Uh. What did you get for your first assignment?\nMELANIE: I got 87 percent.\nDR JOHNSON: Hmm, yes, you did very well, indeed. So obviously you can produce good work.\nMELANIE: I don't think I'll need too much extra time, as long as I can get hold of some of the important references.\nDR JOHNSON: Well, since you did so well in your first assignment. I'm prepared to give you an extra two weeks for this one, so that'll mean you'll need to submit it about a month from now.\nMELANIE: Oh, thank you.\nDR JOHNSON: Now, what about the reading materials? Have you checked out the journal articles in the list?\nMELANIE: Um, uh. No, not yet. There were about 20 of them, and I wasn't sure which ones would be most useful or or important.\nDR JOHNSON: Well, they're all useful. But I don't expect anyone to read them all, because a number of them deal with the same issues. Uh. Let me give you some suggestions. The article by Anderson and Hawker is really worth reading.\nMELANIE: Right, I'll read that one.\nDR JOHNSON: You should also read the article by Jackson. Uh. But just look at the part on the research methodology, how they did it.\nMELANIE: OK. Jackson, got that.\nDR JOHNSON: And if you have time, the one by Roberts says very relevant things, although it's not essential.\nMELANIE: So, OK, if it's useful, I'll try and read that one.\nDR JOHNSON: Now the one by Morris. Uh. I wouldn't bother with that at this stage, if I were you.\nMELANIE: OK, I won't bother with Morris. Oh, now someone told me the article by Cooper is important.\nDR JOHNSON: Well, yes, in a way. But just look at the last part where he discusses the research results. And lastly there's Forster. I can't think why I included that one. It's not bad, and could be of some help, but not that much.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 28 to 30. Now listen and answer questions 28 to 30.\nDR JOHNSON: Now let's deal with the assignment question. Uh. What's the problem there?\nMELANIE: It's the graph on page 2.\nDR JOHNSON: What seems to be the problem? It's just the bar graph showing reasons why people change where they live.\nMELANIE: Well, I've got a photocopy, but the reasons at the bottom are missing.\nDR JOHNSON: Oh, OK. Uh. Look at the first bar on the graph.\nMELANIE: Hmm.\nDR JOHNSON: Now that indicates the number of people who move because they want more space.\nMELANIE: Oh, I see. Bar 1, OK. Now what about the next bar?\nDR JOHNSON: Bar 2 is to do with the people living nearby disturbing them, so they chose to move away to somewhere quieter. Now let's look at bar No. 3. Another reason people change their place of living is because they want to be closer to the city.\nMELANIE: OK, proximity to the city is an issue.\nDR JOHNSON: Now bar No. 4 refers to problems when the owner of the property won't help fix things that go wrong. In other words, the owner is not helpful. And so the tenants move out.\nMELANIE: OK, now what about bar 5?\nDR JOHNSON: Uh. Bar five is about those people who move because they need a bus or train to get them into the city or to go to work.\nMELANIE: OK, and bar six?\nDR JOHNSON: Bar No. 6 is interesting. That reason was given quite a lot, people moving because they wanted to be in a more attractive neighborhood.\nMELANIE: Oh, yes. Thank you very much.\nANNOUNCER: That is the end of Section 3. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "21": "Well, I had a really big assignment due in for another course, and I've been spending all my time on that, and I thought.",
+        "22": "Well, yes, it is possible, but extensions are normally given only for medical or compassionate reasons.",
+        "23": "the part on the research methodology",
+        "24": "And if you have time, the one by Roberts says very relevant things, although it's not essential.",
+        "25": "I wouldn't bother with that at this stage, if I were you.",
+        "26": "But just look at the last part where he discusses the research results.",
+        "27": "It's not bad, and could be of some help, but not that much.",
+        "28": "Bar 2 is to do with the people living nearby disturbing them, so they chose to move away to somewhere quieter.",
+        "29": "4 refers to problems when the owner of the property won't help fix things that go wrong.",
+        "30": "That reason was given quite a lot, people moving because they wanted to be in a more attractive neighborhood."
+      }
+    },
+    {
+      "part": 4,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 31–40\nComplete the notes below.\nWrite NO MORE THAN TWO WORDS for each answer.",
+          "content": "# THE URBAN LANDSCAPE\n### Two areas of focus:\n- the effect of vegetation on the urban climate\n- ways of planning our {{31}} better\n### Large-scale impact of trees:\n- they can make cities more or less {{32}}\n- in summer they can make cities cooler\n- they can make inland cities more {{33}}\n### Local impact of trees:\nthey can make local areas\n- more {{34}}\n- cooler\n- more humid\n- less windy\n- less {{35}}\n### Comparing trees and buildings\n#### Temperature regulation:\n- trees evaporate water through their {{36}}\n- building surfaces may reach high temperatures\n#### Wind force:\n- tall buildings cause more wind at {{37}} level\n- trees {{38}} the wind force\n#### Noise:\n- trees have a small effect on traffic noise\n- {{39}} frequency noise passes through trees\n### Important points to consider:\n- trees require a lot of sunlight, water and {{40}} to grow",
+          "answers": {
+            "31": [
+              "cities"
+            ],
+            "32": [
+              "windy"
+            ],
+            "33": [
+              "humid"
+            ],
+            "34": [
+              "shady"
+            ],
+            "35": [
+              "dangerous"
+            ],
+            "36": [
+              "leaves"
+            ],
+            "37": [
+              "ground"
+            ],
+            "38": [
+              "reduce",
+              "filter"
+            ],
+            "39": [
+              "low"
+            ],
+            "40": [
+              "space",
+              "room"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 4, you'll hear a talk on the subject of the urban landscape. First, you have some time to look at questions 31 to 40. Now listen carefully and answer questions 31 to 40.\nSPEAKER: Good day, ladies and gentlemen. I have been asked today to talk to you about the urban landscape. There are two major areas that I will focus on in my talk. How vegetation can have a significant effect on urban climate, and how we can better plan our cities using trees to provide a more comfortable environment for us to live in. Trees can have a significant impact on our cities. They can make a city as a whole, a bit less windy, or a bit more windy, if that's what you want. They can make it a bit cooler, if it's a hot summer day in an Australian city, or they can make it a bit more humid, if it's a dry inland city. On the local scale, that is in particular areas within the city, trees can make the local area more shady, cooler, more humid, and much less windy. In fact, trees and planting of various kinds can be used to make city streets actually less dangerous in particular areas. How do trees do all that, you ask? Well, the main difference between a tree and a building is a tree has got an internal mechanism to keep the temperature regulated. It evaporates water through its leaves, and that means that the temperature of the leaves is never very far from our own body temperature. The temperature of a building surface on a hot sunny day can easily be 20 degrees more than our temperature. Trees, on the other hand, remain cooler than buildings because they sweat. This means that they can humidify the air and cool it, a property which can be exploited to improve the local climate. Trees can also help break the force of winds. The reason that high buildings make it windier at ground level is that as the wind goes higher and higher, it goes faster and faster. When the wind hits the building, it has to go somewhere. Some of it goes over the top, and some goes around the sides of the building, forcing those high level winds down to ground level. That doesn't happen when you have trees. Trees filter the wind and considerably reduce it, preventing those very large strong gusts that you so often find around tall buildings. Another problem in built up areas is that traffic noise is intensified by tall buildings. By planting a belt of trees at the side of the road, you can make things a little quieter, but much of the vehicle noise still goes through the trees. Trees can also help reduce the amount of noise in the surroundings, although the effect is not as large as people like to think. Low frequency noise in particular just goes through the trees as though they aren't there. Although trees can significantly improve the local climate, they do however take up a lot of space. There are root systems to consider. And branches blocking windows and so on. It may therefore be difficult to fit trees into the local landscape. There is not a great deal you can do if you have what we call a street canyon. A whole set of high rises enclosed in a narrow street. Trees need water to grow, they also need some sunlight to grow, and you need room to put them. If you have the chance of knocking buildings down and replacing them. Then suddenly you can start looking at different ways to design the streets and to introduce...\nANNOUNCER: That is the end of Section 4. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "31": "How vegetation can have a significant effect on urban climate, and how we can better plan our cities using trees to provide a more comfortable environment for us to live in.",
+        "32": "They can make a city as a whole, a bit less windy, or a bit more windy, if that's what you want.",
+        "33": "They can make it a bit cooler, if it's a hot summer day in an Australian city, or they can make it a bit more humid, if it's a dry inland city.",
+        "34": "On the local scale, that is in particular areas within the city, trees can make the local area more shady, cooler, more humid, and much less windy.",
+        "35": "In fact, trees and planting of various kinds can be used to make city streets actually less dangerous in particular areas.",
+        "36": "It evaporates water through its leaves, and that means that the temperature of the leaves is never very far from our own body temperature.",
+        "37": "make it windier at ground level",
+        "38": "Trees filter the wind and considerably reduce it, preventing those very large strong gusts that you so often find around tall buildings.",
+        "39": "Low frequency noise in particular just goes through the trees as though they aren't there.",
+        "40": "Trees need water to grow, they also need some sunlight to grow, and you need room to put them."
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BookPicker from "@/components/listening/BookPicker";
 
-export const metadata = { title: "IELTS Listening – Cambridge 5–21" };
+export const metadata = { title: "IELTS Listening – Cambridge 4–21" };
 
 export default function ListeningBooksPage() {
   return (
