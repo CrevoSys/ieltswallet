@@ -30,7 +30,7 @@ Last updated: **2026-12-13**
 *Done 13 Dec (`c445ef8`): items 7–9*: case-insensitive login lookup, the code screen sends the code and shows send errors, login limits count only wrong passwords. Item 7 still open for production: check for mixed-case emails in the prod DB (the local DB has none).
 
 *Still to do*
-6. **Check Atlas Network Access.** Vercel uses changing IPs. If the allow-list isn't `0.0.0.0/0` (or Vercel's IP ranges), connections fail only on some instances. That looks random.
+6. ~~**Check Atlas Network Access.**~~ Checked 13 Dec: project `ielts-wallet` already allows `0.0.0.0/0` (plus the auto-setup IP), so Vercel's changing IPs can connect. Nothing to change. Security then rests on the DB user's password; that user (`ielts-wallet-bd`) has `atlasAdmin`, more than the app needs (it only needs `readWrite` on its database).
 
 *Other auth bugs*
 7. **Old mixed-case emails can't log in.**
@@ -262,3 +262,4 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-13 | Auth fix 10: revoked sessions (password change/reset) stop working within 1 min instead of 5 (`RECHECK_MS`) | `20945d2` |
 
 | 2026-12-13 | Auth retest (item 11): 24/24 checks passed on localhost (sign-up, verify, login, mixed-case, forgot/reset, settings password change + other-session logout, DB down). Google login still to test by hand | — (test only) |
+| 2026-12-13 | Auth item 6: Atlas IP access list already has `0.0.0.0/0`, nothing to change. Noted the DB user has `atlasAdmin` | — (check only) |
