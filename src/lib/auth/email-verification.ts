@@ -1,14 +1,24 @@
+import { Resend } from "resend";
 import { getMongoClient } from "@/lib/db/mongodb-client";
 import { generateOtp, hashOtp, OTP_TTL_MS, OTP_FIELDS, type OtpPurpose } from "@/lib/auth/otp";
 
-// Sent through EmailJS's REST API from the server: the code must never reach the browser.
-// Templates live in the EmailJS dashboard: "To Email" must be {{email}} (the user's address), content uses {{USER_NAME}} and {{OTP_CODE}};
-// the reset template also gets {{RESET_URL}} for its button.
-const EMAILJS_URL = "https://api.emailjs.com/api/v1.0/email/send";
+// Sent through Resend from the server: the code must never reach the browser.
 
-const EMAILS: Record<OtpPurpose, { templateEnv: string; label: string }> = {
-  verify: { templateEnv: "EMAILJS_VERIFY_TEMPLATE_ID", label: "Email verification" },
-  reset: { templateEnv: "EMAILJS_RESET_TEMPLATE_ID", label: "Password reset" },
+const EMAILS: Record<OtpPurpose, { label: string; subject: (code: string) => string; title: string; intro: string; ignore: string }> = {
+  verify: {
+    label: "Email verification",
+    subject: (code) => `${code} is your IELTS Wallet verification code`,
+    title: "Verify your email",
+    intro: "use this code to finish creating your IELTS Wallet account.",
+    ignore: "If you didn't sign up for IELTS Wallet, ignore this email.",
+  },
+  reset: {
+    label: "Password reset",
+    subject: (code) => `${code} is your IELTS Wallet password reset code`,
+    title: "Reset your password",
+    intro: "use this code to set a new password for your IELTS Wallet account.",
+    ignore: "If you didn't ask to reset your password, ignore this email. Your password won't change.",
+  },
 };
 
 export const otpSecret = () => {
@@ -30,14 +40,17 @@ export async function sendCode(email: string, purpose: OtpPurpose) {
     { $set: { [f.hash]: hashOtp(email, code, otpSecret()), [f.expires]: new Date(Date.now() + OTP_TTL_MS), [f.attempts]: 0 } },
     { projection: { name: 1 } }
   );
-  // No escaping here: EmailJS escapes {{double-brace}} variables itself.
-  const userName = (user?.name as string | undefined)?.split(" ")[0] || "there";
-  const { templateEnv, label } = EMAILS[purpose];
+  const userName = escapeHtml((user?.name as string | undefined)?.split(" ")[0] || "there");
+  const { label, subject } = EMAILS[purpose];
+  // Reset emails get a button that opens the reset screen with the code filled in (the page strips it from the URL).
+  const resetUrl =
+    purpose === "reset"
+      ? `${process.env.NEXTAUTH_URL || "http://localhost:3000"}/login?${new URLSearchParams({ reset: "1", email, code })}`
+      : undefined;
 
-  const serviceId = process.env.EMAILJS_SERVICE_ID;
-  const templateId = process.env[templateEnv];
-  const publicKey = process.env.EMAILJS_PUBLIC_KEY;
-  const privateKey = process.env.EMAILJS_PRIVATE_KEY;
+  const apiKey = process.env.RESEND_API_KEY;
+  // onboarding@resend.dev is Resend's test sender: it only delivers to your own Resend account email.
+  const from = process.env.EMAIL_FROM || (process.env.NODE_ENV === "production" ? "" : "IELTS Wallet <onboarding@resend.dev>");
 
   // Not configured yet: in development print the code instead of blocking sign-ups.
   const devFallback = (reason: string) => {
@@ -45,49 +58,50 @@ export async function sendCode(email: string, purpose: OtpPurpose) {
     console.log(`[dev] ${label} code for ${email}: ${code}  (${reason})`);
   };
 
-  if (!serviceId || !templateId || !publicKey || !privateKey) {
-    return devFallback(`EmailJS not configured: set EMAILJS_SERVICE_ID, ${templateEnv}, EMAILJS_PUBLIC_KEY and EMAILJS_PRIVATE_KEY`);
-  }
+  if (!apiKey || !from) return devFallback("Resend not configured: set RESEND_API_KEY and EMAIL_FROM (on a domain verified in Resend)");
 
-  const body = JSON.stringify({
-    service_id: serviceId,
-    template_id: templateId,
-    user_id: publicKey,
-    // Private key: required for server calls ("Use Private Key" + "Allow EmailJS API for non-browser applications").
-    accessToken: privateKey,
-    template_params: {
-      email,
-      USER_NAME: userName,
-      OTP_CODE: code,
-      // Reset emails get a button that opens the reset screen with the code filled in (the page strips it from the URL).
-      ...(purpose === "reset" && {
-        RESET_URL: `${process.env.NEXTAUTH_URL || "http://localhost:3000"}/login?${new URLSearchParams({ reset: "1", email, code })}`,
-      }),
-    },
-  });
+  const resend = new Resend(apiKey);
+  const payload = { from, to: email, subject: subject(code), html: emailHtml(purpose, userName, code, resetUrl) };
+  // One key per issued code: a retry after a network error can't send the email twice.
+  const idempotencyKey = `${purpose}-email/${hashOtp(email, code, otpSecret()).slice(0, 40)}`;
 
   for (let attempt = 1; ; attempt++) {
-    let status = 0;
-    let text = "";
-    try {
-      const res = await fetch(EMAILJS_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body });
-      status = res.status;
-      text = await res.text();
-      if (res.ok) {
-        console.log(`${label} email sent to ${email}`);
-        return;
-      }
-    } catch (err) {
-      text = err instanceof Error ? err.message : String(err); // network error: status stays 0
+    const { data, error } = await resend.emails.send(payload, { idempotencyKey });
+    if (!error) {
+      console.log(`${label} email sent: ${data?.id}`);
+      return;
     }
-
-    // Retry only what can succeed later: network errors, rate limit (EmailJS allows 1 request/second) and server errors.
-    // A duplicate email on retry is harmless: it carries the same code.
-    const retryable = status === 0 || status === 429 || status >= 500;
+    // Retry only what can succeed later: network errors (no status), rate limits and server errors.
+    const retryable = error.statusCode === null || error.statusCode === 429 || error.statusCode >= 500;
     if (!retryable || attempt >= 3) {
-      console.error(`EmailJS refused the ${label.toLowerCase()} email to ${email} (${status}): ${text}`);
-      return devFallback(`EmailJS error ${status}: ${text}`);
+      // Most common cause: EMAIL_FROM is not on a domain verified in Resend (403), so Resend only
+      // delivers to the account owner's own address.
+      console.error(`Resend refused the ${label.toLowerCase()} email to ${email} (${error.statusCode} ${error.name}): ${error.message}`);
+      return devFallback(`Resend error ${error.statusCode}: ${error.message}`);
     }
     await new Promise((r) => setTimeout(r, 1000 * attempt));
   }
+}
+
+// The name is user-typed, so it must not carry HTML into our email.
+const escapeHtml = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+function emailHtml(purpose: OtpPurpose, userName: string, code: string, resetUrl?: string) {
+  const { title, intro, ignore } = EMAILS[purpose];
+  const button = resetUrl
+    ? `<a href="${escapeHtml(resetUrl)}" style="display:inline-block;margin-top:24px;background:#5929C7;color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:12px">Reset password</a>`
+    : "";
+  return `
+<div style="background:#F5F2FC;padding:40px 12px;font-family:Arial,Helvetica,sans-serif;color:#211747">
+  <div style="max-width:520px;margin:auto;background:#fff;border-radius:20px;padding:36px 32px;text-align:center">
+    <h1 style="margin:0 0 12px;font-size:24px">${title}</h1>
+    <p style="margin:0 0 24px;color:#77718A;font-size:15px;line-height:24px">Hey ${userName}, ${intro}</p>
+    <div style="background:#F7F4FF;border:1px solid #E9DFFF;border-radius:16px;padding:22px">
+      <div style="color:#5929C7;font-size:36px;font-weight:800;letter-spacing:9px">${code}</div>
+    </div>${button}
+    <p style="margin:20px 0 0;color:#817A91;font-size:13px">This code expires in <strong>10 minutes</strong>.</p>
+    <p style="margin:16px 0 0;color:#9992A8;font-size:12px">${ignore}</p>
+  </div>
+</div>`;
 }

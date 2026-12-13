@@ -40,7 +40,7 @@ Last updated: **2026-12-13**
 8. **Verification resend errors are swallowed.**
    - When login is refused for an unverified email, `handleNeedsVerification` (AuthPage) fires the resend with `.catch(() => {})`, so a 502 or 429 is silent and the user waits for a code that never arrives.
    - Show the error on the code screen.
-   - Also: `.env.local` has `RESEND_API_KEY` / `EMAIL_FROM`, but the code uses `EMAILJS_*`. Confirm the 4 EmailJS vars are set on Vercel, or sign-up fails with a 502 in production.
+   - Emails now go through Resend again (13 Dec). Set `RESEND_API_KEY` and `EMAIL_FROM` (on a domain verified in Resend) in `.env.local` and on Vercel, or production sign-up fails with a 502.
 9. **Login rate limits count successful logins too** (10 per IP+email, 30 per email per 15 min). It's also in-memory per instance, so limits differ between instances. Fix: count only failed attempts. A shared store (Upstash) can come later.
 10. **Revoked sessions still pass the middleware.**
     - `withAuth` only decodes the JWT and never runs the `jwt` callback's revocation check, so pages still open for up to 5 min after a password change.
