@@ -1,0 +1,372 @@
+{
+  "book": 6,
+  "test": 4,
+  "parts": [
+    {
+      "part": 1,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 1–10\nComplete the notes below.\nWrite NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+          "content": "- Example: Title of conference: Future Directions in Computing\n### Three day cost:\n- £{{1}}\n- Payment by {{2}} or on arrival\n### Accommodation:\n- Conference Centre: £{{3}} per night; near to conference rooms\n- Guest House: £{{4}} per night; approximately {{5}} walk from Conference Centre\n### Further documents to be sent:\n- {{6}}\n- an application form\n### Location:\n- Conference Centre is on {{7}} Park Road, next to the {{8}}.\n- Taxi costs £{{9}} or take bus number {{10}} from station.",
+          "answers": {
+            "1": [
+              "75"
+            ],
+            "2": [
+              "cheque",
+              "check"
+            ],
+            "3": [
+              "15"
+            ],
+            "4": [
+              "25"
+            ],
+            "5": [
+              "10 minute",
+              "10 minutes",
+              "10 minutes'",
+              "ten minute",
+              "ten minutes"
+            ],
+            "6": [
+              "conference pack"
+            ],
+            "7": [
+              "South"
+            ],
+            "8": [
+              "library"
+            ],
+            "9": [
+              "5",
+              "five"
+            ],
+            "10": [
+              "21A"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 1, you will hear a telephone conversation between a woman and the reservations clerk at a conference center. First, you have some time to look at questions 1 to 5. You will see that there is an example that has been done for you. On this occasion only, the conversation relating to this will be played first.\nCLERK: Conference center reservations. Good morning.\nWOMAN: Hi, I'm interested in the Computing Conference next month.\nCLERK: Future directions in computing?\nWOMAN: Yes, that's right.\nANNOUNCER: The title of the course is Future Directions in computing. So, future directions has been written in the space. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Listen carefully, and answer questions 1 to 5.\nCLERK: Conference center reservations. Good morning.\nWOMAN: Hi, I'm interested in the Computing Conference next month.\nCLERK: Future directions in computing?\nWOMAN: Yes, that's right. Could I ask you a few questions about it?\nCLERK: Of course.\nWOMAN: OK, I know the conference is for 3 days, but actually I want to attend on the Friday and Saturday only. Will that work out to be any cheaper?\nCLERK: Let me have a look. Well, you could register for the 2 days separately, but that wouldn't actually save you very much, as it still costs £35 for each day, in fact. If you could register for the three days, you also get an invitation to a free dinner on the Saturday night. So that's probably the better option.\nWOMAN: Right, I'll do that. How much will the fees be in that case?\nCLERK: It's £75.\nWOMAN: All right. I'd like to register for the full 3 days. Now can I pay that by credit card?\nCLERK: I'm afraid not. You'll have to send a cheque to us, or you can pay at the conference office.\nWOMAN: Fine, so it's probably easiest if I pay by cheque. Now then, what else do I need to arrange? Right, how about accommodation? I guess that's not included in the price.\nCLERK: No, I'm sorry, it's not. But we do have a few rooms available for delegates at the conference center, if you'd like. Those are very cheap, but if you're interested, you'll need to book soon, because there's always a heavy demand for them. They are only £15 per night, but they are very basic, and you'd have to get your own breakfast, because they don't provide you with that, but it's very convenient. Because it's in the same building as the conference rooms.\nWOMAN: Uh-huh.\nCLERK: Or there's a very reasonable guest house, which is £25 per night, and I think that includes your breakfast.\nWOMAN: Is it close to the conference center?\nCLERK: It would be about a 10 minute walk away from here.\nWOMAN: I see. That sounds quite reasonable.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 6 to 10. Now listen and answer questions 6 to 10.\nCLERK: The details are all in our conference pack, which I'll send you.\nWOMAN: Great, thanks. That'll be very useful. Oh, and can you also send me an application form?\nCLERK: Of course, I'll get that in the post to you straight away. Is there anything else?\nWOMAN: Yes, actually. Can you tell me where exactly the conference center is?\nCLERK: Well, it's on South Park Road, and it's right at the end of the road next to the library. It's a 10 minute taxi ride from the station, and will cost you £5. Otherwise you can take the bus which runs every half an hour from the station. That's the 21A, and it brings you straight to the conference center.\nWOMAN: Right, got that.\nANNOUNCER: That is the end of section 1. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "It's £75.",
+        "2": "You'll have to send a cheque to us, or you can pay at the conference office.",
+        "3": "They are only £15 per night, but they are very basic, and you'd have to get your own breakfast, because they don't provide you with that, but it's very convenient.",
+        "4": "Or there's a very reasonable guest house, which is £25 per night, and I think that includes your breakfast.",
+        "5": "It would be about a 10 minute walk away from here.",
+        "6": "The details are all in our conference pack, which I'll send you.",
+        "7": "Well, it's on South Park Road, and it's right at the end of the road next to the library.",
+        "8": "Well, it's on South Park Road, and it's right at the end of the road next to the library.",
+        "9": "It's a 10 minute taxi ride from the station, and will cost you £5.",
+        "10": "That's the 21A, and it brings you straight to the conference center."
+      }
+    },
+    {
+      "part": 2,
+      "groups": [
+        {
+          "type": "matching",
+          "instruction": "Questions 11–13\nWhich team will do each of the following jobs?\nWrite the correct letter, A–D, next to Questions 11–13.",
+          "title": "Jobs",
+          "optionsTitle": "Teams",
+          "options": [
+            "A the blue team",
+            "B the yellow team",
+            "C the green team",
+            "D the red team"
+          ],
+          "questions": [
+            {
+              "id": 11,
+              "text": "checking entrance tickets",
+              "answer": [
+                "D"
+              ]
+            },
+            {
+              "id": 12,
+              "text": "preparing refreshments",
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 13,
+              "text": "directing car-park traffic",
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 14–20\nComplete the table below.\nWrite NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
+          "columns": [
+            "Time",
+            "Event",
+            "Details"
+          ],
+          "rows": [
+            [
+              "9.30 am",
+              "Talk by Anne Smith",
+              "information about pay; will give out the {{14}} forms"
+            ],
+            [
+              "10.00 am",
+              "Talk by Peter Chen",
+              "will discuss Conference Centre plan; will explain about arrangements for {{15}} and fire exits"
+            ],
+            [
+              "10.30 am",
+              "Coffee Break",
+              "go to Staff Canteen on the {{16}}"
+            ],
+            [
+              "11.00 am",
+              "Video Presentation",
+              "go to {{17}}; video title: {{18}}"
+            ],
+            [
+              "12.00",
+              "Buffet Lunch",
+              "go to the {{19}} on 1st floor"
+            ],
+            [
+              "1.00 pm",
+              "Meet the {{20}}",
+              ""
+            ],
+            [
+              "3.00 pm",
+              "Finish",
+              ""
+            ]
+          ],
+          "answers": {
+            "14": [
+              "tax"
+            ],
+            "15": [
+              "security"
+            ],
+            "16": [
+              "ground floor"
+            ],
+            "17": [
+              "lecture room 311",
+              "Lecture Room 311",
+              "room 311"
+            ],
+            "18": [
+              "Safety at Work"
+            ],
+            "19": [
+              "Main Hall"
+            ],
+            "20": [
+              "team leaders"
+            ]
+          },
+          "title": "Travel Expo – Temporary Staff Orientation Programme"
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 2, you will hear an introductory talk to a group of temporary workers at an international travel exhibition. First, you have some time to look at questions 11 to 13. Now listen carefully and answer questions 11 to 13.\nJENNY STEWART: Good morning and welcome everybody. I'm Jenny Stewart, and I'm the staff manager here at the exhibition center. We're expecting this year's International Travel Exhibition to attract over 10,000 visitors a day, ladies and gentlemen. And you are among the 200 extra staff recruited to help look after them. Now, to help things run smoothly, we have divided you into four teams. The blue team, the green team, the red team, and the yellow team. So first, I'll explain how the teams are divided up, and then we'll be giving you color-coded T-shirts, so we can identify you more easily. First of all, those who will be looking after the phones and handling all calls regarding the exhibition, you will be on the red team. Now, we've also put the entrance staff on the red team. And you'll be stamping the entrance tickets and giving out publicity leaflets, OK? Those of you involved in distributing entrance tickets will be on the yellow team. And we've also put those of you who'll be staffing the information booths around the conference center on the yellow team, so you'll be getting a yellow T-shirt. Now most of the hospitality staff have been put in the blue team, so the chefs among you and the kitchen hands will all need a blue T-shirt, but, because of the sheer numbers, all waiting staff will be on the yellow team, and this includes the bar staff among you. Those who will be monitoring and directing the traffic in the car parks are on the green team, so you'll need to get a green T-shirt. This year, we've also employed a considerable number of attendants to direct the human traffic around the conference center. Now, you'll be working in the exhibition hall at all times, giving directions and generally helping people whenever you can, and you will be in the red team, so please collect a red T-shirt.\nANNOUNCER: Before you hear the rest of the talk, you have some time to look at questions 14 to 20. Now listen and answer questions 14 to 20.\nJENNY STEWART: Right, now that everyone knows what team they're in, we'll get on with the orientation and training program, and first, I'll run through the rest of today's program, which you should have in front of you, so that you can get a general idea of what else is in store today. This introduction finishes at 9:30, and then you'll be hearing from Anne Smith. Anne works in the accounts department on level 2, and she looks after all temporary staff, and so she is the person to see if you have any problems regarding pay. Anne will be explaining when and how you get this. She will also be handing out your tax forms, and I will just stress that all tax forms must be completed and returned to Anne. Before your pay can be processed. Following Anne's talk, you'll hear from Peter Chen, our conference manager, and he will be going over a plan of the conference center with you, which will help you to orient yourselves. He will also go through the security arrangements with you, and show you the fire exits. Then at 10:30, there will be a coffee break in the staff canteen, which is located down on the ground floor. Now, after the break, we'll be moving to a different location for a video presentation. So, instead of coming back here, we'd like you all to go to lecture room 3 1 1. You'll find it on this same level, just down the hall. And there, you will be shown a video about important safety issues in the workplace called Safety at Work. We'll finish off the morning with lunch. Which should give everyone a chance to meet and get to know each other, and we'll be serving you a buffet lunch in the Main Hall, which is on the first floor from 12 o'clock. After lunch, you'll be divided up into your teams to meet your team leaders, and we're hoping to be all finished by 3.00, so I won't delay you any longer, and I'll hand over to...\nANNOUNCER: That is the end of section 2. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "And you'll be stamping the entrance tickets and giving out publicity leaflets, OK?",
+        "12": "Now most of the hospitality staff have been put in the blue team, so the chefs among you and the kitchen hands will all need a blue T-shirt, but, because of the sheer numbers, all waiting staff will be on the yellow team, and this includes the bar staff among you.",
+        "13": "Those who will be monitoring and directing the traffic in the car parks are on the green team, so you'll need to get a green T-shirt.",
+        "14": "She will also be handing out your tax forms, and I will just stress that all tax forms must be completed and returned to Anne.",
+        "15": "He will also go through the security arrangements with you, and show you the fire exits.",
+        "16": "Then at 10:30, there will be a coffee break in the staff canteen, which is located down on the ground floor.",
+        "17": "So, instead of coming back here, we'd like you all to go to lecture room 3 1 1.",
+        "18": "And there, you will be shown a video about important safety issues in the workplace called Safety at Work.",
+        "19": "Which should give everyone a chance to meet and get to know each other, and we'll be serving you a buffet lunch in the Main Hall, which is on the first floor from 12 o'clock.",
+        "20": "After lunch, you'll be divided up into your teams to meet your team leaders, and we're hoping to be all finished by 3.00, so I won't delay you any longer, and I'll hand over to..."
+      }
+    },
+    {
+      "part": 3,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 21–25\nComplete the summary below.\nWrite ONE WORD ONLY for each answer.",
+          "content": "# The School of Education Libraries\nThe libraries on both sites provide internet access and have a variety of {{21}} materials on education. The Castle Road library has books on sociology, together with {{22}} and other resources relevant to the majority of {{23}} school subjects. The Fordham library includes resources for teaching in {{24}} education and special needs. Current issues of periodicals are available at both libraries, although {{25}} issues are only available at Fordham.",
+          "answers": {
+            "21": [
+              "reference"
+            ],
+            "22": [
+              "textbooks"
+            ],
+            "23": [
+              "secondary"
+            ],
+            "24": [
+              "primary"
+            ],
+            "25": [
+              "back"
+            ]
+          }
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 26 and 27\nAnswer the questions below.\nWrite NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+          "content": "- Which books cannot be renewed by telephone or email? {{26}}\n- How much time is allowed to return recalled books? {{27}}",
+          "answers": {
+            "26": [
+              "overdue books",
+              "overdue"
+            ],
+            "27": [
+              "7 working days",
+              "seven working days"
+            ]
+          }
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 28–30\nChoose THREE letters, A–G.",
+          "ids": [
+            28,
+            29,
+            30
+          ],
+          "max": 3,
+          "text": "Which THREE topics do this term's study skills workshops cover?",
+          "options": [
+            "A An introduction to the Internet",
+            "B How to carry out research for a dissertation",
+            "C Making good use of the whole range of library services",
+            "D Planning a dissertation",
+            "E Standard requirements when writing a dissertation",
+            "F Using the Internet when doing research",
+            "G What books and technical resources are available in the library"
+          ],
+          "answer": [
+            "C",
+            "E",
+            "F"
+          ]
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 3, you will hear a conversation between a librarian and an education student. First, you have some time to look at questions 21 to 27. Now listen carefully and answer questions 21 to 27.\nLIBRARIAN: Good afternoon. Can I help you?\nSTUDENT: Good afternoon. Yes, I've just transferred to the School of Education, and I'd like information about joining the library.\nLIBRARIAN: Well, the School of Education has libraries on two sites, as I'm sure you know. This one here is the Fordham site, and the other is on Castle Road.\nSTUDENT: And is there any difference between the two libraries?\nLIBRARIAN: Not in terms of their facilities. Access to online databases and the Internet is available at both sites, and each site has a range of reference materials on education.\nSTUDENT: Oh, yes, I see.\nLIBRARIAN: But the Castle Road site has books on the sociology of education, and a collection of textbooks and teaching resources covering most of the subjects taught in secondary schools.\nSTUDENT: Ah. Right. But I'm training to be a primary teacher, so I need to look at materials for the 5 to 11 age group.\nLIBRARIAN: Then you've come to the right place. At Fordham, we hold material relating to primary education, as well as special needs. But of course you'll need to familiarize yourself with both sites to make the most of our resources.\nSTUDENT: You haven't mentioned periodicals. Are they held at both sites?\nLIBRARIAN: Current issues, yes. But if you want to look at back issues, you'll need to use the CD-ROM databases, which are held here at Fordham.\nSTUDENT: I see. Now, about borrowing books, I'm living out of town, so I'm hoping I can borrow quite a few items, and cut down on the number of trips I have to make.\nLIBRARIAN: Right, well members can borrow two books at a time from each site. Only two books, only two from each site, but that's four altogether.\nSTUDENT: Oh, I see. And how long can I hang on to them for?\nLIBRARIAN: The borrowing period is one month, but of course books can be renewed. You can renew any item a maximum of 3 times.\nSTUDENT: Hmm. Do I have to come to the library to do that?\nLIBRARIAN: No, you can do it by telephone or email, but you can't renew overdue books this way. Uh. Only before or on the due date stamped in the book. We'll need your full name, your borrower number, and the name of the site library you borrowed the items from.\nSTUDENT: So theoretically, I can borrow books for up to 3 months. Is that what you're saying?\nLIBRARIAN: Yes, provided they're not recalled.\nSTUDENT: So what happens then?\nLIBRARIAN: Well, sometimes an item is requested by another borrower, in which case we'd send you a letter, and you'd have to return the book within 7 working days. Don't forget we're closed on Sundays.\nSTUDENT: OK.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 28 to 30. Now listen and answer questions 28 to 30.\nSTUDENT: I expect it'll take me a while to find what I need. There's such a lot here.\nLIBRARIAN: Yes, there is. But if you need help getting started, this term we're running 3 study skills workshops.\nSTUDENT: Oh? What are they on?\nLIBRARIAN: Er, let me see. The first one's on resources. Um. Yes, here it is. How to use the library's resources. That includes everything, not just the print and technical resources.\nSTUDENT: That sounds useful. Hmm. Is there anything on using the Internet?\nLIBRARIAN: Uh. Let's see. The one on the Internet for beginners was last term, this term it's finding research materials online.\nSTUDENT: That sounds Interesting too. Hmm. What's the last one?\nLIBRARIAN: It's a workshop on dissertations.\nSTUDENT: What do you mean? How to write one?\nLIBRARIAN: Uh. No, it's more to do with academic writing conventions. You know, writing a bibliography, and how to refer to sources in your text. That sort of thing. Anyway, here's a leaflet with information about all three.\nSTUDENT: Uh. Thanks a lot. That'll be very useful.\nLIBRARIAN: You're welcome.\nANNOUNCER: That is the end of section 3. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "21": "Access to online databases and the Internet is available at both sites, and each site has a range of reference materials on education.",
+        "22": "But the Castle Road site has books on the sociology of education, and a collection of textbooks and teaching resources covering most of the subjects taught in secondary schools.",
+        "23": "But the Castle Road site has books on the sociology of education, and a collection of textbooks and teaching resources covering most of the subjects taught in secondary schools.",
+        "24": "At Fordham, we hold material relating to primary education, as well as special needs.",
+        "25": "But if you want to look at back issues, you'll need to use the CD-ROM databases, which are held here at Fordham.",
+        "26": "No, you can do it by telephone or email, but you can't renew overdue books this way.",
+        "27": "Well, sometimes an item is requested by another borrower, in which case we'd send you a letter, and you'd have to return the book within 7 working days.",
+        "28": "How to use the library's resources.",
+        "29": "finding research materials online",
+        "30": "writing a bibliography"
+      }
+    },
+    {
+      "part": 4,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 31–34\nChoose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 31,
+              "text": "When did Asiatic lions develop as a separate sub-species?",
+              "options": [
+                "A about 10,000 years ago",
+                "B about 100,000 years ago",
+                "C about 1,000,000 years ago"
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 32,
+              "text": "Pictures of Asiatic lions can be seen on ancient coins from",
+              "options": [
+                "A Greece.",
+                "B the Middle East.",
+                "C India."
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 33,
+              "text": "Asiatic lions disappeared from Europe",
+              "options": [
+                "A 2,500 years ago.",
+                "B 2,000 years ago.",
+                "C 1,900 years ago."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 34,
+              "text": "Very few African lions have",
+              "options": [
+                "A a long mane.",
+                "B a coat with varied colours.",
+                "C a fold of skin on their stomach."
+              ],
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 35–40\nComplete the sentences below.\nWrite NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+          "content": "# THE GIR SANCTUARY\n- The sanctuary has an area of approximately {{35}} square kilometres.\n- One threat to the lions in the sanctuary is {{36}}.\n- The ancestors of the Gir Sanctuary lions were protected by a {{37}}.\n- A large part of the lions' {{38}} consists of animals belonging to local farmers.\n- The lions sometimes {{39}}, especially when water is short.\n- In ancient India a man would fight a lion as a test of {{40}}.",
+          "answers": {
+            "35": [
+              "1,450",
+              "1450"
+            ],
+            "36": [
+              "disease",
+              "diseases"
+            ],
+            "37": [
+              "prince"
+            ],
+            "38": [
+              "diet"
+            ],
+            "39": [
+              "attack humans",
+              "attack people"
+            ],
+            "40": [
+              "leadership"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 4, you will hear part of a lecture given by a conservationist on the subject of lions. First, you have some time to look at questions 31 to 40. Now listen carefully and answer questions 31 to 40.\nSPEAKER: Well, most people think that lions only come from Africa, and you would be forgiven for thinking this, because in fact most lions do come from Africa. But this hasn't always been the case. If we go back 10,000 years, we would find that there were lions roaming vast sections of the globe. But now, unfortunately, only very small sections of the lions' former habitat remain. My particular interest is Asiatic lions, which are a subspecies of African lions. It's almost 100,000 years since the Asiatic lion split off and developed as a subspecies. At one time, the Asiatic lion was living as far west as Greece, and they were found from there, in a band that spread east through various countries of the Middle East, all the way to India. In museums, you can now see Greek coins that have clear images of the Asiatic lion on them. Most of them are dated at around 500 B.C. However, Europe saw its last Asiatic lion roaming free 2000 years ago. Over the next nineteen hundred years, the numbers of Asiatic lions in the other areas declined steadily. But it was only in the 19th century that they disappeared from everywhere but India. So, how can you tell an Asiatic lion from an African lion, with which you're probably more familiar? Well, in general, Asiatic lions are not as big as African lions. The color is more or less the same, but the appearance of the mane is different, that's the hair around the lion's face and neck. The Asiatic lion's mane is noticeably shorter than the African lion's. Asiatic lions also have a long fold of skin on their undersides, whereas not many African lions have this. Well, I'd like to talk to you now about the Gir Sanctuary in India. That's where I've just come back from. The sanctuary was established specifically to protect the Asiatic lion. It's 1,450 square kilometers in area, and most of it is forest. There are now around 300 Asiatic lions in India, and almost all of them are in the sanctuary. But despite living in a sanctuary, which makes them safe from hunters, they still face a number of problems that threaten their survival. One of these is the ever present danger of disease. This is what killed more than a third of Africa's Serengeti lions in 1994, and people are fearful that something similar could happen in the Gir Sanctuary, and kill off many of the Asiatic lions there. India's lions are particularly vulnerable because they have a limited gene pool. The reason for this is interesting. It's because all of them are descended from a few dozen lions that were saved by a prince who took a particular interest in them. He was very wealthy, and he managed to protect them. Otherwise they'd probably have died out completely. When you see the Asiatic lion in India, what you sense is enormous vitality. They're very impressive beasts, and you would never guess that they have this vulnerability when you look at them. The Asiatic lions don't have the Gir Sanctuary to themselves, I should add. They actually share it with about 2,000 farmers. A significant proportion of the lions' diet is made up of the livestock of these farmers. Goats, chickens and so on, as much as a third in fact. And they've even been known to attack humans, especially in times of drought. One final piece of interesting information, in ancient India, one of the greatest tests of leadership for a man was to fight a lion. Now it seems in modern India, it will be a great test to see if the lion can be saved. I'm sure this is something that all of you will share concern for too.\nANNOUNCER: That is the end of Section 4. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "31": "It's almost 100,000 years since the Asiatic lion split off and developed as a subspecies.",
+        "32": "In museums, you can now see Greek coins that have clear images of the Asiatic lion on them.",
+        "33": "However, Europe saw its last Asiatic lion roaming free 2000 years ago.",
+        "34": "Asiatic lions also have a long fold of skin on their undersides, whereas not many African lions have this.",
+        "35": "It's 1,450 square kilometers in area, and most of it is forest.",
+        "36": "One of these is the ever present danger of disease.",
+        "37": "It's because all of them are descended from a few dozen lions that were saved by a prince who took a particular interest in them.",
+        "38": "A significant proportion of the lions' diet is made up of the livestock of these farmers.",
+        "39": "And they've even been known to attack humans, especially in times of drought.",
+        "40": "One final piece of interesting information, in ancient India, one of the greatest tests of leadership for a man was to fight a lion."
+      }
+    }
+  ]
+}

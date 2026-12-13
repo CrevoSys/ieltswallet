@@ -1,0 +1,399 @@
+{
+  "book": 6,
+  "test": 2,
+  "parts": [
+    {
+      "part": 1,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 1–5\nComplete the notes below.\nWrite NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+          "content": "# CHILDREN'S ART AND CRAFT WORKSHOPS\n- Example: Workshops organised every: Saturday\n- Adults must accompany children under {{1}}\n- Cost: £2.50\n- Workshops held in: Winter House, {{2}} Street\n- Security device: must push the {{3}} to open door\n- Should leave car behind the {{4}}\n- Book workshops by phoning the {{5}} (on 200765)",
+          "answers": {
+            "1": [
+              "8",
+              "eight"
+            ],
+            "2": [
+              "Tamer"
+            ],
+            "3": [
+              "green button"
+            ],
+            "4": [
+              "library"
+            ],
+            "5": [
+              "education department"
+            ]
+          }
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 6–10\nComplete the table below.\nWrite NO MORE THAN TWO WORDS for each answer.",
+          "columns": [
+            "Date",
+            "Workshop title",
+            "Children advised to wear:",
+            "Please bring (if possible):"
+          ],
+          "rows": [
+            [
+              "16/11",
+              "'Building {{6}}'",
+              "{{7}}",
+              "{{8}}"
+            ],
+            [
+              "23/11",
+              "'{{9}}'",
+              "(Nothing special)",
+              "{{10}}"
+            ]
+          ],
+          "answers": {
+            "6": [
+              "castles"
+            ],
+            "7": [
+              "old clothes"
+            ],
+            "8": [
+              "bottle tops"
+            ],
+            "9": [
+              "Undersea Worlds"
+            ],
+            "10": [
+              "silver paper"
+            ]
+          },
+          "title": "Next two workshops"
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 1, you will hear a woman calling a local museum about children's art and craft workshops. First, you have some time to look at questions 1 to 5. You will see that there is an example that has been done for you. On this occasion only, the conversation relating to this will be played first.\nMAN: Good morning, Synmouth Museum. Can I help you?\nWOMAN: Oh yes, good morning. I'm interested in the children's workshops, and I'd like a little more information please.\nMAN: Do you mean the art and craft workshops?\nWOMAN: Yes, a friend of a friend mentioned them. The children do painting and make models and so forth.\nMAN: Yes, of course. Um. Where to begin? First of all, as you probably know, they run every Saturday.\nANNOUNCER: The workshops are organized every Saturday, so Saturday has been written in the space. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Listen carefully, and answer questions 1 to 5.\nMAN: Good morning, Synmouth Museum. Can I help you?\nWOMAN: Oh, yes, good morning. I'm interested in the children's workshops, and I'd like a little more information please.\nMAN: Do you mean the art and craft workshops?\nWOMAN: Yes, a friend of a friend mentioned them. The children do painting and make models and so forth.\nMAN: Yes, of course. Um. Where to begin? First of all, as you probably know, they run every Saturday.\nWOMAN: Fine, and what about ages?\nMAN: Well, all ages from 5 upwards are welcome, though we do ask that children below 8 years of age are accompanied by an adult.\nWOMAN: Fine, that wouldn't be a problem. What about cost?\nMAN: Well, I think you'll find them very reasonable. It's £2.50 a child, with 80 pence off for two or more children from the same family.\nWOMAN: Oh, yes, very reasonable. And are they held in the main museum?\nMAN: Not exactly, they're nearby.\nWOMAN: Could you give me the full address? I don't know the area very well.\nMAN: Yes, it's Winter House.\nWOMAN: Right.\nMAN: And that's in Tamer Street.\nWOMAN: Could you spell that please?\nMAN: Yes, TAMER Street.\nWOMAN: Lovely.\nMAN: And I do need to tell you that there's a security entrance, so you need to press the green button for someone to let you in. Don't press the red button please, but don't worry, it's all clearly labeled.\nWOMAN: OK, and one more question, is parking available nearby? We're driving in from out of town.\nMAN: Your best bet is to leave your car at the back of the library, on a Saturday morning, there are plenty of spaces there. It's right next door to the museum.\nWOMAN: And can I ask about booking places?\nMAN: Yes, and I must tell you, you really should book by calling the education department here.\nWOMAN: Oh, I'm sorry. Should I have rung them instead of the main museum number?\nMAN: No, that's fine this time. Please don't worry. But for future reference, I'll give you the direct number. It's 200765.\nWOMAN: Great, I've got that.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 6 to 10. Now listen and answer questions 6 to 10.\nMAN: But I'm very happy to give you information about the next two workshops. On Saturday the 16th, there's Building Castles.\nWOMAN: Oh. Sounds great.\nMAN: This involves quite a bit of glue, so just make sure the kids are in old clothes.\nWOMAN: I know, ones I don't mind getting mucky.\nMAN: Exactly, and if possible, could you bring along bottle tops which the children might be able to use in the models, you know as decoration?\nWOMAN: We'll certainly try to find some for you. Then the following week, that'll be the 23rd, won't it?\nMAN: Yes, that's right. On that day, it's what we call Undersea Worlds. Uh. This is where they make scenes with fishes, underground caverns, and so on.\nWOMAN: Is that likely to get very dirty? Lots of paint splashes?\nMAN: Not really, so we don't recommend any special clothes for that one. But if you could search out some silver paper to bring along to use in the sessions, you know, it's shiny, it looks like water, that would be great.\nWOMAN: Yes, of course. We'll see what we can come up with. Well, uh, thank you ever so much for all your help. The sessions sound really good, and I'll certainly book up for the next two.\nMAN: Lovely, thanks very much for ringing.\nWOMAN: Bye.\nMAN: Bye bye.\nANNOUNCER: That is the end of section 1. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "Well, all ages from 5 upwards are welcome, though we do ask that children below 8 years of age are accompanied by an adult.",
+        "2": "And that's in Tamer Street.",
+        "3": "And I do need to tell you that there's a security entrance, so you need to press the green button for someone to let you in.",
+        "4": "Your best bet is to leave your car at the back of the library, on a Saturday morning, there are plenty of spaces there.",
+        "5": "Yes, and I must tell you, you really should book by calling the education department here.",
+        "6": "On Saturday the 16th, there's Building Castles.",
+        "7": "This involves quite a bit of glue, so just make sure the kids are in old clothes.",
+        "8": "Exactly, and if possible, could you bring along bottle tops which the children might be able to use in the models, you know as decoration?",
+        "9": "On that day, it's what we call Undersea Worlds.",
+        "10": "But if you could search out some silver paper to bring along to use in the sessions, you know, it's shiny, it looks like water, that would be great."
+      }
+    },
+    {
+      "part": 2,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 11–14\nComplete the sentences below.\nWrite NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+          "content": "# TRAIN INFORMATION\n- Local services depart from {{11}} railway station.\n- National services depart from the {{12}} railway station.\n- Trains for London depart every {{13}} each day during the week.\n- The price of a first class ticket includes {{14}}.",
+          "answers": {
+            "11": [
+              "King Street"
+            ],
+            "12": [
+              "Central"
+            ],
+            "13": [
+              "half hour",
+              "30 minutes",
+              "thirty minutes"
+            ],
+            "14": [
+              "refreshments"
+            ]
+          }
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 15–17\nComplete the table below.\nWrite NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+          "columns": [
+            "Type of ticket",
+            "Details"
+          ],
+          "rows": [
+            [
+              "Standard open",
+              "no restrictions"
+            ],
+            [
+              "Supersave",
+              "travel after 8.45"
+            ],
+            [
+              "Special",
+              "travel after {{15}} and at weekends"
+            ],
+            [
+              "{{16}}",
+              "buy at least six days ahead; limited numbers; {{17}} essential"
+            ]
+          ],
+          "answers": {
+            "15": [
+              "10.15",
+              "10:15"
+            ],
+            "16": [
+              "Advance"
+            ],
+            "17": [
+              "seat reservations",
+              "seat reservation",
+              "reservations"
+            ]
+          }
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 18–20\nChoose THREE letters, A–G.",
+          "ids": [
+            18,
+            19,
+            20
+          ],
+          "max": 3,
+          "text": "Which THREE attractions can you visit at present by train from Trebirch?",
+          "options": [
+            "A a science museum",
+            "B a theme park",
+            "C a climbing wall",
+            "D a mining museum",
+            "E an aquarium",
+            "F a castle",
+            "G a zoo"
+          ],
+          "answer": [
+            "C",
+            "D",
+            "G"
+          ]
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 2, you will hear a customer services official giving information to a passenger at a railway station in a town called treborth. First, you have some time to look at questions 11 to 17. Now listen carefully, and answer questions 11 to 17.\nCUSTOMER: Hello, um, my family and I are staying here in Trebirch for a week or two, and we wanted to know about the train services. We're hoping to do a few local trips.\nRAILPERSON: OK. Well, I can give you lots of details about all the trains going from Trebirch in the southwest, uh, this leaflet will be very helpful, but I can tell you some of the main things. We've got 2 main train stations in the town. King Street is for local commuter lines and regional services.\nCUSTOMER: W- what about trains to London? I'll need to go there on business for one day.\nRAILPERSON: Then you need to go to Central Station. That's for all the national services. There are regular trains to London. They leave Trebirch every half hour on weekdays, and every hour at weekends. It takes about 2 hours, a bit longer on Sundays. You've got a choice of 1st and 2nd class, and there's a buffet car, though refreshments are included in the cost of a first class ticket.\nCUSTOMER: Ah. Right. Um. And have you got any information on different ticket types?\nRAILPERSON: Yes, there's a range of ticket prices depending on when you travel and when you buy your ticket. There's a standard open ticket, which doesn't have any restrictions. This can be bought in advance or on the day. You can also get various discounted tickets. A popular one is called the Supersave, and this is OK for travel after 8:45. Then that is the Special ticket, which is valid for travel after 10:15. The Special tickets are also valid for travel at weekends. Uh. The cheapest tickets are called Advance, and you have to buy them at least 6 days ahead. Only a certain number are available, and you have to make seat reservations for these.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 18 to 20. Now listen and answer questions 18 to 20.\nCUSTOMER: Thanks, and are there lots of places to go to around here?\nRAILPERSON: Oh, yes, you can enjoy many days out. Um. There's the Merthyr Mining Museum, which is only half an hour from Trebirch by train. Your children will find it just as fascinating as any theme park, and they can ride in the original miners' lifts and on the coal trains. There are special excursion tickets which include entrance fees. Mainline trains also offer direct services to Bristol. Where you can visit the docks or spend a great day out with the children in the zoo, which is set in the Parkland that used to surround the old castle. Er, special family awayday fares are available for this service now during the school holidays. Uh. Alternatively, you can be in Birmingham in only an hour and a half, where there's lots to see and do, including the new and internationally acclaimed climbing wall. Built on the site of the old aquarium. We will also be running a special service to Newport when the new Science Museum opens next year, as we anticipate a lot of visitors in the opening weeks. I'd advise you to call early to book your tickets. Is that OK?\nCUSTOMER: Yes, thanks.\nANNOUNCER: That is the end of Section 2. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "King Street is for local commuter lines and regional services.",
+        "12": "Then you need to go to Central Station.",
+        "13": "They leave Trebirch every half hour on weekdays, and every hour at weekends.",
+        "14": "You've got a choice of 1st and 2nd class, and there's a buffet car, though refreshments are included in the cost of a first class ticket.",
+        "15": "Then that is the Special ticket, which is valid for travel after 10:15.",
+        "16": "The cheapest tickets are called Advance, and you have to buy them at least 6 days ahead.",
+        "17": "Only a certain number are available, and you have to make seat reservations for these.",
+        "18": "There's the Merthyr Mining Museum, which is only half an hour from Trebirch by train.",
+        "19": "the children in the zoo",
+        "20": "internationally acclaimed climbing wall"
+      }
+    },
+    {
+      "part": 3,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 21–25\nComplete the form below.\nWrite NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
+          "content": "# Dissertation Tutorial Record (Education)\n- Name: Sandy Gibbons\n### Target: Investigate suitable data analysis software\n- Work completed: Read IT {{21}}; spoken to Jane Prince, Head of the {{22}}\n- Further action suggested: Sign up for some software practice sessions\n### Target: Prepare a {{23}} for survey\n- Work completed: Completed and sent for review\n- Further action suggested: Add questions in section three on {{24}}\n### Target: Further reading about discipline\n- Work completed: Read Banerjee. N.B. Couldn't find Ericsson's essays on managing the {{25}}\n- Further action suggested: Obtain from library through special loans service",
+          "answers": {
+            "21": [
+              "catalogues",
+              "catalogs"
+            ],
+            "22": [
+              "computer centre",
+              "computer center"
+            ],
+            "23": [
+              "checklist"
+            ],
+            "24": [
+              "teaching experience"
+            ],
+            "25": [
+              "classroom"
+            ]
+          }
+        },
+        {
+          "type": "table-completion",
+          "instruction": "Questions 26–30\nComplete the table below.\nWrite NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
+          "columns": [
+            "New Targets",
+            "Specific suggestions",
+            "Timing"
+          ],
+          "rows": [
+            [
+              "Do further work on Chapter 1 (Give the title: Context {{26}})",
+              "Add statistics on the {{27}} in various zones; include more references to works dated after {{28}}",
+              "By the {{29}}"
+            ],
+            [
+              "Prepare list of main sections for Chapter 2",
+              "Use index cards to help in organisation",
+              "Before starting the {{30}}"
+            ]
+          ],
+          "answers": {
+            "26": [
+              "review"
+            ],
+            "27": [
+              "schools"
+            ],
+            "28": [
+              "2000"
+            ],
+            "29": [
+              "end of term"
+            ],
+            "30": [
+              "research"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 3, you will hear a discussion between a tutor and an education student called Sandy about the students' dissertation. First, you have some time to look at questions 21 to 25. Now listen carefully and answer questions 21 to 25.\nTUTOR: Hello, Sandy. How have you been getting on with your dissertation?\nSANDY: Fine, and I've been working hard on the various action points we agreed on our last tutorial.\nTUTOR: Do you want to talk me through what you've done?\nSANDY: Yeah, sure. Well, we agreed on three main targets for me to aim for. The first one was to find out about suitable data analysis software, yes. And what I decided to do was to look through catalogs specializing in it.\nTUTOR: That's a good idea. What did you come up with?\nSANDY: I found the names of two promising ones.\nTUTOR: Right.\nSANDY: But I also thought it would be worthwhile talking to a lecturer.\nTUTOR: Oh, right. Who did you see?\nSANDY: Jane Prince. Do you know her? She's in the computer center.\nTUTOR: Yes, of course. She's the new head.\nSANDY: Yes, well she was very helpful.\nTUTOR: Oh, that's good. Did she suggest anything in particular?\nSANDY: Yeah, she recommended software called Vivat, and said I should book up for a couple of practice sessions using Vivat.\nTUTOR: Great, I'm sure you'll find them useful.\nSANDY: And of course, the second target was to draw up a survey checklist, which I...\nTUTOR: Yes, you emailed me it last week.\nSANDY: Have you had a chance to look?\nTUTOR: Of course. Um. I think it's good, uh, very much on the right lines. I'd say your first two sections are spot on. I wouldn't suggest that you change anything there, but in section 3, you really do need to have questions on teaching experience.\nSANDY: Yeah, I was thinking that section looked a bit short.\nTUTOR: Right.\nSANDY: And my third target was to do further reading on discipline.\nTUTOR: Oh, yes. I mentioned a couple of writers, didn't I?\nSANDY: Yes. Well, I got hold of the Banerjee, and I thought that was excellent. But I'm afraid I didn't manage to get hold of the essays about classroom management, you know, the ones by Simon Ericsson. The bookshop said it was out of print, and the library doesn't have a copy.\nTUTOR: Oh, right. And I'm afraid I've lent my copy to another student. What I suggest you do is try the library again. This time apply for it through the service called special loans. Have you done that before? You're entitled to 6 books a year.\nSANDY: Yes, no problem. That's what I'll do.\nTUTOR: So, lots of useful work done.\nANNOUNCER: Before you hear the rest of the conversation, you have some time to look at questions 26 to 30. Now listen and answer questions 26 to 30.\nTUTOR: So let's look at some new targets. We'll start by having a chat about your chapter 1. I very much enjoyed reading it. Your written style is very clear, and you've included lots of interesting descriptions of education in your target area. I've just got a couple of suggestions for some additional work.\nSANDY: Of course. Could I just ask what do you think I should call it?\nTUTOR: Well, I'd go for something like context review. What do you think?\nSANDY: Well, short and to the point.\nTUTOR: Exactly. Now as regards specific areas to work on, I'd be quite interested to have a few more statistics about the schools in the different zones.\nSANDY: Oh, that wouldn't be a problem. I can get them from the internet.\nTUTOR: Great. And although you did make a reference to quite a few different writers, I think you should aim to cite more works written later than 2000.\nSANDY: OK, that's more difficult, but I can try. When do you want that done by?\nTUTOR: Oh, it's not urgent. Um. I should aim for the end of term. But in the meantime, I think you should also be thinking about Chapter 2.\nSANDY: Should I be drafting it already?\nTUTOR: No, but I think you should note down its main sections.\nSANDY: Yes. You know, I always find that the hardest part.\nTUTOR: Yeah, I always find it helpful to put some ideas on index cards.\nSANDY: Yeah.\nTUTOR: Um, and then you can sort them, and even lay them out on the floor. It's a real help.\nSANDY: Well. I'll certainly try it. When would the deadline be for that?\nTUTOR: My advice would be to get it done before you embark upon the research. Uh. You can always change it later if you need to.\nSANDY: OK, I'll get going on that then.\nANNOUNCER: That is the end of section 3. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "21": "And what I decided to do was to look through catalogs specializing in it.",
+        "22": "She's in the computer center.",
+        "23": "And of course, the second target was to draw up a survey checklist, which I...",
+        "24": "I wouldn't suggest that you change anything there, but in section 3, you really do need to have questions on teaching experience.",
+        "25": "But I'm afraid I didn't manage to get hold of the essays about classroom management, you know, the ones by Simon Ericsson.",
+        "26": "Well, I'd go for something like context review.",
+        "27": "Now as regards specific areas to work on, I'd be quite interested to have a few more statistics about the schools in the different zones.",
+        "28": "And although you did make a reference to quite a few different writers, I think you should aim to cite more works written later than 2000.",
+        "29": "I should aim for the end of term.",
+        "30": "My advice would be to get it done before you embark upon the research."
+      }
+    },
+    {
+      "part": 4,
+      "groups": [
+        {
+          "type": "mcq",
+          "instruction": "Questions 31–37\nChoose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 31,
+              "text": "Some photographs of a horse running showed",
+              "options": [
+                "A all feet off the ground.",
+                "B at least one foot on the ground.",
+                "C two feet off the ground."
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 32,
+              "text": "The Scotsman employed by Edison",
+              "options": [
+                "A designed a system to use the technology Edison had invented.",
+                "B used available technology to make a new system.",
+                "C was already an expert in motion picture technology."
+              ],
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 33,
+              "text": "One major problem with the first system was that",
+              "options": [
+                "A only one person could be filmed.",
+                "B people could only see very short films.",
+                "C the camera was very heavy."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 34,
+              "text": "Rival systems started to appear in Europe after people had",
+              "options": [
+                "A been told about the American system.",
+                "B seen the American system.",
+                "C used the American system."
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 35,
+              "text": "In 1895, a famous new system was developed by",
+              "options": [
+                "A a French team working alone.",
+                "B a French and German team working together.",
+                "C a German team who invented the word 'cinema'."
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 36,
+              "text": "Longer films were not made at the time because of problems involving",
+              "options": [
+                "A the subject matter.",
+                "B the camera.",
+                "C the film projector."
+              ],
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 37,
+              "text": "The 'Lantham Loop' invention relied on",
+              "options": [
+                "A removing tension between the film reels.",
+                "B adding three more film reels to the system.",
+                "C making one of the film reels more effective."
+              ],
+              "answer": [
+                "A"
+              ]
+            }
+          ],
+          "title": "The history of moving pictures"
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 38–40\nComplete the sentences below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "- The first motion picture was called The {{38}}.\n- {{39}} were used for the first time on film in 1926.\n- Subtitles were added to The Lights of New York because of its {{40}}.",
+          "answers": {
+            "38": [
+              "Great Train Robbery"
+            ],
+            "39": [
+              "sound effects"
+            ],
+            "40": [
+              "poor sound quality",
+              "poor sound"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 4, you will hear part of a lecture about the history of moving pictures. First, you have some time to look at questions 31 to 40. Now listen carefully, and answer questions 31 to 40.\nSPEAKER: Many believe that the story first began in America in 1877, when two friends were arguing over whether a horse ever had all four feet or hooves off the ground when it galloped. To settle the bet, a photographer was asked to photograph a horse galloping, and the bet was settled, because you could see that all the hooves were off the ground in some of the photos. What was even more interesting was that if the photos were shown in quick succession, the horse looked like it was running, in other words, moving pictures. The person who became interested in taking the moving pictures to its next step was the famous American inventor Thomas Edison. Actually, he didn't do the work himself, but rather asked a young Scotsman in his employ to design a system. Which he did. Now, this young fellow was clever, because the first thing he did was study other systems primitive as they were of moving pictures, and then put all the existing technologies together to make the first entire motion picture system. He designed a camera, a projection device, and the film. The system was first shown in New York in 1894 and was really very popular. Apparently, people lined up around the block to see the wonderful new invention. There were however a couple of problems with the system. The camera weighed over 200 kilograms, and only one person at a time could see the film. Well now, news of the new system in America traveled fast, and a number of rival European systems started to appear once people had heard about it. The single problem with all the systems was they couldn't really project the film onto a screen, you know, so more than one person could see it. Then in 1895, three systems were all developed, more or less at the same time, and independently of each other. I guess the most famous of these was by the Lumiere brothers from France. And they called their system the cinematograph, which of course is where the word cinema comes from. There were also two brothers in Germany who developed a successful system, and they called it a bioskop. Well, now once the problem of projection had been solved, the next challenge for the inventors was to make the films longer and more interesting. A continuing problem at the time was that the films had a tendency to break when they were being played. A problem which was caused by the tension between the two wheels or reels as they are called, which hold the film. Now, this problem was solved by two American brothers. They developed the Lantham Loop, which was the simple addition of a third reel between the two main reels, and this took all the tension away with the result that the film stopped snapping. So now there was a real possibility of having films of more than two or three minutes, and this led to the making of The Great Train Robbery, the very first movie made. It only lasted 11 minutes, but was an absolute sensation, and there were cases of people watching the movie and actually fainting when the character fired a gun at the camera. Almost overnight, movies became a craze, and by 1905 people in America were lining up to see movies in store theaters, as they were called then. I guess the next big step in terms of development of technology was to have people actually talking on the film, and the first step towards this was in 1926 when sound effects were first used on a film. It wasn't until the following year, however, that the first talkie, as they were called then, was made. This film featured actors speaking only during parts of the film. And was called The Jazz Singer, and it wasn't until 1928 that the first all talking film was produced, and this was called The Lights of New York. Unfortunately, the sound on this early film was not very good, and I believe they put subtitles on the film. That is, they printed the dialogue along the bottom of the film to compensate for this poor sound quality. Now, with the addition of sound, moving pictures became far more difficult to make.\nANNOUNCER: That is the end of Section 4. You now have half a minute to check your answers.",
+      "answerQuotes": {
+        "31": "To settle the bet, a photographer was asked to photograph a horse galloping, and the bet was settled, because you could see that all the hooves were off the ground in some of the photos.",
+        "32": "Now, this young fellow was clever, because the first thing he did was study other systems primitive as they were of moving pictures, and then put all the existing technologies together to make the first entire motion picture system.",
+        "33": "The camera weighed over 200 kilograms, and only one person at a time could see the film.",
+        "34": "Well now, news of the new system in America traveled fast, and a number of rival European systems started to appear once people had heard about it.",
+        "35": "I guess the most famous of these was by the Lumiere brothers from France.",
+        "36": "A continuing problem at the time was that the films had a tendency to break when they were being played.",
+        "37": "They developed the Lantham Loop, which was the simple addition of a third reel between the two main reels, and this took all the tension away with the result that the film stopped snapping.",
+        "38": "So now there was a real possibility of having films of more than two or three minutes, and this led to the making of The Great Train Robbery, the very first movie made.",
+        "39": "I guess the next big step in terms of development of technology was to have people actually talking on the film, and the first step towards this was in 1926 when sound effects were first used on a film.",
+        "40": "Unfortunately, the sound on this early film was not very good, and I believe they put subtitles on the film."
+      }
+    }
+  ]
+}
