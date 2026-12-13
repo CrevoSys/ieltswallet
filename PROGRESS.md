@@ -13,7 +13,7 @@ Last updated: **2026-12-13**
 
 | Module | Engine | Cambridge content | Notes |
 | --- | --- | --- | --- |
-| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **68** tests: C21 ×4 … C10 ×4, plus C9–C5 ×4 (no audio or cues yet) | Answer finder (`answerQuotes`) on every test added so far |
+| 🎧 Listening | ✅ `/listening` (JSON-driven, synced transcript, band score, progress API) | **84** tests: every Cambridge book, C1–C21 ×4 (C1–C9 have no audio or cues yet) | Answer finder (`answerQuotes`) on every test added so far |
 | 📖 Reading | ✅ `/reading` (JSON-driven, Show answers in passage, Dictionary mode, band score, progress API, Study/Exam mode with 60-minute timer) | **48 / 48**: C21 ×4, C20 ×4, C19 ×4, C18 ×4, C17 ×4, C16 ×4, C15 ×4, C14 ×4, C13 ×4, C12 ×4, C11 ×4, C10 ×4 | No resizable split yet |
 | ✍️ Writing | ⚠️ Free essay checker at `/writing-lab` (AI eval + rewrite) | 0 / 48 | No Cambridge Task 1/Task 2 prompts yet |
 | 🗣️ Speaking | ⚠️ AI examiner at `/speaking-practice` (Vapi) | 0 / 48 | No Cambridge Part 1–3 questions; minutes spoken not saved |
@@ -61,9 +61,10 @@ Last updated: **2026-12-13**
     - settings password change (`SecurityTab` re-signs in)
     - login while the DB is down: must show a friendly message, then work once it's back
 
-**Cambridge 9–5 listening** (added 13 Dec, no audio yet)
-1. Upload the C9–C5 audio to R2 as `cambridge-{9,8,7,6,5}/test-N/part-N.mp3`, then run `scripts/align-transcript.py` on each test for cues
-2. Check the C9–C5 answer keys against the book (taken from jumpinto's explanations)
+**Cambridge 9–1 listening** (added 13 Dec, no audio yet)
+1. Upload the C9–C1 audio to R2 as `cambridge-{1..9}/test-N/part-N.mp3`, then run `scripts/align-transcript.py` on each test for cues
+2. Check the C9–C1 answer keys against the book (taken from jumpinto's explanations)
+3. Open a Cambridge 1 test in the browser: first book with 41–42 questions and single-picture questions
 
 **Next session** (Listening 48 / 48 🎉, Phase 1 done)
 1. Phase 2 QA: recheck the answer keys for C10–C17, open every book, submit one test per book, check the band score and dashboard progress
@@ -260,3 +261,7 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-13 | Listening C7 Tests 1–4 from jumpinto (answers from its explanations; check against the book); `BOOKS` 7–21; boat-trip map, float diagram, park plan. No audio/cues yet. **Listening 60 tests** | `996bbfa` |
 | 2026-12-13 | Listening C6 Tests 1–4 from jumpinto (answers from its explanations; check against the book); `BOOKS` 6–21; Rosewood House map, Neolithic Ireland map. No audio/cues yet. **Listening 64 tests** | `d23078c` |
 | 2026-12-13 | Listening C5 Tests 1–4 from jumpinto (answers from its explanations; check against the book); `BOOKS` 5–21; no pictures in this book. No audio/cues yet. **Listening 68 tests** | `204e151` |
+| 2026-12-13 | Listening C4 Tests 1–4 from jumpinto (answers from its explanations; check against the book; T2 Q6–8 follow the transcript instead); `BOOKS` 4–21; Riverside plan, accommodation chart. No audio/cues yet. **Listening 72 tests** | `07ddc2a` |
+| 2026-12-13 | Listening C3 Tests 1–4 from jumpinto (answers from its explanations; check against the book); `BOOKS` 3–21; nine maps/diagrams, map answers use the book's option letters. No audio/cues yet. **Listening 76 tests** | `2a031b6` |
+| 2026-12-13 | Listening C2 Tests 1–4 from jumpinto (answers from its explanations; check against the book); `BOOKS` 2–21; room-number and pie-chart images. No audio/cues yet. **Listening 80 tests** | `d18e2e5` |
+| 2026-12-13 | Listening C1 Tests 1–4 from jumpinto (answers from its explanations; check against the book); `BOOKS` 1–21; 41/42-question tests now allowed for book 1, results show the real total. No audio/cues yet. **Listening 84 tests** | `8113ba5` |
