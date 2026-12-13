@@ -43,13 +43,13 @@ Last updated: **2026-12-13**
    - Emails now go through Resend again (13 Dec). Set `RESEND_API_KEY` and `EMAIL_FROM` (on a domain verified in Resend) in `.env.local` and on Vercel, or production sign-up fails with a 502.
 9. **Login rate limits count successful logins too** (10 per IP+email, 30 per email per 15 min). It's also in-memory per instance, so limits differ between instances. Fix: count only failed attempts. A shared store (Upstash) can come later.
 10. ~~**Revoked sessions still pass the middleware.**~~ Done 13 Dec (`20945d2`): `RECHECK_MS` 5 min → 1 min. The jwt callback clears the cookie on revocation, then the middleware redirects. Not tested live yet (needs a second session to revoke).
-11. **Retest after the fixes:**
-    - login (right password, wrong password, unverified, mixed-case email)
-    - sign-up → code → auto login
-    - forgot → reset → auto login
-    - Google login
-    - settings password change (`SecurityTab` re-signs in)
-    - login while the DB is down: must show a friendly message, then work once it's back
+11. ~~**Retest after the fixes**~~ Done 13 Dec against the local dev server, with a throwaway account (deleted after): 24/24 checks passed.
+    - sign-up → email → code → login; login before verifying refused; wrong code refused
+    - wrong password and unknown email get the same message; account stored mixed-case logs in with lowercase
+    - forgot → email → reset → login; old password stops working
+    - settings password change: wrong current password refused, re-sign-in works, the other session is logged out within 1 minute
+    - DB unreachable: friendly message after 5 s, failed connection not cached, real error logged
+    - Still to do by hand: **Google login**, and clicking through the screens (the checks used the same API calls the forms make)
 
 **Cambridge 9–1 listening** (added 13 Dec, no audio yet)
 1. Upload the C9–C1 audio to R2 as `cambridge-{1..9}/test-N/part-N.mp3`, then run `scripts/align-transcript.py` on each test for cues
@@ -260,3 +260,5 @@ No buffer days, so check each answer key while you add the test.
 | 2026-12-13 | Emails back on Resend (resend SDK, emails built in code), EmailJS removed; needs `RESEND_API_KEY` + `EMAIL_FROM` | `4c0e7ef` |
 | 2026-12-13 | Code emails sent from Gmail (`GMAIL_USER` + App Password, Nodemailer); Resend kept for when a domain is verified | `fdeec3a` |
 | 2026-12-13 | Auth fix 10: revoked sessions (password change/reset) stop working within 1 min instead of 5 (`RECHECK_MS`) | `20945d2` |
+
+| 2026-12-13 | Auth retest (item 11): 24/24 checks passed on localhost (sign-up, verify, login, mixed-case, forgot/reset, settings password change + other-session logout, DB down). Google login still to test by hand | — (test only) |
