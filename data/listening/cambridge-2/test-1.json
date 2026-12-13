@@ -1,0 +1,428 @@
+{
+  "book": 2,
+  "test": 1,
+  "parts": [
+    {
+      "part": 1,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 1–5\nComplete the form below.\nWrite NO MORE THAN ONE WORD OR A NUMBER for each answer.",
+          "content": "# VIDEO LIBRARY APPLICATION FORM\n- Example: Surname: Jones\n- First names: Louise Cynthia\n- Address: Apartment 1, 72 {{1}} Street, Highbridge\n- Post code: {{2}}\n- Telephone: 9835 6712 (home); {{3}} (work)\n- Driver's licence number: {{4}}\n- Date of birth: Day: 25th Month: {{5}} Year: 1977",
+          "answers": {
+            "1": [
+              "Black"
+            ],
+            "2": [
+              "2085"
+            ],
+            "3": [
+              "94561309",
+              "9456 1309"
+            ],
+            "4": [
+              "2020BD"
+            ],
+            "5": [
+              "July"
+            ]
+          }
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 6–8\nChoose THREE letters, A–F.",
+          "ids": [
+            6,
+            7,
+            8
+          ],
+          "max": 3,
+          "text": "What types of films does Louise like?",
+          "options": [
+            "A Action",
+            "B Comedies",
+            "C Musicals",
+            "D Romance",
+            "E Westerns",
+            "F Wildlife"
+          ],
+          "answer": [
+            "B",
+            "D",
+            "F"
+          ]
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 9 and 10\nAnswer the questions below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "- How much does it cost to join the library? {{9}}\n- When will Louise's card be ready? {{10}}",
+          "answers": {
+            "9": [
+              "$25",
+              "25",
+              "25 dollars"
+            ],
+            "10": [
+              "next week"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 1, Louise wants to join a video library. You will hear a conversation between Louise and the owner of the video library. First, you have some time to look at questions 1 to 5. You will see that there is an example that has been done for you. On this occasion only, the conversation relating to this will be played first.\nLOUISE: Oh, hello. I'd like to join the video library.\nMR MAX: OK, would you like to fill in the application form now?\nLOUISE: Yes, I can do it now.\nMR MAX: Hold on, and I'll get a form. Now, I'll just ask you a few questions, and then I'll get you to sign at the bottom.\nLOUISE: Right.\nMR MAX: What's your full name?\nLOUISE: Louise Cynthia Jones.\nMR MAX: Jones?\nLOUISE: Yes, that's right.\nANNOUNCER: Louis's surname is Jones, so Jones has been written on the form. Now we shall begin. You should answer the questions as you listen, because you will not hear the recording a second time. Listen carefully to the conversation and answer questions 1 to 5.\nLOUISE: Oh, hello. I'd like to join the video library.\nMR MAX: OK, would you like to fill in the application form now?\nLOUISE: Yes, I can do it now.\nMR MAX: Hold on, and I'll get a form. Now, I'll just ask you a few questions, and then I'll get you to sign at the bottom.\nLOUISE: Right.\nMR MAX: What's your full name?\nLOUISE: Louise Cynthia Jones.\nMR MAX: Jones?\nLOUISE: Yes, that's right.\nMR MAX: OK, and what's your address?\nLOUISE: Apartment 1, 72 Black Street, Highbridge.\nMR MAX: Black street. That's just around the corner, isn't it?\nLOUISE: Yes.\nMR MAX: OK, so the postcode is 2 0 8 5 right?\nLOUISE: Yes, 2 0 8 5. Hmm.\nMR MAX: And your telephone number, I need both home and work.\nLOUISE: Home is 98356712, and work is 94561309. Do you need any ID or anything like that?\nMR MAX: Uh. Yes, we need your driver's license number. That is, if you have one.\nLOUISE: Yes, I know it off by heart. It's an easy one. 2020BD. Do you need to see it?\nMR MAX: Uh. Yes, I'm afraid I do.\nLOUISE: Hmm. Here.\nMR MAX: Right, thanks. And could you tell me your date of birth please?\nLOUISE: 25 July 1977.\nMR MAX: That's the most important part out of the way, but could I just ask you a few questions for a survey we're conducting?\nLOUISE: OK.\nANNOUNCER: Before the conversation continues, you have some time to look at questions 6 to 10. Now listen carefully and answer questions 6 to 10.\nMR MAX: What kind of videos do you prefer to watch? Uh. Have a look at this list.\nLOUISE: Hmm. Well, I love anything that makes me laugh. I just love to hear jokes and funny punch lines. I'm not very keen on westerns, although my father likes them. But I'm a real softy, so anything with a bit of a love story is good for me. It doesn't matter how old, not musicals though, they're too much.\nMR MAX: Hmm, anything else?\nLOUISE: I'm completely taken by documentaries of the great outdoors. You know the sort, animals, plants and far away places. I saw a wonderful one on dolphins last week. It was amazing.\nMR MAX: Now, I think that's all from me, except I need you to sign here on the line. Um. Here's a pen. Oh, and I nearly forgot the membership fee, $25 refundable if you leave the library for any reason.\nLOUISE: There you are. Uh. And do I sign here?\nMR MAX: Yes, that's it. You can borrow videos now if you like, but your card won't be ready until next week. You can come and pick it up when you bring your first videos back. That is if you want to take some now.\nLOUISE: Yes, I'd like to. I'll have a look around.\nMR MAX: Fine.\nANNOUNCER: That is the end of section 1. You will now have half a minute to check your answers.",
+      "answerQuotes": {
+        "1": "Apartment 1, 72 Black Street, Highbridge.",
+        "2": "OK, so the postcode is 2 0 8 5 right?",
+        "3": "Home is 98356712, and work is 94561309.",
+        "4": "2020BD.",
+        "5": "25 July 1977.",
+        "6": "Well, I love anything that makes me laugh.",
+        "7": "anything with a bit of a love story is good for me",
+        "8": "documentaries of the great outdoors",
+        "9": "Oh, and I nearly forgot the membership fee, $25 refundable if you leave the library for any reason.",
+        "10": "You can borrow videos now if you like, but your card won't be ready until next week."
+      }
+    },
+    {
+      "part": 2,
+      "groups": [
+        {
+          "type": "note-completion",
+          "instruction": "Questions 11–13\nComplete the notes below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "# Expedition Across Attora Mountains\n- Leader: Charles Owen\n- Prepared a {{11}} for the trip\n- Total length of trip {{12}}\n- Climbed highest peak in {{13}}",
+          "answers": {
+            "11": [
+              "route book"
+            ],
+            "12": [
+              "900 miles",
+              "nine hundred miles"
+            ],
+            "13": [
+              "North Africa"
+            ]
+          }
+        },
+        {
+          "type": "mcq",
+          "instruction": "Questions 14 and 15\nChoose the correct letter, A, B or C.",
+          "questions": [
+            {
+              "id": 14,
+              "text": "What took the group by surprise?",
+              "options": [
+                "A the amount of rain",
+                "B the number of possible routes",
+                "C the length of the journey"
+              ],
+              "answer": [
+                "A"
+              ]
+            },
+            {
+              "id": 15,
+              "text": "How did Charles feel about having to change routes?",
+              "options": [
+                "A He reluctantly accepted it.",
+                "B He was irritated by the diversion.",
+                "C It made no difference to his enjoyment."
+              ],
+              "answer": [
+                "C"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 16–18\nChoose THREE letters, A–F.",
+          "ids": [
+            16,
+            17,
+            18
+          ],
+          "max": 3,
+          "text": "What does Charles say about his friends?",
+          "options": [
+            "A He met them at one stage on the trip.",
+            "B They kept all their meeting arrangements.",
+            "C One of them helped arrange the transport.",
+            "D One of them owned the hotel they stayed in.",
+            "E Some of them travelled with him.",
+            "F Only one group lasted the 96 days."
+          ],
+          "answer": [
+            "B",
+            "C",
+            "E"
+          ]
+        },
+        {
+          "type": "checkbox",
+          "instruction": "Questions 19 and 20\nChoose TWO letters, A–E.",
+          "ids": [
+            19,
+            20
+          ],
+          "max": 2,
+          "text": "What does Charles say about the donkeys?",
+          "options": [
+            "A He rode them when he was tired.",
+            "B He named them after places.",
+            "C One of them died.",
+            "D They behaved unpredictably.",
+            "E They were very small."
+          ],
+          "answer": [
+            "B",
+            "D"
+          ]
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 2, you will hear a radio interview about an expedition across the Attora Mountains. First, you have some time to look at questions 11 to 15. Now listen carefully to the interview, and answer questions 11 to 15.\nINTERVIEWER: A dream came true in 1995, when over 96 days of the spring and summer, an expedition of four men undertook what they believe to have been the first and only complete end to end crossing of Morocco's Attora mountains. I talked to Charles Owen, the leader of the expedition group, about the trip. Charles, how much planning went on beforehand?\nCHARLES: Um. Well, as you know, I run these walking trips across the mountains for tourists. And over the years, I've collected maps and other data to prepare what I call a 'route book' for this trip. And this book basically shows the route across the mountains that we took.\nINTERVIEWER: Hmm, you actually broke records while you were out there, didn't you?\nCHARLES: Mmm. Yes, it was 900 miles in total, and we managed to climb 32 peaks that were over 3,000 meters high, including Toubkal. Which is of course the highest in North Africa. Yes, uh, we weren't actually out to make a name for ourselves. It just happened really.\nINTERVIEWER: Ha ha ha. What was the weather like?\nCHARLES: Oh. It got us right from day one, and we were pretty taken aback really to find that it rained on quite a number of days, and so we were forced to start replanning our route almost from the outset. One of the obvious problems is the heavy snow which blocks the mountain passes. So you have to make considerable detours. When we were on the way to Imilchil, for example, the snow forced us into a northern bypass which was new to us. But anyway, either way we would have been rewarded, because well, we fell upon amazing high meadows, uh, huge gorges and wonderful snowcapped mountains. The scenery was as fine as any we saw on the trip, and that was how it was every time. Having to take another pass was never a disappointment.\nANNOUNCER: You now have some time to look at questions 16 to 20. Now listen to the rest of the interview, and answer questions 16 to 20.\nINTERVIEWER: It was in many ways a social trip, wasn't it?\nCHARLES: Yes, yes... Uh. We'd arranged to meet up with friends at various points on the journey. I mean this was actually one of the purposes of the trip. And we managed to keep all these dates, which well, it's amazing really considering the detours we made. Um. An old friend acted as a sort of transport organizer for everyone, and the Hotel Ali in Marrakech was a good social base. I'd really recommend it, although I can't remember who runs it. Anyway, groups of friends actually joined us for three week stints, and others just linked up with us. Some whom we hadn't met before the trip at all tagged on for short bursts, people from the area who just came along for the ride, but outside the major visitor areas like Toubkal. We only met one other group of travelers like ourselves in the whole 96 days.\nINTERVIEWER: Were there any bad moments?\nCHARLES: Um. Well, we took two, I must say long suffering donkeys with us to help transport water and tents and things. I suppose if we were to do it all again, we'd probably hire donkeys along the way. Taza and Tamri as we called them. After the last places in the trip, well, they made quite a unique journey between them, and well, but it was continuously demanding for them, on both the really high summits, they took diversions that were quite out of character. And I can only assume that it must have been due to tiredness.\nINTERVIEWER: Well, thank you. And Charles has put together a video about this journey, and continues to lead groups to the Attora mountains, so if you want further information.\nANNOUNCER: That is the end of Section 2. You will now have half a minute to check your answers.",
+      "answerQuotes": {
+        "11": "And over the years, I've collected maps and other data to prepare what I call a 'route book' for this trip.",
+        "12": "Yes, it was 900 miles in total, and we managed to climb 32 peaks that were over 3,000 meters high, including Toubkal.",
+        "13": "Which is of course the highest in North Africa.",
+        "14": "It got us right from day one, and we were pretty taken aback really to find that it rained on quite a number of days, and so we were forced to start replanning our route almost from the outset.",
+        "15": "Having to take another pass was never a disappointment.",
+        "16": "And we managed to keep all these dates, which well, it's amazing really considering the detours we made.",
+        "17": "An old friend acted as a sort of transport organizer for everyone, and the Hotel Ali in Marrakech was a good social base.",
+        "18": "Anyway, groups of friends actually joined us for three week stints, and others just linked up with us.",
+        "19": "Taza and Tamri as we called them.",
+        "20": "After the last places in the trip, well, they made quite a unique journey between them, and well, but it was continuously demanding for them, on both the really high summits, they took diversions that were quite out of character."
+      }
+    },
+    {
+      "part": 3,
+      "groups": [
+        {
+          "type": "table-completion",
+          "instruction": "Questions 21–25\nComplete the table below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "columns": [
+            "",
+            "TIM",
+            "JANE"
+          ],
+          "rows": [
+            [
+              "Day of arrival",
+              "Sunday",
+              "{{21}}"
+            ],
+            [
+              "Subject",
+              "History",
+              "{{22}}"
+            ],
+            [
+              "Number of books to read",
+              "{{23}}",
+              "{{24}}"
+            ],
+            [
+              "Day of first lecture",
+              "Tuesday",
+              "{{25}}"
+            ]
+          ],
+          "answers": {
+            "21": [
+              "Friday"
+            ],
+            "22": [
+              "Biology"
+            ],
+            "23": [
+              "57"
+            ],
+            "24": [
+              "43"
+            ],
+            "25": [
+              "Wednesday"
+            ]
+          }
+        },
+        {
+          "type": "note-completion",
+          "instruction": "Questions 26–30\nAnswer the questions below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "content": "- What is Jane's study strategy in lectures? {{26}}\n- What is Tim's study strategy for reading? {{27}}\n- What is the subject of Tim's first lecture? {{28}}\n- What is the title of Tim's first essay? {{29}}\n- What is the subject of Jane's first essay? {{30}}",
+          "answers": {
+            "26": [
+              "record them",
+              "record lectures",
+              "record the lectures",
+              "recording",
+              "use a cassette recorder"
+            ],
+            "27": [
+              "skim the book",
+              "skim books",
+              "skim",
+              "skimming"
+            ],
+            "28": [
+              "French Revolution",
+              "the French Revolution"
+            ],
+            "29": [
+              "Why study history?",
+              "Why study history"
+            ],
+            "30": [
+              "animal language"
+            ]
+          }
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 3, you will hear two new students, Jane and Tim, talking about their university studies. First, you have some time to look at questions 21 to 25. Now listen carefully to the discussion, and answer questions 21 to 25.\nJANE: Hi, Tim.\nTIM: Jane.\nJANE: How are you?\nTIM: Fine.\nJANE: I've been wondering when I'd run into you. Have you been here long?\nTIM: I arrived yesterday, uh, on Sunday. How about you?\nJANE: I got here a few days ago, on Saturday. Um. No, wait a minute. What's today? Uh. Sorry, Friday, not Saturday.\nTIM: But we didn't have to be here till today.\nJANE: Yes, I know, but I wanted to get my things moved into my room, and just take a look around. So, did you decide to do English in the end?\nTIM: No, I changed my mind and opted for history instead. Oh, and you're doing biology, if I remember correctly.\nJANE: Yes, although to start with, I couldn't decide between that and geography.\nTIM: How much reading have you got? I was given an amazingly long list of books to read. See?\nJANE: Wow, it does look pretty long.\nTIM: Well, I counted 57, I could hardly believe it. What's your list like?\nJANE: Well, it's not as long as yours, but it's still pretty big. There are 43. I don't know how I'm gonna get through them all.\nTIM: Well, you don't have to read them all this week. You just have to stay ahead of the lectures and seminars. Hmm. Have you got your class schedule yet?\nJANE: Yep. It came with the reading list. When's your first lecture?\nTIM: Tuesday. How about you?\nJANE: The day after, it's my busiest day. I've got two lectures in the morning and one in the afternoon.\nANNOUNCER: Before the discussion continues, you have some time to look at questions 26 to 30. Now listen carefully and answer questions 26 to 30.\nJANE: It's gonna be different from school, isn't it?\nTIM: Yeah, particularly the lectures. Hmm. Have you got any special strategy for listening to lectures?\nJANE: Well, I'm going to use a cassette recorder and record them all.\nTIM: What! Are you allowed to?\nJANE: Sure, lots of people do it nowadays. It means you can listen to the lectures all over again later and make really good notes.\nTIM: I couldn't do that. I like to take notes as I'm listening. I usually find I get all the important points. Reading is different, of course. My approach is to skim the book first to see what's important and what isn't. It saves hours of time.\nJANE: But what if you miss something?\nTIM: You don't mean you're going to read every word, do you?\nJANE: Well, that's what I usually do.\nTIM: Well, that's up to you, but I think you're crazy.\nJANE: What's your first lecture on anyway?\nTIM: Oh, it's a lecture on the French Revolution.\nJANE: The French Revolution, how boring.\nTIM: It's not boring at all. It was an amazing period of history. It changed everything in Europe. So what's your first lecture about?\nJANE: It's about animal behavior. It sounds really interesting.\nTIM: Look, I was on my way to the library. I'm going to get some of these books out and start reading for the first essay I've got to write.\nJANE: And what have you got to write about?\nTIM: Well, you'll never believe it. I think our professor must have a sense of humor. He's given us the title, \"Why study history?\"\nJANE: That's a good one. When you find the answer, let me know.\nTIM: I'm gonna enjoy writing it. Have you been given any writing assignments yet?\nJANE: Yes, I've got to write about animal language.\nTIM: Hmm, that sounds a challenge. I suppose you'll be off to the zoo to do field research...\nANNOUNCER: That is the end of Section 3. You will now have half a minute to check your answers.",
+      "answerQuotes": {
+        "21": "Sorry, Friday, not Saturday.",
+        "22": "Oh, and you're doing biology, if I remember correctly.",
+        "23": "Well, I counted 57, I could hardly believe it.",
+        "24": "There are 43.",
+        "25": "The day after, it's my busiest day.",
+        "26": "Well, I'm going to use a cassette recorder and record them all.",
+        "27": "My approach is to skim the book first to see what's important and what isn't.",
+        "28": "Oh, it's a lecture on the French Revolution.",
+        "29": "He's given us the title, \"Why study history?\"",
+        "30": "Yes, I've got to write about animal language."
+      }
+    },
+    {
+      "part": 4,
+      "groups": [
+        {
+          "type": "table-completion",
+          "instruction": "Questions 31–35\nComplete the table below.\nWrite NO MORE THAN THREE WORDS for each answer.",
+          "columns": [
+            "Course",
+            "Type of course: duration and level",
+            "Entry requirements"
+          ],
+          "rows": [
+            [
+              "Physical Fitness Instructor",
+              "Example: Six-month certificate",
+              "None"
+            ],
+            [
+              "Sports Administrator",
+              "{{31}}",
+              "{{32}} in sports administration"
+            ],
+            [
+              "Sports Psychologist",
+              "{{33}}",
+              "Degree in psychology"
+            ],
+            [
+              "Physical Education Teacher",
+              "Four-year degree in education",
+              "{{34}}"
+            ],
+            [
+              "Recreation Officer",
+              "{{35}}",
+              "None"
+            ]
+          ],
+          "answers": {
+            "31": [
+              "four-month certificate",
+              "4-month certificate",
+              "4 month certificate",
+              "four month certificate"
+            ],
+            "32": [
+              "current employment",
+              "employment"
+            ],
+            "33": [
+              "one-year diploma",
+              "1-year diploma",
+              "one year diploma",
+              "1 year diploma"
+            ],
+            "34": [
+              "no prior qualifications",
+              "none",
+              "no qualifications"
+            ],
+            "35": [
+              "six-month certificate",
+              "6-month certificate",
+              "6 month certificate",
+              "six month certificate"
+            ]
+          }
+        },
+        {
+          "type": "matching",
+          "instruction": "Questions 36–40\nWhat is the main role of each job?\nChoose your answers from the box and write the letters A–G next to Questions 36–40.",
+          "title": "Jobs",
+          "optionsTitle": "MAIN ROLES",
+          "options": [
+            "A the coaching of teams",
+            "B the support of elite athletes",
+            "C guidance of ordinary individuals",
+            "D community health",
+            "E the treatment of injuries",
+            "F arranging matches and venues",
+            "G the rounded development of children"
+          ],
+          "questions": [
+            {
+              "id": 36,
+              "text": "Physical Fitness Instructor",
+              "answer": [
+                "C"
+              ]
+            },
+            {
+              "id": 37,
+              "text": "Sports Administrator",
+              "answer": [
+                "F"
+              ]
+            },
+            {
+              "id": 38,
+              "text": "Sports Psychologist",
+              "answer": [
+                "B"
+              ]
+            },
+            {
+              "id": 39,
+              "text": "Physical Education Teacher",
+              "answer": [
+                "G"
+              ]
+            },
+            {
+              "id": 40,
+              "text": "Recreation Officer",
+              "answer": [
+                "D"
+              ]
+            }
+          ]
+        }
+      ],
+      "transcript": "ANNOUNCER: Section 4, you will hear a lecture being given to school leavers on the jobs people can get in sport, and the training programs available to prepare for those jobs. First, you have some time to look at questions 31 to 40. Now listen carefully to the lecture, and answer questions 31 to 40.\nLECTURER: Welcome to Further Education Information Week. This is the Physical Education faculty session, and I'm the head of the faculty. During the course of this morning, we hope to give you a clear idea of what we offer in our training programs, and we will look at the types of courses. And the entry requirements if any for those courses. Uh. Some of these courses are open to school leavers, but for some, you need previous qualifications or relevant successful employment. So firstly, the Physical Fitness Instructor's course is offered as a 6 month certificate course, which includes an important component of personal fitness. But there are no specific entry requirements. For sports administrators, we provide a 4 month certificate course, but you should be aware that this is designed for those who are in employment. This employment must be current and related to sports administration. For the Sports Psychologist course, we offer a one year diploma course, but this diploma course is available only to those who already hold a degree in psychology. So you need to make sure you have that before you apply to do this course. Now, for Physical Education teachers we offer a four year degree in education. This degree course is designed for preparing students to teach in primary and secondary schools. And needs no prior qualifications, as it is entered directly by school leavers. And lastly, for the Recreation Officer's course, we offer a 6 month certificate. Entry to this course normally includes applicants of a wide range of ages and experiences. But we do not insist on any prerequisites for this course. Remember that this is a vocational training institute. We train you so that you can take up a particular kind of job. So, it is important that you know the main roles of the jobs, what the work is like, and what kind of qualities you need to succeed at them. A physical fitness instructor works in health and fitness centers, preparing individual programs for ordinary members of the public. Physical fitness instructors prepare routines of exercises to suit the individual client's age and level of fitness. Sports administrators run clubs and sporting associations. Their duties include such things as booking playing fields with local councils. And organizing the schedule of games or events for the club, so they need good organizational skills. Sports psychologists spend time with professional athletes, helping them approach competition with a positive mental attitude to enable them to achieve their personal best. They do this by improving motivation and concentration or assisting with stress management. Physical education or PE teachers instruct young students in how to exercise, play sport, and do other recreational activities correctly and safely. PE teachers help the development of coordination, balance, posture and flexibility with things like simple catching and throwing skills. They are not expected to be experts in all sports, but must be able to show students the basic techniques involved in a wide range of activities. Recreation Officers often find themselves working for local government authorities and local groups. Their aim is to raise people's awareness of healthy lifestyles. And improve general fitness through arranging recreational activities for groups of all ages from the very young to the elderly. There are many other job opportunities which our graduates can look forward to. If you're interested in any of these...\nANNOUNCER: That is the end of section 4. You will now have half a minute to check your answers.",
+      "answerQuotes": {
+        "31": "For sports administrators, we provide a 4 month certificate course, but you should be aware that this is designed for those who are in employment.",
+        "32": "This employment must be current and related to sports administration.",
+        "33": "For the Sports Psychologist course, we offer a one year diploma course, but this diploma course is available only to those who already hold a degree in psychology.",
+        "34": "And needs no prior qualifications, as it is entered directly by school leavers.",
+        "35": "And lastly, for the Recreation Officer's course, we offer a 6 month certificate.",
+        "36": "A physical fitness instructor works in health and fitness centers, preparing individual programs for ordinary members of the public.",
+        "37": "Their duties include such things as booking playing fields with local councils.",
+        "38": "Sports psychologists spend time with professional athletes, helping them approach competition with a positive mental attitude to enable them to achieve their personal best.",
+        "39": "PE teachers help the development of coordination, balance, posture and flexibility with things like simple catching and throwing skills.",
+        "40": "Their aim is to raise people's awareness of healthy lifestyles."
+      }
+    }
+  ]
+}

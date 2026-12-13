@@ -22,7 +22,7 @@ function readLast(book: number, test: number, module: Module): Last | null {
   }
 }
 
-// Cambridge 21 → 3 (reading → 1), three per row. Clicking a book opens a modal with its four tests and each test's last band.
+// Cambridge 21 → 2 (reading → 1), three per row. Clicking a book opens a modal with its four tests and each test's last band.
 export default function BookPicker({ module = "listening" }: { module?: Module }) {
   const Icon = module === "reading" ? BookOpen : Headphones;
   const books = module === "reading" ? READING_BOOKS : BOOKS;

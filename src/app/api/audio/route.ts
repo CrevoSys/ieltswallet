@@ -13,11 +13,11 @@ function inRange(v: string | null, min: number, max: number): number | null {
 
 export async function GET(req: Request) {
   const q = new URL(req.url).searchParams;
-  const book = inRange(q.get("book"), 3, 21);
+  const book = inRange(q.get("book"), 2, 21);
   const test = inRange(q.get("test"), 1, 4);
   const part = inRange(q.get("part"), 1, 4);
   if (book === null || test === null || part === null) {
-    return NextResponse.json({ error: "book must be 3–21, test 1–4, part 1–4" }, { status: 400 });
+    return NextResponse.json({ error: "book must be 2–21, test 1–4, part 1–4" }, { status: 400 });
   }
 
   const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET_NAME } = process.env;
